@@ -1,3 +1,5 @@
+> P4隔离工作线（2026-10-24）：当前新增候选032_p4_courses_a.sql／web-v0.1.21／修订32。000—031冻结；只在独立本地PGlite验证，未执行生产。P4原始SQL为database/engine/p4-a.sql，生成器tools/generate-p4-a.mjs（--check校验确定性），专用只读检查verify-p4-a.sql。独立ml_p4a命名空间由明确类型入口按保存版本路由，旧局／旧选角继续旧实现。不要将P3旧制包命令用于本P4候选；P4打包／上传／生产执行须另行授权。见docs/p4-plan.md和docs/p4-a-validation.md。
+
 # 大帝汶数据库本地候选：修订31
 
 2026-10-23。负责人已确认[大帝汶专项](../docs/p3-dadiwen-decisions.md)，应用0.3.9-p3.10／web-v0.1.20／schema2／53角色，完整76种191实体。仅本地开发验证，尚未发布本次新包或执行生产SQL。

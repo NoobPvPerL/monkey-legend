@@ -1,3 +1,4 @@
+import {p4Task} from './p4-courses';
 import {dadiwenTask,dadiwenChoose} from './p3-dadiwen';
 import {hEquipmentTask,hEquipmentChoose,hEquipmentSource} from './p3-h-equipment';
 import {hSmallTask,hSmallChoose} from './p3-h-small';
@@ -152,7 +153,7 @@ function availableTargets(s:State,c:stack.PendingCard):number[]{return c.targets
 function queueDamage(s:State,p:Stage3Ports,hits:Parameters<Stage3Ports['damage']>[1]){return p.damage(s,hits);}
 export function stage3Task(s:GameState,t:Task,now:number,p:Stage3Ports){
  const st=state(s),a=t.actor??s.active,user=s.players[a];
- if(dadiwenTask(s,t,now,p)||hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
+ if(p4Task(s,t,now,p)||dadiwenTask(s,t,now,p)||hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
  if(t.action==='f-card-resume'){stage3Task(s,{...t,action:'continue'},now,p);return;}
  if(fTask(s,t,now,p)||eTask(s,t,now,p)||dTask(s,t,now,p))return;
  if(t.action==='primitive-food'){cFoodTask(s,a,now,p);return;}

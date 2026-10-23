@@ -1,3 +1,5 @@
+import {hasP4ARules} from '../../game-data/src/p4-courses';
+import {halfNumber} from './p4-policy';
 import {hCooperateHeal,hCooperateHealth} from './p3-h-links';
 import {hObserveHp} from './p3-h-state';
 import {gCubeCanMove,gCubeInjury} from './p3-g-cube';
@@ -19,7 +21,7 @@ type Injury=DamageHit&{loss:number};
 export interface P3FState {firstDeath:boolean;wounds:number[];unlimitedCeil:(number|null)[];home:boolean[];executeUsed:boolean[];dry:Record<string,boolean>;entered:Record<string,boolean>;hitSerial:number;results:Record<string,Injury[]>}
 export function fValid(s:GameState):boolean {
  if(!fEnabled(s.version))return true;const f=s.stage3?.f;if(!f||typeof f.firstDeath!=='boolean'||!Number.isSafeInteger(f.hitSerial)||f.hitSerial<0)return false;
- const four=(x:unknown,valid:(n:unknown)=>boolean)=>Array.isArray(x)&&x.length===4&&x.every(valid),number=(n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;
+ const four=(x:unknown,valid:(n:unknown)=>boolean)=>Array.isArray(x)&&x.length===4&&x.every(valid),number=(n:unknown)=>typeof n==='number'&&(hasP4ARules(s.version)?halfNumber(n):Number.isSafeInteger(n))&&n>=0;
  return four(f.wounds,number)&&four(f.unlimitedCeil,n=>n===null||number(n))&&four(f.home,n=>typeof n==='boolean')&&four(f.executeUsed,n=>typeof n==='boolean')&&[f.dry,f.entered].every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.values(x).every(n=>typeof n==='boolean'))&&Boolean(f.results&&typeof f.results==='object'&&!Array.isArray(f.results));
 }
 const need=(v:unknown,m:string):void=>{if(!v)throw Error(m);};
@@ -62,7 +64,7 @@ interface DamageFrame {hits:DamageHit[];environment:boolean;suppressPursuit:bool
 export function fDamage(s:GameState,hits:DamageHit[],environment=false,suppressPursuit=false):Task[]{return [task('f-damage',{data:{hits:structuredClone(hits),environment,suppressPursuit,token:++state(rs(s)).hitSerial,index:0,injured:[]} satisfies DamageFrame})];}
 function applyHit(s:GameState,d:DamageFrame,h:DamageHit,blocked:number,amount:number,p:Stage3Ports){
  const victim=s.players[h.target],before=victim.hp,f=state(rs(s));let loss:number;
- if(h.jelly&&!fUncapped(s,h.target)){const result=resolveJellyTrueDamage(victim,amount);victim.hp=result.hp;victim.maxHp=result.maxHp;loss=result.hpLoss;}else{loss=Math.min(victim.hp,amount);victim.hp-=loss;}
+ if(h.jelly&&!fUncapped(s,h.target)){const result=resolveJellyTrueDamage(victim,amount,hasP4ARules(s.version));victim.hp=result.hp;victim.maxHp=result.maxHp;loss=result.hpLoss;}else{loss=Math.min(victim.hp,amount);victim.hp-=loss;}
  if(h.source!==null&&h.source!==h.target&&(s.mode==='ffa'||s.players[h.source].team!==victim.team)){s.players[h.source].damage+=loss;if(victim.hp===0&&loss>0)s.players[h.source].kills++;}
  p.emit(s,'damage',`S${h.target+1} ${d.environment?'环境':'普通'}伤害${h.amount}，护盾抵挡${blocked}，实际失血${loss}`,{...h,blocked,loss,batch:d.batch});
  hObserveHp(s);if(loss<=0)return;gCubeInjury(s,h,loss,p.emit);d.injured.push({...h,loss});
@@ -124,7 +126,7 @@ export function fTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean {
 }
 export function fChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,p:Stage3Ports,timeout:boolean){
  const c=s.choice!,a=c.actor;
- if(c.kind==='f-tenacity'){const d=structuredClone(c.data) as DamageFrame,n=timeout?0:Number(cmd.option??'0');need(Number.isSafeInteger(n)&&n>=0&&n<=c.count!&&n<s.players[a].maxHp,'坚韧抵挡数量无效');s.players[a].maxHp-=n;s.players[a].hp=Math.min(s.players[a].hp,s.players[a].maxHp);d.prepared!.remaining-=n;p.emit(s,'skill',`S${a+1} 坚韧：消耗${n}上限抵挡${n}伤害`);s.queue.unshift(task('f-damage',{data:d}));return;}
+ if(c.kind==='f-tenacity'){const d=structuredClone(c.data) as DamageFrame,n=timeout?0:Number(cmd.option??'0');need((hasP4ARules(s.version)?halfNumber(n):Number.isSafeInteger(n))&&n>=0&&n<=c.count!&&n<s.players[a].maxHp,'坚韧抵挡数量无效');s.players[a].maxHp-=n;s.players[a].hp=Math.min(s.players[a].hp,s.players[a].maxHp);d.prepared!.remaining-=n;p.emit(s,'skill',`S${a+1} 坚韧：消耗${n}上限抵挡${n}伤害`);s.queue.unshift(task('f-damage',{data:d}));return;}
  if(c.kind==='f-discard'){const cards=timeout?[...s.players[a].hand].sort().slice(0,c.count):cmd.cards??[];need(cards.length===c.count&&new Set(cards).size===cards.length&&cards.every(card=>c.cards?.includes(card)&&s.players[a].hand.includes(card)),'F技能弃牌不合法');s.players[a].hand=s.players[a].hand.filter(card=>!cards.includes(card));discardCards(s,cards);p.emit(s,'discard',`S${a+1} F技能弃置${cards.length}张`);return;}
  if(c.kind==='f-target'){const targets=s.order.filter(t=>t!==a&&onBoard(s,t)&&roleEffectAllowed(effect(a),s.players[t])),target=timeout?targets[0]:cmd.target;need(target!==undefined&&c.targets?.includes(target)&&targets.includes(target),'自虐伤害目标不合法');s.queue.unshift(...p.damage(s,[{target:target!,amount:1,source:a,category:'response'}]));return;}
  if(timeout||!cmd.accept||!onBoard(s,a))return;const roll=p.die(s,c.kind==='f-self-harm'?'自虐':c.kind==='f-bccb'?'bccb':'毒蜇',a);
@@ -138,8 +140,8 @@ export interface JellyHealthResult extends JellyHealth {hpLoss:number;maxHpLoss:
 /** Receives the damage amount after existing immunity/equipment prevention.
  * The owner's ruling reduces HP and its finite maximum by the same amount;
  * A zero maximum is permanent elimination under the approved F rules. */
-export function resolveJellyTrueDamage(before:JellyHealth,amount:number):JellyHealthResult {
- if(!before||![before.hp,before.maxHp,amount].every(n=>Number.isSafeInteger(n)&&n>=0)||before.hp>before.maxHp)throw Error('水母真伤生命输入无效');
+export function resolveJellyTrueDamage(before:JellyHealth,amount:number,allowHalf=false):JellyHealthResult {
+ if(!before||![before.hp,before.maxHp,amount].every(n=>(allowHalf?halfNumber(n):Number.isSafeInteger(n)&&n>=0))||before.hp>before.maxHp)throw Error('水母真伤生命输入无效');
  const maxHp=Math.max(0,before.maxHp-amount),hp=maxHp===0?0:Math.max(0,before.hp-amount);
  return {hp,maxHp,hpLoss:before.hp-hp,maxHpLoss:before.maxHp-maxHp,dead:hp===0||maxHp===0};
 }

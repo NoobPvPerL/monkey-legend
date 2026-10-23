@@ -1,0 +1,23 @@
+{
+  "scope": "P4 v21/032 isolated complete games only; no inheritedP3 counts",
+  "games": 12,
+  "commands": 1222,
+  "physicalBasicEntities": 191,
+  "allCommandsCompared": true,
+  "courseActivations": 18,
+  "refreshWindows": 18,
+  "records": [
+    "artifacts/p4/a\\full-game-ffa-1201.json",
+    "artifacts/p4/a\\full-game-ffa-1202.json",
+    "artifacts/p4/a\\full-game-ffa-1204.json",
+    "artifacts/p4/a\\full-game-ffa-1206.json",
+    "artifacts/p4/a\\full-game-ffa-1210.json",
+    "artifacts/p4/a\\full-game-ffa-42.json",
+    "artifacts/p4/a\\full-game-team-1201.json",
+    "artifacts/p4/a\\full-game-team-1202.json",
+    "artifacts/p4/a\\full-game-team-1204.json",
+    "artifacts/p4/a\\full-game-team-1206.json",
+    "artifacts/p4/a\\full-game-team-1210.json",
+    "artifacts/p4/a\\full-game-team-42.json"
+  ]
+}

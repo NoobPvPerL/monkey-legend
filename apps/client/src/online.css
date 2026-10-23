@@ -557,3 +557,10 @@ html,body,.online-app{overscroll-behavior-x:none}
 :is(.leap-control:not(button),.small-control,.equipment-share-control){display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex-basis:100%}:is(.leap-control,.small-control,.equipment-share-control)>span{flex-basis:100%;overflow-wrap:anywhere}
 
 .shared-equipment-line{display:flex;flex-wrap:wrap;gap:4px;flex-basis:100%;min-width:0;font-size:11px;overflow-wrap:anywhere}.shared-equipment-line>span{border:1px solid var(--border);border-radius:4px;padding:2px 4px}.equipment-share-control{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex-basis:100%}.equipment-share-control>span{flex-basis:100%}
+
+/* P4 skills remain in the main action area, including with a card selected. */
+.p4-course-controls{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%;font-size:12px;line-height:16px}
+.p4-course-controls button{min-height:30px;padding:4px 7px;font-size:12px;max-width:100%;white-space:normal}
+.p4-course-controls span{overflow-wrap:anywhere}.p4-course-badge{font-size:10px;line-height:12px;color:#b9d3c5}
+.p4-course-rules img{height:auto}.p4-course-rules details{margin:8px 0}
+@media(max-width:600px){.p4-course-controls{font-size:11px}.p4-course-controls button{font-size:11px;min-height:28px;padding:3px 6px}.p4-course-controls>strong{font-size:11px}}

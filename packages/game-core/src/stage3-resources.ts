@@ -1,3 +1,4 @@
+import {p4ApBonus,p4HandLimit,p4Restore} from './p4-policy';
 import {hEquipmentCards,hEquipmentSource,hEquipmentStarts,hEquipmentForget,hEquipmentPruneWatches} from './p3-h-equipment';
 import {hBlocks,hSmall} from './p3-h-occupancy';
 import {hRenStart} from './p3-h-ren';
@@ -99,7 +100,7 @@ export function cardApCost(s:ResourceState,a:number,card:string,randomCost?:numb
 export function gainAp(s:ResourceState,a:number,amount:number):{gained:number;collector:number|null;taken:number}{
  need(Number.isInteger(amount)&&amount>=0,'新增AP必须为非负整数');const p=s.players[a];if(p.hp<=0)return {gained:0,collector:null,taken:0};
  const collector=s.stage4&&equipped(s,a,'basic-065')?undefined:s.players.find(q=>onBoard(s,q.seat)&&q.character==='character-043'&&hActiveAllowed(s,q.seat)&&q.seat!==a&&roleEffectAllowed({origin:'role-active',actor:q.seat,roleModifiers:[]},p));
- const taken=collector?Math.min(amount,Math.max(0,p.ap+amount-7)):0;
+ const taken=collector?Math.min(amount,Math.max(0,p.ap+amount-(7+p4ApBonus(s,a)))):0;
  p.ap+=amount-taken;if(collector)collector.ap+=taken;return {gained:amount-taken,collector:taken?collector!.seat:null,taken};
 }
 export function resourceHealing(s:ResourceState,a:number,amount:number,food=false):number {
@@ -110,7 +111,7 @@ export function resourceHealing(s:ResourceState,a:number,amount:number,food=fals
 export function overflowDonors(s:ResourceState,order:readonly number[]):{actor:number;count:number;collector:number}[]{
  const collector=s.players.find(p=>p.hp>0&&p.character==='character-043'&&hActiveAllowed(s,p.seat));if(!collector)return [];
  return order.filter(a=>a!==collector.seat&&s.players[a].hp>0&&roleEffectAllowed({origin:'role-active',actor:collector.seat,roleModifiers:[]},s.players[a]))
-  .map(actor=>({actor,count:s.players[actor].hand.length-Math.floor(s.players[actor].hp),collector:collector.seat})).filter(x=>x.count>0);
+  .map(actor=>({actor,count:s.players[actor].hand.length-p4HandLimit(s,actor),collector:collector.seat})).filter(x=>x.count>0);
 }
 export function transferOverflow(s:ResourceState,a:number,collector:number,cards:string[]){
  const due=overflowDonors(s,[a]).find(x=>x.actor===a&&x.collector===collector);need(due&&cards.length===due.count&&new Set(cards).size===cards.length&&cards.every(c=>s.players[a].hand.includes(c)),'超限转交牌不合法');
@@ -136,7 +137,7 @@ export function revivalCells(s:ResourceState,target:number,farmClosed:boolean):s
 }
 export function reviveResourcePlayer(s:ResourceState,target:number,cell:string,farmClosed:boolean){
  need(revivalCells(s,target,farmClosed).includes(cell),'复活已过期或出生地区没有合法空格');
- const p=s.players[target];Object.assign(p,{hp:1,ap:0,shield:0,hand:[],cell,eliminated:null});s.stage3.deathTurns[target]=null;refreshSharedEquipment(s);
+ const p=s.players[target];Object.assign(p,{hp:1,ap:0,shield:0,hand:[],cell,eliminated:null});s.stage3.deathTurns[target]=null;p4Restore(s,target);refreshSharedEquipment(s);
 }
 export function lockRevivalCost(s:ResourceState,a:number,card:string,die:()=>number):number {
  need(id(card)==='basic-037'&&s.players[a].hand.includes(card),'手中没有紫檀木');const r=s.stage3,prior=r.costLocks[card];if(prior?.turn===r.turn)return prior.cost;
