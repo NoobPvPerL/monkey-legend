@@ -1,0 +1,912 @@
+diff --git a/README.md b/README.md
+index 8aca588..12607e3 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,7 @@
+ # 应猴传说：高唐之战
+ 
++2026-10-23大帝汶专项：负责人已确认方案，当前本地候选**0.3.9-p3.10／web-v0.1.20／schema2／修订31，53角色、76种191实体**。新增语汶受击可选2AP与强壮防冲撞／肘击／临伟叶推挤，办公室沿原出生容量过滤。完整回归1550项通过，26场2617指令TS／SQL一致，32张PC／手机视口截图及8次实际点击SQL重放通过。见[确认方案](docs/p3-dadiwen-decisions.md)、[v20规则](docs/web-rules-v0.1.20.md)、[专项验证与32张截图](docs/p3-dadiwen-validation.md)。旧局／旧选角保持保存版本，000—030与0.3.8已交付ZIP不改。本批尚未制作新包、上传GitHub或生产执行；以下52角色／008另批为此前交付检查点。
++
+ 2026-10-23审核更新：负责人已核对当前规则与截图，批准继续构建、独立验包及GitHub上传；[审核记录](docs/p3-approval.md)。以下较早“待审核／等待审核阻塞”是当时检查点，已由本次授权替代。实际制包／上传结果另据真实回执更新，生产执行和P3阶段结项仍未授权。
+ 
+ 四人校园地图卡牌游戏，支持各自为战与2对2。2026-10-19负责人确认上线并通过真人游玩验收，P2正式完成；P3当前已完成本次52角色开发交付候选及独立验包。
+diff --git a/apps/client/src/BatchHRules.tsx b/apps/client/src/BatchHRules.tsx
+index 615b9a0..bd9b65b 100644
+--- a/apps/client/src/BatchHRules.tsx
++++ b/apps/client/src/BatchHRules.tsx
+@@ -1 +1 @@
+-export default function BatchHRules(){return <section className="batch-h-rules"><h3>H批规则</h3><p>本版52角色，新增6+6、二幻神、猴三、南帝汶、壬人心、三幻神、忘尘雪、小帝汶、中饭。以下为已确认规则。</p><p>6+6自己开始时，其他角色按行动顺序向自己正交1格；无路原地，猴十八同意、占格、水域和装备照常。任何角色最终骰6，可免费摸2；先完成人机、狂叫和数学天才，不把被覆盖的原骰重复触发。</p><p>二幻神同地区敌方不能新发动主动技能；已提交的转换、双牌和持续状态保留。画圆0AP、每个人回合一次，固定发动地区及邻区至自己下次开始；受限者可付1AP豁免本条位移链，30秒超时拒绝。</p><p>猴三从非最低HP变成并列最低时，当前效果链及当前个人结束流程后插入自己的个人回合，之后恢复原顺序，不新增整轮。已处于最低不反复触发，自己行动期间不跳给自己。狂叫每条原始行动链可免费重掷自己的骰一次，30秒可放弃；在人机后、最终指定前。</p><p>忘尘雪冰封之力2AP，指定其他在图存活角色，下次个人回合保留开始资源、正常摸牌、强制结算及个人结束，跳过自由行动。跨自己两次个人开始后可再用；同一目标的未消费标记不叠加。</p><p>南帝汶南南合作：0AP、每个人回合一次，与其他在图角色各选等量至少1张手牌交换，对方30秒选择；交换前不公开牌面。联系至自己下次个人结束，对方实际失血／回血同步给自己，自己回血同步给对方，自己失血不影响对方；镜像及后续响应不再递归，防护和受伤响应照常。</p><p>壬人心化学金牌教练：0AP、每个人回合一次，同／相邻地区拼点，本人两骰取大，对方一骰；胜得对方全部AP、手牌并逐件接收装备，同目标本局只胜一次，失败按该目标总尝试次数自伤1／2／3。实际受击存活可选双方后退；同／相邻地区角色受伤可选择移出该范围。整轮正常AP补给少1，其余收益照常。</p><p>三幻神：开局选全图合法空格，随后才摸牌；保存该地区作为普通复活范围。Leap基础传送沿原费用／次数，不掷起步骰；011不封锁。完成后可逐人将目的地区原有其他角色移至区外合法格，30秒可放弃，免疫／同意／水域／画圆照常。</p><p>小帝汶持续不占格，可以与一名普通角色稳定同格；自己移动跨过他人，每条位移链对每人可免费判定一次，1—3伤1、4—6随机拿最多2牌，30秒可放弃。传送只检查目的格；主动判定受011封禁，水域／坐骑照常。躲避球最高等级不能指定。</p><p>中饭装备哥：自己每成功安装一件装备可免费摸1，30秒可放弃。同盟队内存在存活中饭时，全队共享真实装备的效果，实体和槽位仍归原持有人；耐久、面包冷却与唐车设置共用原件，手表分别记录使用者自己的个人开始格。淘汰停用，暂离保留，FFA只用自己的装备。</p></section>;}
++export default function BatchHRules({inherited=false}:{inherited?:boolean}={}){return <section className="batch-h-rules"><h3>H批规则</h3><p>{inherited?'继承H批九角色，包含':'本版52角色，新增'}6+6、二幻神、猴三、南帝汶、壬人心、三幻神、忘尘雪、小帝汶、中饭。以下为已确认规则。</p><p>6+6自己开始时，其他角色按行动顺序向自己正交1格；无路原地，猴十八同意、占格、水域和装备照常。任何角色最终骰6，可免费摸2；先完成人机、狂叫和数学天才，不把被覆盖的原骰重复触发。</p><p>二幻神同地区敌方不能新发动主动技能；已提交的转换、双牌和持续状态保留。画圆0AP、每个人回合一次，固定发动地区及邻区至自己下次开始；受限者可付1AP豁免本条位移链，30秒超时拒绝。</p><p>猴三从非最低HP变成并列最低时，当前效果链及当前个人结束流程后插入自己的个人回合，之后恢复原顺序，不新增整轮。已处于最低不反复触发，自己行动期间不跳给自己。狂叫每条原始行动链可免费重掷自己的骰一次，30秒可放弃；在人机后、最终指定前。</p><p>忘尘雪冰封之力2AP，指定其他在图存活角色，下次个人回合保留开始资源、正常摸牌、强制结算及个人结束，跳过自由行动。跨自己两次个人开始后可再用；同一目标的未消费标记不叠加。</p><p>南帝汶南南合作：0AP、每个人回合一次，与其他在图角色各选等量至少1张手牌交换，对方30秒选择；交换前不公开牌面。联系至自己下次个人结束，对方实际失血／回血同步给自己，自己回血同步给对方，自己失血不影响对方；镜像及后续响应不再递归，防护和受伤响应照常。</p><p>壬人心化学金牌教练：0AP、每个人回合一次，同／相邻地区拼点，本人两骰取大，对方一骰；胜得对方全部AP、手牌并逐件接收装备，同目标本局只胜一次，失败按该目标总尝试次数自伤1／2／3。实际受击存活可选双方后退；同／相邻地区角色受伤可选择移出该范围。整轮正常AP补给少1，其余收益照常。</p><p>三幻神：开局选全图合法空格，随后才摸牌；保存该地区作为普通复活范围。Leap基础传送沿原费用／次数，不掷起步骰；011不封锁。完成后可逐人将目的地区原有其他角色移至区外合法格，30秒可放弃，免疫／同意／水域／画圆照常。</p><p>小帝汶持续不占格，可以与一名普通角色稳定同格；自己移动跨过他人，每条位移链对每人可免费判定一次，1—3伤1、4—6随机拿最多2牌，30秒可放弃。传送只检查目的格；主动判定受011封禁，水域／坐骑照常。躲避球最高等级不能指定。</p><p>中饭装备哥：自己每成功安装一件装备可免费摸1，30秒可放弃。同盟队内存在存活中饭时，全队共享真实装备的效果，实体和槽位仍归原持有人；耐久、面包冷却与唐车设置共用原件，手表分别记录使用者自己的个人开始格。淘汰停用，暂离保留，FFA只用自己的装备。</p></section>;}
+diff --git a/apps/client/src/OnlineBoard.tsx b/apps/client/src/OnlineBoard.tsx
+index 9a0f31f..def92a7 100644
+--- a/apps/client/src/OnlineBoard.tsx
++++ b/apps/client/src/OnlineBoard.tsx
+@@ -1,4 +1,4 @@
+-import {hasP3HRules} from '../../../packages/game-data/src/index';
++import {hasP3HRules,hasDadiwenRules} from '../../../packages/game-data/src/index';
+ import {ObserverForecast} from './ObserverForecast';
+ import useHandScroll from './use-hand-scroll';
+ import {cRoleStatus} from './c-role-status';
+@@ -137,7 +137,7 @@ export default function OnlineBoard({snapshot:s,send,busy,onRematch,animations,o
+   {overlay==='players'&&<Dialog title="玩家与装备" onClose={()=>setOverlay(null)}>{game.players.map(p=><article key={p.seat}><h3>S{p.seat+1} {s.members[p.seat]?.name} · {catalog.characters[p.character].name}</h3><p>生命{p.hp}/{p.uncappedHp?'∞':p.maxHp} · AP{p.ap} · 护盾{p.shield} · 手牌{p.handCount}</p><EquipmentLine game={game} seat={p.seat} onReference={setReference}/></article>)}</Dialog>}
+   {overlay==='hand'&&<Dialog title="手牌完整牌效" onClose={()=>setOverlay(null)}><p>手牌可左右滑动；下列为当前规则的完整说明。</p><ComboProgress game={game}/>{(me.hand??[]).map(card=>{const d=cardForVersion(definitionId(card),game.version);return <article key={card}><h3>{d.name}</h3><p>{d.text}</p></article>;})}</Dialog>}
+   {overlay&&overlay!=='hand'&&overlay!=='players'&&<Dialog title={overlay==='rules'?'游戏规则':overlay==='log'?'公开动作日志':'牌堆与公开弃牌'} onClose={()=>setOverlay(null)}>
+-   {overlay==='rules'?<div className="online-rules"><p>规则版本 {game.version}。四人各自为战或随机 2 对 2。</p><button aria-pressed={animations} onClick={onToggleAnimations}>{animations?'关闭对局动画':'开启对局动画'}</button><h3>行动与移动</h3><p>{deferred?'每次主动出牌成功时立即重置60秒；弃牌20秒，其他选择通常10秒。':'行动预算60秒，选择通常10秒。'}断线继续计时。{unlimited?'每回合攻击牌不限张数，逐张支付AP并满足使用条件；基础移动仍每回合一次。':'旧版每回合最多两张攻击牌、一次基础移动。'}{classic?'移动先掷骰获得1—3步；操场出发免费，其他地点走过后结束扣1 AP。':deferred?'移动先掷骰获得1—3步，结束时扣1 AP；未走可取消或超时结束，不扣AP但移动次数已用。走出后返回起点仍扣费。':'移动先支付1 AP，再掷骰获得1—3步；放弃不退款。'}{hasP3GRules(game.version)?'上下左右移动；普通移动不能经过角色。中帝汶哈基米最终6可经过但不能停，魔方6改为合法空格传送。水域沿本版本水生规则。':'上下左右移动，水域耗 2 步，可经过角色但不能停在占用格。'}</p><h3>手牌与战斗</h3><p>点击手牌查看效果，再选择高亮玩家并确认出牌。响应时选择手牌或“不响应”。自己的行动结束时，手牌上限为当前生命向下取整。点击玩家角色名可查看能力。</p>{classic&&<><h3>经典地点与水域</h3><p>操场出发免费；农场常规补牌+1，尚德荟首轮后行动开始+1 AP；XDF食物总治疗+1，角色限制优先。{hasCardFeedbackRules(game.version)?'教学楼只禁躲避球，秀松苑只禁猴子游戏；':'教学楼／秀松苑禁止使用躲避球和猴子游戏；'}办公室免建民效果；进山洞停止移动。非水生从陆地入水自选弃1，连续水域不重复，轮初在水域再弃1；无牌免费，10秒超时代弃。lemon可直线越水，整段只耗1步。</p></>}{staged&&<Stage3Rules stage4={Boolean(game.stage4)} playtest={hasPlaytestRules(game.version)} exercise={hasExerciseRules(game.version)} cardFeedback={hasCardFeedbackRules(game.version)} yinghao={hasYinghaoRules(game.version)} p3Characters={hasP3Characters(game.version)} potato={hasPotatoRules(game.version)} batchC={hasP3CRules(game.version)} batchD={hasP3DRules(game.version)} batchE={hasP3ERules(game.version)} batchF={hasP3FRules(game.version)} batchG={hasP3GRules(game.version)} batchH={hasP3HRules(game.version)}/>}<h3>环境与胜负</h3>{classic?<p>{classicEnvironmentText(game.version)}</p>:<p>安全区依轮次缩小，轰炸区域提前预告。☠ 为毒圈，✹ 为轰炸，≈ 为水域。环境伤害不受普通护盾抵挡。最后一人或一队获胜；第 12 轮结束按规则判分，同批次淘汰或同分可并列。</p>}{!hasP3HRules(game.version)&&<p><a href={`https://github.com/NoobPvPerL/monkey-legend/blob/main/docs/${classic?game.version.replace('web-','web-rules-')+'.md':unlimited?'web-rules-v0.1.3.md':deferred?'web-rules-v0.1.2.md':'web-rules-v0.1.md'}`} target="_blank" rel="noreferrer">查看完整规则</a></p>}</div>:overlay==='log'?<PublicLog events={game.events} fullText={publicText}/>:<><p>抽牌堆 {game.deckCount} 张 · 弃牌堆 {game.discard.length} 张 · 结算区 {game.resolving.length} 张</p>{game.discard.length?game.discard.map(card=><p key={card}>{cardForVersion(definitionId(card),game.version).name}</p>):<p>暂无公开弃牌</p>}</>}
++   {overlay==='rules'?<div className="online-rules"><p>规则版本 {game.version}。四人各自为战或随机 2 对 2。</p><button aria-pressed={animations} onClick={onToggleAnimations}>{animations?'关闭对局动画':'开启对局动画'}</button><h3>行动与移动</h3><p>{deferred?'每次主动出牌成功时立即重置60秒；弃牌20秒，其他选择通常10秒。':'行动预算60秒，选择通常10秒。'}断线继续计时。{unlimited?'每回合攻击牌不限张数，逐张支付AP并满足使用条件；基础移动仍每回合一次。':'旧版每回合最多两张攻击牌、一次基础移动。'}{classic?'移动先掷骰获得1—3步；操场出发免费，其他地点走过后结束扣1 AP。':deferred?'移动先掷骰获得1—3步，结束时扣1 AP；未走可取消或超时结束，不扣AP但移动次数已用。走出后返回起点仍扣费。':'移动先支付1 AP，再掷骰获得1—3步；放弃不退款。'}{hasP3GRules(game.version)?'上下左右移动；普通移动不能经过角色。中帝汶哈基米最终6可经过但不能停，魔方6改为合法空格传送。水域沿本版本水生规则。':'上下左右移动，水域耗 2 步，可经过角色但不能停在占用格。'}</p><h3>手牌与战斗</h3><p>点击手牌查看效果，再选择高亮玩家并确认出牌。响应时选择手牌或“不响应”。自己的行动结束时，手牌上限为当前生命向下取整。点击玩家角色名可查看能力。</p>{classic&&<><h3>经典地点与水域</h3><p>操场出发免费；农场常规补牌+1，尚德荟首轮后行动开始+1 AP；XDF食物总治疗+1，角色限制优先。{hasCardFeedbackRules(game.version)?'教学楼只禁躲避球，秀松苑只禁猴子游戏；':'教学楼／秀松苑禁止使用躲避球和猴子游戏；'}办公室免建民效果；进山洞停止移动。非水生从陆地入水自选弃1，连续水域不重复，轮初在水域再弃1；无牌免费，10秒超时代弃。lemon可直线越水，整段只耗1步。</p></>}{staged&&<Stage3Rules stage4={Boolean(game.stage4)} playtest={hasPlaytestRules(game.version)} exercise={hasExerciseRules(game.version)} cardFeedback={hasCardFeedbackRules(game.version)} yinghao={hasYinghaoRules(game.version)} p3Characters={hasP3Characters(game.version)} potato={hasPotatoRules(game.version)} batchC={hasP3CRules(game.version)} batchD={hasP3DRules(game.version)} batchE={hasP3ERules(game.version)} batchF={hasP3FRules(game.version)} batchG={hasP3GRules(game.version)} batchH={hasP3HRules(game.version)} dadiwen={hasDadiwenRules(game.version)}/>}<h3>环境与胜负</h3>{classic?<p>{classicEnvironmentText(game.version)}</p>:<p>安全区依轮次缩小，轰炸区域提前预告。☠ 为毒圈，✹ 为轰炸，≈ 为水域。环境伤害不受普通护盾抵挡。最后一人或一队获胜；第 12 轮结束按规则判分，同批次淘汰或同分可并列。</p>}{!hasP3HRules(game.version)&&<p><a href={`https://github.com/NoobPvPerL/monkey-legend/blob/main/docs/${classic?game.version.replace('web-','web-rules-')+'.md':unlimited?'web-rules-v0.1.3.md':deferred?'web-rules-v0.1.2.md':'web-rules-v0.1.md'}`} target="_blank" rel="noreferrer">查看完整规则</a></p>}</div>:overlay==='log'?<PublicLog events={game.events} fullText={publicText}/>:<><p>抽牌堆 {game.deckCount} 张 · 弃牌堆 {game.discard.length} 张 · 结算区 {game.resolving.length} 张</p>{game.discard.length?game.discard.map(card=><p key={card}>{cardForVersion(definitionId(card),game.version).name}</p>):<p>暂无公开弃牌</p>}</>}
+   </Dialog>}
+   {reference&&<Dialog title={reference.startsWith('character')?catalog.characters[reference as keyof typeof catalog.characters].name:catalog.cards[reference as keyof typeof catalog.cards].name} onClose={()=>setReference(null)}><div className="online-reference">{assets[reference]&&<img src={assets[reference]} alt="原始牌面参考"/>}<p>{reference.startsWith('character')?catalog.characters[reference as keyof typeof catalog.characters].text:cardForVersion(reference as keyof typeof catalog.cards,game.version).text}</p><small>执行费用、范围与效果以 {game.version} 为准。</small></div></Dialog>}
+   {resultOpen&&result&&<Dialog title={result.winners.length?'本局结算':'本局平局'} className="settlement-dialog" onClose={()=>setResultClosed(s.matchId)}><p>{result.reason==='round-limit'?'达到第 12 轮，按存活、生命比例、击杀和伤害判分。':result.reason==='combo'?'达成角色组合胜利。':result.reason==='draw'?'同批次全体淘汰、同分或多方同时达成组合，本局平局。':'最后存活的玩家或队伍获胜。'}同批次淘汰或同分可并列。</p><ol className="settlement-ranking">{result.ranking.map(row=><li key={row.label}><b>#{row.rank}</b><div><strong>{row.players.map(i=>s.members[i]?.name??`S${i+1}`).join(' / ')}{game.mode==='team'?` · ${row.label}`:''}</strong><span>生命 {row.hp}/{row.maxHp} · 击杀 {row.kills} · 伤害 {row.damage}</span></div></li>)}</ol><SettlementStats game={game} members={s.members}/><div className="settlement-actions"><button className="primary" onClick={onRematch}>再来一局 · 返回准备</button><button onClick={()=>setResultClosed(s.matchId)}>查看战场</button></div><p className="settlement-note">原房间码和成员保留。返回准备后，四人重新准备，由房主开始。</p></Dialog>}
+diff --git a/apps/client/src/SpectatorBoard.tsx b/apps/client/src/SpectatorBoard.tsx
+index 0e8ba72..b8d19ee 100644
+--- a/apps/client/src/SpectatorBoard.tsx
++++ b/apps/client/src/SpectatorBoard.tsx
+@@ -1,4 +1,4 @@
+-import {hasP3HRules} from '../../../packages/game-data/src/index';
++import {hasP3HRules,hasDadiwenRules} from '../../../packages/game-data/src/index';
+ import {ObserverForecast} from './ObserverForecast';
+ import {hasP3GRules,hasP3FRules,hasP3ERules,hasP3DRules,hasP3CRules,hasPotatoRules,hasYinghaoRules,hasP3Characters} from '../../../packages/game-data/src/index';
+ import useHandScroll from './use-hand-scroll';
+@@ -32,7 +32,7 @@ export default function SpectatorBoard({snapshot:s,animations,onToggleAnimations
+   <BattleMap label="观战棋盘"><div className={`map-status ${game.stage3?.g?.forecast?.round===game.round?'has-observer-forecast':''}`}>{game.classic?<><span>永久毒区 {game.classic.poison.length}/{poisonLimit(game.version)} 区 · 轮末轰炸2区</span><span>{game.classic.farmClosed?'高唐农场已封闭':'第5轮封闭高唐农场'}</span><ObserverForecast game={game}/><span className="bomb-history">{bombing.label}</span></>:<><span>安全 {game.safe.length} 格 · 轰炸 {game.bomb??'无'}</span><span>下轮轰炸 {game.forecast?.bomb??'未预告'}</span></>}</div><div className="compact-grid" role="grid" aria-label="32格校园棋盘">{catalog.cells.map(cell=>{const waterCell=cell.terrain==='water'||Object.hasOwn(game.stage4?.water??{},cell.region),desert=Object.hasOwn(game.stage4?.deserts??{},cell.region),safe=game.safe.includes(cell.id),bomb=game.classic?bombing.regions.includes(cell.region):game.bomb===cell.region,occupants=game.players.filter(p=>p.hp>0&&!game.stage4?.offMap[p.seat]&&p.cell===cell.id);return <div key={cell.id} data-region={cell.region} role="gridcell" aria-label={`${cell.id} ${cell.region}${safe?' 安全':' 毒圈'}${bomb?' 轰炸':''}${occupants.map(p=>` S${p.seat+1}`).join('')}`} className={`cell ${cell.terrain} ${waterCell?'water':''} ${desert?'desert-overlay':''} ${!safe?'poison':''} ${bomb?'bombed':''} ${game.classic?.farmClosed&&cell.region==='高唐农场'?'closed-region':''}`}><span className="cell-coord">{cell.id}</span><span className="region-name">{cell.region}</span><MapMarkers poison={!safe} bomb={bomb} bombTitle={game.classic?bombing.label:undefined} water={waterCell} desert={desert}/><span className="pieces">{occupants.map(p=><span className={`piece seat-${p.seat}`} key={p.seat}>S{p.seat+1}</span>)}</span></div>;})}</div></BattleMap>
+   <section className="compact-hand spectator-hands" aria-label="观众可查看全部手牌"><div className="spectator-tabs" role="tablist" aria-label="选择查看手牌的玩家">{game.players.map(p=><button role="tab" aria-selected={seat===p.seat} key={p.seat} onClick={()=>setSeat(p.seat)}>S{p.seat+1} {s.members[p.seat]?.name} · {p.handCount}</button>)}</div><header><strong>{s.members[seat]?.name}的手牌 · {player.handCount} 张</strong><span>观战可查看全部手牌</span></header><ComboProgress game={game}/><div ref={handScroll} className="compact-cards mouse-scroll-hand" tabIndex={0} aria-label="左右滑动查看手牌">{(player.hand??[]).map(card=>{const d=cardForVersion(definitionId(card),game.version);return <button className="compact-card" key={card} onClick={()=>setReference(d.id)} aria-label={`${d.name}，${publicCardCost(game.version,d.id,d)}，${d.text}`}><span>{d.type==='attack'?'攻击':d.type==='food'?'补给':d.type==='equipment'?'装备':d.type==='tactic'?'锦囊':'响应'}<b>{publicCardCost(game.version,d.id,d)}</b></span><strong>{d.name}</strong><small>{d.text}</small></button>;})}{!player.handCount&&<p className="empty">暂无手牌</p>}</div></section>
+   {overlay==='players'&&<Dialog title="玩家与装备" onClose={()=>setOverlay(null)}>{game.players.map(p=><article key={p.seat}><h3>S{p.seat+1} {s.members[p.seat]?.name} · {catalog.characters[p.character].name}</h3><p>生命{p.hp}/{p.uncappedHp?'∞':p.maxHp} · AP{p.ap} · 护盾{p.shield} · 手牌{p.handCount}</p><EquipmentLine game={game} seat={p.seat} onReference={setReference}/></article>)}</Dialog>}
+-  {overlay&&overlay!=='players'&&<Dialog title={overlay==='log'?'公开动作日志':'观战说明'} onClose={()=>setOverlay(null)}>{overlay==='log'?<PublicLog events={game.events}/>:<><p>你以观众身份观看，不占玩家座位。点击四个玩家标签可查看各自完整手牌；可以参与房间聊天。</p><p>规则版本 {game.version}。对局计时持续进行。</p>{game.classic&&<p>{classicEnvironmentText(game.version)}</p>}<p>{unlimitedAttacks(game.version)?'攻击牌不限张数，仍逐张支付AP并满足使用条件。':'此为旧版对局，每个人回合最多两张攻击牌。'}</p>{game.stage3&&<Stage3Rules stage4={Boolean(game.stage4)} playtest={hasPlaytestRules(game.version)} exercise={hasExerciseRules(game.version)} cardFeedback={hasCardFeedbackRules(game.version)} yinghao={hasYinghaoRules(game.version)} p3Characters={hasP3Characters(game.version)} potato={hasPotatoRules(game.version)} batchC={hasP3CRules(game.version)} batchD={hasP3DRules(game.version)} batchE={hasP3ERules(game.version)} batchF={hasP3FRules(game.version)} batchG={hasP3GRules(game.version)} batchH={hasP3HRules(game.version)}/>}<button aria-pressed={animations} onClick={onToggleAnimations}>{animations?'关闭对局动画':'开启对局动画'}</button></>}</Dialog>}
++  {overlay&&overlay!=='players'&&<Dialog title={overlay==='log'?'公开动作日志':'观战说明'} onClose={()=>setOverlay(null)}>{overlay==='log'?<PublicLog events={game.events}/>:<><p>你以观众身份观看，不占玩家座位。点击四个玩家标签可查看各自完整手牌；可以参与房间聊天。</p><p>规则版本 {game.version}。对局计时持续进行。</p>{game.classic&&<p>{classicEnvironmentText(game.version)}</p>}<p>{unlimitedAttacks(game.version)?'攻击牌不限张数，仍逐张支付AP并满足使用条件。':'此为旧版对局，每个人回合最多两张攻击牌。'}</p>{game.stage3&&<Stage3Rules stage4={Boolean(game.stage4)} playtest={hasPlaytestRules(game.version)} exercise={hasExerciseRules(game.version)} cardFeedback={hasCardFeedbackRules(game.version)} yinghao={hasYinghaoRules(game.version)} p3Characters={hasP3Characters(game.version)} potato={hasPotatoRules(game.version)} batchC={hasP3CRules(game.version)} batchD={hasP3DRules(game.version)} batchE={hasP3ERules(game.version)} batchF={hasP3FRules(game.version)} batchG={hasP3GRules(game.version)} batchH={hasP3HRules(game.version)} dadiwen={hasDadiwenRules(game.version)}/>}<button aria-pressed={animations} onClick={onToggleAnimations}>{animations?'关闭对局动画':'开启对局动画'}</button></>}</Dialog>}
+   {reference&&<Dialog title="牌面与角色详情" onClose={()=>setReference(null)}>{reference.startsWith('character')?<><h3>{catalog.characters[reference as keyof typeof catalog.characters].name}</h3><p>{catalog.characters[reference as keyof typeof catalog.characters].text}</p></>:<><h3>{catalog.cards[reference as keyof typeof catalog.cards].name}</h3><p>{cardForVersion(reference as keyof typeof catalog.cards,game.version).text}</p></>}</Dialog>}
+   {resultOpen&&game.result&&<Dialog title="观战结算" onClose={()=>setResultClosed(s.matchId)}><ol className="settlement-ranking">{game.result.ranking.map(r=><li key={r.label}><b>#{r.rank}</b><div><strong>{r.players.map(i=>s.members[i]?.name).join(' / ')}{game.mode==='team'?` · ${r.label}`:''}</strong><span>生命 {r.hp}/{r.maxHp} · 击杀 {r.kills} · 伤害 {r.damage}</span></div></li>)}</ol><SettlementStats game={game} members={s.members}/><p>你会留在观战席，原房间开始下一局后继续观看。</p><button onClick={()=>setResultClosed(s.matchId)}>继续查看战场</button></Dialog>}
+  </div>;
+diff --git a/apps/client/src/Stage3Controls.tsx b/apps/client/src/Stage3Controls.tsx
+index 7b064bb..1a623be 100644
+--- a/apps/client/src/Stage3Controls.tsx
++++ b/apps/client/src/Stage3Controls.tsx
+@@ -32,6 +32,7 @@ export default function Stage3Controls(props:Stage3ControlProps){
+   if(c.kind==='h-circle-pay')return <><span>画圆：跨出 S{(c.source??0)+1} 的固定区域。支付1AP仅豁免本条位移链；30秒超时拒绝。</span><button className="character-skill-button primary" disabled={blocked||me.ap<1} onClick={()=>pick({accept:true})}>支付1 AP · 本条链越界</button><button disabled={blocked} onClick={()=>pick({accept:false})}>拒绝越界</button></>;
+   if(c.kind==='h-attract')return <><span>组织部部长：为 S{(c.source??0)+1} 选择靠近自己的高亮方向，30秒超时采用首个合法格。</span><button className="character-skill-button primary" disabled={blocked||!c.cells?.length} onClick={()=>pick({cell:c.cells![0]})}>使用首个靠近方向</button></>;
+   if(c.kind==='h-reroll')return <><span>狂叫：当前点数 {(c.data as {value:number}).value}，本条原始行动链最多发动一次。</span><button className="character-skill-button primary" disabled={blocked} onClick={()=>pick({accept:true})}>狂叫 · 免费重掷</button><button disabled={blocked} onClick={()=>pick({accept:false})}>保留当前骰</button></>;
++  if(c.kind==='dadiwen-ap')return <><span>语汶：本次实际失血且存活，可免费获得2AP；30秒可放弃，晓虫截流照常。</span><button className="character-skill-button primary" disabled={blocked} onClick={()=>pick({accept:true})}>语汶 · 免费获得2 AP</button><button disabled={blocked} onClick={()=>pick({accept:false})}>放弃语汶</button></>;
+   if(c.kind==='h-six')return <><span>6：最终点数已确定为6，可免费摸2张；30秒可放弃。</span><button className="character-skill-button primary" disabled={blocked} onClick={()=>pick({accept:true})}>6 · 免费摸2张</button><button disabled={blocked} onClick={()=>pick({accept:false})}>放弃摸牌</button></>;
+   if(c.kind==='g-program')return <><span>编程：原点数 {(c.data as {value:number}).value}，每个人回合一次。</span><button className="character-skill-button primary" disabled={blocked} onClick={()=>pick({accept:true})}>编程 · 免费重掷</button><button disabled={blocked} onClick={()=>pick({accept:false})}>保留原骰</button></>;
+   if(c.kind==='g-math')return <><span>数学天才：最后指定自己的点数，当前 {(c.data as {value:number}).value}。</span>{[1,2,3,4,5,6].map(n=><button className="character-skill-button" key={n} disabled={blocked} onClick={()=>pick({option:String(n)})}>最终 {n}</button>)}<button disabled={blocked} onClick={()=>pick({})}>保留当前点数</button></>;
+diff --git a/apps/client/src/Stage3Rules.tsx b/apps/client/src/Stage3Rules.tsx
+index 3f8d229..da06c97 100644
+--- a/apps/client/src/Stage3Rules.tsx
++++ b/apps/client/src/Stage3Rules.tsx
+@@ -1,3 +1,3 @@
+ import BatchHRules from './BatchHRules';
+ import BatchGRules from './BatchGRules';
+-export default function Stage3Rules({stage4=false,playtest=false,exercise=false,cardFeedback=false,yinghao=false,p3Characters=false,potato=false,batchC=false,batchD=false,batchE=false,batchF=false,batchG=false,batchH=false}:{stage4?:boolean;playtest?:boolean;exercise?:boolean;cardFeedback?:boolean;yinghao?:boolean;p3Characters?:boolean;potato?:boolean;batchC?:boolean;batchD?:boolean;batchE?:boolean;batchF?:boolean;batchG?:boolean;batchH?:boolean}={}){return <>{batchH&&<BatchHRules/>}{batchG&&<BatchGRules inherited={batchH}/>}{batchF&&<p>{batchG?'继承F批角色。':'本版35角色。'}波波鲨鱼无有效唐车不能位移，开局／复活／返回落格除外；斩杀0AP、每个人回合一次，弃1牌，对同地区其他1—2HP角色判定，奇数直接淘汰且不能普通复活。猴十六被其他队友卡牌指定可自虐：1—2照常，3—6取消自己这份；3—5对手各弃1，6自选其他角色伤1。首杀失血锁治疗，首次全局淘汰解除。猴四受帝汶身份牌伤害+1，失血存活随机回出生地区，并免疫之后全部伤害至下一人个人开始。猴五初始2HP、无有限上限，搏击操支付提交后回复1HP，回满视为回复2；首杀锁住伤后临时治疗最高HP，首次淘汰解除。痞帅对他人跨地区进入可bccb，1—4随机拿最多2牌再自伤1，5—6同批双方伤1；每点失血存活获2AP并加1上限，不回当前HP。水母每条位移链首次离水须骰6，基础移动沿用起步骰；毒蜇1—3对方弃2，4—5受2真伤，6无效。水母全部来源伤害先结算免疫装备和伤害上限，再穿盾，同时扣HP及有限上限；零上限不能普通复活。朱鹏岩个人开始向右强制1格；坚韧在护盾后可消耗N上限挡N预计失血，至少留1，HP截断不作伤害。朱伟岩2AP令同地区其他所有人含队友各伤1。两位朱岩为岩石，分尸基础3伤，土豆原规则保留。技能选择30秒、弃牌20秒，不续60秒；所有F规则仅新版本生效。</p>}{batchE&&<p>{batchF?'继承E批角色。':'本版27角色。'}出生地区满员后不再抽该地区候选，操场仍为2格；旧选角按保存版本继续。猴十八对他人位移先选择同意，30秒超时拒绝，同一连续位移只询问一次，拒绝不取消原效果伤害。猴六释放毒气1AP，自己不动，依行动顺序为其他角色选正交远离1格。卤蛋体育部部长在整条位移链后可免费正交走1格，30秒可放弃，不递归触发。汪羊个人结束时，当前最高HP含自己比较，并列其他人各向远离自己的正交格走1格；逃生演习2AP、每个人回合一次，选地区并为他人逐一选靠近1格，全部响应后除自己外最远者并列各受1普通伤害。占格、水域、装备与免疫照常，技能和选择不续60秒。</p>}{batchD&&<p>{batchE?'继承D批角色。':'本版23角色。'}猴一仅新局优先先手；其他队友每次实际失血可免费判定，奇数摸2、偶数由存活伤害来源自行弃2，判定30秒可放弃、弃牌20秒。奶龙大帝躲避球不掷命中骰，防护与角色免疫照常；他人躲避球无效；可把一手牌转换躲避球，总价2AP。实际失血存活后摇一次，1左2右3上4下各1格，5—6原地，阻挡原地、不耗移动机会。朱重四自己支付正AP至0，其他存活队友各获2AP；被扣／偷不触发。鸡犬升天0AP、每个人回合一次，须有手牌且弃全部，存活队友含自己各获2AP；晓虫和免疫照常。</p>}{batchC&&<p>{batchD?'继承原始人与羽毛人。':'本版20角色。'}羽毛人可0AP发动手长，本个人回合攻击牌全图，主动技能免疫和地点禁牌照常；每次基础移动前脚短判定，1—2支付正常费用并耗移动机会，本个人回合不能再发动基础移动，传送不判定。原始人个人回合未使用主动或响应牌，下次个人开始额外获得2AP；食物成功生效后每张牌可免费判定一次，5—6回复1HP，30秒可放弃，属于技能回血。</p>}{potato&&<p>土豆每整轮实际失血且存活后，可在30秒内免费传送到全图合法空格，允许水域；封闭地区、占格和装备限制照常，执行才耗次数。入水弃牌沿用原规则。</p>}{yinghao&&<p>应豪不参与猴子游戏判定，也不受该牌效果；其他攻击及应豪主动使用猴子游戏的规则保持。</p>}{p3Characters&&<p>{batchC||batchD||batchE?'继承猴八与马懿。':'本版18角色。'}猴八的外星牌／装备伤害每份+1，含自伤，转换按实际身份，免疫和防护照常。马懿可在自由行动时付3AP，治疗同／邻地区在图存活队友含自己各1HP；FFA仅自己，主动技能免疫照常，不刷新行动计时。</p>}{cardFeedback&&<p>教学楼只禁止躲避球，秀松苑只禁止猴子游戏。JJ懒得喷的暴露仅增加攻击牌目标，持续至自己下次个人回合开始；别人给自己回血、摸牌或使用其他非攻击牌不会额外作用于JJ。紫檀木在操作区选择合法阵亡角色，再锁定费用并确认；卫汶找你由受牌者猜点，猜错后由出牌者选高亮落点，猜中留在原地。</p>}{exercise&&<p>搏击操Ⅰ／Ⅱ／Ⅲ基础费用3／4／5AP。实体牌入弃时，本局最初获得者存活则回复1AP，转手及洗牌不改归属。受击者可免费打出严格更高等级的搏击操，抵消对自己的扣AP及不足转扣血，不反击；反制牌仍触发入弃回复。</p>}<h3>选角、角色与装备</h3>{playtest&&<p>角色技能选择30秒，其他窗口按各自时限。{batchG?'普通移动不能进入或穿过有人格；中帝汶哈基米最终6可经过但不能停。':'禁止进入或穿过有人格；'}帝汶含lemon不弃水域牌，一整段直线越水耗1步且不能停在水中。来玩、樱花舞不作用使用者。指定北帝汶不能同时指定其他非机械猴子。</p>}<p>开局按行动顺序依次三选一；30秒超时从当前候选随机选定，全桌角色不重复。已选角色公开，候选仅本人和观众可见。双人同盟先分机械猴子／帝汶家族，中立角色选中后加入对应队伍。</p><p>点击角色名查看本版本能力。easy反制包括食物、装备和响应牌，同一张牌的{playtest?'30':'10'}秒期限不会因失败重置。梅梅涛优先级最高，本次效果涉及他人角色技能改动时整份无效；历史摸牌来源不追溯。组合胜利整局累计成功使用，角色淘汰时暂停，普通生存胜负优先。</p><p>{batchG?'通常身／头／腕各1件、手2件、坐骑1件；黄虫头／身／腕／坐骑各2件、手仍2件，同名两件独立处理；':stage4?'身／头／腕各1件、手2件、坐骑1件，同名不能重复；':'手装备最多2件、坐骑1件，同名不能重复；'}槽位满时先选择替换对象。装备不计手牌，失去效果先结算再装新。紫檀木先锁定d6费用，再确认支付，取消不重掷；复活者1HP、0AP、空手。等一羊可按条件获得两次完整d6基础移动；西帝汶必须先声明方向。装备和角色的免费能力不取消通校耗尽AP等资源投入。</p>{stage4&&<><h3>完整基础牌与持续效果</h3><p>本版76种基础牌、191实体。随机费用先按实体牌锁定，本个人回合取消、换手或重试不重掷；负费用获得AP，收集石头付X摸X。每次成功出牌立即重置本人行动钟为60秒，移动、技能、报价、聊天和无效请求不续时。</p><p>卡牌反制可嵌套，每层按顺序各10秒。插队先提交意图，整条效果链结束后结算，再正常结束旧回合并开启新轮。转换归属在双人同盟同步换队；普通生存胜负仍先于组合胜利。</p><p>水域与沙漠可叠加并持续整局，沙漠进入及个人结束收税。上厕所禁止其他人的单体伤害指定，LMM仅在原合法范围内强制优先指定。移家仍存活，离场期间不占格、不受环境，下一次个人开始选择返回。</p><p>点击装备查看牌面；Bob显示复制能力，正装及无一骑显示剩余耐久。真伤只穿护盾，不穿角色免疫、无一骑抵挡或伤害上限。唐车可切换忽略／恢复地点效果，入水和沙漠也可逐次选择；毒圈、轰炸、占用和角色限制照常。</p></>}</>;}
++export default function Stage3Rules({stage4=false,playtest=false,exercise=false,cardFeedback=false,yinghao=false,p3Characters=false,potato=false,batchC=false,batchD=false,batchE=false,batchF=false,batchG=false,batchH=false,dadiwen=false}:{stage4?:boolean;playtest?:boolean;exercise?:boolean;cardFeedback?:boolean;yinghao?:boolean;p3Characters?:boolean;potato?:boolean;batchC?:boolean;batchD?:boolean;batchE?:boolean;batchF?:boolean;batchG?:boolean;batchH?:boolean;dadiwen?:boolean}={}){return <>{dadiwen&&<section><h3>大帝汶 · 本版53角色</h3><p>5血，办公室出生，帝汶家族／水生；出生容量沿现有过滤。语汶：每次实际失血且存活，可免费获得2AP，按伤害事件计，含环境、自伤、真伤；30秒可放弃，不续行动计时，主动封禁及晓虫截流照常。强壮：免疫他人的应豪冲撞、牢大／冰红茶肘击与临伟叶推挤，含队友；只挡位移不挡伤害。普通移动、传送、交换及其他强制位移照常；自身常驻防护不受主动封禁或撞人者免疫影响。</p></section>}{batchH&&<BatchHRules inherited={dadiwen}/>}{batchG&&<BatchGRules inherited={batchH}/>}{batchF&&<p>{batchG?'继承F批角色。':'本版35角色。'}波波鲨鱼无有效唐车不能位移，开局／复活／返回落格除外；斩杀0AP、每个人回合一次，弃1牌，对同地区其他1—2HP角色判定，奇数直接淘汰且不能普通复活。猴十六被其他队友卡牌指定可自虐：1—2照常，3—6取消自己这份；3—5对手各弃1，6自选其他角色伤1。首杀失血锁治疗，首次全局淘汰解除。猴四受帝汶身份牌伤害+1，失血存活随机回出生地区，并免疫之后全部伤害至下一人个人开始。猴五初始2HP、无有限上限，搏击操支付提交后回复1HP，回满视为回复2；首杀锁住伤后临时治疗最高HP，首次淘汰解除。痞帅对他人跨地区进入可bccb，1—4随机拿最多2牌再自伤1，5—6同批双方伤1；每点失血存活获2AP并加1上限，不回当前HP。水母每条位移链首次离水须骰6，基础移动沿用起步骰；毒蜇1—3对方弃2，4—5受2真伤，6无效。水母全部来源伤害先结算免疫装备和伤害上限，再穿盾，同时扣HP及有限上限；零上限不能普通复活。朱鹏岩个人开始向右强制1格；坚韧在护盾后可消耗N上限挡N预计失血，至少留1，HP截断不作伤害。朱伟岩2AP令同地区其他所有人含队友各伤1。两位朱岩为岩石，分尸基础3伤，土豆原规则保留。技能选择30秒、弃牌20秒，不续60秒；所有F规则仅新版本生效。</p>}{batchE&&<p>{batchF?'继承E批角色。':'本版27角色。'}出生地区满员后不再抽该地区候选，操场仍为2格；旧选角按保存版本继续。猴十八对他人位移先选择同意，30秒超时拒绝，同一连续位移只询问一次，拒绝不取消原效果伤害。猴六释放毒气1AP，自己不动，依行动顺序为其他角色选正交远离1格。卤蛋体育部部长在整条位移链后可免费正交走1格，30秒可放弃，不递归触发。汪羊个人结束时，当前最高HP含自己比较，并列其他人各向远离自己的正交格走1格；逃生演习2AP、每个人回合一次，选地区并为他人逐一选靠近1格，全部响应后除自己外最远者并列各受1普通伤害。占格、水域、装备与免疫照常，技能和选择不续60秒。</p>}{batchD&&<p>{batchE?'继承D批角色。':'本版23角色。'}猴一仅新局优先先手；其他队友每次实际失血可免费判定，奇数摸2、偶数由存活伤害来源自行弃2，判定30秒可放弃、弃牌20秒。奶龙大帝躲避球不掷命中骰，防护与角色免疫照常；他人躲避球无效；可把一手牌转换躲避球，总价2AP。实际失血存活后摇一次，1左2右3上4下各1格，5—6原地，阻挡原地、不耗移动机会。朱重四自己支付正AP至0，其他存活队友各获2AP；被扣／偷不触发。鸡犬升天0AP、每个人回合一次，须有手牌且弃全部，存活队友含自己各获2AP；晓虫和免疫照常。</p>}{batchC&&<p>{batchD?'继承原始人与羽毛人。':'本版20角色。'}羽毛人可0AP发动手长，本个人回合攻击牌全图，主动技能免疫和地点禁牌照常；每次基础移动前脚短判定，1—2支付正常费用并耗移动机会，本个人回合不能再发动基础移动，传送不判定。原始人个人回合未使用主动或响应牌，下次个人开始额外获得2AP；食物成功生效后每张牌可免费判定一次，5—6回复1HP，30秒可放弃，属于技能回血。</p>}{potato&&<p>土豆每整轮实际失血且存活后，可在30秒内免费传送到全图合法空格，允许水域；封闭地区、占格和装备限制照常，执行才耗次数。入水弃牌沿用原规则。</p>}{yinghao&&<p>应豪不参与猴子游戏判定，也不受该牌效果；其他攻击及应豪主动使用猴子游戏的规则保持。</p>}{p3Characters&&<p>{batchC||batchD||batchE?'继承猴八与马懿。':'本版18角色。'}猴八的外星牌／装备伤害每份+1，含自伤，转换按实际身份，免疫和防护照常。马懿可在自由行动时付3AP，治疗同／邻地区在图存活队友含自己各1HP；FFA仅自己，主动技能免疫照常，不刷新行动计时。</p>}{cardFeedback&&<p>教学楼只禁止躲避球，秀松苑只禁止猴子游戏。JJ懒得喷的暴露仅增加攻击牌目标，持续至自己下次个人回合开始；别人给自己回血、摸牌或使用其他非攻击牌不会额外作用于JJ。紫檀木在操作区选择合法阵亡角色，再锁定费用并确认；卫汶找你由受牌者猜点，猜错后由出牌者选高亮落点，猜中留在原地。</p>}{exercise&&<p>搏击操Ⅰ／Ⅱ／Ⅲ基础费用3／4／5AP。实体牌入弃时，本局最初获得者存活则回复1AP，转手及洗牌不改归属。受击者可免费打出严格更高等级的搏击操，抵消对自己的扣AP及不足转扣血，不反击；反制牌仍触发入弃回复。</p>}<h3>选角、角色与装备</h3>{playtest&&<p>角色技能选择30秒，其他窗口按各自时限。{batchG?'普通移动不能进入或穿过有人格；中帝汶哈基米最终6可经过但不能停。':'禁止进入或穿过有人格；'}帝汶含lemon不弃水域牌，一整段直线越水耗1步且不能停在水中。来玩、樱花舞不作用使用者。指定北帝汶不能同时指定其他非机械猴子。</p>}<p>开局按行动顺序依次三选一；30秒超时从当前候选随机选定，全桌角色不重复。已选角色公开，候选仅本人和观众可见。双人同盟先分机械猴子／帝汶家族，中立角色选中后加入对应队伍。</p><p>点击角色名查看本版本能力。easy反制包括食物、装备和响应牌，同一张牌的{playtest?'30':'10'}秒期限不会因失败重置。梅梅涛优先级最高，本次效果涉及他人角色技能改动时整份无效；历史摸牌来源不追溯。组合胜利整局累计成功使用，角色淘汰时暂停，普通生存胜负优先。</p><p>{batchG?'通常身／头／腕各1件、手2件、坐骑1件；黄虫头／身／腕／坐骑各2件、手仍2件，同名两件独立处理；':stage4?'身／头／腕各1件、手2件、坐骑1件，同名不能重复；':'手装备最多2件、坐骑1件，同名不能重复；'}槽位满时先选择替换对象。装备不计手牌，失去效果先结算再装新。紫檀木先锁定d6费用，再确认支付，取消不重掷；复活者1HP、0AP、空手。等一羊可按条件获得两次完整d6基础移动；西帝汶必须先声明方向。装备和角色的免费能力不取消通校耗尽AP等资源投入。</p>{stage4&&<><h3>完整基础牌与持续效果</h3><p>本版76种基础牌、191实体。随机费用先按实体牌锁定，本个人回合取消、换手或重试不重掷；负费用获得AP，收集石头付X摸X。每次成功出牌立即重置本人行动钟为60秒，移动、技能、报价、聊天和无效请求不续时。</p><p>卡牌反制可嵌套，每层按顺序各10秒。插队先提交意图，整条效果链结束后结算，再正常结束旧回合并开启新轮。转换归属在双人同盟同步换队；普通生存胜负仍先于组合胜利。</p><p>水域与沙漠可叠加并持续整局，沙漠进入及个人结束收税。上厕所禁止其他人的单体伤害指定，LMM仅在原合法范围内强制优先指定。移家仍存活，离场期间不占格、不受环境，下一次个人开始选择返回。</p><p>点击装备查看牌面；Bob显示复制能力，正装及无一骑显示剩余耐久。真伤只穿护盾，不穿角色免疫、无一骑抵挡或伤害上限。唐车可切换忽略／恢复地点效果，入水和沙漠也可逐次选择；毒圈、轰炸、占用和角色限制照常。</p></>}</>;}
+diff --git a/database/README.md b/database/README.md
+index ff35dfd..30b0a1e 100644
+--- a/database/README.md
++++ b/database/README.md
+@@ -1,4 +1,15 @@
+-# 当前H数据库本地候选：修订30
++# 大帝汶数据库本地候选：修订31
++
++2026-10-23。负责人已确认[大帝汶专项](../docs/p3-dadiwen-decisions.md)，应用0.3.9-p3.10／web-v0.1.20／schema2／53角色，完整76种191实体。仅本地开发验证，尚未发布本次新包或执行生产SQL。
++
++- 完整修订30后追加031_p3_dadiwen.sql；新环境按000—031顺序安装。不得跳过前置或重装清库。000—030及旧目录／局／选角／房间身份／回执保持，已有v19选角仍使用v19完成开局。
++- 031同事务失败回滚、重复安装保持、同名不同内容v20目录拒绝覆盖。新客户端要求31／v20／53、dadiwenReady和所有前置就绪标志；缺函数／目录拒绝就绪。
++- 使用[verify-p3-dadiwen.sql](verify-p3-dadiwen.sql)执行v20完整只读检查；旧verify.sql保留v19／30／52要求，不能用其版本／数量断言替代新验收。新验证包含继承权限／入口／运行数据及大帝汶函数，不创建房间或写入生产。
++- 实现与证据见[专项验证](../docs/p3-dadiwen-validation.md)。新WorkBuddy包与GitHub发布待本批审核；上一版已验证0.3.8-p3.9包保持原字节，P3交付profile／源码及SQL manifest／独立验证输入已同步v20／31，补30→31入口；仅完成输入预检，未执行新包构建。
++
++以下保留修订30及此前历史检查点；旧“待审核／未制包”不改变0.3.8已经完成交付的事实。
++
++# H数据库历史交付：修订30
+ 
+ 2026-10-23审核更新：负责人已核对当前规则与截图，批准继续构建、独立验包及GitHub上传；[审核记录](../docs/p3-approval.md)。以下较早“待审核／等待审核阻塞”是当时检查点，已由本次授权替代。实际制包／上传结果另据真实回执更新，生产执行和P3阶段结项仍未授权。
+ 
+diff --git a/docs/development-log.md b/docs/development-log.md
+index d651a22..28da87f 100644
+--- a/docs/development-log.md
++++ b/docs/development-log.md
+@@ -1,3 +1,9 @@
++# 2026-10-23 大帝汶专项
++
++负责人确认后接入第53个角色，v20／31／0.3.9-p3.10，本批只本地开发验证。语汶按失血事件可选2AP，强壮仅挡冲撞／肘击／临伟叶推挤。031保留000—030与所有旧目录／房间身份，办公室沿容量过滤。43项专项及26场完整对局、32张PC／手机截图和8次SQL重放通过；完整回归进行中。组合发现的壬人心失败自伤／南南合作收尾只在v20后继修正，旧版本及失败报告保留。详见[专项验证](p3-dadiwen-validation.md)。
++
++以下为历史记录。
++
+ # 2026-10-23 P3审核后开发交付
+ 
+ 负责人已核对当前规则与截图，授权继续既定开发／构建／上传目标，见[审核授权](p3-approval.md)。A—H共52角色，0.3.8-p3.9／v19／schema2／30；仅清理过时审核标签，不改变已核对规则。源码固定8342fa0，最终完整回归1507／1507、类型／资料／目录／数据库静态检查及Python7项通过，审核后PC／手机20图与24次SQL操作重放通过。
+diff --git a/docs/p3-backlog.md b/docs/p3-backlog.md
+index 83cbcde..5b10bab 100644
+--- a/docs/p3-backlog.md
++++ b/docs/p3-backlog.md
+@@ -1,5 +1,7 @@
+ # P3入口与后续待办
+ 
++2026-10-23大帝汶专项：负责人已确认方案，当前本地候选**0.3.9-p3.10／web-v0.1.20／schema2／修订31，53角色、76种191实体**。新增语汶受击可选2AP与强壮防冲撞／肘击／临伟叶推挤，办公室沿原出生容量过滤。完整回归1550项通过，26场2617指令TS／SQL一致，32张PC／手机视口截图及8次实际点击SQL重放通过。见[确认方案](p3-dadiwen-decisions.md)、[v20规则](web-rules-v0.1.20.md)、[专项验证与32张截图](p3-dadiwen-validation.md)。旧局／旧选角保持保存版本，000—030与0.3.8已交付ZIP不改。本批尚未制作新包、上传GitHub或生产执行；以下52角色／008另批为此前交付检查点。
++
+ 2026-10-23审核更新：负责人已核对当前规则与截图，批准继续构建、独立验包及GitHub上传；[审核记录](p3-approval.md)。以下较早“待审核／等待审核阻塞”是当时检查点，已由本次授权替代。实际制包／上传结果另据真实回执更新，生产执行和P3阶段结项仍未授权。
+ 
+ 当前P3本地候选：**0.3.8-p3.9／web-v0.1.19／schema2／修订30，52角色、76种191实体**。A—H普通新局／选角及数据库权威链路已接通本地候选，030已生成并在隔离库验证，000—029冻结。H的N-03—N-13与G的N-01／N-02已核对并批准按当前实现交付；008大帝汶另批。C—F84张及H技能81张截图保留，新增正常H选角／出生／开局20张PC／手机视口截图。旧局和旧选角保持保存版本；旧v14初始化修复已含030后继工厂，不改冻结迁移或已有状态。
+diff --git a/docs/p3-character-gap.md b/docs/p3-character-gap.md
+index 4eb88dd..7606054 100644
+--- a/docs/p3-character-gap.md
++++ b/docs/p3-character-gap.md
+@@ -1,6 +1,8 @@
+ # 53条原始角色与P3运行目录逐ID盘点
+ 
+-2026-10-23。原图／转录不改。P2基线16，A—G后43，H九条完整候选后52；剩余008另批。当前细则与截图已由负责人核对，源码及WorkBuddy包已独立验证并上传GitHub；未执行生产部署或阶段真人验收，见[交付记录](p3-delivery.md)及[完整候选验证](p3-h-activation-validation.md)。
++2026-10-23大帝汶专项：负责人已确认方案，当前本地候选**0.3.9-p3.10／web-v0.1.20／schema2／修订31，53角色、76种191实体**。新增语汶受击可选2AP与强壮防冲撞／肘击／临伟叶推挤，办公室沿原出生容量过滤。完整回归1550项通过，26场2617指令TS／SQL一致，32张PC／手机视口截图及8次实际点击SQL重放通过。见[确认方案](p3-dadiwen-decisions.md)、[v20规则](web-rules-v0.1.20.md)、[专项验证与32张截图](p3-dadiwen-validation.md)。旧局／旧选角保持保存版本，000—030与0.3.8已交付ZIP不改。本批尚未制作新包、上传GitHub或生产执行；以下52角色／008另批为此前交付检查点。
++
++2026-10-23。原图／转录不改。P2基线16，A—G后43，H后52，大帝汶专项后53；原始53条当前全部本地接入。当前细则与截图已由负责人核对，源码及WorkBuddy包已独立验证并上传GitHub；未执行生产部署或阶段真人验收，见[交付记录](p3-delivery.md)及[完整候选验证](p3-h-activation-validation.md)。
+ 
+ | ID | 名称 | P2基线→本批状态 | 牌面全部能力 | 后续缺口／裁定边界 |
+ |---|---|---|---|---|
+@@ -11,7 +13,7 @@
+ | character-005 | QB | 已启用→保留 | - 锁定技 根正苗红：建民卡牌对你无效，但是你也没有办法使用他们。<br/>- 主动技 纯菜：对由自己造成伤害的角色使用，进行判定，3-6则对方再扣一滴血，1-2则自己扣一滴血。 | 沿P2已批准裁定，非本批重做 |
+ | character-006 | 北帝汶 | 已启用→保留 | - 锁定技 北鄙：所有针对非机械猴子的卡牌都对你无效。<br/>- 主动技 真正的帝汶：你使用带有帝汶词条的卡牌时，不用消耗行动点。 | 沿P2已批准裁定，非本批重做 |
+ | character-007 | 波波鲨鱼 | 未启用→F已本地实现（v17） | - 锁定技 没有手脚：没有唐车时，你无法移动。<br/>- 主动技 斩杀：每回合只可以使用一次，对1-2血的角色使用，弃1张牌，进行判定，单数则直接将其血条清零，此伤害无法恢复。 | 完整裁定见F记录；TS／SQL与组合验证，PC／手机视口证据已补，已核对并纳入P3交付 |
+-| character-008 | 大帝汶 | 未启用→仍为候选 | - 主动技 语汶：当你受到伤害的时候，你可以获得两点行动点。<br/>- 被动技 强壮：你无法被他人撞开。 | 办公室仅两格，与晓虫／谢bro候选组合冲突；受击AP、抗撞优先级 |
++| character-008 | 大帝汶 | 未启用→大帝汶专项本地实现（v20） | - 主动技 语汶：当你受到伤害的时候，你可以获得两点行动点。<br/>- 被动技 强壮：你无法被他人撞开。 | 已确认：5HP／办公室／帝汶水生，出生容量沿原过滤；语汶及强壮见专项裁定，全量1550项已通过 |
+ | character-009 | 大幻神 | 未启用→G已本地实现（v18） | - 锁定技 白眼：你瞧不起牌堆，所以说在摸牌阶段，你只能从每个对手手上摸一张牌（最多为两张）。<br/>- 主动技 好奇怪哦：每回合可发动一次，消耗一个行动点，进行判定，1-3则阻止一张卡牌的效果。 | 完整裁定见G记录；029及TS／SQL／组合／PC与手机控件本地验证，已核对并纳入P3交付 |
+ | character-010 | 东帝汶 | 已启用→保留 | - 锁定技 帝汶三宝：你所在的阵营打出咖啡、橡胶、紫檀木即可获胜。<br/>- 锁定技 克星：假原始人无法让你阵营的人移动。<br/>- 主动技 领袖风范：每回合开始可以选择一个人和自己各摸一张牌，或者从别人那里摸一张牌。 | 沿P2已批准裁定，非本批重做 |
+ | character-011 | 二幻神 | 未启用→H已交付（v19） | - 锁定技 又开始叫了：废掉和你相同地块的角色的主动技能（队友无效）。<br/>- 主动技 画圆：和你相同或相邻地块的角色无法移动出相同或相邻地块（但是可以在这之内移动），他们可以选择支付一点行动点，消除此效果一次。 | 主动技封禁优先级、画圆持续期与付费解除一次的单位 |
+@@ -58,7 +60,7 @@
+ | character-052 | 朱伟岩 | 未启用→F已本地实现（v17） | - 主动技 岩浆之力：花费2点行动点，对同一个区域的角色造成伤害。<br/>- 被动技 你是岩石：你是岩石类角色。 | 完整裁定见F记录；TS／SQL与组合验证，PC／手机视口证据已补，已核对并纳入P3交付 |
+ | character-053 | 朱重四 | 未启用→D批已实现 | - 锁定技 乞讨：当你消耗完所有行动点时，你的所有队友恢复2点行动点。<br/>- 主动技 一人得道，鸡犬升天：每回合限一次，你弃掉所有手牌，你的所有队友（包括自己）恢复2点行动点。 | v15按D批准裁定实现，685项回归通过；视口截图已补，已核对并纳入P3交付 |
+ 
+-顺序：A应豪免疫、B猴八／马懿、土豆补充、C原始人／羽毛人、D猴一／奶龙大帝／朱重四、E猴六／猴十八／卤蛋／汪羊已本地实现，F／G／H也已完成本次开发交付。完整名单与确认见[D及后续顺序](p3-batch-d-decisions.md)、[E确认](p3-batch-e-decisions.md)。早期曾暂停WorkBuddy构建／GitHub上传；本次完整验证、负责人审核、独立验包和GitHub上传均已完成。C／D／E视口截图已补，已核对并纳入P3交付。大帝汶办公室出生冲突单独设计，不私改地图、出生或抽选。神牌／课程保持P4，人数和主题色另批。
++顺序：A应豪免疫、B猴八／马懿、土豆补充、C原始人／羽毛人、D猴一／奶龙大帝／朱重四、E猴六／猴十八／卤蛋／汪羊已本地实现，F／G／H也已完成本次开发交付。完整名单与确认见[D及后续顺序](p3-batch-d-decisions.md)、[E确认](p3-batch-e-decisions.md)。早期曾暂停WorkBuddy构建／GitHub上传；本次完整验证、负责人审核、独立验包和GitHub上传均已完成。C／D／E视口截图已补，已核对并纳入P3交付。大帝汶办公室沿已批准的出生容量过滤处理，不改地图或出生地区。神牌／课程保持P4，人数和主题色另批。
+ 
+ ## 历史私有检查点
+ 
+diff --git a/docs/p3-handoff.md b/docs/p3-handoff.md
+index 9746b01..7b96461 100644
+--- a/docs/p3-handoff.md
++++ b/docs/p3-handoff.md
+@@ -1,5 +1,7 @@
+ # P3 新agent交接
+ 
++2026-10-23大帝汶专项：负责人已确认方案，当前本地候选**0.3.9-p3.10／web-v0.1.20／schema2／修订31，53角色、76种191实体**。新增语汶受击可选2AP与强壮防冲撞／肘击／临伟叶推挤，办公室沿原出生容量过滤。完整回归1550项通过，26场2617指令TS／SQL一致，32张PC／手机视口截图及8次实际点击SQL重放通过。见[确认方案](p3-dadiwen-decisions.md)、[v20规则](web-rules-v0.1.20.md)、[专项验证与32张截图](p3-dadiwen-validation.md)。旧局／旧选角保持保存版本，000—030与0.3.8已交付ZIP不改。本批尚未制作新包、上传GitHub或生产执行；以下52角色／008另批为此前交付检查点。
++
+ 2026-10-23审核更新：负责人已核对当前规则与截图，批准继续构建、独立验包及GitHub上传；[审核记录](p3-approval.md)。以下较早“待审核／等待审核阻塞”是当时检查点，已由本次授权替代。实际制包／上传结果另据真实回执更新，生产执行和P3阶段结项仍未授权。
+ 
+ 更新：2026-10-23（Asia/Hong_Kong）。
+diff --git a/docs/plan.md b/docs/plan.md
+index b7862d7..bad405e 100644
+--- a/docs/plan.md
++++ b/docs/plan.md
+@@ -1,5 +1,7 @@
+ # 应猴传说网页游戏开发进度计划
+ 
++2026-10-23大帝汶专项：负责人已确认方案，当前本地候选**0.3.9-p3.10／web-v0.1.20／schema2／修订31，53角色、76种191实体**。新增语汶受击可选2AP与强壮防冲撞／肘击／临伟叶推挤，办公室沿原出生容量过滤。完整回归1550项通过，26场2617指令TS／SQL一致，32张PC／手机视口截图及8次实际点击SQL重放通过。见[确认方案](p3-dadiwen-decisions.md)、[v20规则](web-rules-v0.1.20.md)、[专项验证与32张截图](p3-dadiwen-validation.md)。旧局／旧选角保持保存版本，000—030与0.3.8已交付ZIP不改。本批尚未制作新包、上传GitHub或生产执行；以下52角色／008另批为此前交付检查点。
++
+ 2026-10-23审核更新：负责人已核对当前规则与截图，批准继续构建、独立验包及GitHub上传；[审核记录](p3-approval.md)。以下较早“待审核／等待审核阻塞”是当时检查点，已由本次授权替代。实际制包／上传结果另据真实回执更新，生产执行和P3阶段结项仍未授权。
+ 
+ 更新：2026-10-23（Asia/Hong_Kong）。P2正式完成，P3继续本地开发及审核准备。
+@@ -17,7 +19,7 @@
+ | P0 规则及范围 | 已完成 | 首版网页规则、来源、地图、牌池与规格案例；保留原作资料及后续版本差异 |
+ | P1 本地完整对局 | 实现及开发验证已完成 | 四座测试桌、可重放规则核心、Windows本地包；独立P1试玩Issue #8保留，不补造单独P1验收记录 |
+ | P2 好友联机 | **已完成，负责人正式确认** | 数据库权威好友房、恢复隐私、四人两模式、P2反馈迭代及已提前纳入的普通内容、PC／手机操作；见结项记录 |
+-| P3 普通内容扩展 | **A—H开发及审核完成，包已独立验证并上传GitHub** | 先盘点尚未实现角色及遗留问题，再按批准批次补齐普通内容；每批完整裁定、TS／SQL一致、组合回归与旧局兼容 |
++| P3 普通内容扩展 | **A—H已交付；大帝汶本地验证完成，53角色候选待本批验收** | 先盘点尚未实现角色及遗留问题，再按批准批次补齐普通内容；每批完整裁定、TS／SQL一致、组合回归与旧局兼容 |
+ | P4 神牌与课程 | 未开始 | 神牌、觉醒与课程的来源、获取、冷却、百分比／半血及特殊连锁；复活中普通基础牌部分已经P2实现，不能重做 |
+ | P5 长期试玩与发布完善 | 持续收集，专项未完成 | 剩余实机／弱网／压力覆盖、长期稳定性、平衡及局长；手机主界面与操作优化已提前至P2，不重复列为未做 |
+ 
+diff --git a/package-lock.json b/package-lock.json
+index 1b534a2..a193ae9 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+  "name": "monkey-legend",
+- "version": "0.3.8-p3.9",
++ "version": "0.3.9-p3.10",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+   "": {
+    "name": "monkey-legend",
+-   "version": "0.3.8-p3.9",
++   "version": "0.3.9-p3.10",
+    "dependencies": {
+     "@tencent-ai/workbuddy-cloud-sdk": "0.1.3-dev.05a12d5.202610152129",
+     "react": "19.3.1",
+diff --git a/package.json b/package.json
+index 896b143..48a3d24 100644
+--- a/package.json
++++ b/package.json
+@@ -1,9 +1,9 @@
+ {
+   "name": "monkey-legend",
+-  "version": "0.3.8-p3.9",
++  "version": "0.3.9-p3.10",
+   "private": true,
+   "type": "module",
+-  "description": "P3 A—H本地完整候选与52角色、76种191实体数据库权威好友房；规则与截图已核对，交付验证进行中",
++  "description": "P3大帝汶专项：53角色、76种191实体，v20／修订31本地验证中",
+   "engines": {
+     "node": ">=22.12.0 <23 || >=24.0.0 <25"
+   },
+@@ -19,8 +19,8 @@
+     "test:p2": "vitest run tests/p2",
+     "db:generate": "node tools/generate-db-data.mjs",
+     "verify:db-data": "node tools/generate-db-data.mjs --check",
+-    "catalog:generate": "node tools/generate-content-catalog.mjs && node tools/generate-versioned-data.mjs && node tools/generate-stage2-data.mjs && node tools/generate-classic-engine.mjs && node tools/generate-draft-engine.mjs && node tools/generate-classic-patch.mjs && node tools/generate-stage3-resources.mjs && node tools/generate-stage3-engine.mjs && node tools/generate-stage3-rooms.mjs && node tools/generate-stage3-release.mjs && node tools/generate-stage4-foundation.mjs && node tools/generate-stage4-engine.mjs && node tools/generate-stage4-rooms.mjs && node tools/generate-stage4-release.mjs && node tools/generate-playtest-patch.mjs && node tools/generate-exercise-patch.mjs && node tools/generate-card-feedback-patch.mjs && node tools/generate-p3-yinghao-patch.mjs && node tools/generate-p3-character-patch.mjs && node tools/generate-p3-potato-patch.mjs && node tools/generate-p3-c-patch.mjs && node tools/generate-p3-d-patch.mjs && node tools/generate-p3-e-patch.mjs && node tools/generate-p3-f-patch.mjs && node tools/generate-p3-g-patch.mjs && node tools/generate-p3-h-patch.mjs",
+-    "verify:catalog": "node tools/generate-content-catalog.mjs --check && node tools/generate-versioned-data.mjs --check && node tools/generate-stage2-data.mjs --check && node tools/generate-classic-engine.mjs --check && node tools/generate-draft-engine.mjs --check && node tools/generate-classic-patch.mjs --check && node tools/generate-stage3-resources.mjs --check && node tools/generate-stage3-engine.mjs --check && node tools/generate-stage3-rooms.mjs --check && node tools/generate-stage3-release.mjs --check && node tools/generate-stage4-foundation.mjs --check && node tools/generate-stage4-engine.mjs --check && node tools/generate-stage4-rooms.mjs --check && node tools/generate-stage4-release.mjs --check && node tools/generate-playtest-patch.mjs --check && node tools/generate-exercise-patch.mjs --check && node tools/generate-card-feedback-patch.mjs --check && node tools/generate-p3-yinghao-patch.mjs --check && node tools/generate-p3-character-patch.mjs --check && node tools/generate-p3-potato-patch.mjs --check && node tools/generate-p3-c-patch.mjs --check && node tools/generate-p3-d-patch.mjs --check && node tools/generate-p3-e-patch.mjs --check && node tools/generate-p3-f-patch.mjs --check && node tools/generate-p3-g-patch.mjs --check && node tools/generate-p3-h-patch.mjs --check",
++    "catalog:generate": "node tools/generate-content-catalog.mjs && node tools/generate-versioned-data.mjs && node tools/generate-stage2-data.mjs && node tools/generate-classic-engine.mjs && node tools/generate-draft-engine.mjs && node tools/generate-classic-patch.mjs && node tools/generate-stage3-resources.mjs && node tools/generate-stage3-engine.mjs && node tools/generate-stage3-rooms.mjs && node tools/generate-stage3-release.mjs && node tools/generate-stage4-foundation.mjs && node tools/generate-stage4-engine.mjs && node tools/generate-stage4-rooms.mjs && node tools/generate-stage4-release.mjs && node tools/generate-playtest-patch.mjs && node tools/generate-exercise-patch.mjs && node tools/generate-card-feedback-patch.mjs && node tools/generate-p3-yinghao-patch.mjs && node tools/generate-p3-character-patch.mjs && node tools/generate-p3-potato-patch.mjs && node tools/generate-p3-c-patch.mjs && node tools/generate-p3-d-patch.mjs && node tools/generate-p3-e-patch.mjs && node tools/generate-p3-f-patch.mjs && node tools/generate-p3-g-patch.mjs && node tools/generate-p3-h-patch.mjs && node tools/generate-p3-dadiwen-patch.mjs",
++    "verify:catalog": "node tools/generate-content-catalog.mjs --check && node tools/generate-versioned-data.mjs --check && node tools/generate-stage2-data.mjs --check && node tools/generate-classic-engine.mjs --check && node tools/generate-draft-engine.mjs --check && node tools/generate-classic-patch.mjs --check && node tools/generate-stage3-resources.mjs --check && node tools/generate-stage3-engine.mjs --check && node tools/generate-stage3-rooms.mjs --check && node tools/generate-stage3-release.mjs --check && node tools/generate-stage4-foundation.mjs --check && node tools/generate-stage4-engine.mjs --check && node tools/generate-stage4-rooms.mjs --check && node tools/generate-stage4-release.mjs --check && node tools/generate-playtest-patch.mjs --check && node tools/generate-exercise-patch.mjs --check && node tools/generate-card-feedback-patch.mjs --check && node tools/generate-p3-yinghao-patch.mjs --check && node tools/generate-p3-character-patch.mjs --check && node tools/generate-p3-potato-patch.mjs --check && node tools/generate-p3-c-patch.mjs --check && node tools/generate-p3-d-patch.mjs --check && node tools/generate-p3-e-patch.mjs --check && node tools/generate-p3-f-patch.mjs --check && node tools/generate-p3-g-patch.mjs --check && node tools/generate-p3-h-patch.mjs --check && node tools/generate-p3-dadiwen-patch.mjs --check",
+     "package:database": "node tools/package-database.mjs",
+     "verify:cloud-database": "node tools/verify-cloud-database.mjs",
+     "preview": "vite preview --host 127.0.0.1",
+diff --git a/packages/game-core/src/draft.ts b/packages/game-core/src/draft.ts
+index 0db34c5..bdb4e80 100644
+--- a/packages/game-core/src/draft.ts
++++ b/packages/game-core/src/draft.ts
+@@ -6,7 +6,7 @@ import type {Mode,RandomState} from './types';
+ 
+ export const DRAFT_WINDOW_MS=30000;
+ export const DRAFT_CATALOG_VERSION=CLASSIC_RULE_VERSION;
+-export type DraftCatalogVersion=typeof DRAFT_CATALOG_VERSION|typeof STAGE3_RULE_VERSION|'web-v0.1.7'|'web-v0.1.8'|'web-v0.1.9'|'web-v0.1.10'|'web-v0.1.11'|'web-v0.1.12'|'web-v0.1.13'|'web-v0.1.14'|'web-v0.1.15'|'web-v0.1.16'|'web-v0.1.17'|'web-v0.1.18'|'web-v0.1.19';
++export type DraftCatalogVersion=typeof DRAFT_CATALOG_VERSION|typeof STAGE3_RULE_VERSION|'web-v0.1.7'|'web-v0.1.8'|'web-v0.1.9'|'web-v0.1.10'|'web-v0.1.11'|'web-v0.1.12'|'web-v0.1.13'|'web-v0.1.14'|'web-v0.1.15'|'web-v0.1.16'|'web-v0.1.17'|'web-v0.1.18'|'web-v0.1.19'|'web-v0.1.20';
+ export interface DraftSetup {mode:Mode;order:number[];teams:string[];pools:Record<string,string[]>;random:RandomState;catalogVersion?:DraftCatalogVersion}
+ export interface DraftOffer {id:number;actor:number;candidates:string[];deadline:number}
+ export interface DraftEvent {seq:number;kind:'offer'|'pick';actor:number;at:number;character?:string;timedOut?:boolean}
+@@ -48,7 +48,7 @@ function offerNext(s:DraftState,at:number){
+ export function createDraft(setup:DraftSetup,now:number):DraftState {
+  need(setup&&typeof setup==='object'&&!Array.isArray(setup),'选角输入必须为对象');
+  need(Number.isFinite(now)&&now>=0,'选角时钟无效');
+- const catalogVersion=setup.catalogVersion??DRAFT_CATALOG_VERSION;need(catalogVersion===DRAFT_CATALOG_VERSION||(catalogVersion===STAGE3_RULE_VERSION||catalogVersion==='web-v0.1.7'||catalogVersion==='web-v0.1.8'||catalogVersion==='web-v0.1.9'||catalogVersion==='web-v0.1.10'||catalogVersion==='web-v0.1.11'||catalogVersion==='web-v0.1.12'||catalogVersion==='web-v0.1.13'||catalogVersion==='web-v0.1.14'||catalogVersion==='web-v0.1.15'||catalogVersion==='web-v0.1.16'||catalogVersion==='web-v0.1.17'||catalogVersion==='web-v0.1.18'||catalogVersion==='web-v0.1.19'),'选角目录版本无效');
++ const catalogVersion=setup.catalogVersion??DRAFT_CATALOG_VERSION;need(catalogVersion===DRAFT_CATALOG_VERSION||(catalogVersion===STAGE3_RULE_VERSION||catalogVersion==='web-v0.1.7'||catalogVersion==='web-v0.1.8'||catalogVersion==='web-v0.1.9'||catalogVersion==='web-v0.1.10'||catalogVersion==='web-v0.1.11'||catalogVersion==='web-v0.1.12'||catalogVersion==='web-v0.1.13'||catalogVersion==='web-v0.1.14'||catalogVersion==='web-v0.1.15'||catalogVersion==='web-v0.1.16'||catalogVersion==='web-v0.1.17'||catalogVersion==='web-v0.1.18'||catalogVersion==='web-v0.1.19'||catalogVersion==='web-v0.1.20'),'选角目录版本无效');
+  need(Array.isArray(setup.order)&&same(setup.order,[0,1,2,3]),'选角需要四个固定座位的行动顺序');
+  need(setup.mode==='ffa'||setup.mode==='team','选角模式无效');
+  need(Array.isArray(setup.teams)&&setup.teams.length===4,'选角阵营需要四个座位');
+@@ -76,7 +76,7 @@ function pick(s:DraftState,character:string,at:number,timedOut:boolean){
+  s.cursor++;offerNext(s,at);
+ }
+ export function validateDraft(s:DraftState){
+- need((s.status==='choosing'||s.status==='complete')&&s.version==='draft-v1'&&(s.catalogVersion===DRAFT_CATALOG_VERSION||s.catalogVersion===STAGE3_RULE_VERSION||s.catalogVersion==='web-v0.1.7'||s.catalogVersion==='web-v0.1.8'||s.catalogVersion==='web-v0.1.9'||s.catalogVersion==='web-v0.1.10'||s.catalogVersion==='web-v0.1.11'||s.catalogVersion==='web-v0.1.12'||s.catalogVersion==='web-v0.1.13'||s.catalogVersion==='web-v0.1.14'||s.catalogVersion==='web-v0.1.15'||s.catalogVersion==='web-v0.1.16'||s.catalogVersion==='web-v0.1.17'||s.catalogVersion==='web-v0.1.18'||s.catalogVersion==='web-v0.1.19')&&same(s.order,[0,1,2,3])&&s.selected.length===4,'选角状态版本或座位无效');
++ need((s.status==='choosing'||s.status==='complete')&&s.version==='draft-v1'&&(s.catalogVersion===DRAFT_CATALOG_VERSION||s.catalogVersion===STAGE3_RULE_VERSION||s.catalogVersion==='web-v0.1.7'||s.catalogVersion==='web-v0.1.8'||s.catalogVersion==='web-v0.1.9'||s.catalogVersion==='web-v0.1.10'||s.catalogVersion==='web-v0.1.11'||s.catalogVersion==='web-v0.1.12'||s.catalogVersion==='web-v0.1.13'||s.catalogVersion==='web-v0.1.14'||s.catalogVersion==='web-v0.1.15'||s.catalogVersion==='web-v0.1.16'||s.catalogVersion==='web-v0.1.17'||s.catalogVersion==='web-v0.1.18'||s.catalogVersion==='web-v0.1.19'||s.catalogVersion==='web-v0.1.20')&&same(s.order,[0,1,2,3])&&s.selected.length===4,'选角状态版本或座位无效');
+  const chosen=s.selected.filter(id=>id!==null);need(chosen.length===s.cursor&&new Set(chosen).size===chosen.length&&chosen.every(id=>ids(s.catalogVersion).includes(id)),'已选角色无效或重复');
+  if(hasP3DRules(s.catalogVersion)){const catalog=sourceCatalogForVersion(s.catalogVersion).characters,cells=mapForVersion(s.catalogVersion).cells;need(chosen.every(id=>customSpawn(s.catalogVersion,id)||chosen.filter(p=>catalog[p!].spawnRegion===catalog[id!].spawnRegion).length<=cells.filter(c=>c.region===catalog[id!].spawnRegion).length),'已选角色超过出生地区容量');}
+  need(s.order.every((a,i)=>(s.selected[a]!==null)===(i<s.cursor)),'选角顺序不一致');
+diff --git a/packages/game-core/src/index.ts b/packages/game-core/src/index.ts
+index 18fdf05..5e862ae 100644
+--- a/packages/game-core/src/index.ts
++++ b/packages/game-core/src/index.ts
+@@ -1,3 +1,4 @@
++import {dadiwenInjuries} from './p3-dadiwen';
+ import {initialP3C} from './p3-c';
+ import {hSmallCrossed} from './p3-h-small';
+ import {hBlocks,hSmall} from './p3-h-occupancy';
+@@ -20,7 +21,7 @@ import type {DamageHit} from './types';
+ import {eEnabled,eTurnStart,eBeginAction,eRoot,eSetRoot,eGate,eDenied,eMoved,eMovementEnd,eEndTask} from './p3-e';
+ import type {ERelocationCause} from './p3-e';
+ import {dPay,dInjuryTasks} from './p3-d';
+-import {hasP3DRules} from '../../game-data/src/index';
++import {hasP3DRules,hasDadiwenRules} from '../../game-data/src/index';
+ import {discardCards,rememberExerciseOwner} from './exercise';
+ import {choiceWindowMs,roleChoice,relocationCell} from './playtest';
+ import {hasP3CRules,hasPotatoRules,hasP3Characters,hasPlaytestRules} from '../../game-data/src/index';
+@@ -153,7 +154,7 @@ function completeDamage(s:GameState,injured:(Hit&{loss:number})[],environment:bo
+   else if(p.character==='character-037')tasks.push({kind:'trigger',actor,trigger:'teleport'});
+  }
+  if(hasStage3(s.version)&&!suppressPursuit)for(const h of injured){if(h.source===null||h.source===h.target||!alive(s.players[h.source])||!alive(s.players[h.target])||s.players[h.source].character!=='character-005'||!roleEffectAllowed({origin:'role-active',actor:h.source,roleModifiers:[]},s.players[h.target]))continue;const root=s.cardStack?.stack[0];if(root?.pursuits?.includes(h.target))continue;if(root)root.pursuits=[...(root.pursuits??[]),h.target];tasks.push({kind:'stage3',action:'qb',actor:h.source,target:h.target});}
+- return [...tasks,...dInjuryTasks(s,injured),...hRenInjuries(s,injured)];
++ return [...tasks,...dInjuryTasks(s,injured),...hRenInjuries(s,injured),...dadiwenInjuries(s,injured)];
+ }
+ function scores(s:GameState):Ranking[] {
+  const groups=s.mode==='ffa'?s.players.map(p=>[p.seat]):[s.players.filter(p=>p.team==='A').map(p=>p.seat),s.players.filter(p=>p.team==='B').map(p=>p.seat)].filter(ids=>!hasStage4(s.version)||ids.length>0);
+@@ -223,7 +224,7 @@ function pump(s:GameState,now:number):void {
+  let guard=0;
+  while(!s.choice&&s.phase!=='over'){
+   now=gNow(s,now);hObserveHp(s);
+-  if(hasStage3(s.version)&&stage3Overflow(s,now,stage3Ports))break;if(hasStage4(s.version)&&beginStage4Interrupt(s,now,stage3Ports))continue;if(hShouldYield(s)){endTurn(s,now);return;}if(!s.queue.length)break;
++  if(hasStage3(s.version)&&stage3Overflow(s,now,stage3Ports))break;if(hasStage4(s.version)&&beginStage4Interrupt(s,now,stage3Ports))continue;if(hShouldYield(s)){endTurn(s,now);return;}if(!s.queue.length){if(hasDadiwenRules(s.version)&&!alive(s.players[s.active])&&!finish(s,false,now)){s.queue.push({kind:'next'});continue;}break;}
+   requireRule(++guard<200,'内部流程未收敛');const task=s.queue.shift()!;const actor=task.actor??s.active;const p=s.players[actor];
+   switch(task.kind){
+    case 'stage3':if(!hasStage4(s.version)||!stage4Task(s,task,now,stage3Ports))stage3Task(s,task,now,stage3Ports);if(s.phase==='action'&&!s.choice)resume(s,now);break;
+@@ -380,7 +381,7 @@ function choose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,time
+  else if(hasStage4(s.version)&&c.kind==='gear-loss'){stage4GearLossChoose(s,cmd,now,stage3Ports,timeout);}
+  else if(hasStage4(s.version)&&isBoardChoice(c.kind)){stage4MapChoose(s,cmd,now,stage3Ports,timeout);}
+  else if(hasStage4(s.version)&&['card-counter','forced-card'].includes(c.kind)){stage4CounterChoose(s,cmd,now,stage3Ports,timeout);}
+- else if(hasStage3(s.version)&&(hEnabled(s.version)&&['h-equip-draw','h-small','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract'].includes(c.kind)||gEnabled(s.version)&&['g-haki','g-food','g-invisible','g-counter','g-discard','g-white-eye'].includes(c.kind)||fEnabled(s.version)&&c.kind.startsWith('f-')||['move-consent','egg-move','force-step','encourage','encourage-discard','primitive-food','easy','qb-pursuit','east-start','xiao-overflow','xie-ledger','elbow-push','west-carry','equipment-loss','revival-confirm'].includes(c.kind)||c.kind==='response'&&s.cardStack!.stack.length)){
++ else if(hasStage3(s.version)&&(hasDadiwenRules(s.version)&&c.kind==='dadiwen-ap'||hEnabled(s.version)&&['h-equip-draw','h-small','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract'].includes(c.kind)||gEnabled(s.version)&&['g-haki','g-food','g-invisible','g-counter','g-discard','g-white-eye'].includes(c.kind)||fEnabled(s.version)&&c.kind.startsWith('f-')||['move-consent','egg-move','force-step','encourage','encourage-discard','primitive-food','easy','qb-pursuit','east-start','xiao-overflow','xie-ledger','elbow-push','west-carry','equipment-loss','revival-confirm'].includes(c.kind)||c.kind==='response'&&s.cardStack!.stack.length)){
+   if(stage3Choose(s,cmd,now,stage3Ports,timeout))return;
+  }else switch(c.kind){
+   case 'draw-start':case 'draw-end':if(cmd.accept)draw(s,c.actor,1);break;
+diff --git a/packages/game-core/src/p3-h-active.ts b/packages/game-core/src/p3-h-active.ts
+index b234b5e..c08359e 100644
+--- a/packages/game-core/src/p3-h-active.ts
++++ b/packages/game-core/src/p3-h-active.ts
+@@ -17,5 +17,5 @@ export function hActiveBlocker(s:HActiveBoard,actor:number):number|null {
+ }
+ export const hActiveAllowed=(s:HActiveBoard,actor:number)=>hActiveBlocker(s,actor)===null;
+ /** Optional offers whose actor is the skill owner, never a forced recipient. */
+-export const hActiveChoice=(kind:string)=>['h-small','h-respect','h-ren-expel','east-start','qb-pursuit','xie-ledger','west-carry','lemon-support','runner-roll','runner-pay','encourage','egg-move','f-self-harm','f-sting','primitive-food','g-invisible'].includes(kind);
++export const hActiveChoice=(kind:string)=>['dadiwen-ap','h-small','h-respect','h-ren-expel','east-start','qb-pursuit','xie-ledger','west-carry','lemon-support','runner-roll','runner-pay','encourage','egg-move','f-self-harm','f-sting','primitive-food','g-invisible'].includes(kind);
+ export const hActiveSkill=(kind:string)=>['ren','freeze','dog','execute','magma','gas','escape','clan','feather','mayi','jj','cooperate','circle'].includes(kind);
+diff --git a/packages/game-core/src/p3-h-state.ts b/packages/game-core/src/p3-h-state.ts
+index ee6cb46..3c6faf7 100644
+--- a/packages/game-core/src/p3-h-state.ts
++++ b/packages/game-core/src/p3-h-state.ts
+@@ -3,7 +3,7 @@ import type {GameState,Task} from './types';
+ import type {HCooperation} from './p3-h-links';
+ import type {HRenState} from './p3-h-ren';
+ export const hEnabled=hasP3HRules;
+-export function hChoiceLabel(kind:string):string{return ({'h-equip-draw':'装备哥：成功安装后摸1','h-small':'小：跨过角色判定','h-birth':'世界是多元的：选择出生格','h-respect':'respect：选择驱逐落点','h-ren-retreat':'做自己喜欢的教育','h-ren-back':'教育：选择后退方向','h-ren-expel':'厌蠢：选择移出地区','h-ren-gear':'化学金牌教练：选择装备替换','h-cooperate':'南南合作：选择等量交换手牌','h-attract':'组织部部长','h-reroll':'狂叫','h-six':'6：免费摸牌','h-circle-pay':'画圆：支付1AP越界'} as Record<string,string>)[kind]??kind;}
++export function hChoiceLabel(kind:string):string{return ({'dadiwen-ap':'语汶：免费获得2AP','h-equip-draw':'装备哥：成功安装后摸1','h-small':'小：跨过角色判定','h-birth':'世界是多元的：选择出生格','h-respect':'respect：选择驱逐落点','h-ren-retreat':'做自己喜欢的教育','h-ren-back':'教育：选择后退方向','h-ren-expel':'厌蠢：选择移出地区','h-ren-gear':'化学金牌教练：选择装备替换','h-cooperate':'南南合作：选择等量交换手牌','h-attract':'组织部部长','h-reroll':'狂叫','h-six':'6：免费摸牌','h-circle-pay':'画圆：支付1AP越界'} as Record<string,string>)[kind]??kind;}
+ export interface P3HState {
+  frozenBy:(number|null)[];freezeReadyAt:number[];
+  lowest:boolean[];pendingTurns:number[];extraReturn:{cursor:number;queue:Task[]}|null;
+diff --git a/packages/game-core/src/playtest.ts b/packages/game-core/src/playtest.ts
+index c232ec7..a91f927 100644
+--- a/packages/game-core/src/playtest.ts
++++ b/packages/game-core/src/playtest.ts
+@@ -1,12 +1,12 @@
+ import {hBlocks,hSmall} from './p3-h-occupancy';
+-import {hasP3HRules} from '../../game-data/src/index';
++import {hasP3HRules,hasDadiwenRules} from '../../game-data/src/index';
+ import {gEnabled} from './p3-g-state';
+ import {hasP3FRules,hasP3ERules,hasP3DRules,hasP3CRules,hasPlaytestRules,characterTraitsForVersion,mapForVersion,distanceForVersion} from '../../game-data/src/index';
+ import {boardWater,boardEntryAllowed,onBoard} from './stage4-board';
+ import type {BoardState} from './stage4-board';
+ import type {ChoiceKind} from './types';
+ const roleChoices=new Set<string>(['draw-start','draw-end','lemon-reward','lemon-support','runner-roll','runner-pay','teleport','easy','qb-pursuit','east-start','xiao-overflow','xie-ledger','elbow-push','west-carry']);
+-export const roleChoice=(version:string,kind:string)=>hasP3HRules(version)&&['h-equip-draw','h-small','h-birth','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract','h-reroll','h-six'].includes(kind)||gEnabled(version)&&['g-haki','g-food','g-invisible','g-program','g-math','g-counter','g-white-eye'].includes(kind)||hasPlaytestRules(version)&&(roleChoices.has(kind)||hasP3FRules(version)&&kind.startsWith('f-')&&kind!=='f-discard'||hasP3ERules(version)&&['move-consent','egg-move','force-step'].includes(kind)||hasP3DRules(version)&&kind==='encourage'||hasP3CRules(version)&&kind==='primitive-food');
++export const roleChoice=(version:string,kind:string)=>hasDadiwenRules(version)&&kind==='dadiwen-ap'||hasP3HRules(version)&&['h-equip-draw','h-small','h-birth','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract','h-reroll','h-six'].includes(kind)||gEnabled(version)&&['g-haki','g-food','g-invisible','g-program','g-math','g-counter','g-white-eye'].includes(kind)||hasPlaytestRules(version)&&(roleChoices.has(kind)||hasP3FRules(version)&&kind.startsWith('f-')&&kind!=='f-discard'||hasP3ERules(version)&&['move-consent','egg-move','force-step'].includes(kind)||hasP3DRules(version)&&kind==='encourage'||hasP3CRules(version)&&kind==='primitive-food');
+ export const choiceWindowMs=(version:string,kind:ChoiceKind)=>roleChoice(version,kind)?30000:(kind==='g-discard'&&gEnabled(version)||kind==='f-discard'&&hasP3FRules(version)||kind==='encourage-discard'&&hasP3DRules(version)||kind==='discard')&&version!=='web-v0.1.1'?20000:10000;
+ export const waterNative=(s:BoardState,a:number)=>characterTraitsForVersion(s.version!,s.players[a].character).waterNative;
+ export function relocationCell(s:BoardState,a:number,from:string,to:string,ignore:readonly number[]=[]):string|null {
+diff --git a/packages/game-core/src/stage3-engine.ts b/packages/game-core/src/stage3-engine.ts
+index e07fcff..e5647d7 100644
+--- a/packages/game-core/src/stage3-engine.ts
++++ b/packages/game-core/src/stage3-engine.ts
+@@ -1,3 +1,4 @@
++import {dadiwenTask,dadiwenChoose} from './p3-dadiwen';
+ import {hEquipmentTask,hEquipmentChoose,hEquipmentSource} from './p3-h-equipment';
+ import {hSmallTask,hSmallChoose} from './p3-h-small';
+ import {hLeapCells,hLeapTask,hLeapChoose} from './p3-h-leap';
+@@ -151,7 +152,7 @@ function availableTargets(s:State,c:stack.PendingCard):number[]{return c.targets
+ function queueDamage(s:State,p:Stage3Ports,hits:Parameters<Stage3Ports['damage']>[1]){return p.damage(s,hits);}
+ export function stage3Task(s:GameState,t:Task,now:number,p:Stage3Ports){
+  const st=state(s),a=t.actor??s.active,user=s.players[a];
+- if(hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
++ if(dadiwenTask(s,t,now,p)||hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
+  if(t.action==='f-card-resume'){stage3Task(s,{...t,action:'continue'},now,p);return;}
+  if(fTask(s,t,now,p)||eTask(s,t,now,p)||dTask(s,t,now,p))return;
+  if(t.action==='primitive-food'){cFoodTask(s,a,now,p);return;}
+@@ -261,6 +262,7 @@ export function stage3Choose(s:GameState,cmd:Choose,now:number,p:Stage3Ports,tim
+  if(gHakiChoose(s,cmd,now,p,timeout)||gFoodChoose(s,cmd,now,p,timeout)||gObserverChoose(s,cmd,now,p,timeout)||gCardChoose(s,cmd,now,p,timeout))return false;
+  if(fEnabled(s.version)&&c.kind.startsWith('f-')){fChoose(s,cmd,now,p,timeout);return s.choice?.id!==c.id;}
+  if(eEnabled(s.version)&&['move-consent','egg-move','force-step'].includes(c.kind)){eChoose(s,cmd,now,p,timeout);return false;}
++ if(c.kind==='dadiwen-ap'){dadiwenChoose(s,cmd,p,timeout);return false;}
+  if(c.kind==='encourage'||c.kind==='encourage-discard'){dChoose(s,cmd,now,p,timeout);return false;}
+  if(c.kind==='primitive-food'){if(!timeout&&cmd.accept&&onBoard(s,a)){if(p.die(s,'你要不要吃',a)>=5)p.heal(s,a,1);}return false;}
+  if(c.kind==='easy'){
+diff --git a/packages/game-core/src/stage3-resources.ts b/packages/game-core/src/stage3-resources.ts
+index 5c9977a..cc56664 100644
+--- a/packages/game-core/src/stage3-resources.ts
++++ b/packages/game-core/src/stage3-resources.ts
+@@ -18,7 +18,7 @@ import {cTurnStart,cTurnEnd,featherEffect} from './p3-c';
+ import type {P3CState} from './p3-c';
+ import {discardCards} from './exercise';
+ import {monkeyEightEffect} from './p3-characters';
+-import {hasPlaytestRules,characterTraitsForVersion} from '../../game-data/src/index';
++import {hasP3HRules,hasPlaytestRules,characterTraitsForVersion} from '../../game-data/src/index';
+ import {nearestShore} from './playtest';
+ import {boardEntryAllowed,boardWater,onBoard} from './stage4-board';
+ import type {Stage4State} from './stage4-state';
+@@ -130,7 +130,7 @@ export function recordDeathResources(s:ResourceState,a:number){
+ export function revivalCells(s:ResourceState,target:number,farmClosed:boolean):string[]{
+  const p=s.players[target],death=s.stage3.deathTurns[target];if(!p||p.hp>0||death===null||s.stage3.completedTurn>death)return [];
+  if(fEnabled(s.version)&&(p.maxHp<=0||death===-1))return [];
+- const custom=s.version==='web-v0.1.19'&&p.character==='character-035'?s.stage3.h?.birth?.[target]:null;
++ const custom=hasP3HRules(s.version)&&p.character==='character-035'?s.stage3.h?.birth?.[target]:null;
+  const region=custom?mapForVersion(s.version!).map[custom]?.region:fEnabled(s.version)?characterTraitsForVersion(s.version!,p.character).spawnRegion:STAGE3_CHARACTERS[p.character]?.spawnRegion;
+  return mapForVersion('web-v0.1.5').cells.filter(c=>c.region===region&&(!hasPlaytestRules(s.version)||!characterTraitsForVersion(s.version!,p.character).waterNative||!boardWater(s,c.id,target)||nearestShore({...s,players:s.players.map(q=>q.seat===target?{...q,hp:1,cell:c.id}:q)},target).length>0)&&(!s.stage4||boardEntryAllowed(s,target,c.id))&&!(farmClosed&&c.region==='高唐农场')&&!s.players.some(q=>onBoard(s,q.seat)&&q.cell===c.id&&hBlocks(s,target,q.seat))).map(c=>c.id);
+ }
+@@ -165,4 +165,4 @@ export function comboTeams(s:ResourceState):string[]{
+ }
+ 
+ /** Refresh virtual movement benefits only for a game containing the H equipment role. */
+-export function refreshSharedEquipment(s:ResourceState){if(s.version!=='web-v0.1.19'||!s.players.some(q=>q.character==='character-050'))return;hEquipmentPruneWatches(s);for(const q of s.players){const a=q.seat;if(s.stage4)s.stage4.terrainIgnore[a]=hEquipmentCards(s,a).some(c=>equipmentDefinition(s,c)==='basic-069'&&s.stage3.g?.gearTerrain[c]);s.stage3.doubleMove[a]=equipped(s,a,'basic-066')&&s.stage3.previousBasic[a]===false;(q as ResourcePlayer&{moved:boolean}).moved=s.stage3.basicUsed[a]>=basicMoveAllowance(s,a);}}
++export function refreshSharedEquipment(s:ResourceState){if(!hasP3HRules(s.version)||!s.players.some(q=>q.character==='character-050'))return;hEquipmentPruneWatches(s);for(const q of s.players){const a=q.seat;if(s.stage4)s.stage4.terrainIgnore[a]=hEquipmentCards(s,a).some(c=>equipmentDefinition(s,c)==='basic-069'&&s.stage3.g?.gearTerrain[c]);s.stage3.doubleMove[a]=equipped(s,a,'basic-066')&&s.stage3.previousBasic[a]===false;(q as ResourcePlayer&{moved:boolean}).moved=s.stage3.basicUsed[a]>=basicMoveAllowance(s,a);}}
+diff --git a/packages/game-core/src/stage3-roles.ts b/packages/game-core/src/stage3-roles.ts
+index 72955ca..bdfffb5 100644
+--- a/packages/game-core/src/stage3-roles.ts
++++ b/packages/game-core/src/stage3-roles.ts
+@@ -1,3 +1,4 @@
++import {dadiwenStrong} from './p3-dadiwen';
+ import {hBlocks,hSmall} from './p3-h-occupancy';
+ import {hActiveAllowed} from './p3-h-active';
+ import {gCardTargetAllowed} from './p3-g-observer';
+@@ -68,14 +69,14 @@ export function emptyEntry(s:RoleBoard,a:number,cell:string,ignore:readonly numb
+  return fPreviewMovement(s,a,cell)&&(!hasPlaytestRules(s.version)||relocationCell(s,a,s.players[a].cell,cell,ignore)!==null)&&Boolean(map.map[cell])&&!(s.farmClosed&&map.map[cell].region==='高唐农场')&&canEnterWithMount(s,a,cell)&&!s.players.some(p=>onBoard(s,p.seat)&&p.cell===cell&&!ignore.includes(p.seat)&&hBlocks(s,a,p.seat));
+ }
+ export function elbowPushCells(s:RoleBoard,user:number,target:number):string[]{
+- if(!alive(s,target))return [];return DIRECTIONS.map(d=>nextInDirection(s.players[target].cell,d)).filter((c):c is string=>c!==null&&emptyEntry(s,target,c,[target]));
++ if(!alive(s,target)||dadiwenStrong(s,target,user))return [];return DIRECTIONS.map(d=>nextInDirection(s.players[target].cell,d)).filter((c):c is string=>c!==null&&emptyEntry(s,target,c,[target]));
+ }
+ export function elbowTargets(s:RoleBoard,a:number,converted:boolean):number[]{
+  if(s.players[a].character!=='character-023')return [];
+  return roleTargets(s,a,converted?'role-active':'role-locked').filter(t=>gCardTargetAllowed(s,a,t,'basic-002')&&!boardSingleProtected(s,a,t)&&map.map[s.players[a].cell].region===map.map[s.players[t].cell].region);
+ }
+ export function collisionPath(s:RoleBoard,user:number,target:number,direction:Direction):string[]{
+- if(s.players[user].character!=='character-045'||!roleEffectAllowed({origin:'role-locked',actor:user,roleModifiers:[]},s.players[target]))return [];
++ if(dadiwenStrong(s,target,user)||s.players[user].character!=='character-045'||!roleEffectAllowed({origin:'role-locked',actor:user,roleModifiers:[]},s.players[target]))return [];
+  const path:string[]=[];let from=s.players[target].cell;
+  while(true){const next=nextInDirection(from,direction);if(!next||!emptyEntry(s,target,next,[target]))break;path.push(next);from=next;if(map.map[next].region==='山洞')break;}
+  return path;
+diff --git a/packages/game-core/src/stage4-movement.ts b/packages/game-core/src/stage4-movement.ts
+index 212fac8..4e5f3d8 100644
+--- a/packages/game-core/src/stage4-movement.ts
++++ b/packages/game-core/src/stage4-movement.ts
+@@ -1,3 +1,4 @@
++import {dadiwenStrong} from './p3-dadiwen';
+ import {distanceForVersion,mapForVersion} from '../../game-data/src/index';
+ import {eEnabled} from './p3-e';
+ import {gEnabled} from './p3-g-state';
+@@ -33,7 +34,7 @@ export function stage4MovementTask(s:GameState,t:Task,now:number,p:Stage3Ports):
+  if(t.action==='gear-push'){
+   const card=t.card?(combatGears(s,a,'basic-076').includes(t.card)?t.card:undefined):combatGear(s,a,'basic-076');if(!onBoard(s,a)||!card)return true;
+   const direction=(t.data as {direction?:roles.Direction}|undefined)?.direction,region=mapForVersion(s.version).map[s.players[a].cell].region,options:Record<string,string[]>={};
+-  for(const q of s.players)if(q.seat!==a&&onBoard(s,q.seat)&&mapForVersion(s.version).map[q.cell].region===region&&allowed(s,a,q.seat,card))for(const d of direction?[direction]:roles.DIRECTIONS){const cell=roles.nextInDirection(q.cell,d);if(cell&&boardEmptyEntry(st,q.seat,cell,[q.seat]))options[`${q.seat}:${d}`]=[cell];}
++  for(const q of s.players)if(!dadiwenStrong(s,q.seat,a)&&q.seat!==a&&onBoard(s,q.seat)&&mapForVersion(s.version).map[q.cell].region===region&&allowed(s,a,q.seat,card))for(const d of direction?[direction]:roles.DIRECTIONS){const cell=roles.nextInDirection(q.cell,d);if(cell&&boardEmptyEntry(st,q.seat,cell,[q.seat]))options[`${q.seat}:${d}`]=[cell];}
+   if(Object.keys(options).length)p.select(s,'gear-push',a,now,{options,...(t.card?{data:{card:t.card}}:{})});return true;
+  }
+  if(t.action==='board-desert'&&!(t.data as {noTang?:boolean}|undefined)?.noTang&&currentDesert(st,a)&&onBoard(s,a)&&combatGear(s,a,'basic-069')){
+@@ -56,6 +57,6 @@ export function stage4MovementChoose(s:GameState,cmd:Extract<Command,{type:'choo
+   }return;
+  }
+  if(cmd.option){need(c.options&&Object.hasOwn(c.options,cmd.option),'临伟叶方向或目标不合法');const target=Number(cmd.option.split(':')[0]),cell=c.options![cmd.option][0],piece=(c.data as {card?:string}|undefined)?.card,card=piece?(combatGears(s,a,'basic-076').includes(piece)?piece:undefined):combatGear(s,a,'basic-076');
+-  need(card&&allowed(s,a,target,card)&&boardEmptyEntry(st,target,cell,[target]),'临伟叶落点已失效');s.queue.unshift(...p.relocate(s,target,cell,false,true,false));
++  need(!dadiwenStrong(s,target,a)&&card&&allowed(s,a,target,card)&&boardEmptyEntry(st,target,cell,[target]),'临伟叶落点已失效');s.queue.unshift(...p.relocate(s,target,cell,false,true,false));
+  }
+ }
+diff --git a/packages/game-core/src/types.ts b/packages/game-core/src/types.ts
+index 57a4bd6..1cb9baf 100644
+--- a/packages/game-core/src/types.ts
++++ b/packages/game-core/src/types.ts
+@@ -10,7 +10,7 @@ export interface RandomState { seed:number; dice:number[]; bombs:string[]; reshu
+ export interface Setup { mode:Mode; seed:number; seats:number[]; ruleVersion?:RuleVersion; characters?:CharacterId[]; teams?:string[]; first?:number; deck?:string[]; dice?:number[]; bombs?:string[]; reshuffles?:string[][]; sortedReshuffles?:boolean }
+ export interface Event { seq:number; type:string; text:string; data?:unknown }
+ export interface DamageHit {target:number;amount:number;source:number|null;category:'attack'|'response'|'environment';trueDamage?:boolean;reflected?:boolean;directHp?:boolean;extra?:boolean;originCard?:string;jelly?:boolean}
+-export type ChoiceKind = 'h-equip-draw'|'h-small'|'h-birth'|'h-respect'|'h-ren-retreat'|'h-ren-back'|'h-ren-expel'|'h-ren-gear'|'h-cooperate'|'h-circle-pay'|'h-attract'|'h-reroll'|'h-six'|'g-haki'|'g-food'|'g-invisible'|'g-white-eye'|'g-counter'|'g-discard'|'g-program'|'g-math'|'f-bccb'|'f-sting'|'f-self-harm'|'f-discard'|'f-target'|'f-tenacity'|'move-consent'|'egg-move'|'force-step'|'encourage'|'encourage-discard'|'primitive-food'|'draw-start'|'draw-end'|'response'|'lemon-reward'|'lemon-support'|'runner-roll'|'runner-pay'|'teleport'|'discard'|'water-discard'|'easy'|'qb-pursuit'|'east-start'|'xiao-overflow'|'xie-ledger'|'elbow-push'|'west-carry'|'equipment-loss'|'revival-confirm'|'card-counter'|'forced-card'|'board-path'|'board-cell'|'board-guess'|'board-tax'|'board-return'|'gear-loss'|'gear-cloak'|'gear-reflect'|'gear-chalk'|'gear-plant'|'gear-react'|'gear-push'|'gear-terrain'|'native-shore';
++export type ChoiceKind = 'dadiwen-ap'|'h-equip-draw'|'h-small'|'h-birth'|'h-respect'|'h-ren-retreat'|'h-ren-back'|'h-ren-expel'|'h-ren-gear'|'h-cooperate'|'h-circle-pay'|'h-attract'|'h-reroll'|'h-six'|'g-haki'|'g-food'|'g-invisible'|'g-white-eye'|'g-counter'|'g-discard'|'g-program'|'g-math'|'f-bccb'|'f-sting'|'f-self-harm'|'f-discard'|'f-target'|'f-tenacity'|'move-consent'|'egg-move'|'force-step'|'encourage'|'encourage-discard'|'primitive-food'|'draw-start'|'draw-end'|'response'|'lemon-reward'|'lemon-support'|'runner-roll'|'runner-pay'|'teleport'|'discard'|'water-discard'|'easy'|'qb-pursuit'|'east-start'|'xiao-overflow'|'xie-ledger'|'elbow-push'|'west-carry'|'equipment-loss'|'revival-confirm'|'card-counter'|'forced-card'|'board-path'|'board-cell'|'board-guess'|'board-tax'|'board-return'|'gear-loss'|'gear-cloak'|'gear-reflect'|'gear-chalk'|'gear-plant'|'gear-react'|'gear-push'|'gear-terrain'|'native-shore';
+ export interface Choice { id:number; kind:ChoiceKind; actor:number; deadline:number; paused:boolean; cards?:string[]; cells?:string[]; count?:number; source?:number;targets?:number[];data?:unknown;options?:Record<string,string[]> }
+ export interface Attack { actor:number; card:string; targets:number[]; cancelled:number[]; elbows:number[] }
+ export interface Task { kind:'turn-start'|'action'|'end-draw'|'discard'|'next'|'response'|'resolve'|'cleanup'|'after-env'|'trigger'|'water'|'classic-start'|'round-next'|'walk'|'cave-end'|'cave-after'|'stage3'; actor?:number; trigger?:ChoiceKind; source?:number; path?:string[];action?:string;target?:number;serial?:number;card?:string;data?:unknown }
+diff --git a/packages/game-data/src/character-affiliation.ts b/packages/game-data/src/character-affiliation.ts
+index 0895727..bdf5b2b 100644
+--- a/packages/game-data/src/character-affiliation.ts
++++ b/packages/game-data/src/character-affiliation.ts
+@@ -1,3 +1,4 @@
++import {P3_DADIWEN_CHARACTERS} from './p3-dadiwen-characters';
+ import {P3_H_CHARACTERS} from './p3-h-characters';
+ import {P3_G_CHARACTERS} from './p3-g-characters';
+ import {P3_F_CHARACTERS} from './p3-f-characters';
+@@ -13,7 +14,7 @@ export function familyForName(name:string):CharacterFamily {
+  if(name==='lemon'||/^.+帝汶$/.test(name))return '帝汶家族';return '中立';
+ }
+ export function characterFamily(id:string):CharacterFamily {
+- const entry=({...source.characters,...P3_CHARACTERS,...P3_C_CHARACTERS,...P3_D_CHARACTERS,...P3_E_CHARACTERS,...P3_F_CHARACTERS,...P3_G_CHARACTERS,...P3_H_CHARACTERS} as Record<string,{name:string}>)[id];if(!entry)throw Error('角色未在本批目录');return familyForName(entry.name);
++ const entry=({...source.characters,...P3_CHARACTERS,...P3_C_CHARACTERS,...P3_D_CHARACTERS,...P3_E_CHARACTERS,...P3_F_CHARACTERS,...P3_G_CHARACTERS,...P3_H_CHARACTERS,...P3_DADIWEN_CHARACTERS} as Record<string,{name:string}>)[id];if(!entry)throw Error('角色未在本批目录');return familyForName(entry.name);
+ }
+ // Only the caller's explicitly enabled, fully implemented IDs may enter a pool.
+ // No implicit default enables the 16 metadata entries as playable characters.
+diff --git a/packages/game-data/src/legacy.ts b/packages/game-data/src/legacy.ts
+index 0ab63d9..46bea3f 100644
+--- a/packages/game-data/src/legacy.ts
++++ b/packages/game-data/src/legacy.ts
+@@ -1,9 +1,9 @@
+ import type sourceCatalog from './source-catalog.json';
+ export const RULE_VERSION = 'web-v0.1.1' as const;
+-export const hasInteractionRules=(version:string)=>['web-v0.1.2','web-v0.1.3','web-v0.1.4','web-v0.1.5','web-v0.1.6','web-v0.1.7','web-v0.1.8','web-v0.1.9','web-v0.1.10','web-v0.1.11','web-v0.1.12','web-v0.1.13','web-v0.1.14','web-v0.1.15','web-v0.1.16','web-v0.1.17','web-v0.1.18','web-v0.1.19'].includes(version);
+-export const unlimitedAttacks=(version:string)=>['web-v0.1.3','web-v0.1.4','web-v0.1.5','web-v0.1.6','web-v0.1.7','web-v0.1.8','web-v0.1.9','web-v0.1.10','web-v0.1.11','web-v0.1.12','web-v0.1.13','web-v0.1.14','web-v0.1.15','web-v0.1.16','web-v0.1.17','web-v0.1.18','web-v0.1.19'].includes(version);
++export const hasInteractionRules=(version:string)=>['web-v0.1.2','web-v0.1.3','web-v0.1.4','web-v0.1.5','web-v0.1.6','web-v0.1.7','web-v0.1.8','web-v0.1.9','web-v0.1.10','web-v0.1.11','web-v0.1.12','web-v0.1.13','web-v0.1.14','web-v0.1.15','web-v0.1.16','web-v0.1.17','web-v0.1.18','web-v0.1.19','web-v0.1.20'].includes(version);
++export const unlimitedAttacks=(version:string)=>['web-v0.1.3','web-v0.1.4','web-v0.1.5','web-v0.1.6','web-v0.1.7','web-v0.1.8','web-v0.1.9','web-v0.1.10','web-v0.1.11','web-v0.1.12','web-v0.1.13','web-v0.1.14','web-v0.1.15','web-v0.1.16','web-v0.1.17','web-v0.1.18','web-v0.1.19','web-v0.1.20'].includes(version);
+ export type CardId = keyof typeof sourceCatalog.cards;
+-export type CharacterId = 'character-050'|'character-041'|'character-035'|'character-034'|'character-030'|'character-011'|'character-001'|'character-015'|'character-039'|'character-009'|'character-012'|'character-021'|'character-022'|'character-028'|'character-033'|'character-042'|'character-049'|'character-007'|'character-017'|'character-018'|'character-019'|'character-032'|'character-036'|'character-051'|'character-052'|'character-014'|'character-016'|'character-024'|'character-038'|'character-020'|'character-029'|'character-053'|'character-046'|'character-047'|'character-013'|'character-025'|'character-004'|'character-027'|'character-031'|'character-037'|'character-002'|'character-003'|'character-005'|'character-006'|'character-010'|'character-023'|'character-026'|'character-040'|'character-043'|'character-044'|'character-045'|'character-048';
++export type CharacterId = 'character-008'|'character-050'|'character-041'|'character-035'|'character-034'|'character-030'|'character-011'|'character-001'|'character-015'|'character-039'|'character-009'|'character-012'|'character-021'|'character-022'|'character-028'|'character-033'|'character-042'|'character-049'|'character-007'|'character-017'|'character-018'|'character-019'|'character-032'|'character-036'|'character-051'|'character-052'|'character-014'|'character-016'|'character-024'|'character-038'|'character-020'|'character-029'|'character-053'|'character-046'|'character-047'|'character-013'|'character-025'|'character-004'|'character-027'|'character-031'|'character-037'|'character-002'|'character-003'|'character-005'|'character-006'|'character-010'|'character-023'|'character-026'|'character-040'|'character-043'|'character-044'|'character-045'|'character-048';
+ export interface CardDefinition { id: CardId; name: string; copies: number; cost: number; type: 'attack'|'response'|'food'|'tactic'|'equipment'; range?: 'global'|'same'|'adjacent'; power?: number; group?: boolean; text: string;slot?:'body'|'hand'|'head'|'wrist'|'mount';randomCost?:true }
+ export const CARDS: Record<CardId, CardDefinition> = Object.fromEntries([
+  ['basic-001','防御姿态',8,1,'response',undefined,undefined,false,'取消本张攻击对自己的全部效果'],
+diff --git a/packages/game-data/src/versions.ts b/packages/game-data/src/versions.ts
+index 06549bd..8a079f5 100644
+--- a/packages/game-data/src/versions.ts
++++ b/packages/game-data/src/versions.ts
+@@ -1,3 +1,5 @@
++import {P3_DADIWEN_CHARACTERS} from './p3-dadiwen-characters';
++import p3DadiwenSource from './p3-dadiwen-source.json';
+ import {P3_H_CHARACTERS} from './p3-h-characters';
+ import p3HSource from './p3-h-source.json';
+ import {P3_G_CHARACTERS} from './p3-g-characters';
+@@ -32,7 +34,9 @@ export const P3_E_RULE_VERSION='web-v0.1.16' as const;
+ export const P3_F_RULE_VERSION='web-v0.1.17' as const;
+ export const P3_G_RULE_VERSION='web-v0.1.18' as const;
+ export const P3_H_RULE_VERSION='web-v0.1.19' as const;
+-export const hasP3HRules=(version:string|undefined)=>version===P3_H_RULE_VERSION;
++export const P3_DADIWEN_RULE_VERSION='web-v0.1.20' as const;
++export const hasDadiwenRules=(version:string|undefined)=>version===P3_DADIWEN_RULE_VERSION;
++export const hasP3HRules=(version:string|undefined)=>version===P3_H_RULE_VERSION||hasDadiwenRules(version);
+ export const hasP3GRules=(version:string|undefined)=>version===P3_G_RULE_VERSION||hasP3HRules(version);
+ export const hasP3FRules=(version:string|undefined)=>version===P3_F_RULE_VERSION||hasP3GRules(version);
+ export const hasP3ERules=(version:string|undefined)=>version===P3_E_RULE_VERSION||hasP3FRules(version);
+@@ -44,7 +48,7 @@ export const hasYinghaoRules=(version:string|undefined)=>version===YINGHAO_RULE_
+ export const hasCardFeedbackRules=(version:string|undefined)=>version===CARD_FEEDBACK_RULE_VERSION||hasYinghaoRules(version);
+ export const hasExerciseRules=(version:string|undefined)=>version===EXERCISE_RULE_VERSION||hasCardFeedbackRules(version);
+ export const hasPlaytestRules=(version:string|undefined)=>version===PLAYTEST_RULE_VERSION||hasExerciseRules(version);
+-export const ACTIVE_RULE_VERSIONS=['web-v0.1.1','web-v0.1.2','web-v0.1.3','web-v0.1.4','web-v0.1.5',STAGE3_RULE_VERSION,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION] as const;
++export const ACTIVE_RULE_VERSIONS=['web-v0.1.1','web-v0.1.2','web-v0.1.3','web-v0.1.4','web-v0.1.5',STAGE3_RULE_VERSION,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION,P3_DADIWEN_RULE_VERSION] as const;
+ export type RuleVersion=typeof P3_H_RULE_VERSION|typeof ACTIVE_RULE_VERSIONS[number]|typeof STAGE4_RULE_VERSION|typeof P3_G_RULE_VERSION;
+ export const CLASSIC_RULE_VERSION='web-v0.1.4' as const;
+ export const PATCH_RULE_VERSION='web-v0.1.5' as const;
+@@ -75,7 +79,7 @@ function makeManifest(version:DataVersion){
+  const classic=isClassicVersion(version);
+  return frozen({version,status:'playable' as const,mapId:classic?CLASSIC_MAP_ID:LEGACY_MAP_ID,catalogId:hasStage4(version)?'stage4-content-v1':hasStage3(version)?'stage3-content-v1':classic?'classic-content-v1':version,environmentId:hasClassicPatch(version)?'classic-regions-v2':classic?'classic-regions-v1':'legacy-cells-v1',spawnPolicy:classic?'fixed-region-random-empty':'legacy-fixed-cell',spawnConflicts:[] as string[]});
+ }
+-const manifests=Object.fromEntries([...DATA_VERSIONS,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION].map(v=>[v,makeManifest(v)])) as Record<DataVersion,ReturnType<typeof makeManifest>>;
++const manifests=Object.fromEntries([...DATA_VERSIONS,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION,P3_DADIWEN_RULE_VERSION].map(v=>[v,makeManifest(v)])) as Record<DataVersion,ReturnType<typeof makeManifest>>;
+ export function ruleManifest(version:string){if(!Object.hasOwn(manifests,version))throw Error(`未知规则版本：${version}`);return manifests[version as DataVersion];}
+ export function mapForVersion(version:string):MapDefinition{return hasP3GRules(version)?classicMap:ruleManifest(version).mapId===CLASSIC_MAP_ID?classicMap:legacyMap;}
+ export function environmentForVersion(version:string){return hasClassicPatch(version)?frozen({...classicEnvironment,kind:'classic-regions-v2',poisonPool:'all-except-cave-and-protected',poisonRegionCount:11,protectedRegions:[...PROTECTED_REGIONS],protectedBombsAfterPoisonComplete:true,caveEveryPersonalEnds:3,caveApLoss:2,caveDamage:1}):ruleManifest(version).environmentId==='classic-regions-v1'?classicEnvironment:legacyEnvironment;}
+@@ -85,6 +89,7 @@ const runtime=Object.fromEntries(ACTIVE_RULE_VERSIONS.filter(version=>!hasStage3
+  cardTags:Object.fromEntries(legacy.CARD_IDS.map(id=>[id,[...source.cards[id].tags]])),
+ })])) as Record<RuleVersion,RuntimeData>;
+ export function runtimeForVersion(version:string):RuntimeData {
++ if(hasDadiwenRules(version))return dadiwenRuntime;
+  if(hasP3HRules(version))return p3HRuntime;
+  if(hasP3GRules(version))return p3GRuntime;
+  ruleManifest(version);if(hasP3FRules(version))return p3FRuntime;if(hasP3ERules(version))return p3ERuntime;if(hasP3DRules(version))return p3DRuntime;if(hasP3CRules(version))return p3CRuntime;if(hasPotatoRules(version))return potatoRuntime;if(hasP3Characters(version))return p3Runtime;if(hasYinghaoRules(version))return yinghaoRuntime;if(hasCardFeedbackRules(version))return cardFeedbackRuntime;if(hasExerciseRules(version))return exerciseRuntime;if(hasPlaytestRules(version))return playtestRuntime;if(hasStage4(version))return stage4Runtime;if(hasStage3(version))return stage3Runtime;if(!isActiveRuleVersion(version))throw Error('经典图数据基础已完成，后续规则未启用');return runtime[version];
+@@ -109,7 +114,7 @@ const legacySource=makeSourceCatalog(false),classicSource=makeSourceCatalog(true
+ const p3Catalog:typeof classicSource=frozen({...classicSource,characters:{...classicSource.characters,...p3Source.characters}});
+ const p3CCatalog:typeof classicSource=frozen({...p3Catalog,characters:{...p3Catalog.characters,...p3CSource.characters}});
+ const p3DCatalog:typeof classicSource=frozen({...p3CCatalog,characters:{...p3CCatalog.characters,...p3DSource.characters}});
+-export function sourceCatalogForVersion(version:string){return hasP3HRules(version)?p3HCatalog:hasP3GRules(version)?p3GCatalog:hasP3FRules(version)?p3FCatalog:hasP3ERules(version)?p3ECatalog:hasP3DRules(version)?p3DCatalog:hasP3CRules(version)?p3CCatalog:hasP3Characters(version)?p3Catalog:isClassicVersion(version)?classicSource:legacySource;}
++export function sourceCatalogForVersion(version:string){return hasDadiwenRules(version)?dadiwenCatalog:hasP3HRules(version)?p3HCatalog:hasP3GRules(version)?p3GCatalog:hasP3FRules(version)?p3FCatalog:hasP3ERules(version)?p3ECatalog:hasP3DRules(version)?p3DCatalog:hasP3CRules(version)?p3CCatalog:hasP3Characters(version)?p3Catalog:isClassicVersion(version)?classicSource:legacySource;}
+ export function distanceForVersion(version:string,a:string,b:string):number {
+  const map=mapForVersion(version).map,x=map[a],y=map[b];if(!x||!y)throw Error('位置无效');return Math.abs(x.row-y.row)+Math.abs(x.col-y.col);
+ }
+@@ -158,3 +163,6 @@ const p3GCatalog:typeof classicSource=frozen({...p3FCatalog,characters:{...p3FCa
+ // Implemented H roles enter this private catalog; ordinary factories stay closed.
+ const p3HRuntime:RuntimeData=frozen({...p3GRuntime,characters:{...p3GRuntime.characters,...P3_H_CHARACTERS},characterIds:[...p3GRuntime.characterIds,...Object.keys(P3_H_CHARACTERS)] as legacy.CharacterId[]});
+ const p3HCatalog:typeof classicSource=frozen({...p3GCatalog,characters:{...p3GCatalog.characters,...Object.fromEntries(Object.entries(p3HSource.characters).filter(([id])=>Object.hasOwn(P3_H_CHARACTERS,id)))}});
++
++const dadiwenRuntime:RuntimeData=frozen({...p3HRuntime,characters:{...p3HRuntime.characters,...P3_DADIWEN_CHARACTERS},characterIds:[...p3HRuntime.characterIds,...Object.keys(P3_DADIWEN_CHARACTERS)] as legacy.CharacterId[]});
++const dadiwenCatalog:typeof classicSource=frozen({...p3HCatalog,characters:{...p3HCatalog.characters,...p3DadiwenSource.characters}});
+diff --git a/packages/online/src/version.ts b/packages/online/src/version.ts
+index 0de6df6..adc3287 100644
+--- a/packages/online/src/version.ts
++++ b/packages/online/src/version.ts
+@@ -1,6 +1,6 @@
+-export const APPLICATION_VERSION='0.3.8-p3.9';
+-export const CURRENT_RULE_VERSION='web-v0.1.19';
+-export const REQUIRED_ENGINE_REVISION=30;
++export const APPLICATION_VERSION='0.3.9-p3.10';
++export const CURRENT_RULE_VERSION='web-v0.1.20';
++export const REQUIRED_ENGINE_REVISION=31;
+ export interface DatabaseRequirement {ruleVersion:string;engineRevision:number;stage4:boolean}
+ export const STAGE3_DATABASE_REQUIREMENT:DatabaseRequirement={ruleVersion:'web-v0.1.6',engineRevision:16,stage4:false};
+ export const STAGE4_DATABASE_REQUIREMENT:DatabaseRequirement={ruleVersion:'web-v0.1.7',engineRevision:18,stage4:true};
+@@ -8,6 +8,7 @@ export const CURRENT_DATABASE_REQUIREMENT:DatabaseRequirement={ruleVersion:CURRE
+ export function databaseReady(health:unknown,required:DatabaseRequirement=CURRENT_DATABASE_REQUIREMENT):boolean {
+  if(!health||typeof health!=='object')return false;
+  const value=health as Record<string,unknown>;
++ if(required.ruleVersion==='web-v0.1.20'&&!(value.dadiwenReady===true&&value.batchHReady===true&&value.batchGReady===true&&value.batchFReady===true&&value.batchEReady===true&&value.batchDReady===true&&value.batchCReady===true&&value.potatoRulesReady===true&&value.p3CharactersReady===true&&value.yinghaoRulesReady===true&&value.characterDefinitions===53))return false;
+  if(required.ruleVersion==='web-v0.1.19'&&!(value.batchHReady===true&&value.batchGReady===true&&value.batchFReady===true&&value.batchEReady===true&&value.batchDReady===true&&value.batchCReady===true&&value.potatoRulesReady===true&&value.p3CharactersReady===true&&value.yinghaoRulesReady===true&&value.characterDefinitions===52))return false;
+  if(required.ruleVersion==='web-v0.1.18'&&!(value.batchGReady===true&&value.batchFReady===true&&value.batchEReady===true&&value.batchDReady===true&&value.batchCReady===true&&value.potatoRulesReady===true&&value.p3CharactersReady===true&&value.yinghaoRulesReady===true&&value.characterDefinitions===43))return false;
+  if(required.ruleVersion==='web-v0.1.17'&&!(value.batchFReady===true&&value.batchEReady===true&&value.batchDReady===true&&value.batchCReady===true&&value.potatoRulesReady===true&&value.p3CharactersReady===true&&value.yinghaoRulesReady===true&&value.characterDefinitions===35))return false;
+diff --git a/tests/p2/gateway.test.ts b/tests/p2/gateway.test.ts
+index 6db0a07..a2ca71c 100644
+--- a/tests/p2/gateway.test.ts
++++ b/tests/p2/gateway.test.ts
+@@ -42,12 +42,12 @@ it('P2-N02 one-port static/health/readiness; no source/config leakage and wrong
+  const bad=io(url,{autoConnect:false,transports:['polling'],reconnection:false,extraHeaders:{Origin:'https://wrong.example'}});sockets.push(bad);const failure=socketEvent(bad,'connect_error');bad.connect();await failure;expect(bad.connected).toBe(false);bad.disconnect();
+ });
+ it('readiness returns 503 for schema 2 without the required rule patch revision',async()=>{
+- let health:Record<string,unknown>={ok:true,schemaVersion:2,ruleVersion:'web-v0.1.19'};
++ let health:Record<string,unknown>={ok:true,schemaVersion:2,ruleVersion:'web-v0.1.20'};
+  const probe=createGateway({rpc:async()=>health,origin:'https://test.example',maintenanceMs:60000});
+  probe.http.listen(0,'127.0.0.1');await once(probe.http,'listening');const base=`http://127.0.0.1:${(probe.http.address() as {port:number}).port}`;
+  try{
+   expect((await fetch(base+'/ready')).status).toBe(503);
+-  health={...health,engineRevision:30,batchHReady:true,batchGReady:true,batchDReady:true,batchEReady:true,batchFReady:true,batchCReady:true,yinghaoRulesReady:true,p3CharactersReady:true,potatoRulesReady:true,characterDefinitions:52,stage4Ready:true,cardDefinitions:76,cardInstances:191,draftReady:true,characterSkillsReady:true,stage3Ready:true,classicPatchReady:true,feedbackRulesReady:true,versionedDataReady:true,locationDataReady:true,locationRulesReady:true,waterRulesReady:true,environmentRulesReady:true,classicPlayable:true};expect((await fetch(base+'/ready')).status).toBe(200);
++  health={...health,engineRevision:31,dadiwenReady:true,batchHReady:true,batchGReady:true,batchDReady:true,batchEReady:true,batchFReady:true,batchCReady:true,yinghaoRulesReady:true,p3CharactersReady:true,potatoRulesReady:true,characterDefinitions:53,stage4Ready:true,cardDefinitions:76,cardInstances:191,draftReady:true,characterSkillsReady:true,stage3Ready:true,classicPatchReady:true,feedbackRulesReady:true,versionedDataReady:true,locationDataReady:true,locationRulesReady:true,waterRulesReady:true,environmentRulesReady:true,classicPlayable:true};expect((await fetch(base+'/ready')).status).toBe(200);
+   health={...health,feedbackRulesReady:false};expect((await fetch(base+'/ready')).status).toBe(503);
+  }finally{await probe.close();}
+ });
+diff --git a/tests/p2/p3-delivery-tools.test.ts b/tests/p2/p3-delivery-tools.test.ts
+index e822d3b..f15a560 100644
+--- a/tests/p2/p3-delivery-tools.test.ts
++++ b/tests/p2/p3-delivery-tools.test.ts
+@@ -5,14 +5,14 @@ import {randomUUID} from 'node:crypto';
+ import {APPLICATION_VERSION,CURRENT_RULE_VERSION,REQUIRED_ENGINE_REVISION} from '../../packages/online/src/version';
+ import {runtimeForVersion} from '../../packages/game-data/src/index';
+ import {P3_DELIVERY_PROFILE,containedPath,assertP3Manifests,hash,verifyManifest,p3UpgradeFile} from '../../tools/p3-package-inputs.mjs';
+-import {databasePackagePlan,DATABASE_UPGRADE_BASES} from '../../tools/database-package-plan.mjs';
++import {databasePackagePlan,databaseUpgradeBases} from '../../tools/database-package-plan.mjs';
+ function fixtures(){const files={'README.md':hash('fixture')},sourceSnapshotSha256=hash(Object.entries(files).map(([f,s])=>`${s}  ${f}\n`).join('')),sm={...P3_DELIVERY_PROFILE,sourceCommit:'a'.repeat(40),sourceDirty:false,sourceSnapshotSha256,files};return {sm,dm:{...sm,files:{'verify.sql':hash('fixture')}}};}
+ it('P3 delivery profile matches the actual app, database requirement and full runtime counts',async()=>{
+  const runtime=runtimeForVersion(CURRENT_RULE_VERSION);
+  expect(P3_DELIVERY_PROFILE).toEqual({version:APPLICATION_VERSION,ruleVersion:CURRENT_RULE_VERSION,schemaVersion:2,engineRevision:REQUIRED_ENGINE_REVISION,characterDefinitions:runtime.characterIds.length,cardDefinitions:Object.keys(runtime.cards).length,cardInstances:runtime.allCards.length});expect(JSON.parse(await readFile('package.json','utf8')).version).toBe(P3_DELIVERY_PROFILE.version);
+ });
+ it('valid paired source and SQL manifests bind one source snapshot',()=>{const {sm,dm}=fixtures();expect(()=>assertP3Manifests(sm,dm)).not.toThrow();});
+-it('verifier upgrade filenames match the actual installer plan for all supported baselines',async()=>{const migrations=(await readdir('database/migrations')).filter(file=>file.endsWith('.sql')).map(file=>({file,body:'-- name-only test fixture'})),plan=databasePackagePlan(APPLICATION_VERSION,migrations,true);for(const base of DATABASE_UPGRADE_BASES)expect(plan.files).toHaveProperty(p3UpgradeFile(base));for(const base of [4,17,30])expect(()=>p3UpgradeFile(base)).toThrow();});
++it('verifier upgrade filenames match the actual installer plan for all supported baselines',async()=>{const migrations=(await readdir('database/migrations')).filter(file=>file.endsWith('.sql')).map(file=>({file,body:'-- name-only test fixture'})),plan=databasePackagePlan(APPLICATION_VERSION,migrations,true);for(const base of databaseUpgradeBases(APPLICATION_VERSION))expect(plan.files).toHaveProperty(p3UpgradeFile(base));for(const base of [4,17,31])expect(()=>p3UpgradeFile(base)).toThrow();});
+ for(const key of Object.keys(P3_DELIVERY_PROFILE))it(`manifest rejects stale ${key} in either archive`,()=>{const {sm,dm}=fixtures();for(const target of ['source','sql']){const bad={...(target==='source'?sm:dm),[key]:'old'};expect(()=>assertP3Manifests(target==='source'?bad:sm,target==='sql'?bad:dm)).toThrow();}});
+ it('mixed commits, false snapshot digests and dishonest dirty markers are rejected',()=>{const {sm,dm}=fixtures();expect(()=>assertP3Manifests(sm,{...dm,sourceCommit:'b'.repeat(40)})).toThrow();expect(()=>assertP3Manifests({...sm,files:{'README.md':hash('tamper')}},dm)).toThrow();expect(()=>assertP3Manifests({...sm,sourceDirty:'false'},{...dm,sourceDirty:'false'})).toThrow();});
+ it('manifest paths reject traversal, absolute paths, Windows drives, ADS and empty components',()=>{for(const path of ['../x','a/../../x','C:/x','C:\\x','/x','\\server\\share','a:b','a//b','a/./b','a\u0000b',''])expect(()=>containedPath(resolve('.release-cache'),path),path).toThrow();expect(containedPath(resolve('.release-cache'),'中文目录/a.txt')).toBe(resolve('.release-cache/中文目录/a.txt'));});
+diff --git a/tests/p2/p3-h-full-game-runner.ts b/tests/p2/p3-h-full-game-runner.ts
+index 16ed66e..cdb0a76 100644
+--- a/tests/p2/p3-h-full-game-runner.ts
++++ b/tests/p2/p3-h-full-game-runner.ts
+@@ -9,20 +9,23 @@ import {createGame,createHDevelopmentGame,dispatch,validateState,legalSteps} fro
+ import {stage3Actions} from '../../packages/game-core/src/stage3-engine';
+ import {stage4Actions} from '../../packages/game-core/src/stage4-view';
+ import type {Command,GameState} from '../../packages/game-core/src/types';
+-export async function registerHFullGameSuite(activated=false){
+-const db=await database(undefined,activated?30:29);afterAll(()=>db.close());
++export async function registerHFullGameSuite(activated=false,dadiwen=false){
++const db=await database(undefined,dadiwen?31:activated?30:29);afterAll(()=>db.close());
+ if(!activated){const previous=(await db.query<{v:any}>("select value v from ml_private.catalog where key='ruleset:web-v0.1.18'")).rows[0].v;await db.exec(await hDevelopmentSQL(hProfile(previous)));}
+ const create=activated?createGame:createHDevelopmentGame;
+ const sqlFactory=activated?'create_game':'p3h_create_development';
+-const prefix=activated?'activated':'private';
++const prefix=dadiwen?'dadiwen':activated?'activated':'private';
++const ruleVersion=dadiwen?'web-v0.1.20':'web-v0.1.19';
+ let serial=0;let coverage:Record<string,number>={};
+ async function step(s:GameState,body:Record<string,unknown>,at=s.time+1){
+  const cmd={id:'full-p3-'+(++serial),revision:s.revision,actor:s.choice?.actor??s.active,...body} as Command;
+  const ts=dispatch(s,cmd,at),sql=(await db.query<{v:any}>('select ml_private.dispatch($1::jsonb,$2::jsonb,$3) v',[JSON.stringify(s),JSON.stringify(cmd),at])).rows[0].v;
++ if(dadiwen&&!ts.ok)await writeFile('artifacts/p3-dadiwen/full-game-failure-state.json',JSON.stringify({state:s,command:cmd,at,ts,sql},null,2)+'\n');
+  expect(ts.ok,JSON.stringify(cmd)+': '+ts.error).toBe(true);expect(sql.ok,sql.error).toBe(true);const diffs:string[]=[];const diff=(a:any,b:any,p='')=>{if(JSON.stringify(a)===JSON.stringify(b))return;if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))diff(a[k],b[k],p+'.'+k);}else diffs.push(`${p}: TS=${JSON.stringify(a)} SQL=${JSON.stringify(b)}`);};diff(JSON.parse(JSON.stringify(ts.state)),sql.state);if(diffs.length)throw Error(JSON.stringify(cmd)+'\n'+diffs.slice(0,20).join('\n'));validateState(ts.state);if(s.choice)coverage[s.choice.kind]=(coverage[s.choice.kind]??0)+1;if(cmd.type==='skill')coverage['skill:'+cmd.kind]=(coverage['skill:'+cmd.kind]??0)+1;return ts.state;
+ }
+ function choice(s:GameState):Record<string,unknown>{
+  const c=s.choice!,p=s.players[c.actor],base={type:'choose',choice:c.id};
++ if(c.kind==='dadiwen-ap')return {...base,accept:true};
+  if(c.kind==='h-equip-draw')return {...base,accept:true};
+  if(c.kind==='h-small')return {...base,accept:true};
+  if(c.kind==='h-ren-retreat')return {...base,option:(c.data as {options:string[]}).options.includes('both')?'both':'pass'};
+@@ -58,8 +61,8 @@ function choice(s:GameState):Record<string,unknown>{
+  return {...base,accept:false};
+ }
+ for(const mode of ['ffa','team'] as const)for(const seed of [42,917,1201,1202,1203,1204,1205,1206,1207,1208,1209,1210,1211])it(`${prefix} complete191-card ${mode} seed${seed} settles with matching TS/SQL at every command`,async()=>{
+- coverage={};let s=create({mode,ruleVersion:'web-v0.1.19',seed,seats:[0,1,2,3],first:seed%4,characters:seed===1210?['character-050','character-011','character-021','character-034']:seed===1211?['character-050','character-035','character-041','character-016']:seed===1208?['character-041','character-011','character-029','character-042']:seed===1209?['character-041','character-035','character-036','character-016']:seed===1206?['character-035','character-036','character-016','character-024']:seed===1207?['character-035','character-001','character-011','character-039']:seed===1204?['character-034','character-030','character-011','character-039']:seed===1205?['character-034','character-021','character-033','character-042']:seed===1202?['character-030','character-019','character-025','character-042']:seed===1203?['character-030','character-011','character-039','character-015']:seed===1201?['character-011','character-015','character-039','character-021']:seed===42?['character-001','character-015','character-039','character-021']:['character-001','character-015','character-039','character-033']},1000);
+- const sql=(await db.query<{v:GameState}>(`select ml_private.${sqlFactory}($1::jsonb,1000) v`,[JSON.stringify({mode,ruleVersion:'web-v0.1.19',seed,seats:[0,1,2,3],first:seed%4,characters:s.players.map(p=>p.character)})])).rows[0].v;expect(sql).toEqual(s);
++ coverage={};let s=create({mode,ruleVersion,seed,seats:[0,1,2,3],first:seed%4,characters:dadiwen&&seed===42?['character-008','character-023','character-045','character-052']:dadiwen&&seed===1201?['character-008','character-043','character-036','character-039']:dadiwen&&seed===1203?['character-008','character-030','character-034','character-024']:seed===1210?['character-050','character-011','character-021','character-034']:seed===1211?['character-050','character-035','character-041','character-016']:seed===1208?['character-041','character-011','character-029','character-042']:seed===1209?['character-041','character-035','character-036','character-016']:seed===1206?['character-035','character-036','character-016','character-024']:seed===1207?['character-035','character-001','character-011','character-039']:seed===1204?['character-034','character-030','character-011','character-039']:seed===1205?['character-034','character-021','character-033','character-042']:seed===1202?['character-030','character-019','character-025','character-042']:seed===1203?['character-030','character-011','character-039','character-015']:seed===1201?['character-011','character-015','character-039','character-021']:seed===42?['character-001','character-015','character-039','character-021']:['character-001','character-015','character-039','character-033']},1000);
++ const sql=(await db.query<{v:GameState}>(`select ml_private.${sqlFactory}($1::jsonb,1000) v`,[JSON.stringify({mode,ruleVersion,seed,seats:[0,1,2,3],first:seed%4,characters:s.players.map(p=>p.character)})])).rows[0].v;expect(sql).toEqual(s);
+  let currentTurn=-1,plays=0,commands=0,gasUsed=false;
+  while(!s.result&&commands++<1200){
+   if(s.stage3!.turn!==currentTurn){currentTurn=s.stage3!.turn;plays=0;gasUsed=false;}
+@@ -92,7 +95,7 @@ for(const mode of ['ffa','team'] as const)for(const seed of [42,917,1201,1202,12
+   s=await step(s,{type:'end'});
+  }
+  expect(commands).toBeLessThan(1200);expect(s.result).not.toBeNull();expect(s.resolving).toEqual([]);expect(s.choice).toBeNull();expect(s.cardStack!.stack).toEqual([]);validateState(s);
+- await writeFile(`artifacts/p3-batch-h/${prefix}-full-game-${mode}-${seed}.json`,JSON.stringify({scope:activated?'Normal H factories and isolated030 SQL; no production deployment':'H private TS and isolated PostgreSQL harness based on frozen029; this harness does not install030',mode,seed,characters:s.players.map(p=>p.character),commands,rounds:s.round,entities:191,allCommandsCompared:true,winners:s.result!.winners,events:s.events.length,choiceResolutionsAndSkills:coverage},null,2)+'\n');
++ await writeFile(`artifacts/${dadiwen?'p3-dadiwen':'p3-batch-h'}/${prefix}-full-game-${mode}-${seed}.json`,JSON.stringify({scope:dadiwen?'Normal v20 factories and isolated031, including inherited H scenarios; no production deployment':activated?'Normal H factories and isolated030 SQL; no production deployment':'H private TS and isolated PostgreSQL harness based on frozen029; this harness does not install030',mode,seed,characters:s.players.map(p=>p.character),commands,rounds:s.round,entities:191,allCommandsCompared:true,winners:s.result!.winners,events:s.events.length,choiceResolutionsAndSkills:coverage},null,2)+'\n');
+ },60000);
+ 
+ }
+diff --git a/tests/p2/p3-h-install-plan.test.ts b/tests/p2/p3-h-install-plan.test.ts
+index ccf469d..da54695 100644
+--- a/tests/p2/p3-h-install-plan.test.ts
++++ b/tests/p2/p3-h-install-plan.test.ts
+@@ -3,10 +3,11 @@ import {readFile,readdir,writeFile} from 'node:fs/promises';
+ import {createHash} from 'node:crypto';
+ import {PGlite} from '@electric-sql/pglite';
+ import {database} from './database';
+-import {databaseReady} from '../../packages/online/src/version';
++import {databaseReady as checkDatabaseReady} from '../../packages/online/src/version';
++const databaseReady=(health:unknown)=>checkDatabaseReady(health,{ruleVersion:'web-v0.1.19',engineRevision:30,stage4:true});
+ import {databasePackagePlan,DATABASE_UPGRADE_BASES} from '../../tools/database-package-plan.mjs';
+ 
+-const migrations=await Promise.all((await readdir('database/migrations')).filter(file=>file.endsWith('.sql')).map(async file=>({file,body:await readFile('database/migrations/'+file,'utf8')})));
++const migrations=await Promise.all((await readdir('database/migrations')).filter(file=>file.endsWith('.sql')&&Number(file.slice(0,3))<=30).map(async file=>({file,body:await readFile('database/migrations/'+file,'utf8')})));
+ const fresh=databasePackagePlan('0.3.8-p3.9',migrations),upgrade=databasePackagePlan('0.3.8-p3.9',migrations,true);
+ const report:{scope:string;cases:Record<string,unknown>[]}={scope:'Pure package SQL assembly tested through isolated PostgreSQL prepared queries. No delivery folder/archive created, no production connection.',cases:[]};
+ afterAll(async()=>{await writeFile('artifacts/p3-batch-h/install-plan-matrix.json',JSON.stringify(report,null,2)+'\n');});
+diff --git a/tests/p2/p3-h-upgrade.test.ts b/tests/p2/p3-h-upgrade.test.ts
+index 3378fc5..6ca8d49 100644
+--- a/tests/p2/p3-h-upgrade.test.ts
++++ b/tests/p2/p3-h-upgrade.test.ts
+@@ -4,7 +4,8 @@ import {database} from './database';
+ import {createGame,dispatch,validateState} from '../../packages/game-core/src/index';
+ import {createDraft,createStage3Draft,dispatchDraft,validateDraft} from '../../packages/game-core/src/draft';
+ import {runtimeForVersion,sourceCatalogForVersion} from '../../packages/game-data/src/index';
+-import {databaseReady} from '../../packages/online/src/version';
++import {databaseReady as checkDatabaseReady} from '../../packages/online/src/version';
++const databaseReady=(health:unknown)=>checkDatabaseReady(health,{ruleVersion:'web-v0.1.19',engineRevision:30,stage4:true});
+ import type {Setup,GameState,Command} from '../../packages/game-core/src/types';
+ const db=await database(undefined,29);afterAll(()=>db.close());
+ const q=async<T=any>(sql:string,args:unknown[]=[])=>((await db.query<{v:T}>(sql,args)).rows[0].v);
+diff --git a/tools/database-package-plan.d.mts b/tools/database-package-plan.d.mts
+index 7ea67af..cf6ad06 100644
+--- a/tools/database-package-plan.d.mts
++++ b/tools/database-package-plan.d.mts
+@@ -1,3 +1,5 @@
+ export const DATABASE_UPGRADE_BASES:readonly number[];
+ export interface DatabaseMigration {file:string;body:string}
+ export function databasePackagePlan(version:string,migrations:DatabaseMigration[],upgrade?:boolean):{migrations:DatabaseMigration[];files:Record<string,string>};
++
++export function databaseUpgradeBases(version:string):readonly number[];
+diff --git a/tools/database-package-plan.mjs b/tools/database-package-plan.mjs
+index 22dc900..8a386a5 100644
+--- a/tools/database-package-plan.mjs
++++ b/tools/database-package-plan.mjs
+@@ -1,18 +1,20 @@
+ import {createHash} from 'node:crypto';
+ 
+ export const DATABASE_UPGRADE_BASES=Object.freeze([18,19,20,21,22,23,24,25,26,27,28,29]);
++export function databaseUpgradeBases(version){if(version==='0.3.8-p3.9')return DATABASE_UPGRADE_BASES;if(version==='0.3.9-p3.10')return Object.freeze([...DATABASE_UPGRADE_BASES,30]);throw Error('Unsupported delivery version');}
+ /** Pure SQL assembly shared by packaging and pre-build isolated validation. No I/O. */
+ export function databasePackagePlan(version,migrations,upgrade=false){
++ const target=version==='0.3.8-p3.9'?30:version==='0.3.9-p3.10'?31:null;if(target===null)throw Error('Unsupported delivery version');
+  const selected=migrations.filter(m=>/^\d{3}_.+\.sql$/.test(m.file)&&(!upgrade||Number(m.file.slice(0,3))>=5)).sort((a,b)=>a.file.localeCompare(b.file,'en'));
+- if(!selected.length||selected.at(-1).file.slice(0,3)!=='030'||new Set(selected.map(m=>m.file)).size!==selected.length)throw Error('Expected unique migrations through030');
+- if(selected.length!==(upgrade?26:31)||selected.some((m,i)=>Number(m.file.slice(0,3))!==i+(upgrade?5:0)))throw Error('Missing or duplicate migration revision in package input');
++ if(!selected.length||Number(selected.at(-1).file.slice(0,3))!==target||new Set(selected.map(m=>m.file)).size!==selected.length)throw Error('Expected unique migrations through'+String(target).padStart(3,'0'));
++ if(selected.length!==target+1-(upgrade?5:0)||selected.some((m,i)=>Number(m.file.slice(0,3))!==i+(upgrade?5:0)))throw Error('Missing or duplicate migration revision in package input');
+  let bundle='-- monkey-legend '+version+'; owner-only installation. Review README first.\nBEGIN;\n';
+  if(upgrade)bundle+="DO $$ BEGIN IF coalesce(public.ml_health()->>'schemaVersion','') NOT IN ('1','2') THEN RAISE EXCEPTION 'Expected installed schema 1 or 2'; END IF; END $$;\n";
+  for(const m of selected)bundle+='\n-- '+m.file+'\n'+m.body+'\n';
+  const body=bundle.slice(bundle.indexOf('BEGIN;\n')+7),digest=createHash('sha256').update(body).digest('hex').slice(0,16),inner='$ml_install_'+digest+'$',outer='$ml_outer_'+digest+'$';
+  if(body.includes(inner)||body.includes(outer))throw Error('SQL delimiter collision');
+  const files={'install-one-statement.sql':`DO ${outer} BEGIN EXECUTE ${inner}${body}${inner}; END ${outer};\n`,'install.sql':bundle+'\nCOMMIT;\n'};
+- if(upgrade)for(const base of DATABASE_UPGRADE_BASES){
++ if(upgrade)for(const base of databaseUpgradeBases(version)){
+   const after=selected.filter(m=>Number(m.file.slice(0,3))>base);if(!after.length)throw Error('Missing upgrade migrations after '+base);
+   const body=after.map(m=>m.body).join('\n'),digest=createHash('sha256').update(body).digest('hex').slice(0,16),inner='$ml_body_'+digest+'$',outer='$ml_outer_'+digest+'$';
+   if(body.includes(inner)||body.includes(outer))throw Error('Upgrade delimiter collision');
+diff --git a/tools/p3-delivery-profile.json b/tools/p3-delivery-profile.json
+index 14c6556..0d1e87c 100644
+--- a/tools/p3-delivery-profile.json
++++ b/tools/p3-delivery-profile.json
+@@ -1,9 +1,9 @@
+ {
+-  "version": "0.3.8-p3.9",
+-  "ruleVersion": "web-v0.1.19",
++  "version": "0.3.9-p3.10",
++  "ruleVersion": "web-v0.1.20",
+   "schemaVersion": 2,
+-  "engineRevision": 30,
+-  "characterDefinitions": 52,
++  "engineRevision": 31,
++  "characterDefinitions": 53,
+   "cardDefinitions": 76,
+   "cardInstances": 191
+ }
+diff --git a/tools/p3-package-inputs.mjs b/tools/p3-package-inputs.mjs
+index b127ea6..015c689 100644
+--- a/tools/p3-package-inputs.mjs
++++ b/tools/p3-package-inputs.mjs
+@@ -3,10 +3,10 @@ import {readFile,realpath} from 'node:fs/promises';
+ import {resolve,sep,isAbsolute,win32} from 'node:path';
+ import {createHash} from 'node:crypto';
+ import assert from 'node:assert/strict';
+-import {DATABASE_UPGRADE_BASES} from './database-package-plan.mjs';
++import {databaseUpgradeBases} from './database-package-plan.mjs';
+ export const P3_DELIVERY_PROFILE=JSON.parse(readFileSync(new URL('./p3-delivery-profile.json',import.meta.url),'utf8'));
+ export const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+-export function p3UpgradeFile(base){assert(DATABASE_UPGRADE_BASES.includes(base),'Unsupported complete upgrade baseline');return `UPGRADE-FROM-${String(base).padStart(3,'0')}-ONE-STATEMENT.sql`;}
++export function p3UpgradeFile(base){assert(databaseUpgradeBases(P3_DELIVERY_PROFILE.version).includes(base),'Unsupported complete upgrade baseline');return `UPGRADE-FROM-${String(base).padStart(3,'0')}-ONE-STATEMENT.sql`;}
+ export function containedPath(root,file){
+  assert(typeof file==='string'&&file.length&&!/[\\:\x00-\x1f]/.test(file)&&!isAbsolute(file)&&!win32.isAbsolute(file),'Invalid relative package path');
+  assert(file.split('/').every(p=>p&&p!=='.'&&p!=='..'),'Package path traversal');
+diff --git a/tools/package-database.mjs b/tools/package-database.mjs
+index d0c9f10..3245a0b 100644
+--- a/tools/package-database.mjs
++++ b/tools/package-database.mjs
+@@ -11,7 +11,8 @@ const plan=databasePackagePlan(version,migrations,upgrade);
+ await mkdir('releases',{recursive:true});
+ const folder=resolve('releases',`monkey-legend-${version}-database${suffix?'-'+suffix:''}`);
+ await mkdir(folder,{recursive:false});await mkdir(join(folder,'migrations'));
+-const manifest={version,ruleVersion:'web-v0.1.19',schemaVersion:2,engineRevision:30,classicRuleVersion:'web-v0.1.19',classicPlayable:true,cardDefinitions:76,cardInstances:191,characterDefinitions:52,upgradeFrom:upgrade?1:null,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceDirty:execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0,purpose:upgrade?'Incremental owner upgrade from schema 1; isolated validation only':'Fresh isolated install; not cloud acceptance',files:{}};
++const profile=JSON.parse(await readFile('tools/p3-delivery-profile.json','utf8'));if(profile.version!==version)throw Error('Delivery profile version mismatch');
++const manifest={...profile,classicRuleVersion:profile.ruleVersion,classicPlayable:true,upgradeFrom:upgrade?1:null,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceDirty:execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0,purpose:upgrade?'Incremental owner upgrade from schema 1; isolated validation only':'Fresh isolated install; not cloud acceptance',files:{}};
+ for(const {file,body} of plan.migrations){
+  await copyFile('database/migrations/'+file,join(folder,'migrations',file));
+  manifest.files['migrations/'+file]=createHash('sha256').update(body).digest('hex');
+@@ -19,5 +20,5 @@ for(const {file,body} of plan.migrations){
+ for(const [name,text] of Object.entries(plan.files)){
+  await writeFile(join(folder,name),text);manifest.files[name]=createHash('sha256').update(text).digest('hex');
+ }
+-for(const file of ['verify.sql','README.md']){await copyFile('database/'+file,join(folder,file));manifest.files[file]=createHash('sha256').update(await readFile('database/'+file)).digest('hex');}
++for(const file of ['verify.sql','README.md']){const input=file==='verify.sql'&&profile.engineRevision>=31?'verify-p3-dadiwen.sql':file;await copyFile('database/'+input,join(folder,file));manifest.files[file]=createHash('sha256').update(await readFile('database/'+input)).digest('hex');}
+ await writeFile(join(folder,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');console.log(folder);
+diff --git a/tools/package-online.mjs b/tools/package-online.mjs
+index f195d4a..eef55a2 100644
+--- a/tools/package-online.mjs
++++ b/tools/package-online.mjs
+@@ -14,7 +14,8 @@ const version=JSON.parse(await readFile('package.json','utf8')).version,folder=r
+ await mkdir(folder,{recursive:false});
+ const removed=new Set(execFileSync('git',['ls-files','--deleted','-z'],{encoding:'utf8'}).split('\0'));
+ const files=[...new Set(execFileSync('git',['ls-files',...(snapshot?['--cached','--others','--exclude-standard']:[]),'-z'],{encoding:'utf8'}).split('\0').filter(f=>f&&!removed.has(f)))].sort();
+-const manifest={version,ruleVersion:'web-v0.1.19',schemaVersion:2,engineRevision:30,classicRuleVersion:'web-v0.1.19',classicPlayable:true,cardDefinitions:76,cardInstances:191,characterDefinitions:52,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceDirty:dirty,applicationId:c.applicationId,endpoint:c.endpoint,purpose:'P3 batches A/B/C/D/E/F/G/H local candidate plus potato; documented H rules and screenshots owner-reviewed2026-10-23; production deployment and stage acceptance pending',files:{}};
++const profile=JSON.parse(await readFile('tools/p3-delivery-profile.json','utf8'));if(profile.version!==version)throw Error('Delivery profile version mismatch');
++const manifest={...profile,classicRuleVersion:profile.ruleVersion,classicPlayable:true,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceDirty:dirty,applicationId:c.applicationId,endpoint:c.endpoint,purpose:'P3 A-H plus owner-approved Dadiwen local candidate; new delivery build/release and production deployment require review',files:{}};
+ for(const file of files){if(file.split('/').some(x=>['.git','node_modules','.release-cache','.codex','.agents'].includes(x))||/^(?:releases|dist|server-dist)\//.test(file)||/(?:^|\/)\.env(?:\.|$)|\.(?:pem|key)$/.test(file)||file.includes('workbuddy-public.json'))throw Error('Unexpected deployment input: '+file);const target=join(folder,file);await mkdir(dirname(target),{recursive:true});await copyFile(file,target);manifest.files[file]=createHash('sha256').update(await readFile(file)).digest('hex');}
+ await mkdir(join(folder,'config'),{recursive:true});
+ const configText=JSON.stringify(publicConfig,null,2)+'\n';await writeFile(join(folder,'config/workbuddy-public.json'),configText);manifest.files['config/workbuddy-public.json']=createHash('sha256').update(configText).digest('hex');
+diff --git a/tools/package-p3-delivery.py b/tools/package-p3-delivery.py
+index fb8a6b5..1415d10 100644
+--- a/tools/package-p3-delivery.py
++++ b/tools/package-p3-delivery.py
+@@ -100,7 +100,7 @@ def assemble(config, suffix, snapshot):
+     dm['sourceSnapshotSha256'] = sm['sourceSnapshotSha256']
+     write_json(sql/'manifest.json', dm)
+     delivery.mkdir()
+-    for base in range(18, 30):
++    for base in range(18, PROFILE['engineRevision']):
+         name = f'UPGRADE-FROM-{base:03d}-ONE-STATEMENT.sql'
+         (delivery/name).write_bytes((sql/name).read_bytes())
+     archives = []
+@@ -109,10 +109,11 @@ def assemble(config, suffix, snapshot):
+         zip_folder(folder, archive)
+         archives.append(archive)
+     # Read guide/review notes from the captured source, never newer workspace text.
+-    guide = (source/'docs/p3-workbuddy.md').read_text(encoding='utf-8')
++    guide_name = 'p3-dadiwen-workbuddy.md' if PROFILE['engineRevision'] >= 31 else 'p3-workbuddy.md'
++    guide = (source/'docs'/guide_name).read_text(encoding='utf-8')
+     guide += '\n\n源码提交：'+sm['sourceCommit']+'\n源码快照SHA256：'+sm['sourceSnapshotSha256']+'\n'
+     (delivery/'PROMPT-TO-WORKBUDDY.md').write_text(guide, encoding='utf-8')
+-    (delivery/'RELEASE-NOTES.md').write_bytes((source/'docs/web-rules-v0.1.19.md').read_bytes())
++    (delivery/'RELEASE-NOTES.md').write_bytes((source/'docs'/(PROFILE['ruleVersion'].replace('web-', 'web-rules-')+'.md')).read_bytes())
+     cache = ROOT/'.release-cache'/('p3-package-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+     extracted = cache/'独立解压验证'
+     extracted.mkdir(parents=True, exist_ok=False)
+diff --git a/tools/prepare-assets.mjs b/tools/prepare-assets.mjs
+index 9832f2c..bb999d6 100644
+--- a/tools/prepare-assets.mjs
++++ b/tools/prepare-assets.mjs
+@@ -4,7 +4,7 @@ import {build} from 'esbuild';
+ const manifest=JSON.parse(await readFile('docs/assets-manifest.json','utf8'));
+ const bundled=await build({entryPoints:['packages/game-data/src/index.ts'],bundle:true,write:false,platform:'node',format:'esm'});
+ const data=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
+-const runtime=data.runtimeForVersion('web-v0.1.19');
++const runtime=data.runtimeForVersion('web-v0.1.20');
+ const whitelist=new Set([...Object.keys(runtime.cards),...runtime.characterIds]);
+ const map={};await mkdir('public/references',{recursive:true});
+ for(const image of manifest.images??manifest.assets??[]){for(const ref of image.contentRefs??[]){if(whitelist.has(ref.cardId)&&!map[ref.cardId]){const file=ref.cardId+extname(image.path);await copyFile(image.path,join('public/references',file));map[ref.cardId]=`/references/${file}`;}}}
+diff --git a/tools/verify-p3-package.mjs b/tools/verify-p3-package.mjs
+index e915b60..8f305f6 100644
+--- a/tools/verify-p3-package.mjs
++++ b/tools/verify-p3-package.mjs
+@@ -24,7 +24,7 @@ try{
+  assert.deepEqual(Object.keys(current.archiveHashes).sort(),[source.split(sep).at(-1)+'.zip',sql.split(sep).at(-1)+'.zip'].sort());
+  for(const [name,sha] of Object.entries(current.archiveHashes))assert.equal(hash(await readFile(containedPath(delivery,name))),sha,name);
+  for(const [file,sha] of Object.entries(dm.files).filter(([f])=>f.startsWith('migrations/')))assert.equal(hash(await readFile(containedPath(source,'database/'+file))),sha,file);
+- for(let base=18;base<30;base++){const name=p3UpgradeFile(base);assert.equal(hash(await readFile(join(delivery,name))),dm.files[name]);}
++ for(let base=18;base<profile.engineRevision;base++){const name=p3UpgradeFile(base);assert.equal(hash(await readFile(join(delivery,name))),dm.files[name]);}
+  assert.equal(JSON.parse(await readFile(join(source,'package.json'),'utf8')).version,profile.version);
+  mark('every manifest file, archive binding, source/SQL snapshot and migration byte');
+  // Resolve dependencies from this extraction; a parent checkout is never a fallback.
+@@ -37,14 +37,14 @@ try{
+  const bundled=await build({absWorkingDir:source,entryPoints:['packages/game-data/src/index.ts'],bundle:true,write:false,format:'esm',platform:'node'}),data=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64')),runtime=data.runtimeForVersion(profile.ruleVersion);
+  assert.deepEqual(Object.keys(refs).sort(),[...Object.keys(runtime.cards),...runtime.characterIds].sort());
+  assert.equal(Object.keys(refs).length,Number(profile.cardDefinitions)+Number(profile.characterDefinitions));
+- assert(!Object.hasOwn(refs,'character-008'));
++ assert.equal(Object.hasOwn(refs,'character-008'),Number(profile.engineRevision)>=31);
+  for(const [id,url] of Object.entries(refs)){assert(/^(basic|character)-\d{3}$/.test(id));assert.equal(url.split('/').slice(0,2).join('/'),'/references');const built=await readFile(containedPath(join(source,'dist'),url.slice(1)));assert(built.length>0);const original=await readFile(containedPath(source,'public'+url));assert.equal(hash(built),hash(original));}
+  const originals=JSON.parse(await readFile(join(source,'docs/assets-manifest.json'),'utf8'));
+  for(const f of [...(originals.images??originals.assets),...originals.sourceDocuments])assert.equal(hash(await readFile(containedPath(source,f.path))),f.sha256,'Packaged original: '+f.path);
+- mark('self-contained package dependencies, public configuration and128 actual reference assets');
++ mark('self-contained package dependencies, public configuration and actual reference assets');
+  const migrations=(await readdir(join(source,'database/migrations'))).filter(f=>/^\d{3}_.+\.sql$/.test(f)).sort();
+- assert.equal(migrations.length,31);
+- for(const base of [4,...Array.from({length:12},(_,i)=>18+i)]){
++ assert.equal(migrations.length,Number(profile.engineRevision)+1);
++ for(const base of [4,...Array.from({length:Number(profile.engineRevision)-18},(_,i)=>18+i)]){
+   const db=new PGlite();await db.waitReady;try{
+    await db.exec('create role anon;create role authenticated;');
+    for(const name of migrations.filter(f=>Number(f.slice(0,3))<=base))await db.exec(await readFile(join(source,'database/migrations',name),'utf8'));
+@@ -55,12 +55,12 @@ try{
+    await assert.rejects(db.query(fault),/division by zero/);assert.deepEqual((await db.query('select public.ml_health() v')).rows[0].v,oldHealth);assert.deepEqual(await saved(),before);
+    await db.query(text);const health=(await db.query('select public.ml_health() v')).rows[0].v;
+    assert.equal(health.engineRevision,profile.engineRevision);assert.equal(health.ruleVersion,profile.ruleVersion);assert.equal(health.characterDefinitions,profile.characterDefinitions);assert.equal(health.cardInstances,191);
+-   for(const [key,value] of Object.entries(health))if(key.endsWith('Ready'))assert.equal(value,true,key);assert.equal(health.batchHReady,true);
++   for(const [key,value] of Object.entries(health))if(key.endsWith('Ready'))assert.equal(value,true,key);assert.equal(health.batchHReady,true);if(Number(profile.engineRevision)>=31)assert.equal(health.dadiwenReady,true);
+    assert((await db.query("select to_regprocedure('ml_private.p3h_birth_begin(jsonb,double precision)')::text v")).rows[0].v);
+    for(const role of ['anon','authenticated']){await db.exec('set role '+role);try{assert.equal((await db.query('select public.ml_health() v')).rows[0].v.batchHReady,true);await assert.rejects(db.query('select * from ml_private.rooms'),e=>e.code==='42501');await assert.rejects(db.query("select ml_private.p3h_birth_begin('{}'::jsonb,1000::double precision)"),e=>e.code==='42501');}finally{await db.exec('reset role');}}
+    for(const result of await db.exec(await readFile(join(sql,'verify.sql'),'utf8')))for(const row of result.rows)for(const [key,value] of Object.entries(row))if(key.endsWith('_ready'))assert.equal(value,true,key);
+    await db.query(text);assert.deepEqual(await saved(),before);for(const c of catalogs)assert.deepEqual((await db.query('select value from ml_private.catalog where key=$1',[c.key])).rows[0].value,c.value);
+-   mark(`packaged ${base===4?'schema1':base}→30 SQL, rollback/repeat, ready/ACL and saved identity/catalogs`);
++   mark(`packaged ${base===4?'schema1':base}→${profile.engineRevision} SQL, rollback/repeat, ready/ACL and saved identity/catalogs`);
+   }finally{await db.close();}
+  }
+  // These are artifacts made by a build in this extraction, not files copied from the host checkout.

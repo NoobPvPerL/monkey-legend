@@ -1,3 +1,5 @@
+import {P3_DADIWEN_CHARACTERS} from './p3-dadiwen-characters';
+import p3DadiwenSource from './p3-dadiwen-source.json';
 import {P3_H_CHARACTERS} from './p3-h-characters';
 import p3HSource from './p3-h-source.json';
 import {P3_G_CHARACTERS} from './p3-g-characters';
@@ -32,7 +34,9 @@ export const P3_E_RULE_VERSION='web-v0.1.16' as const;
 export const P3_F_RULE_VERSION='web-v0.1.17' as const;
 export const P3_G_RULE_VERSION='web-v0.1.18' as const;
 export const P3_H_RULE_VERSION='web-v0.1.19' as const;
-export const hasP3HRules=(version:string|undefined)=>version===P3_H_RULE_VERSION;
+export const P3_DADIWEN_RULE_VERSION='web-v0.1.20' as const;
+export const hasDadiwenRules=(version:string|undefined)=>version===P3_DADIWEN_RULE_VERSION;
+export const hasP3HRules=(version:string|undefined)=>version===P3_H_RULE_VERSION||hasDadiwenRules(version);
 export const hasP3GRules=(version:string|undefined)=>version===P3_G_RULE_VERSION||hasP3HRules(version);
 export const hasP3FRules=(version:string|undefined)=>version===P3_F_RULE_VERSION||hasP3GRules(version);
 export const hasP3ERules=(version:string|undefined)=>version===P3_E_RULE_VERSION||hasP3FRules(version);
@@ -44,7 +48,7 @@ export const hasYinghaoRules=(version:string|undefined)=>version===YINGHAO_RULE_
 export const hasCardFeedbackRules=(version:string|undefined)=>version===CARD_FEEDBACK_RULE_VERSION||hasYinghaoRules(version);
 export const hasExerciseRules=(version:string|undefined)=>version===EXERCISE_RULE_VERSION||hasCardFeedbackRules(version);
 export const hasPlaytestRules=(version:string|undefined)=>version===PLAYTEST_RULE_VERSION||hasExerciseRules(version);
-export const ACTIVE_RULE_VERSIONS=['web-v0.1.1','web-v0.1.2','web-v0.1.3','web-v0.1.4','web-v0.1.5',STAGE3_RULE_VERSION,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION] as const;
+export const ACTIVE_RULE_VERSIONS=['web-v0.1.1','web-v0.1.2','web-v0.1.3','web-v0.1.4','web-v0.1.5',STAGE3_RULE_VERSION,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION,P3_DADIWEN_RULE_VERSION] as const;
 export type RuleVersion=typeof P3_H_RULE_VERSION|typeof ACTIVE_RULE_VERSIONS[number]|typeof STAGE4_RULE_VERSION|typeof P3_G_RULE_VERSION;
 export const CLASSIC_RULE_VERSION='web-v0.1.4' as const;
 export const PATCH_RULE_VERSION='web-v0.1.5' as const;
@@ -75,7 +79,7 @@ function makeManifest(version:DataVersion){
  const classic=isClassicVersion(version);
  return frozen({version,status:'playable' as const,mapId:classic?CLASSIC_MAP_ID:LEGACY_MAP_ID,catalogId:hasStage4(version)?'stage4-content-v1':hasStage3(version)?'stage3-content-v1':classic?'classic-content-v1':version,environmentId:hasClassicPatch(version)?'classic-regions-v2':classic?'classic-regions-v1':'legacy-cells-v1',spawnPolicy:classic?'fixed-region-random-empty':'legacy-fixed-cell',spawnConflicts:[] as string[]});
 }
-const manifests=Object.fromEntries([...DATA_VERSIONS,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION].map(v=>[v,makeManifest(v)])) as Record<DataVersion,ReturnType<typeof makeManifest>>;
+const manifests=Object.fromEntries([...DATA_VERSIONS,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION,P3_DADIWEN_RULE_VERSION].map(v=>[v,makeManifest(v)])) as Record<DataVersion,ReturnType<typeof makeManifest>>;
 export function ruleManifest(version:string){if(!Object.hasOwn(manifests,version))throw Error(`未知规则版本：${version}`);return manifests[version as DataVersion];}
 export function mapForVersion(version:string):MapDefinition{return hasP3GRules(version)?classicMap:ruleManifest(version).mapId===CLASSIC_MAP_ID?classicMap:legacyMap;}
 export function environmentForVersion(version:string){return hasClassicPatch(version)?frozen({...classicEnvironment,kind:'classic-regions-v2',poisonPool:'all-except-cave-and-protected',poisonRegionCount:11,protectedRegions:[...PROTECTED_REGIONS],protectedBombsAfterPoisonComplete:true,caveEveryPersonalEnds:3,caveApLoss:2,caveDamage:1}):ruleManifest(version).environmentId==='classic-regions-v1'?classicEnvironment:legacyEnvironment;}
@@ -85,6 +89,7 @@ const runtime=Object.fromEntries(ACTIVE_RULE_VERSIONS.filter(version=>!hasStage3
  cardTags:Object.fromEntries(legacy.CARD_IDS.map(id=>[id,[...source.cards[id].tags]])),
 })])) as Record<RuleVersion,RuntimeData>;
 export function runtimeForVersion(version:string):RuntimeData {
+ if(hasDadiwenRules(version))return dadiwenRuntime;
  if(hasP3HRules(version))return p3HRuntime;
  if(hasP3GRules(version))return p3GRuntime;
  ruleManifest(version);if(hasP3FRules(version))return p3FRuntime;if(hasP3ERules(version))return p3ERuntime;if(hasP3DRules(version))return p3DRuntime;if(hasP3CRules(version))return p3CRuntime;if(hasPotatoRules(version))return potatoRuntime;if(hasP3Characters(version))return p3Runtime;if(hasYinghaoRules(version))return yinghaoRuntime;if(hasCardFeedbackRules(version))return cardFeedbackRuntime;if(hasExerciseRules(version))return exerciseRuntime;if(hasPlaytestRules(version))return playtestRuntime;if(hasStage4(version))return stage4Runtime;if(hasStage3(version))return stage3Runtime;if(!isActiveRuleVersion(version))throw Error('经典图数据基础已完成，后续规则未启用');return runtime[version];
@@ -109,7 +114,7 @@ const legacySource=makeSourceCatalog(false),classicSource=makeSourceCatalog(true
 const p3Catalog:typeof classicSource=frozen({...classicSource,characters:{...classicSource.characters,...p3Source.characters}});
 const p3CCatalog:typeof classicSource=frozen({...p3Catalog,characters:{...p3Catalog.characters,...p3CSource.characters}});
 const p3DCatalog:typeof classicSource=frozen({...p3CCatalog,characters:{...p3CCatalog.characters,...p3DSource.characters}});
-export function sourceCatalogForVersion(version:string){return hasP3HRules(version)?p3HCatalog:hasP3GRules(version)?p3GCatalog:hasP3FRules(version)?p3FCatalog:hasP3ERules(version)?p3ECatalog:hasP3DRules(version)?p3DCatalog:hasP3CRules(version)?p3CCatalog:hasP3Characters(version)?p3Catalog:isClassicVersion(version)?classicSource:legacySource;}
+export function sourceCatalogForVersion(version:string){return hasDadiwenRules(version)?dadiwenCatalog:hasP3HRules(version)?p3HCatalog:hasP3GRules(version)?p3GCatalog:hasP3FRules(version)?p3FCatalog:hasP3ERules(version)?p3ECatalog:hasP3DRules(version)?p3DCatalog:hasP3CRules(version)?p3CCatalog:hasP3Characters(version)?p3Catalog:isClassicVersion(version)?classicSource:legacySource;}
 export function distanceForVersion(version:string,a:string,b:string):number {
  const map=mapForVersion(version).map,x=map[a],y=map[b];if(!x||!y)throw Error('位置无效');return Math.abs(x.row-y.row)+Math.abs(x.col-y.col);
 }
@@ -158,3 +163,6 @@ const p3GCatalog:typeof classicSource=frozen({...p3FCatalog,characters:{...p3FCa
 // Implemented H roles enter this private catalog; ordinary factories stay closed.
 const p3HRuntime:RuntimeData=frozen({...p3GRuntime,characters:{...p3GRuntime.characters,...P3_H_CHARACTERS},characterIds:[...p3GRuntime.characterIds,...Object.keys(P3_H_CHARACTERS)] as legacy.CharacterId[]});
 const p3HCatalog:typeof classicSource=frozen({...p3GCatalog,characters:{...p3GCatalog.characters,...Object.fromEntries(Object.entries(p3HSource.characters).filter(([id])=>Object.hasOwn(P3_H_CHARACTERS,id)))}});
+
+const dadiwenRuntime:RuntimeData=frozen({...p3HRuntime,characters:{...p3HRuntime.characters,...P3_DADIWEN_CHARACTERS},characterIds:[...p3HRuntime.characterIds,...Object.keys(P3_DADIWEN_CHARACTERS)] as legacy.CharacterId[]});
+const dadiwenCatalog:typeof classicSource=frozen({...p3HCatalog,characters:{...p3HCatalog.characters,...p3DadiwenSource.characters}});

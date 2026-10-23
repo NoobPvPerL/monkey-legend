@@ -1,6 +1,6 @@
-export const APPLICATION_VERSION='0.3.8-p3.9';
-export const CURRENT_RULE_VERSION='web-v0.1.19';
-export const REQUIRED_ENGINE_REVISION=30;
+export const APPLICATION_VERSION='0.3.9-p3.10';
+export const CURRENT_RULE_VERSION='web-v0.1.20';
+export const REQUIRED_ENGINE_REVISION=31;
 export interface DatabaseRequirement {ruleVersion:string;engineRevision:number;stage4:boolean}
 export const STAGE3_DATABASE_REQUIREMENT:DatabaseRequirement={ruleVersion:'web-v0.1.6',engineRevision:16,stage4:false};
 export const STAGE4_DATABASE_REQUIREMENT:DatabaseRequirement={ruleVersion:'web-v0.1.7',engineRevision:18,stage4:true};
@@ -8,6 +8,7 @@ export const CURRENT_DATABASE_REQUIREMENT:DatabaseRequirement={ruleVersion:CURRE
 export function databaseReady(health:unknown,required:DatabaseRequirement=CURRENT_DATABASE_REQUIREMENT):boolean {
  if(!health||typeof health!=='object')return false;
  const value=health as Record<string,unknown>;
+ if(required.ruleVersion==='web-v0.1.20'&&!(value.dadiwenReady===true&&value.batchHReady===true&&value.batchGReady===true&&value.batchFReady===true&&value.batchEReady===true&&value.batchDReady===true&&value.batchCReady===true&&value.potatoRulesReady===true&&value.p3CharactersReady===true&&value.yinghaoRulesReady===true&&value.characterDefinitions===53))return false;
  if(required.ruleVersion==='web-v0.1.19'&&!(value.batchHReady===true&&value.batchGReady===true&&value.batchFReady===true&&value.batchEReady===true&&value.batchDReady===true&&value.batchCReady===true&&value.potatoRulesReady===true&&value.p3CharactersReady===true&&value.yinghaoRulesReady===true&&value.characterDefinitions===52))return false;
  if(required.ruleVersion==='web-v0.1.18'&&!(value.batchGReady===true&&value.batchFReady===true&&value.batchEReady===true&&value.batchDReady===true&&value.batchCReady===true&&value.potatoRulesReady===true&&value.p3CharactersReady===true&&value.yinghaoRulesReady===true&&value.characterDefinitions===43))return false;
  if(required.ruleVersion==='web-v0.1.17'&&!(value.batchFReady===true&&value.batchEReady===true&&value.batchDReady===true&&value.batchCReady===true&&value.potatoRulesReady===true&&value.p3CharactersReady===true&&value.yinghaoRulesReady===true&&value.characterDefinitions===35))return false;

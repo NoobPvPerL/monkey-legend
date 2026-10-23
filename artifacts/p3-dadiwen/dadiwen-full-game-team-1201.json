@@ -1,0 +1,30 @@
+{
+  "scope": "Normal v20 factories and isolated031, including inherited H scenarios; no production deployment",
+  "mode": "team",
+  "seed": 1201,
+  "characters": [
+    "character-008",
+    "character-043",
+    "character-036",
+    "character-039"
+  ],
+  "commands": 94,
+  "rounds": 5,
+  "entities": 191,
+  "allCommandsCompared": true,
+  "winners": [
+    0,
+    1
+  ],
+  "events": 213,
+  "choiceResolutionsAndSkills": {
+    "xiao-overflow": 5,
+    "water-discard": 3,
+    "skill:quote-cost": 14,
+    "skill:freeze": 3,
+    "discard": 2,
+    "card-counter": 2,
+    "board-tax": 2,
+    "forced-card": 2
+  }
+}

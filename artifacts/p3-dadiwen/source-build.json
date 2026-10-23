@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-23T11:48:09.826411+00:00",
+  "command": "npm run build",
+  "passed": true,
+  "workbuddyPackageBuilt": false,
+  "productionDeployed": false,
+  "warnings": [
+    "(!) Some chunks are larger than 500 kB after minification. Consider:",
+    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+  ],
+  "assets": {
+    "dist/index.html": "b53705c2f2a9b2d53c9ebc284e284ed8995a6a749c79cd4c8b9cbf727742cda3",
+    "server-dist/index.mjs": "198c8865bf374a515f5ff8db8b7abdb32d0d0787f6640ac171364216d9417274",
+    "dist/assets/index-Bc79hvb9.css": "1529b4dd2a99255603e901c2e5f5cbbf4c5cf1d8b345e2bbbdb8c0e0966f9240",
+    "dist/assets/index-D5j9c_ru.js": "6ae7d8532986ad05fe0b73edbe59818c22dd2c7004788897fd2d8a8e26874b27",
+    "dist/assets/LocalTable-Bqhb-YQw.js": "ae686cb399719a2ffecf1c266ea0d272806b7258ce192977dc9b35530f123b03"
+  }
+}

@@ -3,10 +3,10 @@ import {readFile,realpath} from 'node:fs/promises';
 import {resolve,sep,isAbsolute,win32} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {DATABASE_UPGRADE_BASES} from './database-package-plan.mjs';
+import {databaseUpgradeBases} from './database-package-plan.mjs';
 export const P3_DELIVERY_PROFILE=JSON.parse(readFileSync(new URL('./p3-delivery-profile.json',import.meta.url),'utf8'));
 export const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-export function p3UpgradeFile(base){assert(DATABASE_UPGRADE_BASES.includes(base),'Unsupported complete upgrade baseline');return `UPGRADE-FROM-${String(base).padStart(3,'0')}-ONE-STATEMENT.sql`;}
+export function p3UpgradeFile(base){assert(databaseUpgradeBases(P3_DELIVERY_PROFILE.version).includes(base),'Unsupported complete upgrade baseline');return `UPGRADE-FROM-${String(base).padStart(3,'0')}-ONE-STATEMENT.sql`;}
 export function containedPath(root,file){
  assert(typeof file==='string'&&file.length&&!/[\\:\x00-\x1f]/.test(file)&&!isAbsolute(file)&&!win32.isAbsolute(file),'Invalid relative package path');
  assert(file.split('/').every(p=>p&&p!=='.'&&p!=='..'),'Package path traversal');

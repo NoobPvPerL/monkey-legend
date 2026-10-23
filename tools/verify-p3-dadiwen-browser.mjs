@@ -1,0 +1,19 @@
+import {writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
+const base=new URL(process.env.P3_DADIWEN_REVIEW_URL??'http://127.0.0.1:5191');
+assert(base.protocol==='http:'&&['127.0.0.1','localhost'].includes(base.hostname));
+const browser=await chromium.launch({headless:true,...(process.env.P3_REVIEW_BROWSER?{executablePath:process.env.P3_REVIEW_BROWSER}:{})});
+const report={scope:'Production OnlineBoard; arranged local damage scenarios, actual UI intents; viewport emulation, not cloud or physical devices.',screenshots:[],flows:[],errors:[]};
+try{for(const scenario of ['yuwen','strong'])for(const [view,viewport] of [['desktop',{width:1200,height:900}],['mobile',{width:390,height:844}],['narrow',{width:320,height:740}],['landscape',{width:844,height:390}]]){
+ const page=await browser.newPage({viewport});page.setDefaultTimeout(8000);const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(new URL('/review?scenario='+scenario,base).href);
+ const clean=async()=>{const close=page.getByRole('button',{name:'关闭动作提示',exact:true});if(await close.count())await close.click();};
+ const shot=async label=>{const path=`artifacts/p3-dadiwen/${scenario}-${view}-${label}.png`,png=await page.screenshot({path}),metrics=await page.evaluate(()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth}));assert.equal(metrics.width,metrics.scrollWidth);report.screenshots.push({path,...metrics,bytes:png.length,sha256:createHash('sha256').update(png).digest('hex')});};
+ const accept=page.getByRole('button',{name:'语汶 · 免费获得2 AP',exact:true});await accept.waitFor();await clean();await accept.scrollIntoViewIfNeeded();const before=await page.evaluate(()=>window.__dadiwenReview.state);assert.equal(before.choice.kind,'dadiwen-ap');
+ const rects=await Promise.all([accept,page.getByRole('button',{name:'放弃语汶',exact:true})].map(l=>l.boundingBox()));assert(rects.every(r=>r&&r.x>=0&&r.x+r.width<=viewport.width+1));assert(rects[0].x+rects[0].width<=rects[1].x+1||rects[1].x+rects[1].width<=rects[0].x+1||rects[0].y+rects[0].height<=rects[1].y+1||rects[1].y+rects[1].height<=rects[0].y+1);await shot('choice');
+ await (scenario==='yuwen'?accept:page.getByRole('button',{name:'放弃语汶',exact:true})).click();await page.waitForFunction(()=>window.__dadiwenReview.state.choice?.kind!=='dadiwen-ap');await clean();const after=await page.evaluate(()=>window.__dadiwenReview.state);assert.equal(after.players[1].ap,before.players[1].ap+(scenario==='yuwen'?2:0));assert.equal(after.players[1].cell,before.players[1].cell);await shot('settled');
+ await page.getByRole('button',{name:'规则',exact:true}).click();const dialog=page.getByRole('dialog');assert((await dialog.innerText()).includes('本版53角色'));assert((await dialog.innerText()).includes('强壮'));await shot('rules');await dialog.getByRole('button',{name:/关闭/}).click();
+ await page.locator('.compact-player').nth(1).locator('.compact-character').click();await page.getByRole('img',{name:'原始牌面参考'}).waitFor();await page.waitForFunction(()=>document.querySelector('.online-reference img')?.naturalWidth>0);await shot('reference');
+ const flow=await page.evaluate(()=>window.__dadiwenReview);assert.equal(flow.error,'');assert.deepEqual(errors,[]);report.flows.push({scenario,view,...flow});await page.close();console.log(JSON.stringify({scenario,view,intents:flow.intents.length,passed:true}));
+}}catch(error){report.errors.push(error.stack);console.error(error);process.exitCode=1;}finally{await browser.close();await writeFile('artifacts/p3-dadiwen/browser-flows.json',JSON.stringify(report,null,2)+'\n');await writeFile('artifacts/p3-dadiwen/browser-review.json',JSON.stringify({...report,flows:report.flows.map(f=>({scenario:f.scenario,view:f.view,intents:f.intents.length}))},null,2)+'\n');}

@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-23T15:06:57.934513+00:00",
+  "source": "D:\\Users\\20753\\Desktop\\应猴传说\\monkey-legend",
+  "destination": "D:\\Users\\20753\\Desktop\\应猴传说\\monkey-legend-p4",
+  "sourceCommit": "b4a314f9ff709d272c2c1f74e4b299e708b55b5f",
+  "sourceDirty": true,
+  "branch": "p4/gods-courses",
+  "files": 1762,
+  "bytes": 138925841,
+  "pathHashListSha256": "3b663bee3802618f3fe9edf7c0e1daf648013c30002e7216b3980f6346c90944",
+  "sourceUnchangedAcrossCopy": true,
+  "copiedFilesIdentical": true,
+  "productionConfigCopied": false,
+  "dependenciesCopied": false,
+  "productionAccess": false,
+  "migration": 32,
+  "ruleVersion": "web-v0.1.21",
+  "applicationVersion": "0.4.0-p4.1",
+  "reservationSource": "Owner confirmed P3 has not occupied these identifiers",
+  "ports": {
+    "frontend": 5184,
+    "gateway": 5284,
+    "rpc": 5384
+  },
+  "gitTransferFirstAttempt": "Sandbox blocked Git MSYS namespace; approved retry succeeded; original repository read only"
+}
