@@ -107,5 +107,3 @@ for(const mode of ['ffa','team'] as const)for(const seed of [42,1201,1202,1204,1
  expect(commands).toBeLessThan(1200);expect(s.result).not.toBeNull();expect(s.resolving).toEqual([]);expect(s.choice).toBeNull();expect(s.cardStack!.stack).toEqual([]);validateState(s);
  await writeFile(`${evidenceRoot}/full-game-${mode}-${seed}.json`,JSON.stringify({scope:'P4 C v23/034 isolated normal factory; full TS/SQL state per command; no production deployment',mode,seed,characters:s.players.map(p=>p.character),commands,rounds:s.round,entities:191,allCommandsCompared:true,winners:s.result!.winners,events:s.events.length,choiceResolutionsAndSkills:coverage},null,2)+'\n');
 },60000);
-
-
