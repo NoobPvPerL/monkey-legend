@@ -1,7 +1,9 @@
+const databaseReady=(h:unknown)=>databaseReadyCurrent(h,{ruleVersion:'web-v0.1.21',engineRevision:32,stage4:true});
+const evidenceRoot=process.env.P4_RECHECK_ARTIFACTS??'artifacts/p4/a';
 import {afterAll,expect,it} from 'vitest';
 import {database} from '../p2/database';
 import {readFile,writeFile} from 'node:fs/promises';
-import {databaseReady} from '../../packages/online/src/version';
+import {databaseReady as databaseReadyCurrent} from '../../packages/online/src/version';
 import {createGame,dispatch,validateState} from '../../packages/game-core/src/index';
 import {commandSchema} from '../../packages/online/src/protocol';
 const db=await database(undefined,31);afterAll(()=>db.close());
@@ -28,7 +30,7 @@ it('real game RPC authenticates cost/RNG/refresh, rejects forged inputs and stal
  for(const field of ['actor','cost','dice','hp','state','gain']){const packet={op:'game',...body,intent:{...body.intent,[field]:0}};expect(commandSchema.safeParse(packet).success).toBe(false);expect((await call(0,'game',{...packet,requestId:'forge'+field})).ok).toBe(false);}
  expect((await call(1,'game',{...body,requestId:'wrong-course-actor'})).ok).toBe(false);const r=await call(0,'game',body);expect(r.ok,r.error).toBe(true);expect(r.snapshot.game.players[0].ap).toBe(4);expect(r.snapshot.game.choice.kind).toBe('course-refresh');expect((await call(0,'game',body)).duplicate).toBe(true);expect((await call(0,'game',{...body,requestId:'stale-course'})).ok).toBe(false);
  const peer=(await call(2,'view',{roomId})).snapshot.game;expect(peer.players[0]).not.toHaveProperty('hand');for(const k of ['random','queue','seen','applied','executeReadyAt'])expect(peer).not.toHaveProperty(k);expect(peer.p4).not.toHaveProperty('applied');expect(peer.p4.action.course).toBeNull();
- const before=await q('select game v from ml_private.rooms where id=$1',[roomId]);await clock(1002);const refresh=await call(0,'game',{roomId,matchId,revision:before.revision,requestId:'refresh-rpc',intent:{type:'choose',choice:before.choice.id,accept:true}});expect(refresh.ok,refresh.error).toBe(true);const after=await q('select game v from ml_private.rooms where id=$1',[roomId]);expect(after.p4.executeReadyAt[0]).toBe(0);expect(after.random.dice).toEqual([]);expect(after.clock.remaining).toBe(before.clock.remaining);await writeFile('artifacts/p4/a/rpc.json',JSON.stringify({scope:'Real isolated public.ml_room; authoritative arranged midgame scenario',ok:true,course:body,refresh:{choice:before.choice.id},roundTrip:true,serverDice:true,privacyChecked:true,permissionsChecked:true},null,2));
+ const before=await q('select game v from ml_private.rooms where id=$1',[roomId]);await clock(1002);const refresh=await call(0,'game',{roomId,matchId,revision:before.revision,requestId:'refresh-rpc',intent:{type:'choose',choice:before.choice.id,accept:true}});expect(refresh.ok,refresh.error).toBe(true);const after=await q('select game v from ml_private.rooms where id=$1',[roomId]);expect(after.p4.executeReadyAt[0]).toBe(0);expect(after.random.dice).toEqual([]);expect(after.clock.remaining).toBe(before.clock.remaining);await writeFile(evidenceRoot+'/rpc.json',JSON.stringify({scope:'Real isolated public.ml_room; authoritative arranged midgame scenario',ok:true,course:body,refresh:{choice:before.choice.id},roundTrip:true,serverDice:true,privacyChecked:true,permissionsChecked:true},null,2));
 });
 it('health fails closed on missing helpers or catalog mismatch, private newnamespace inaccessible to both roles',async()=>{
  const h=await q('select public.ml_health() v');for(const field of ['p4AReady','dadiwenReady','batchHReady'])expect(databaseReady({...h,[field]:false})).toBe(false);

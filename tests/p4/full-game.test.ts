@@ -1,3 +1,4 @@
+const evidenceRoot=process.env.P4_RECHECK_ARTIFACTS??'artifacts/p4/a';
 import {p4Actions} from '../../packages/game-core/src/p4-courses';
 import {boardWater} from '../../packages/game-core/src/stage4-board';
 import {gPrimeActive} from '../../packages/game-core/src/p3-g-cards';
@@ -21,7 +22,7 @@ let serial=0;let coverage:Record<string,number>={};
 async function step(s:GameState,body:Record<string,unknown>,at=s.time+1){
  const cmd={id:'full-p3-'+(++serial),revision:s.revision,actor:s.choice?.actor??s.active,...body} as Command;
  const ts=dispatch(s,cmd,at),sql=(await db.query<{v:any}>('select ml_private.dispatch($1::jsonb,$2::jsonb,$3) v',[JSON.stringify(s),JSON.stringify(cmd),at])).rows[0].v;
- if(!ts.ok||!sql.ok)await writeFile('artifacts/p4/a/full-game-failure-state.json',JSON.stringify({state:s,command:cmd,at,ts,sql},null,2)+'\n');
+ if(!ts.ok||!sql.ok)await writeFile(evidenceRoot+'/full-game-failure-state.json',JSON.stringify({state:s,command:cmd,at,ts,sql},null,2)+'\n');
  expect(ts.ok,JSON.stringify(cmd)+': '+ts.error).toBe(true);expect(sql.ok,sql.error).toBe(true);const diffs:string[]=[];const diff=(a:any,b:any,p='')=>{if(JSON.stringify(a)===JSON.stringify(b))return;if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))diff(a[k],b[k],p+'.'+k);}else diffs.push(`${p}: TS=${JSON.stringify(a)} SQL=${JSON.stringify(b)}`);};diff(JSON.parse(JSON.stringify(ts.state)),sql.state);if(diffs.length)throw Error(JSON.stringify(cmd)+'\n'+diffs.slice(0,20).join('\n'));validateState(ts.state);if(s.choice)coverage[s.choice.kind]=(coverage[s.choice.kind]??0)+1;if(cmd.type==='course')coverage['course:'+cmd.kind]=(coverage['course:'+cmd.kind]??0)+1;if(cmd.type==='skill')coverage['skill:'+cmd.kind]=(coverage['skill:'+cmd.kind]??0)+1;return ts.state;
 }
 function choice(s:GameState):Record<string,unknown>{
@@ -98,7 +99,7 @@ for(const mode of ['ffa','team'] as const)for(const seed of [42,1201,1202,1204,1
   s=await step(s,{type:'end'});
  }
  expect(commands).toBeLessThan(1200);expect(s.result).not.toBeNull();expect(s.resolving).toEqual([]);expect(s.choice).toBeNull();expect(s.cardStack!.stack).toEqual([]);validateState(s);
- await writeFile(`artifacts/p4/a/full-game-${mode}-${seed}.json`,JSON.stringify({scope:'P4 A v21/032 isolated normal factory; full TS/SQL state per command; no production deployment',mode,seed,characters:s.players.map(p=>p.character),commands,rounds:s.round,entities:191,allCommandsCompared:true,winners:s.result!.winners,events:s.events.length,choiceResolutionsAndSkills:coverage},null,2)+'\n');
+ await writeFile(`${evidenceRoot}/full-game-${mode}-${seed}.json`,JSON.stringify({scope:'P4 A v21/032 isolated normal factory; full TS/SQL state per command; no production deployment',mode,seed,characters:s.players.map(p=>p.character),commands,rounds:s.round,entities:191,allCommandsCompared:true,winners:s.result!.winners,events:s.events.length,choiceResolutionsAndSkills:coverage},null,2)+'\n');
 },60000);
 
 

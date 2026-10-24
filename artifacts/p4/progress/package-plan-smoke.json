@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-24T03:27:03.863Z",
+  "scope": "Pure P4 packaging tool preparation; actual isolated031→032 SQL assembly only, no release archive",
+  "passed": true,
+  "sourceEngineRevision": 31,
+  "targetEngineRevision": 32,
+  "atomicRollback": true,
+  "reapplied": true,
+  "identityPreserved": true,
+  "downgradeRejected": true,
+  "productionAccess": false
+}

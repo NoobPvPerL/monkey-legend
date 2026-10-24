@@ -1,3 +1,4 @@
+const evidenceRoot=process.env.P4_RECHECK_ARTIFACTS??'artifacts/p4/a';
 import {afterAll,expect,it} from 'vitest';
 import {database} from '../p2/database';
 import {fixture as oldFixture,give,equip} from '../p2/p3-fixture';
@@ -14,7 +15,7 @@ let serial=0;
 function fixture(ids=['character-048','character-008','character-025','character-031'],courses:(string|null)[]=['course-001','course-005',null,null]){const s=oldFixture('web-v0.1.21',ids);p4Initialize(s,courses);validateState(s);return s;}
 async function go(s:GameState,body:any,ok=true,at=s.time+1){const cmd={id:'p4a-'+(++serial),revision:s.revision,actor:s.choice?.actor??s.active,...body} as Command,ts=dispatch(s,cmd,at),sql=await q('select ml_private.dispatch($1::jsonb,$2::jsonb,$3) v',[JSON.stringify(s),JSON.stringify(cmd),at]);
  const differences:string[]=[];function diff(a:any,b:any,p=''){if(JSON.stringify(a)===JSON.stringify(b))return;if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))diff(a[k],b[k],p+'.'+k);}else differences.push(p+': TS='+JSON.stringify(a)+' SQL='+JSON.stringify(b));}diff(JSON.parse(JSON.stringify(ts.state)),sql.state);
- if(ts.ok!==ok||sql.ok!==ok||differences.length){await writeFile('artifacts/p4/a/last-contract-failure.json',JSON.stringify({state:s,cmd,at,ts,sql,differences},null,2));throw Error('TS '+ts.ok+' '+ts.error+' / SQL '+sql.ok+' '+sql.error+'\n'+differences.slice(0,20).join('\n'));}if(ok)validateState(ts.state);else expect(ts.state).toEqual(s);return ts.state;
+ if(ts.ok!==ok||sql.ok!==ok||differences.length){await writeFile(evidenceRoot+'/last-contract-failure.json',JSON.stringify({state:s,cmd,at,ts,sql,differences},null,2));throw Error('TS '+ts.ok+' '+ts.error+' / SQL '+sql.ok+' '+sql.error+'\n'+differences.slice(0,20).join('\n'));}if(ok)validateState(ts.state);else expect(ts.state).toEqual(s);return ts.state;
 }
 it('v21 ordinary factory applies two nonphysical courses with53 roles and exact191 basic entities',async()=>{
  expect(runtimeForVersion('web-v0.1.21').allCards).toEqual(runtimeForVersion('web-v0.1.20').allCards);expect(runtimeForVersion('web-v0.1.21').characterIds).toHaveLength(53);

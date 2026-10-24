@@ -1,5 +1,6 @@
 import {hasP4ARules} from '../../game-data/src/p4-courses';
 import {halfNumber,p4ApBonus,p4HandLimit,p4Initialize,p4Deaths,p4Valid} from './p4-policy';
+import {p4BActivate} from './p4-b';
 import {p4Execute,p4Choose,p4Public} from './p4-courses';
 import {dadiwenInjuries} from './p3-dadiwen';
 import {initialP3C} from './p3-c';
@@ -477,7 +478,7 @@ function dispatchOrdinary(previous:GameState,cmd:Command,now:number):DispatchRes
   requireRule(cmd!==null&&typeof cmd==='object'&&!Array.isArray(cmd),'命令必须为对象');
   requireRule(Number.isSafeInteger(cmd.actor)&&cmd.actor>=0&&cmd.actor<4&&Number.isSafeInteger(cmd.revision)&&cmd.revision>=0,'座位/命令版本必须为有效整数');
   requireRule(['play','move','step','stop','end','choose','tick','location',...(hasStage3(previous.version)?['skill']:[]),...(hasP4ARules(previous.version)?['course']:[])].includes(cmd.type),'未知命令');
-  if(cmd.type==='course')requireRule(cmd.kind==='execute'&&Number.isInteger(cmd.target)&&cmd.target>=0&&cmd.target<4&&Object.keys(cmd).every(k=>['id','revision','actor','type','kind','target'].includes(k)),'课程输入无效');
+  if(cmd.type==='course')requireRule((cmd.kind==='execute'?Number.isInteger(cmd.target)&&cmd.target>=0&&cmd.target<4:cmd.kind==='rage'||cmd.kind==='military')&&Object.keys(cmd).every(k=>['id','revision','actor','type','kind',...(cmd.kind==='execute'?['target']:[])].includes(k)),'课程输入无效');
   if(cmd.type==='play')requireRule((cmd.northGroup===undefined||cmd.northGroup==='north'||cmd.northGroup==='others')&&typeof cmd.card==='string'&&Array.isArray(cmd.targets)&&cmd.targets.every(t=>Number.isInteger(t)&&t>=0&&t<4),'出牌/目标输入无效');
   if(cmd.type==='play'&&cmd.replacements!==undefined)requireRule(gEnabled(previous.version)&&previous.players[cmd.actor].character==='character-021'&&cmd.replacement===undefined&&Array.isArray(cmd.replacements)&&cmd.replacements.length<=2&&new Set(cmd.replacements).size===cmd.replacements.length&&cmd.replacements.every(c=>typeof c==='string'),'双装备替换输入无效');
   if(cmd.type==='location')requireRule((cmd.kind==='ship'||cmd.kind==='commute')&&typeof cmd.cell==='string','地点动作输入无效');
@@ -517,7 +518,7 @@ function dispatchOrdinary(previous:GameState,cmd:Command,now:number):DispatchRes
    else if(hasStage4(s.version)&&cmd.type==='skill'&&cmd.kind==='quote-cost'&&s.choice?.kind==='card-counter'&&s.choice.actor===cmd.actor){stage4Quote(s,cmd.actor,cmd.card!,stage3Ports);}
    else{
     requireRule(cmd.actor===s.active&&alive(s.players[cmd.actor]),'只有当前存活行动者可操作');requireRule(!s.choice,'请先完成当前选择');const p=s.players[cmd.actor];requireRule(!hasStage4(s.version)||onBoard(s,cmd.actor)||cmd.type==='end','离场期间只能结束行动');
-    if(cmd.type==='course'){requireRule(s.phase==='action','课程只能在自由行动使用');p4Execute(s,cmd,now,stage3Ports);pump(s,now);}
+    if(cmd.type==='course'){requireRule(s.phase==='action','课程只能在自由行动使用');if(cmd.kind==='execute')p4Execute(s,cmd,now,stage3Ports);else p4BActivate(s,cmd,stage3Ports);pump(s,now);}
     else if(cmd.type==='step'){
      requireRule(s.phase==='moving'&&s.movement!==null,'尚未开始移动');requireRule(cmd.path.length>0,'移动路径不能为空');const m=s.movement!;
      if(isClassic(s))walkClassic(s,cmd.path,now);else {for(const cell of cmd.path){requireRule(Boolean(mapForVersion(s.version).map[cell])&&distanceForVersion(s.version,p.cell,cell)===1,'只能正交移动到棋盘内相邻格');const cost=mapForVersion(s.version).map[cell].terrain==='water'?2:1;requireRule(m.remaining>=cost,'移动步数不足');requireRule(canEscape(s,cmd.actor,cell,m.remaining-cost),'此路径会困在占用格');m.remaining-=cost;p.cell=cell;m.path.push(cell);if(!s.players.some(q=>q.seat!==p.seat&&onBoard(s,q.seat)&&q.cell===cell&&hBlocks(s,p.seat,q.seat)))m.lastEmpty=cell;if(terrainStops(s,s.active,cell))m.remaining=0;emit(s,'move',`${name(s,p.seat)} → ${cell}，消耗${cost}步，余${m.remaining}`);}

@@ -4,7 +4,7 @@ import type {Socket} from 'socket.io-client';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import {database} from './database';
-import {STAGE3_DATABASE_REQUIREMENT} from '../../packages/online/src/version';
+import {STAGE3_DATABASE_REQUIREMENT,CURRENT_RULE_VERSION,REQUIRED_ENGINE_REVISION} from '../../packages/online/src/version';
 import {createGateway} from '../../apps/server/src/gateway';
 import {attachSchema,commandSchema} from '../../packages/online/src/protocol';
 import type {Reply,RoomReply,Rpc,Snapshot} from '../../packages/online/src/protocol';
@@ -42,13 +42,13 @@ it('P2-N02 one-port static/health/readiness; no source/config leakage and wrong 
  const bad=io(url,{autoConnect:false,transports:['polling'],reconnection:false,extraHeaders:{Origin:'https://wrong.example'}});sockets.push(bad);const failure=socketEvent(bad,'connect_error');bad.connect();await failure;expect(bad.connected).toBe(false);bad.disconnect();
 });
 it('readiness returns 503 for schema 2 without the required rule patch revision',async()=>{
- let health:Record<string,unknown>={ok:true,schemaVersion:2,ruleVersion:'web-v0.1.21'};
+ let health:Record<string,unknown>={ok:true,schemaVersion:2,ruleVersion:CURRENT_RULE_VERSION};
  const probe=createGateway({rpc:async()=>health,origin:'https://test.example',maintenanceMs:60000});
  probe.http.listen(0,'127.0.0.1');await once(probe.http,'listening');const base=`http://127.0.0.1:${(probe.http.address() as {port:number}).port}`;
  try{
   expect((await fetch(base+'/ready')).status).toBe(503);
-  health={...health,engineRevision:32,p4AReady:true,courseDefinitions:2,godDefinitions:0,dadiwenReady:true,batchHReady:true,batchGReady:true,batchDReady:true,batchEReady:true,batchFReady:true,batchCReady:true,yinghaoRulesReady:true,p3CharactersReady:true,potatoRulesReady:true,characterDefinitions:53,stage4Ready:true,cardDefinitions:76,cardInstances:191,draftReady:true,characterSkillsReady:true,stage3Ready:true,classicPatchReady:true,feedbackRulesReady:true,versionedDataReady:true,locationDataReady:true,locationRulesReady:true,waterRulesReady:true,environmentRulesReady:true,classicPlayable:true};expect((await fetch(base+'/ready')).status).toBe(200);
-  health={...health,feedbackRulesReady:false};expect((await fetch(base+'/ready')).status).toBe(503);
+  health={...health,engineRevision:REQUIRED_ENGINE_REVISION,p4AReady:true,p4BReady:true,courseDefinitions:4,godDefinitions:0,dadiwenReady:true,batchHReady:true,batchGReady:true,batchDReady:true,batchEReady:true,batchFReady:true,batchCReady:true,yinghaoRulesReady:true,p3CharactersReady:true,potatoRulesReady:true,characterDefinitions:53,stage4Ready:true,cardDefinitions:76,cardInstances:191,draftReady:true,characterSkillsReady:true,stage3Ready:true,classicPatchReady:true,feedbackRulesReady:true,versionedDataReady:true,locationDataReady:true,locationRulesReady:true,waterRulesReady:true,environmentRulesReady:true,classicPlayable:true};expect((await fetch(base+'/ready')).status).toBe(200);
+  health={...health,p4BReady:false};expect((await fetch(base+'/ready')).status).toBe(503);health={...health,p4BReady:true,feedbackRulesReady:false};expect((await fetch(base+'/ready')).status).toBe(503);
  }finally{await probe.close();}
 });
 it('P2-N03 four polling-only clients, lost committed response retry, private snapshots and duplicate game intent',async()=>{

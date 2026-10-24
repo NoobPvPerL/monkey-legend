@@ -1,3 +1,4 @@
+import {p4BLifesteal} from './p4-b';
 import {hasP4ARules} from '../../game-data/src/p4-courses';
 import {halfNumber} from './p4-policy';
 import {hCooperateHeal,hCooperateHealth} from './p3-h-links';
@@ -71,6 +72,7 @@ function applyHit(s:GameState,d:DamageFrame,h:DamageHit,blocked:number,amount:nu
  if(!f.firstDeath&&h.source!==null&&s.players[h.source].character==='character-017'){f.wounds[h.target]+=loss;if(fUncapped(s,h.target))f.unlimitedCeil[h.target]=Math.min(f.unlimitedCeil[h.target]??before,before)-loss;}
  if(victim.hp>0&&victim.character==='character-018')f.home[h.target]=true;
  if(victim.hp>0&&victim.character==='character-032'){victim.maxHp+=loss;gainAp(rs(s),h.target,2*loss);p.emit(s,'skill',`S${h.target+1} 和气：上限+${loss}，获得${2*loss}AP`);}
+ p4BLifesteal(s,h,loss,p);
 }
 function damageFrame(s:GameState,d:DamageFrame,now:number,p:Stage3Ports){
  if(d.batch===undefined)d.batch=++s.batch;

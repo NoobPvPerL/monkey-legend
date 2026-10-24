@@ -1,3 +1,4 @@
+import {p4BAmount,p4BRageAllowed,p4BWeakened} from './p4-b';
 import {hEquipmentCards,hEquipmentSource,hEquipmentOwner,hEquipmentForget} from './p3-h-equipment';
 import {gCubeBoost} from './p3-g-cube';
 import {fModifiers} from './p3-f';
@@ -41,7 +42,7 @@ function cardAttack(s:GameState,h:CombatHit){const c=s.cardStack!.stack.at(-1);r
 /** Returns null only when equipment fully prevents this hit. Caps are applied by
  * the shared damage function afterward; true damage only changes shield use. */
 export function prepareStage4Hit(s:GameState,hit:CombatHit,environment:boolean,p:Stage3Ports):CombatHit|null {
- const prepared=prepareP3Hit(s,hit,environment,p.emit);if(!prepared)return null;const f=fModifiers(s,prepared);if(!f)return null;let h={...f};const card=cardAttack(s,h);
+ const prepared=prepareP3Hit(s,hit,environment,p.emit);if(!prepared||!p4BRageAllowed(s,prepared))return null;const f=fModifiers(s,prepared);if(!f)return null;let h={...f};const card=cardAttack(s,h);
  if(hasP3DRules(s.version)&&s.players[h.target].character==='character-029'&&card?.definition==='basic-009')return null;
  if(card&&!h.extra&&h.source!==null&&combatGear(s,h.source,'basic-053'))h.trueDamage=true;
  const guard=combatGear(s,h.target,'basic-070');
@@ -54,7 +55,7 @@ export function prepareStage4Hit(s:GameState,hit:CombatHit,environment:boolean,p
  // While it remains equipped, vampire cannot draw HP even through a true-hit
  // weapon. It does not consume a charge unless a normal hit was blocked above.
  if(guard&&card?.definition==='basic-006')return null;
- return gCubeBoost(s,h,p.emit);
+ const boosted=gCubeBoost(s,h,p.emit);return {...boosted,amount:p4BAmount(s,boosted,p4BWeakened(s,boosted))};
 }
 function mark(s:GameState,key:string){const marks=s.stage4!.gearMarks;if(marks[key])return false;marks[key]=true;return true;}
 function itemMark(s:GameState,key:string,card:string){return mark(s,gEnabled(s.version)?`${key}:${card}`:key);}

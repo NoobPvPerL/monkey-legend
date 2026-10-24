@@ -32,7 +32,7 @@ export interface GameState {
  seen:string[]; result:Result|null;
 }
 export type Command = { id:string; revision:number; actor:number } & (
- {type:'course';kind:'execute';target:number}|
+ {type:'course';kind:'execute';target:number}|{type:'course';kind:'rage'|'military'}|
  {type:'play';card:string;targets:number[];as?:'elbow'|'dodge';direction?:Direction;replacement?:string;replacements?:string[];x?:number;region?:string;take?:'hand'|'equipment';item?:string;copy?:string;northGroup?:'north'|'others'}|{type:'move';direction?:Direction;cell?:string}|{type:'location';kind:'ship'|'commute';cell:string}|{type:'step';path:string[]}|{type:'stop'}|{type:'end'}|
  {type:'choose';choice:number;accept?:boolean;card?:string|null;cell?:string|null;cards?:string[];target?:number;targets?:number[];action?:'draw'|'steal'|'ap';option?:string;guess?:number}|{type:'tick'}|
  {type:'skill';kind:'ren'|'cooperate'|'circle'|'freeze'|'dog'|'jj'|'bread'|'revival-quote'|'quote-cost'|'watch'|'flight'|'gift'|'terrain'|'mayi'|'feather'|'clan'|'gas'|'escape'|'execute'|'magma';direction?:Direction;region?:string;accept?:boolean;target?:number;card?:string;cell?:string;cards?:string[]}
