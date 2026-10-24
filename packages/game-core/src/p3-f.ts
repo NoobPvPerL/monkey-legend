@@ -1,3 +1,5 @@
+import {p4CRescueBegin} from './p4-c';
+import {hasP4CRules} from '../../game-data/src/p4-courses';
 import {p4BLifesteal} from './p4-b';
 import {hasP4ARules} from '../../game-data/src/p4-courses';
 import {halfNumber} from './p4-policy';
@@ -36,7 +38,7 @@ export const fRock=(s:Pick<ResourceState,'version'|'players'>,a:number)=>s.playe
 export function fTurnStart(s:ResourceState,a:number){if(!fEnabled(s.version))return;s.stage3.f??={firstDeath:false,wounds:[0,0,0,0],unlimitedCeil:[null,null,null,null],home:[false,false,false,false],executeUsed:[false,false,false,false],dry:{},entered:{},hitSerial:0,results:{}};const f=state(s);f.home.fill(false);f.executeUsed[a]=false;f.dry={};f.entered={};f.results={};}
 export function fDeaths(s:GameState){if(fEnabled(s.version)&&s.players.some(p=>p.eliminated!==null)){const f=state(rs(s));f.firstDeath=true;f.wounds.fill(0);f.unlimitedCeil.fill(null);}}
 export function fHealing(s:ResourceState,a:number,amount:number,food:boolean):number {
- const p=s.players[a];if(p.hp<=0||amount<=0||food&&p.character==='character-027')return 0;const f=state(s);
+ const p=s.players[a];if(p.hp<=0&&!(hasP4CRules(s.version)&&s.p4?.c?.rescueTarget===a)||amount<=0||food&&p.character==='character-027')return 0;const f=state(s);
  const full=equipped(s,a,'basic-072');if(fUncapped(s,a)){const cap=f.unlimitedCeil[a]??Infinity;return Math.max(0,Math.min(full?2:amount,cap-p.hp));}
  const cap=Math.max(0,p.maxHp-f.wounds[a]);return Math.max(0,Math.min(full?cap-p.hp:amount,cap-p.hp));
 }
@@ -66,7 +68,7 @@ export function fDamage(s:GameState,hits:DamageHit[],environment=false,suppressP
 function applyHit(s:GameState,d:DamageFrame,h:DamageHit,blocked:number,amount:number,p:Stage3Ports){
  const victim=s.players[h.target],before=victim.hp,f=state(rs(s));let loss:number;
  if(h.jelly&&!fUncapped(s,h.target)){const result=resolveJellyTrueDamage(victim,amount,hasP4ARules(s.version));victim.hp=result.hp;victim.maxHp=result.maxHp;loss=result.hpLoss;}else{loss=Math.min(victim.hp,amount);victim.hp-=loss;}
- if(h.source!==null&&h.source!==h.target&&(s.mode==='ffa'||s.players[h.source].team!==victim.team)){s.players[h.source].damage+=loss;if(victim.hp===0&&loss>0)s.players[h.source].kills++;}
+ if(h.source!==null&&h.source!==h.target&&(s.mode==='ffa'||s.players[h.source].team!==victim.team)){s.players[h.source].damage+=loss;if(victim.hp===0&&loss>0){if(hasP4CRules(s.version))s.p4!.c!.pendingKills[h.target]=h.source;else s.players[h.source].kills++;}}
  p.emit(s,'damage',`S${h.target+1} ${d.environment?'环境':'普通'}伤害${h.amount}，护盾抵挡${blocked}，实际失血${loss}`,{...h,blocked,loss,batch:d.batch});
  hObserveHp(s);if(loss<=0)return;gCubeInjury(s,h,loss,p.emit);d.injured.push({...h,loss});
  if(!f.firstDeath&&h.source!==null&&s.players[h.source].character==='character-017'){f.wounds[h.target]+=loss;if(fUncapped(s,h.target))f.unlimitedCeil[h.target]=Math.min(f.unlimitedCeil[h.target]??before,before)-loss;}
@@ -87,6 +89,7 @@ function damageFrame(s:GameState,d:DamageFrame,now:number,p:Stage3Ports){
    if(victim.character==='character-051'&&remaining>0&&victim.maxHp>1){d.prepared={hit:h,blocked,remaining};p.select(s,'f-tenacity',h.target,now,{count:Math.min(remaining,victim.hp,victim.maxHp-1),data:d});return;}
   }
   applyHit(s,d,h,blocked,remaining,p);
+  if(hasP4CRules(s.version)&&s.players[h.target].hp===0){const next={...d,index:d.index+1};if(p4CRescueBegin(s,h.target,next,now,p))return;}
  }
  const c=s.cardStack?.stack.at(-1);if(c?.definition==='basic-006')state(rs(s)).results[d.token]=d.injured;
  const mirrors=d.injured.flatMap(h=>hCooperateHealth(s,h.target,h.loss,'damage'));s.queue.unshift(...mirrors,...p.completeDamage!(s,d.injured,d.environment,d.suppressPursuit));

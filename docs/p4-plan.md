@@ -1,6 +1,6 @@
 # P4工作线、隔离与后续批次
 
-2026-10-24，Asia/Hong_Kong。P4 A、B已获准实施，C、D随后整套批准，G0底座随后整套批准，G1—G4仍待逐牌裁定；本文件提出可选路线，不构成新规则。逐ID原文、来源、缺项见[p4-inventory](p4-inventory.md)。A具体裁定见[p4-a-decisions](p4-a-decisions.md)，实际结果只认[p4-a-validation](p4-a-validation.md)。
+2026-10-24，Asia/Hong_Kong。P4 A、B已获准实施，C、D随后整套批准，G0底座随后整套批准，G1—G4仍待逐牌裁定；本文件提出可选路线，不构成新规则。逐ID原文、来源、缺项见[p4-inventory](p4-inventory.md)。A具体裁定见[p4-a-decisions](p4-a-decisions.md)，实际结果分别见[p4-a-validation](p4-a-validation.md)、[p4-b-validation](p4-b-validation.md)、[p4-c-validation](p4-c-validation.md)。C本地实现／验证已完成，D及边界已批准待按序接入；G1提案见[p4-g1-proposal](p4-g1-proposal.md)，尚未批准。
 
 ## 隔离与基线
 

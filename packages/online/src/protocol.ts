@@ -35,7 +35,7 @@ export const attachSchema=z.discriminatedUnion('op',[
 export type Attachment=z.infer<typeof attachSchema>;
 export interface Credential {name:string;token:string;roomId:string;kind?:'player'|'spectator'}
 const intent=z.discriminatedUnion('type',[
- z.strictObject({type:z.literal('course'),kind:z.enum(['execute','rage','military']),target:z.number().int().min(0).max(3).optional()}).refine(v=>v.kind==='execute'?v.target!==undefined:v.target===undefined,'课程目标字段无效'),
+ z.strictObject({type:z.literal('course'),kind:z.enum(['execute','rage','military','run','medicine']),target:z.number().int().min(0).max(3).optional(),cell:z.string().regex(/^r[1-4]c[1-8]$/).optional()}).refine(v=>v.kind==='run'?v.cell!==undefined&&v.target===undefined:v.kind==='execute'?v.target!==undefined&&v.cell===undefined:v.kind==='medicine'?v.cell===undefined:v.target===undefined&&v.cell===undefined,'课程目标字段无效'),
  z.strictObject({type:z.literal('play'),card:z.string().max(40),targets:z.array(z.number().int().min(0).max(3)).max(3),as:z.enum(['elbow','dodge']).optional(),direction:z.enum(['up','right','down','left']).optional(),replacement:z.string().max(40).optional(),replacements:z.array(z.string().max(40)).max(2).optional(),x:z.number().int().min(1).max(Number.MAX_SAFE_INTEGER).optional(),region:z.string().max(30).optional(),take:z.enum(['hand','equipment']).optional(),item:z.string().max(40).optional(),copy:z.string().max(40).optional(),northGroup:z.enum(['north','others']).optional()}),
  z.strictObject({type:z.literal('location'),kind:z.enum(['ship','commute']),cell:z.string().max(4)}),
  z.strictObject({type:z.literal('move'),cell:z.string().max(4).optional(),direction:z.enum(['up','right','down','left']).optional()}),z.strictObject({type:z.literal('stop')}),z.strictObject({type:z.literal('end')}),
@@ -51,7 +51,7 @@ export const commandSchema=z.discriminatedUnion('op',[
  z.strictObject({op:z.literal('leave'),requestId,roomRevision:revision}),
  z.strictObject({op:z.literal('watch-leave'),requestId}),
  z.strictObject({op:z.literal('game'),requestId,matchId:z.uuid(),revision,intent}),
- z.strictObject({op:z.literal('draft-pick'),requestId,matchId:z.uuid(),revision,offer:revision.positive(),character:z.string().regex(/^(?:character-\d{3}|course-00[1235]|none)$/)}),
+ z.strictObject({op:z.literal('draft-pick'),requestId,matchId:z.uuid(),revision,offer:revision.positive(),character:z.string().regex(/^(?:character-\d{3}|course-00[1-6]|none)$/)}),
 ]);
 export type OnlineCommand=z.infer<typeof commandSchema>;
 export const chatSchema=z.discriminatedUnion('op',[

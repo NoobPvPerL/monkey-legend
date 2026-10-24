@@ -1,0 +1,8 @@
+{"role":"recipient","view":"desktop","passed":true}
+{"role":"recipient","view":"mobile","passed":true}
+{"role":"recipient","view":"narrow","passed":true}
+{"role":"recipient","view":"landscape","passed":true}
+{"role":"spectator","view":"desktop","passed":true}
+{"role":"spectator","view":"mobile","passed":true}
+{"role":"spectator","view":"narrow","passed":true}
+{"role":"spectator","view":"landscape","passed":true}

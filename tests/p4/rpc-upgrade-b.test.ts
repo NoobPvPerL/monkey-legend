@@ -1,9 +1,11 @@
+const evidenceRoot=process.env.P4_B_RECHECK_ARTIFACTS??'artifacts/p4/b';
 import {afterAll,expect,it} from 'vitest';
 import {database} from '../p2/database';
 import {readFile,writeFile} from 'node:fs/promises';
-import {databaseReady} from '../../packages/online/src/version';
+import {databaseReady as sharedDatabaseReady} from '../../packages/online/src/version';
 import {createGame,dispatch,validateState} from '../../packages/game-core/src/index';
 import {commandSchema} from '../../packages/online/src/protocol';
+const databaseReady=(health:unknown)=>sharedDatabaseReady(health,{ruleVersion:'web-v0.1.22',engineRevision:33,stage4:true});
 const db=await database(undefined,32);afterAll(()=>db.close());
 const q=async(sql:string,args:unknown[]=[])=>((await db.query<{v:any}>(sql,args)).rows[0].v);
 const migration=await readFile('database/migrations/033_p4_courses_b.sql','utf8'),atomic=(s:string)=>`DO $p4bouter$BEGIN EXECUTE $p4bbody$${s}$p4bbody$;END $p4bouter$;`;
@@ -17,7 +19,7 @@ it('032→033 atomic rollback/reapply preserves rooms, identities, receipts, cat
  await expect(db.query(atomic(migration+'\nselect 1/0;'))).rejects.toThrow('division by zero');expect((await q('select public.ml_health() v')).engineRevision).toBe(32);expect(await q("select to_regnamespace('ml_p4b') v")).toBeNull();
  await db.query(atomic(migration));await db.query(atomic(migration));expect(databaseReady(await q('select public.ml_health() v'))).toBe(true);expect(await q('select to_jsonb(r) v from ml_private.rooms r where id=$1',[roomId])).toEqual(before);expect(await db.query("select key,value from ml_private.catalog where key<>'ruleset:web-v0.1.22' order by key")).toEqual(catalog);expect(await db.query('select * from ml_private.intakes order by token_hash,request_id')).toEqual(receipts);
  for(let i=0;i<8;i++){const d=await q('select draft v from ml_private.rooms where id=$1',[roomId]);if(i>=4)expect(d.offer.candidates).toEqual(['course-001','course-005','none']);const r=await call(d.offer.actor,'draft-pick',{roomId,requestId:'b-old-pick'+i,matchId,revision:d.revision,offer:d.offer.id,character:i<4?d.offer.candidates[0]:'none'});expect(r.ok,r.error).toBe(true);}expect((await call(0,'view',{roomId})).snapshot.game.version).toBe('web-v0.1.21');
- await writeFile('artifacts/p4/b/upgrade.json',JSON.stringify({at:new Date().toISOString(),from:32,to:33,atomicFaultRollback:true,reapply:true,roomsAndReceiptsPreserved:true,savedDraftCompletedAs:'web-v0.1.21',productionAccess:false},null,2));
+ await writeFile(evidenceRoot+'/upgrade.json',JSON.stringify({at:new Date().toISOString(),from:32,to:33,atomicFaultRollback:true,reapply:true,roomsAndReceiptsPreserved:true,savedDraftCompletedAs:'web-v0.1.21',productionAccess:false},null,2));
 },60000);
 it('actual public RPC new draft offers4+none, keeps candidates private and entersv22 after8picks',async()=>{
  await start();for(let i=0;i<8;i++){const d=await q('select draft v from ml_private.rooms where id=$1',[roomId]);expect(d.catalogVersion).toBe('web-v0.1.22');const peer=(await call((d.offer.actor+1)%4,'view',{roomId})).snapshot;expect(peer.draft.offer).not.toHaveProperty('candidates');if(i>=4)expect(d.offer.candidates).toEqual(['course-001','course-002','course-003','course-005','none']);const body={roomId,requestId:'b-new-pick'+i,matchId,revision:d.revision,offer:d.offer.id,character:i<4?d.offer.candidates[0]:['course-002','course-003','course-005','none'][i-4]};expect((await call((d.offer.actor+1)%4,'draft-pick',{...body,requestId:'b-wrong'+i})).ok).toBe(false);const r=await call(d.offer.actor,'draft-pick',body);expect(r.ok,r.error).toBe(true);expect((await call(d.offer.actor,'draft-pick',body)).duplicate).toBe(true);}
@@ -31,7 +33,7 @@ it('real game RPC pays server fee, executes rage injury/heal, rejects forged and
  expect((await call(1,'game',{...body,requestId:'b-wrong-actor'})).ok).toBe(false);const activated=await gameRPC(0,body.intent,body.requestId,1002);expect(activated.after.players[0].ap).toBe(4);expect((await call(0,'game',activated.body)).duplicate).toBe(true);expect((await call(0,'game',{...activated.body,requestId:'b-stale'})).ok).toBe(false);
  let {after}=await gameRPC(0,{type:'play',card,targets:[1]},'b-attack-rpc',1003);for(let i=0;after.choice&&i<20;i++)({after}=await gameRPC(after.choice.actor,{type:'choose',choice:after.choice.id,...(after.choice.kind==='f-tenacity'?{option:'0'}:{card:null,accept:false})},'b-response'+i,1004+i));expect(after.players[0].hp).toBeGreaterThan(1);expect(after.players[1].hp).toBe(2.5);
  const peer=(await call(2,'view',{roomId})).snapshot.game;expect(peer.players[0]).not.toHaveProperty('hand');for(const k of ['random','queue','seen'])expect(peer).not.toHaveProperty(k);expect(peer.p4).not.toHaveProperty('b');expect(peer.p4).not.toHaveProperty('rageReadyAt');expect(peer.p4.action.course).toBe('course-005');expect(peer.p4.rageActive[0]).toBe(true);
- await writeFile('artifacts/p4/b/rpc.json',JSON.stringify({at:new Date().toISOString(),scope:'Actual isolated public.ml_room; arranged midgame; full TS/SQL state comparison per accepted game command',ok:true,comparisons,serverCost:true,privateTimers:true,forgedInputsRejected:true,duplicateAndStaleChecked:true,productionAccess:false},null,2));
+ await writeFile(evidenceRoot+'/rpc.json',JSON.stringify({at:new Date().toISOString(),scope:'Actual isolated public.ml_room; arranged midgame; full TS/SQL state comparison per accepted game command',ok:true,comparisons,serverCost:true,privateTimers:true,forgedInputsRejected:true,duplicateAndStaleChecked:true,productionAccess:false},null,2));
 });
 it('B health fails closed on missing graph helpers and catalog drift; roles cannot call private functions',async()=>{
  const h=await q('select public.ml_health() v');for(const field of ['p4BReady','p4AReady','dadiwenReady'])expect(databaseReady({...h,[field]:false})).toBe(false);

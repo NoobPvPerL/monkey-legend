@@ -1,3 +1,4 @@
+import {p4CCardPaid,p4CCardCleanup} from './p4-c';
 import {hEquipmentWatchStart} from './p3-h-equipment';
 import {gHakiTask} from './p3-g-haki';
 import {gCubeTask,gCubeAttackBlocked} from './p3-g-cube';
@@ -108,7 +109,7 @@ export function stage4Play(s:GameState,cmd:Extract<Command,{type:'play'}>,now:nu
  northTargets(st,exposed.targets);
  dPay(s,actor,fee.spend);if(fee.gain)resources.gainAp(st,actor,fee.gain);
  user.hand.splice(user.hand.indexOf(cmd.card),1);s.resolving.push(cmd.card);s.clock={remaining:60000,since:now};
- const pending=stack.beginCard(st,actor,cmd.card,def.id,exposed.targets,exposed.effect,now);
+ const pending=stack.beginCard(st,actor,cmd.card,def.id,exposed.targets,exposed.effect,now);p4CCardPaid(s,pending,fee.spend);
  pending.stage4={officeExempt:s.players.filter(q=>!terrainEffect(s,q.seat,def.id)).map(q=>q.seat),...(isX?{x:raw}:{}),...(cmd.region?{region:cmd.region}:{})};if(cmd.replacement)pending.replacement=cmd.replacement;
  if(pending.g&&def.type==='equipment')pending.g.replacements=[...(cmd.replacements??(cmd.replacement?[cmd.replacement]:[]))];
  if(def.id==='basic-024'){pending.stage4.take=cmd.take;pending.stage4.item=cmd.item;}
@@ -123,7 +124,7 @@ export function stage4Task(s:GameState,t:Task,now:number,p:Stage3Ports):boolean 
  if(t.action==='g-repeat-card'){
   const first=t.data as PendingCard,st=state(s),a=first.actor;
   const parent=st.cardStack.stack.at(-1);
-  if(!onBoard(s,a)||first.responseTo!==null&&(parent?.serial!==first.responseTo||!gCardTargetAllowed(s,a,first.definition==='basic-001'?a:parent.actor,first.definition))){s.resolving=s.resolving.filter(c=>c!==first.card);discardCards(s,[first.card]);p.emit(s,'play',`S${a+1} 质数第二份失效：使用者或父牌已失效`);if(!st.cardStack.stack.length&&!p.finish(s,false,now)){if(s.players[s.active].hp>0)s.phase='action';else s.queue.unshift({kind:'next'});}return true;}
+  if(!onBoard(s,a)||first.responseTo!==null&&(parent?.serial!==first.responseTo||!gCardTargetAllowed(s,a,first.definition==='basic-001'?a:parent.actor,first.definition))){p4CCardCleanup(s,first,p,true);s.resolving=s.resolving.filter(c=>c!==first.card);discardCards(s,[first.card]);p.emit(s,'play',`S${a+1} 质数第二份失效：使用者或父牌已失效`);if(!st.cardStack.stack.length&&!p.finish(s,false,now)){if(s.players[s.active].hp>0)s.phase='action';else s.queue.unshift({kind:'next'});}return true;}
   const def=runtimeForVersion(s.version).cards[first.definition as import('../../game-data/src/index').CardId];
   const legal=(target:number)=>{
    if(first.definition==='basic-037')return resources.revivalCells(st,target,s.classic!.farmClosed).length>0;

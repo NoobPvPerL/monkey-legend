@@ -1,3 +1,4 @@
+import {p4CCardPaid,p4CCardStart,p4CCardCleanup,p4CTask} from './p4-c';
 import {p4Task} from './p4-courses';
 import {dadiwenTask,dadiwenChoose} from './p3-dadiwen';
 import {hEquipmentTask,hEquipmentChoose,hEquipmentSource} from './p3-h-equipment';
@@ -106,7 +107,7 @@ export function stage3Play(s:GameState,cmd:Play,now:number,p:Stage3Ports,costOve
  if(elbow){const cells=roles.elbowPushCells(board(st),actor,targets[0]);need(!cells.length||cmd.direction!==undefined&&cells.includes(roles.nextInDirection(s.players[targets[0]].cell,cmd.direction)??''),'请先选择合法撞飞方向');}
  const exposed=roles.withExposedJj(st,actor,elbow?'basic-002':dodge?'basic-009':cmd.card,targets,quoted.effect);targets=northTargets(st,exposed.targets);
  dPay(s,actor,quoted.cost);user.hand.splice(user.hand.indexOf(cmd.card),1);s.resolving.push(cmd.card);s.clock={remaining:60000,since:now};
- const pending=stack.beginCard(st,actor,cmd.card,elbow?'basic-002':def.id,targets,exposed.effect,now);if(elbow){pending.converted=converted;pending.pushDirection=cmd.direction;}if(cmd.replacement)pending.replacement=cmd.replacement;
+ const pending=stack.beginCard(st,actor,cmd.card,elbow?'basic-002':def.id,targets,exposed.effect,now);p4CCardPaid(s,pending,quoted.cost);if(elbow){pending.converted=converted;pending.pushDirection=cmd.direction;}if(cmd.replacement)pending.replacement=cmd.replacement;
  if(pending.g&&def.type==='equipment')pending.g.replacements=[...(cmd.replacements??(cmd.replacement?[cmd.replacement]:[]))];
  if(def.type==='attack'||elbow)user.attacks++;
  p.emit(s,'play',`${seatName(actor)} 使用${elbow?'肘击':def.name}，支付${quoted.cost}AP`,{actor,card:cmd.card,targets});
@@ -153,7 +154,7 @@ function availableTargets(s:State,c:stack.PendingCard):number[]{return c.targets
 function queueDamage(s:State,p:Stage3Ports,hits:Parameters<Stage3Ports['damage']>[1]){return p.damage(s,hits);}
 export function stage3Task(s:GameState,t:Task,now:number,p:Stage3Ports){
  const st=state(s),a=t.actor??s.active,user=s.players[a];
- if(p4Task(s,t,now,p)||dadiwenTask(s,t,now,p)||hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
+ if(p4CTask(s,t,now,p)||p4Task(s,t,now,p)||dadiwenTask(s,t,now,p)||hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
  if(t.action==='f-card-resume'){stage3Task(s,{...t,action:'continue'},now,p);return;}
  if(fTask(s,t,now,p)||eTask(s,t,now,p)||dTask(s,t,now,p))return;
  if(t.action==='primitive-food'){cFoodTask(s,a,now,p);return;}
@@ -181,7 +182,7 @@ export function stage3Task(s:GameState,t:Task,now:number,p:Stage3Ports){
  if(t.action==='continue'){
   if(c.countered){prepend(s,task('cleanup',{serial:c.serial}));return;}
   if(c.responseTo!==null){prepend(s,task('cleanup',{serial:c.serial}));return;}
-  const reactions=fTargetTasks(s,c);if(reactions.length){prepend(s,...reactions,task('f-card-resume',{serial:c.serial}));return;}
+  if(p4CCardStart(s,c))return;const reactions=fTargetTasks(s,c);if(reactions.length){prepend(s,...reactions,task('f-card-resume',{serial:c.serial}));return;}
   const def=cards(s)[c.definition];
   if(def.type==='attack'||c.definition==='basic-002'){
    s.attack={actor:c.actor,card:c.card,targets:c.targets,cancelled:c.cancelled,elbows:c.elbows};prepend(s,...s.order.filter(a=>availableTargets(st,c).includes(a)).map(actor=>task('response',{actor,serial:c.serial})),task('effect',{serial:c.serial}));
@@ -189,7 +190,7 @@ export function stage3Task(s:GameState,t:Task,now:number,p:Stage3Ports){
  }
  if(t.action==='response'){if(availableTargets(st,c).includes(a)){const cards=responseOptions(st,a,c);if(cards.length)p.select(s,'response',a,now,{cards,data:{serial:c.serial}});}return;}
  if(t.action==='cleanup'){
-  const closed=stack.closePending(st);prepend(s,...cFoodTasks(s,closed),...(closed.g?.copy===1?[task('g-repeat-card',{data:structuredClone(closed)})]:[]));if(closed.installed)s.discard=s.discard.filter(c=>c!==closed.card);
+  const closed=stack.closePending(st);p4CCardCleanup(s,closed,p);prepend(s,...cFoodTasks(s,closed),...(closed.g?.copy===1?[task('g-repeat-card',{data:structuredClone(closed)})]:[]));if(closed.installed)s.discard=s.discard.filter(c=>c!==closed.card);
   if(closed.g?.copy===1){s.attack=st.cardStack.stack.length?{actor:stack.currentCard(st).actor,card:stack.currentCard(st).card,targets:stack.currentCard(st).targets,cancelled:stack.currentCard(st).cancelled,elbows:stack.currentCard(st).elbows}:null;s.phase='resolving';return;}
   if(st.cardStack.stack.length){const parent=stack.currentCard(st);s.attack={actor:parent.actor,card:parent.card,targets:parent.targets,cancelled:parent.cancelled,elbows:parent.elbows};return;}
   s.attack=null;if(!p.finish(s,false,now)){if(alive(s,s.active)){s.phase='action';}else prepend(s,{kind:'next'});}return;

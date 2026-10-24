@@ -1,0 +1,37 @@
+{
+  "scope": "P4 C v23/034 isolated normal factory; full TS/SQL state per command; no production deployment",
+  "mode": "team",
+  "seed": 1202,
+  "characters": [
+    "character-030",
+    "character-019",
+    "character-025",
+    "character-042"
+  ],
+  "commands": 168,
+  "rounds": 9,
+  "entities": 191,
+  "allCommandsCompared": true,
+  "winners": [
+    1,
+    2
+  ],
+  "events": 373,
+  "choiceResolutionsAndSkills": {
+    "skill:mayi": 1,
+    "card-counter": 16,
+    "skill:cooperate": 7,
+    "h-cooperate": 7,
+    "response": 4,
+    "course:medicine": 3,
+    "skill:quote-cost": 13,
+    "discard": 10,
+    "g-math": 5,
+    "course-run": 2,
+    "board-guess": 1,
+    "board-cell": 1,
+    "course:execute": 1,
+    "course-refresh": 1,
+    "board-tax": 1
+  }
+}

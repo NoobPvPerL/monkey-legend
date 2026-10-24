@@ -1,0 +1,34 @@
+
+> monkey-legend@0.4.2-p4.3 verify:catalog
+> node tools/generate-content-catalog.mjs --check && node tools/generate-versioned-data.mjs --check && node tools/generate-stage2-data.mjs --check && node tools/generate-classic-engine.mjs --check && node tools/generate-draft-engine.mjs --check && node tools/generate-classic-patch.mjs --check && node tools/generate-stage3-resources.mjs --check && node tools/generate-stage3-engine.mjs --check && node tools/generate-stage3-rooms.mjs --check && node tools/generate-stage3-release.mjs --check && node tools/generate-stage4-foundation.mjs --check && node tools/generate-stage4-engine.mjs --check && node tools/generate-stage4-rooms.mjs --check && node tools/generate-stage4-release.mjs --check && node tools/generate-playtest-patch.mjs --check && node tools/generate-exercise-patch.mjs --check && node tools/generate-card-feedback-patch.mjs --check && node tools/generate-p3-yinghao-patch.mjs --check && node tools/generate-p3-character-patch.mjs --check && node tools/generate-p3-potato-patch.mjs --check && node tools/generate-p3-c-patch.mjs --check && node tools/generate-p3-d-patch.mjs --check && node tools/generate-p3-e-patch.mjs --check && node tools/generate-p3-f-patch.mjs --check && node tools/generate-p3-g-patch.mjs --check && node tools/generate-p3-h-patch.mjs --check && node tools/generate-p3-dadiwen-patch.mjs --check && node tools/generate-p4-a.mjs --check && node tools/generate-p4-b.mjs --check && node tools/generate-p4-c.mjs --check
+
+Content metadata: 76 cards / 16 characters, stable source IDs and hashes; no unresolved defaults added.
+Versioned SQL: three playable legacy profiles, one classic foundation; no old migration or running room rewritten.
+011: lemon retainer / playground spawn and approved location functions; water and environment remain gated.
+012: classic location commands, resumable water choice and regional environment.
+013: private draft state machine; faction configuration and complete character rules required before room activation.
+014: approved v0.1.5 classic feedback patch; legacy profiles preserved.
+015: private 23/85/16 catalog and resource lifecycle; live default unchanged.
+Staged v0.1.6 engine generated; default rooms remain v0.1.5.
+Staged room draft / identity fences generated; not a release migration.
+016: complete v0.1.6 engine, draft rooms and revision 16 readiness.
+017: approved 76/191 development catalog and private quote helpers; live engine remains 16.
+Development v0.1.7 /191 entities; formal room default unchanged.
+v0.1.7 draft factory, version-preserving completion and extended authenticated intents.
+018: complete v0.1.7 engine, version-preserving draft rooms and revision18 readiness.
+019: v8 rules, revision19; released000–018 untouched.
+020: v9 exercise, revision20; released000–019 untouched.
+021: v10 card feedback, revision21; frozen000–020 untouched.
+22: web-v0.1.11, 16 characters; frozen predecessors retained.
+23: web-v0.1.12, 18 characters; frozen predecessors retained.
+24: web-v0.1.13, 18 characters; frozen predecessors retained.
+25: web-v0.1.14, 20 characters; frozen predecessors retained.
+26: web-v0.1.15, 23 characters; frozen predecessors retained.
+27: web-v0.1.16, 27 characters; frozen predecessors retained.
+28: web-v0.1.17, 35 characters; frozen predecessors retained.
+029: G v18 candidate,43 characters; frozen predecessors retained. No database contacted.
+030: local H v19 candidate,52 roles; owner-reviewed rules; release verification pending. No DB contacted.
+031: Dadiwen v20,53 roles,191 physical cards; no database contacted.
+032: P4 A, v21; independent private numeric engine, two nonphysical courses; no database contacted.
+033: P4 B, v22; closed private engine and four nonphysical courses. No database contacted.
+034: isolated C v23, six nonphysical courses; no database contacted.

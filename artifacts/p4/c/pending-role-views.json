@@ -1,0 +1,176 @@
+{
+  "scope": "Additional C pending-rescue recipient/spectator role views using actual isolated public RPC. Spectators retain P2 all-hands permission; other players see only their own hands. Viewport emulation, not devices; no game intents sent.",
+  "flows": [
+    {
+      "role": "recipient",
+      "view": "desktop",
+      "passed": true
+    },
+    {
+      "role": "recipient",
+      "view": "mobile",
+      "passed": true
+    },
+    {
+      "role": "recipient",
+      "view": "narrow",
+      "passed": true
+    },
+    {
+      "role": "recipient",
+      "view": "landscape",
+      "passed": true
+    },
+    {
+      "role": "spectator",
+      "view": "desktop",
+      "passed": true
+    },
+    {
+      "role": "spectator",
+      "view": "mobile",
+      "passed": true
+    },
+    {
+      "role": "spectator",
+      "view": "narrow",
+      "passed": true
+    },
+    {
+      "role": "spectator",
+      "view": "landscape",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "artifacts/p4/c/recipient-desktop-pending.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 109005,
+      "sha256": "786b28e7fdcfbb26077d40297d6bdcbf84738ad4221639c0e47d5b2619b92815"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-desktop-controls.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 109005,
+      "sha256": "786b28e7fdcfbb26077d40297d6bdcbf84738ad4221639c0e47d5b2619b92815"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-mobile-pending.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 69573,
+      "sha256": "f112efed43f16c0dbabdd836cdaac382594a8a34054c28630826bcd533272a24"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-mobile-controls.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 69573,
+      "sha256": "f112efed43f16c0dbabdd836cdaac382594a8a34054c28630826bcd533272a24"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-narrow-pending.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 66922,
+      "sha256": "49447a61a28e5c80a881697edeb0f35602e25632fc610d38fb4e6de12139b6b7"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-narrow-controls.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 66922,
+      "sha256": "49447a61a28e5c80a881697edeb0f35602e25632fc610d38fb4e6de12139b6b7"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-landscape-pending.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 63563,
+      "sha256": "9ecb9a742c028ca6a8587a745a373d32473b44eb16ef8fda536bccef9d470432"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-landscape-controls.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 63563,
+      "sha256": "9ecb9a742c028ca6a8587a745a373d32473b44eb16ef8fda536bccef9d470432"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-desktop-pending.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 94411,
+      "sha256": "1f70d29e5eb70efb7481e9e8a8cb6962699a55eb76c69d8171c92a240262b751"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-desktop-watch-controls.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 94411,
+      "sha256": "1f70d29e5eb70efb7481e9e8a8cb6962699a55eb76c69d8171c92a240262b751"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-mobile-pending.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 59416,
+      "sha256": "0662b14424610ac0e445219040292380965f919b29302fb20924ad433d46b3e2"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-mobile-watch-controls.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 59416,
+      "sha256": "0662b14424610ac0e445219040292380965f919b29302fb20924ad433d46b3e2"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-narrow-pending.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 57761,
+      "sha256": "662be5f969af99969d5554426d262d3146a6358738bdfcc395c85d4c898dff4f"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-narrow-watch-controls.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 57761,
+      "sha256": "662be5f969af99969d5554426d262d3146a6358738bdfcc395c85d4c898dff4f"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-landscape-pending.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 50210,
+      "sha256": "2fb2985286bb8ade5b7993ca3d615850acc81eeca116255781dee283c2cc05fb"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-landscape-watch-controls.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 50210,
+      "sha256": "2fb2985286bb8ade5b7993ca3d615850acc81eeca116255781dee283c2cc05fb"
+    }
+  ],
+  "errors": []
+}

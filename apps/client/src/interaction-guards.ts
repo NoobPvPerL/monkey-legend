@@ -8,7 +8,7 @@ import type {Intent,OnlineCommand,OnlineGame,RoomReply,RoomSnapshot} from '../..
 
 export function actionBlockReason(game:OnlineGame,seat:number,busy:boolean,now:number):string|null {
  if(game.result)return '本局已结束';
- if(game.players[seat].hp<=0)return '你已淘汰，可继续查看战场';
+ if(game.players[seat].hp<=0)return game.p4?.dying===seat?'濒死待救援，可继续查看战场':'你已淘汰，可继续查看战场';
  if(busy)return '等待操作确认或连接恢复';
  if((game.choice?.actor??game.active)!==seat)return '等待其他玩家行动';
  const deadline=game.choice?.deadline??(game.clock.since===null?Infinity:game.clock.since+game.clock.remaining);

@@ -1,3 +1,5 @@
+import {hasP4CRules} from '../../game-data/src/p4-courses';
+import {p4CCourse,p4CChoose,p4CDying,p4CRescuing,p4CFinalizeKills,p4CEnvironmentBegin} from './p4-c';
 import {hasP4ARules} from '../../game-data/src/p4-courses';
 import {halfNumber,p4ApBonus,p4HandLimit,p4Initialize,p4Deaths,p4Valid} from './p4-policy';
 import {p4BActivate} from './p4-b';
@@ -87,7 +89,7 @@ function draw(s:GameState,actor:number,count:number):void {
 }
 function heal(s:GameState,actor:number,amount:number,food=false):void {
  const p=s.players[actor]; const previous=p.hp;
- if(alive(p)&&(!hasStage4(s.version)||onBoard(s,actor))){const actual=food?terrainHealing(s,actor,amount):fEnabled(s.version)?amount:Math.min(p.maxHp-p.hp,amount);p.hp+=hasStage3(s.version)?resources.resourceHealing(resourceState(s),actor,actual,food):actual;}
+ if((alive(p)||p4CRescuing(s,actor))&&(!hasStage4(s.version)||onBoard(s,actor)||p4CRescuing(s,actor))){const actual=food?terrainHealing(s,actor,amount):fEnabled(s.version)?amount:Math.min(p.maxHp-p.hp,amount);p.hp+=hasStage3(s.version)?resources.resourceHealing(resourceState(s),actor,actual,food):actual;}
  hCooperateHeal(s,actor,p.hp-previous);hObserveHp(s);emit(s,'heal',`${name(s,actor)} 回复${p.hp-previous}生命`);
 }
 export function teleportCells(s:GameState,actor:number):string[] {
@@ -146,6 +148,7 @@ function damage(s:GameState,hits:Hit[],environment=false,suppressPursuit=false):
  return completeDamage(s,injured,environment,suppressPursuit);
 }
 function completeDamage(s:GameState,injured:(Hit&{loss:number})[],environment:boolean,suppressPursuit:boolean):Task[]{
+ p4CFinalizeKills(s);
  for(const p of s.players)if(p.hp===0&&p.eliminated===null){p.eliminated=s.batch;p.ap=0;p.shield=0;discardCards(s,p.hand);p.hand=[];if(hasStage3(s.version))resources.recordDeathResources(resourceState(s),p.seat);emit(s,'eliminate',`${name(s,p.seat)} 淘汰（批次${s.batch}）`);}
  p4Deaths(s);fDeaths(s);hCooperateDeaths(s);hObserveHp(s);
  const tasks:Task[]=hasStage4(s.version)?[...fAfterDamage(s,injured),...stage4AfterDamage(s,injured,environment,stage3Ports),...reactiveInjury(s,injured)]:[];
@@ -198,7 +201,7 @@ function next(s:GameState,now:number):void {
  s.cursor++;
  while(s.cursor<4&&!alive(s.players[s.order[s.cursor]]))s.cursor++;
  if(s.cursor<4){const continuation=[{kind:'turn-start' as const,actor:s.order[s.cursor]},...s.queue];if(!hTakeExtra(s,continuation,stage3Ports))s.queue=continuation;return;}
- if(isClassic(s)){pause(s,now);s.phase='resolving';const hits=classicEnvironmentHits(s);emit(s,'environment',`第${s.round}轮末，轰炸：${s.classic!.bombs.join('、')}`);s.queue.push(...damage(s,hits,true),{kind:'round-next'});return;}
+ if(isClassic(s)){pause(s,now);s.phase='resolving';if(hasP4CRules(s.version)){p4CEnvironmentBegin(s,stage3Ports);return;}const hits=classicEnvironmentHits(s);emit(s,'environment',`第${s.round}轮末，轰炸：${s.classic!.bombs.join('、')}`);s.queue.push(...damage(s,hits,true),{kind:'round-next'});return;}
  if(s.round===12){finish(s,true,now);return;}
  let bomb:string|null=null;
  if(s.round>=2){const candidates=bombCandidatesForVersion(s.version,s.round+1);const scripted=s.random.bombs.shift();bomb=scripted??candidates[integer(s.random,candidates.length)];requireRule(candidates.includes(bomb),'注入轰炸不在下轮候选区域');}
@@ -385,6 +388,7 @@ function choose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,time
  else if(hasStage4(s.version)&&c.kind==='gear-loss'){stage4GearLossChoose(s,cmd,now,stage3Ports,timeout);}
  else if(hasStage4(s.version)&&isBoardChoice(c.kind)){stage4MapChoose(s,cmd,now,stage3Ports,timeout);}
  else if(hasStage4(s.version)&&['card-counter','forced-card'].includes(c.kind)){stage4CounterChoose(s,cmd,now,stage3Ports,timeout);}
+ else if(hasP4CRules(s.version)&&(c.kind==='course-run'||c.kind==='course-rescue')){p4CChoose(s,cmd,stage3Ports,timeout);}
  else if(hasP4ARules(s.version)&&c.kind==='course-refresh'){p4Choose(s,cmd,stage3Ports,timeout);}
  else if(hasStage3(s.version)&&(hasDadiwenRules(s.version)&&c.kind==='dadiwen-ap'||hEnabled(s.version)&&['h-equip-draw','h-small','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract'].includes(c.kind)||gEnabled(s.version)&&['g-haki','g-food','g-invisible','g-counter','g-discard','g-white-eye'].includes(c.kind)||fEnabled(s.version)&&c.kind.startsWith('f-')||['move-consent','egg-move','force-step','encourage','encourage-discard','primitive-food','easy','qb-pursuit','east-start','xiao-overflow','xie-ledger','elbow-push','west-carry','equipment-loss','revival-confirm'].includes(c.kind)||c.kind==='response'&&s.cardStack!.stack.length)){
   if(stage3Choose(s,cmd,now,stage3Ports,timeout))return;
@@ -466,7 +470,7 @@ export function validateState(s:GameState):void {
  if(hasClassicPatch(s.version))requireRule(s.classic?.caveEnds?.length===4&&s.classic.caveEnds.every(n=>Number.isInteger(n)&&n>=0&&n<3),'山洞计数无效');
  requireRule((isActiveRuleVersion(s.version)||hasStage3(s.version))&&s.players.length===4&&Number.isSafeInteger(s.round)&&s.round>=1&&(isClassic(s)||s.round<=12),'状态版本/轮次/人数无效');requireRule((hasStage3(s.version)?new Set(s.players.map(p=>p.character)).size===4&&s.players.every(p=>runtimeForVersion(s.version).characterIds.includes(p.character)):sameSet(s.players.map(p=>p.character),runtimeForVersion(s.version).characterIds))&&sameSet(s.order,[0,1,2,3]),'角色/顺序无效');
  const zones=[...s.deck,...s.discard,...s.resolving,...s.players.flatMap(p=>p.hand),...(hasStage3(s.version)?s.stage3!.equipment.flat():[])].filter(c=>!gPiecePhysical(s,c));zones.push(...gPhysicalEquipment(s));requireRule(sameSet(zones,runtimeForVersion(s.version).allCards),hasStage3(s.version)?'实体不守恒或实体重复':'64张实体不守恒或实体重复');
- for(const p of s.players){requireRule((hasP4ARules(s.version)?halfNumber(p.hp):Number.isSafeInteger(p.hp))&&p.hp>=0&&(fEnabled(s.version)?(hasP4ARules(s.version)?halfNumber(p.maxHp):Number.isSafeInteger(p.maxHp))&&p.maxHp>=0&&(fUncapped(resourceState(s),p.seat)?p.maxHp===2:p.hp<=p.maxHp):p.hp<=p.maxHp&&p.maxHp===runtimeForVersion(s.version).characters[p.character].hp),'生命状态无效');requireRule(Number.isInteger(p.ap)&&p.ap>=0&&(hasP4ARules(s.version)?halfNumber(p.shield):Number.isInteger(p.shield))&&p.shield>=0&&p.shield<=2,'AP/护盾无效');requireRule(Boolean(mapForVersion(s.version).map[p.cell])||hPendingBirth(s,p.seat)&&s.choice?.kind==='h-birth'&&s.choice.actor===p.seat&&s.stage3!.starts.every(n=>n===0)&&s.players.every(q=>q.hand.length===0),'位置无效');if(!alive(p))requireRule(p.ap===0&&p.shield===0&&p.hand.length===0&&p.eliminated!==null,'淘汰清理无效');}
+ for(const p of s.players){requireRule((hasP4ARules(s.version)?halfNumber(p.hp):Number.isSafeInteger(p.hp))&&p.hp>=0&&(fEnabled(s.version)?(hasP4ARules(s.version)?halfNumber(p.maxHp):Number.isSafeInteger(p.maxHp))&&p.maxHp>=0&&(fUncapped(resourceState(s),p.seat)?p.maxHp===2:p.hp<=p.maxHp):p.hp<=p.maxHp&&p.maxHp===runtimeForVersion(s.version).characters[p.character].hp),'生命状态无效');requireRule(Number.isInteger(p.ap)&&p.ap>=0&&(hasP4ARules(s.version)?halfNumber(p.shield):Number.isInteger(p.shield))&&p.shield>=0&&p.shield<=2,'AP/护盾无效');requireRule(Boolean(mapForVersion(s.version).map[p.cell])||hPendingBirth(s,p.seat)&&s.choice?.kind==='h-birth'&&s.choice.actor===p.seat&&s.stage3!.starts.every(n=>n===0)&&s.players.every(q=>q.hand.length===0),'位置无效');if(!alive(p)&&!p4CDying(s,p.seat))requireRule(p.ap===0&&p.shield===0&&p.hand.length===0&&p.eliminated!==null,'淘汰清理无效');}
  const occupied=s.players.filter(p=>onBoard(s,p.seat)&&!hSmall(s,p.seat));const overlap=occupied.some((p,i)=>occupied.slice(i+1).some(q=>q.cell===p.cell));if(overlap){const passing=gHaki(s)&&s.movement!==null&&s.movement.remaining>0&&occupied.every((p,i)=>occupied.slice(i+1).every(q=>p.cell!==q.cell||p.seat===s.active||q.seat===s.active));requireRule(passing||!hasPlaytestRules(s.version)&&(s.phase==='moving'||s.choice?.kind==='water-discard')&&s.movement!==null,'稳定落点不能重叠');}
  requireRule(s.clock.remaining>=0&&Number.isFinite(s.clock.remaining),'计时预算无效');
 }
@@ -478,7 +482,7 @@ function dispatchOrdinary(previous:GameState,cmd:Command,now:number):DispatchRes
   requireRule(cmd!==null&&typeof cmd==='object'&&!Array.isArray(cmd),'命令必须为对象');
   requireRule(Number.isSafeInteger(cmd.actor)&&cmd.actor>=0&&cmd.actor<4&&Number.isSafeInteger(cmd.revision)&&cmd.revision>=0,'座位/命令版本必须为有效整数');
   requireRule(['play','move','step','stop','end','choose','tick','location',...(hasStage3(previous.version)?['skill']:[]),...(hasP4ARules(previous.version)?['course']:[])].includes(cmd.type),'未知命令');
-  if(cmd.type==='course')requireRule((cmd.kind==='execute'?Number.isInteger(cmd.target)&&cmd.target>=0&&cmd.target<4:cmd.kind==='rage'||cmd.kind==='military')&&Object.keys(cmd).every(k=>['id','revision','actor','type','kind',...(cmd.kind==='execute'?['target']:[])].includes(k)),'课程输入无效');
+  if(cmd.type==='course')requireRule((cmd.kind==='execute'?Number.isInteger(cmd.target)&&cmd.target>=0&&cmd.target<4:cmd.kind==='run'?typeof cmd.cell==='string':cmd.kind==='medicine'?cmd.target===undefined||Number.isInteger(cmd.target)&&cmd.target>=0&&cmd.target<4:cmd.kind==='rage'||cmd.kind==='military')&&Object.keys(cmd).every(k=>['id','revision','actor','type','kind',...(cmd.kind==='execute'||cmd.kind==='medicine'?['target']:cmd.kind==='run'?['cell']:[])].includes(k)),'课程输入无效');
   if(cmd.type==='play')requireRule((cmd.northGroup===undefined||cmd.northGroup==='north'||cmd.northGroup==='others')&&typeof cmd.card==='string'&&Array.isArray(cmd.targets)&&cmd.targets.every(t=>Number.isInteger(t)&&t>=0&&t<4),'出牌/目标输入无效');
   if(cmd.type==='play'&&cmd.replacements!==undefined)requireRule(gEnabled(previous.version)&&previous.players[cmd.actor].character==='character-021'&&cmd.replacement===undefined&&Array.isArray(cmd.replacements)&&cmd.replacements.length<=2&&new Set(cmd.replacements).size===cmd.replacements.length&&cmd.replacements.every(c=>typeof c==='string'),'双装备替换输入无效');
   if(cmd.type==='location')requireRule((cmd.kind==='ship'||cmd.kind==='commute')&&typeof cmd.cell==='string','地点动作输入无效');
@@ -518,7 +522,7 @@ function dispatchOrdinary(previous:GameState,cmd:Command,now:number):DispatchRes
    else if(hasStage4(s.version)&&cmd.type==='skill'&&cmd.kind==='quote-cost'&&s.choice?.kind==='card-counter'&&s.choice.actor===cmd.actor){stage4Quote(s,cmd.actor,cmd.card!,stage3Ports);}
    else{
     requireRule(cmd.actor===s.active&&alive(s.players[cmd.actor]),'只有当前存活行动者可操作');requireRule(!s.choice,'请先完成当前选择');const p=s.players[cmd.actor];requireRule(!hasStage4(s.version)||onBoard(s,cmd.actor)||cmd.type==='end','离场期间只能结束行动');
-    if(cmd.type==='course'){requireRule(s.phase==='action','课程只能在自由行动使用');if(cmd.kind==='execute')p4Execute(s,cmd,now,stage3Ports);else p4BActivate(s,cmd,stage3Ports);pump(s,now);}
+    if(cmd.type==='course'){requireRule(s.phase==='action','课程只能在自由行动使用');if(cmd.kind==='execute')p4Execute(s,cmd,now,stage3Ports);else if(cmd.kind==='rage'||cmd.kind==='military')p4BActivate(s,cmd,stage3Ports);else if(cmd.kind==='run'||cmd.kind==='medicine')p4CCourse(s,cmd,stage3Ports);pump(s,now);}
     else if(cmd.type==='step'){
      requireRule(s.phase==='moving'&&s.movement!==null,'尚未开始移动');requireRule(cmd.path.length>0,'移动路径不能为空');const m=s.movement!;
      if(isClassic(s))walkClassic(s,cmd.path,now);else {for(const cell of cmd.path){requireRule(Boolean(mapForVersion(s.version).map[cell])&&distanceForVersion(s.version,p.cell,cell)===1,'只能正交移动到棋盘内相邻格');const cost=mapForVersion(s.version).map[cell].terrain==='water'?2:1;requireRule(m.remaining>=cost,'移动步数不足');requireRule(canEscape(s,cmd.actor,cell,m.remaining-cost),'此路径会困在占用格');m.remaining-=cost;p.cell=cell;m.path.push(cell);if(!s.players.some(q=>q.seat!==p.seat&&onBoard(s,q.seat)&&q.cell===cell&&hBlocks(s,p.seat,q.seat)))m.lastEmpty=cell;if(terrainStops(s,s.active,cell))m.remaining=0;emit(s,'move',`${name(s,p.seat)} → ${cell}，消耗${cost}步，余${m.remaining}`);}

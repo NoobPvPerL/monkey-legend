@@ -1,5 +1,5 @@
 import {p4BActions} from '../../packages/game-core/src/p4-b';
-const evidenceRoot='artifacts/p4/b';
+const evidenceRoot=process.env.P4_B_RECHECK_ARTIFACTS??'artifacts/p4/b';
 import {p4Actions} from '../../packages/game-core/src/p4-courses';
 import {boardWater} from '../../packages/game-core/src/stage4-board';
 import {gPrimeActive} from '../../packages/game-core/src/p3-g-cards';

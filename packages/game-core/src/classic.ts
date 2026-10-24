@@ -1,4 +1,4 @@
-import {hasP4BRules} from '../../game-data/src/p4-courses';
+import {hasP4BRules,hasP4CRules} from '../../game-data/src/p4-courses';
 import {p4BAmount} from './p4-b';
 import {p4EnvironmentAmount} from './p4-policy';
 import {hBlocks,hSmall} from './p3-h-occupancy';
@@ -51,9 +51,10 @@ export function refreshClassicRound(s:GameState){
  s.safe=map.cells.filter(cell=>!c.poison.includes(cell.region)).map(cell=>cell.id);s.bomb=null;s.forecast=null;
  gReserveForecast(s,()=>pick(s,bombingRegions(s),2,true));
 }
+export function classicPrepareEnvironment(s:GameState){const c=s.classic!;c.bombs=gBombs(s)??pick(s,bombingRegions(s),2,true);if(hasClassicPatch(s.version))c.bombRound=s.round;}
 export function classicEnvironmentHits(s:GameState){
  const c=s.classic!,map=mapForVersion(s.version);
- c.bombs=gBombs(s)??pick(s,bombingRegions(s),2,true);if(hasClassicPatch(s.version))c.bombRound=s.round;
+ if(hasP4CRules(s.version)&&s.p4!.c!.environmentPrepared)s.p4!.c!.environmentPrepared=false;else classicPrepareEnvironment(s);
  return s.players.filter(p=>onBoard(s,p.seat)).map(p=>{
   const region=map.map[p.cell].region,old=c.exposure[p.seat],danger=c.poison.includes(region)||c.bombs.includes(region);
   const streak=danger?(old.region===region?old.streak+1:1):0;

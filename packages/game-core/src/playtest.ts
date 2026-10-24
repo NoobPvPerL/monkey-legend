@@ -1,4 +1,4 @@
-import {hasP4ARules} from '../../game-data/src/p4-courses';
+import {hasP4ARules,hasP4CRules} from '../../game-data/src/p4-courses';
 import {hBlocks,hSmall} from './p3-h-occupancy';
 import {hasP3HRules,hasDadiwenRules} from '../../game-data/src/index';
 import {gEnabled} from './p3-g-state';
@@ -7,7 +7,7 @@ import {boardWater,boardEntryAllowed,onBoard} from './stage4-board';
 import type {BoardState} from './stage4-board';
 import type {ChoiceKind} from './types';
 const roleChoices=new Set<string>(['draw-start','draw-end','lemon-reward','lemon-support','runner-roll','runner-pay','teleport','easy','qb-pursuit','east-start','xiao-overflow','xie-ledger','elbow-push','west-carry']);
-export const roleChoice=(version:string,kind:string)=>hasP4ARules(version)&&kind==='course-refresh'||hasDadiwenRules(version)&&kind==='dadiwen-ap'||hasP3HRules(version)&&['h-equip-draw','h-small','h-birth','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract','h-reroll','h-six'].includes(kind)||gEnabled(version)&&['g-haki','g-food','g-invisible','g-program','g-math','g-counter','g-white-eye'].includes(kind)||hasPlaytestRules(version)&&(roleChoices.has(kind)||hasP3FRules(version)&&kind.startsWith('f-')&&kind!=='f-discard'||hasP3ERules(version)&&['move-consent','egg-move','force-step'].includes(kind)||hasP3DRules(version)&&kind==='encourage'||hasP3CRules(version)&&kind==='primitive-food');
+export const roleChoice=(version:string,kind:string)=>hasP4CRules(version)&&['course-run','course-rescue'].includes(kind)||hasP4ARules(version)&&kind==='course-refresh'||hasDadiwenRules(version)&&kind==='dadiwen-ap'||hasP3HRules(version)&&['h-equip-draw','h-small','h-birth','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract','h-reroll','h-six'].includes(kind)||gEnabled(version)&&['g-haki','g-food','g-invisible','g-program','g-math','g-counter','g-white-eye'].includes(kind)||hasPlaytestRules(version)&&(roleChoices.has(kind)||hasP3FRules(version)&&kind.startsWith('f-')&&kind!=='f-discard'||hasP3ERules(version)&&['move-consent','egg-move','force-step'].includes(kind)||hasP3DRules(version)&&kind==='encourage'||hasP3CRules(version)&&kind==='primitive-food');
 export const choiceWindowMs=(version:string,kind:ChoiceKind)=>roleChoice(version,kind)?30000:(kind==='g-discard'&&gEnabled(version)||kind==='f-discard'&&hasP3FRules(version)||kind==='encourage-discard'&&hasP3DRules(version)||kind==='discard')&&version!=='web-v0.1.1'?20000:10000;
 export const waterNative=(s:BoardState,a:number)=>characterTraitsForVersion(s.version!,s.players[a].character).waterNative;
 export function relocationCell(s:BoardState,a:number,from:string,to:string,ignore:readonly number[]=[]):string|null {

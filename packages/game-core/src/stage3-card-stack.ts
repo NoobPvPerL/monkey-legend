@@ -11,6 +11,7 @@ import {hasPlaytestRules,runtimeForVersion} from '../../game-data/src/index';
 import type {EquipmentSource,ResourceState} from './stage3-resources';
 import type {Direction} from './stage3-roles';
 export interface PendingCard {
+ p4c?:{root:number;scanned:boolean};
  g?:GLogicalCard;
  gSubmitted?:boolean;gCounterOffered?:boolean;
  fTargetsDone?:boolean;

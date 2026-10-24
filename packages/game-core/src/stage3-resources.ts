@@ -1,3 +1,4 @@
+import type {P4AState} from './p4-policy';
 import {p4ApBonus,p4HandLimit,p4Restore} from './p4-policy';
 import {hEquipmentCards,hEquipmentSource,hEquipmentStarts,hEquipmentForget,hEquipmentPruneWatches} from './p3-h-equipment';
 import {hBlocks,hSmall} from './p3-h-occupancy';
@@ -42,7 +43,7 @@ export interface Stage3Resources {
  jjFree:boolean[];jjExposed:boolean[];jjUsed:boolean[];
  combos:Record<string,string[]>;
 }
-export interface ResourceState {mode?:'ffa'|'team';active?:number;exercise?:import('./exercise').ExerciseOwnership;version?:string;stage4?:Stage4State;players:ResourcePlayer[];stage3:Stage3Resources;discard:string[]}
+export interface ResourceState {p4?:P4AState;mode?:'ffa'|'team';active?:number;exercise?:import('./exercise').ExerciseOwnership;version?:string;stage4?:Stage4State;players:ResourcePlayer[];stage3:Stage3Resources;discard:string[]}
 const four=<T>(f:()=>T)=>Array.from({length:4},f);
 const id=(card:string)=>card.split('#')[0];
 const resourceCatalog=(s:ResourceState)=>s.version?runtimeForVersion(s.version).cards:STAGE3_CARDS;

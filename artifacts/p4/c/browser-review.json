@@ -1,0 +1,1164 @@
+{
+  "scope": "P4 C production boards, actual public.ml_room and ml_watch in isolatedPGlite; viewport emulation, not real mobile/production",
+  "screenshots": [
+    {
+      "path": "artifacts/p4/c/draft-desktop-course-select.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 97973,
+      "sha256": "a81f7fbbbf2a5d62261b443a3fc742589f9d431dbcf3cf0d0c219f5ed575bf50"
+    },
+    {
+      "path": "artifacts/p4/c/draft-desktop-course-picked.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 29805,
+      "sha256": "48333d7a5034ba38b66208767dbfdb312011a550d9c633473e0125facd5983b0"
+    },
+    {
+      "path": "artifacts/p4/c/draft-mobile-course-select.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 43771,
+      "sha256": "fbb3fa225f89bc57991b1f66538cc872ce1bb860185025987d6251b99979a54b"
+    },
+    {
+      "path": "artifacts/p4/c/draft-mobile-course-picked.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 23609,
+      "sha256": "d0c04872a0b1c0a54768ddd6912504e6ed6514bf6258fbf1f85d95e1e1629f28"
+    },
+    {
+      "path": "artifacts/p4/c/draft-narrow-course-select.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 35469,
+      "sha256": "1f8984129aeb66006f601804a32464b5efcf6e1213261a030790eb97d71b803b"
+    },
+    {
+      "path": "artifacts/p4/c/draft-narrow-course-picked.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 22846,
+      "sha256": "969ff88b47d5a1d709e644c3ac7558df885e83e544017048f3c588297ff403de"
+    },
+    {
+      "path": "artifacts/p4/c/draft-landscape-course-select.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 26835,
+      "sha256": "6eda16bfb84c950b98e4b8479492f65922829c5e5c47def4264d96c8855a6423"
+    },
+    {
+      "path": "artifacts/p4/c/draft-landscape-course-picked.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 13049,
+      "sha256": "91a40baa71be2823d9c26dead83b6ded9e632244625be15acec0a7b8702b2ba9"
+    },
+    {
+      "path": "artifacts/p4/c/run-desktop-action.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 104827,
+      "sha256": "e6d44ac6c5061b4b7b36a682e97a69980979cd2f2d4be03d6b922c790e5d3ec5"
+    },
+    {
+      "path": "artifacts/p4/c/run-desktop-card-selected.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 115808,
+      "sha256": "dc60920cd20c68e73a3a9ecd3c9b372f8e464753836157ca9245d400a34c1f8d"
+    },
+    {
+      "path": "artifacts/p4/c/run-desktop-blinked.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 116881,
+      "sha256": "c1f92ba934dd3d4299222f0b482e89551954765de9dbf53313558612b0bb749f"
+    },
+    {
+      "path": "artifacts/p4/c/run-desktop-rules.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 146264,
+      "sha256": "d63ffb3a118dd0f2853ea970a7653c6d7912e84a7c6e48e322509ab308359dc7"
+    },
+    {
+      "path": "artifacts/p4/c/run-mobile-action.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 67657,
+      "sha256": "7ee11b57198c44ff917b834a53bdbaf02b38c9c32c69825c44aca57e7eadebea"
+    },
+    {
+      "path": "artifacts/p4/c/run-mobile-card-selected.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 72108,
+      "sha256": "002ca44a10c0d74d439ab5024895acd847e08f8658fc2bb30a0bebcfecac9aaa"
+    },
+    {
+      "path": "artifacts/p4/c/run-mobile-blinked.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 73183,
+      "sha256": "0d494673da9214b3cb19bdbf4758da50a2e68f1f175c91af241d8ad7323e05f3"
+    },
+    {
+      "path": "artifacts/p4/c/run-mobile-rules.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 64158,
+      "sha256": "7778f21b222a5e73df84b27200745e315438fd59e1685675d90f2335de39aaae"
+    },
+    {
+      "path": "artifacts/p4/c/run-narrow-action.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 65047,
+      "sha256": "27094a7f1459cd017476edcaa2336c7cc923bc8edd616053d2f7bd492c048adb"
+    },
+    {
+      "path": "artifacts/p4/c/run-narrow-card-selected.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 69399,
+      "sha256": "130cb03ec879ed0ca9fe81af88c73f43e1e666640ddae51739b23c4f4256cc13"
+    },
+    {
+      "path": "artifacts/p4/c/run-narrow-blinked.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 70512,
+      "sha256": "1f0f8403e44ec8380510332f801fb059d5cfb7af037e4b168725a073e7180f7d"
+    },
+    {
+      "path": "artifacts/p4/c/run-narrow-rules.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 48498,
+      "sha256": "0e6d5ab6e4f269fd8c80248f1d697496390e41d51d23754b775879b06a0e8011"
+    },
+    {
+      "path": "artifacts/p4/c/run-landscape-action.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 60974,
+      "sha256": "5ce5ef21da392ba09b835ad63f680a5be040edecf2f91f1412204c8b4515fbf9"
+    },
+    {
+      "path": "artifacts/p4/c/run-landscape-card-selected.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 65761,
+      "sha256": "6159a893171d2c11edd85c37d25bd4b65c4a52df378d30c72ec7bff3de9c4d7b"
+    },
+    {
+      "path": "artifacts/p4/c/run-landscape-blinked.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 67392,
+      "sha256": "45eca0b5caf87f4166c54b794db163f2bedb38ba5f9def1c6154171a6c700e92"
+    },
+    {
+      "path": "artifacts/p4/c/run-landscape-rules.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 63311,
+      "sha256": "1b01019822c55b0ef48c96f59f101ec74e50f6d4ec227ae1ea25a3024f12c8bc"
+    },
+    {
+      "path": "artifacts/p4/c/response-desktop-response.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 103820,
+      "sha256": "08789b14cab5ee62ce8f8669b521724cd50d2bb5f23fc3dbcff984efd6e0cea6"
+    },
+    {
+      "path": "artifacts/p4/c/response-desktop-resolved.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 99774,
+      "sha256": "1fd7f5190c38e1c776eaba5549cfff77bc8aeef5d42a825b52fe5136b6b17c8b"
+    },
+    {
+      "path": "artifacts/p4/c/response-mobile-response.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 65804,
+      "sha256": "38dc3075142d3acffce65c23a8f776c66748ef09a323656280349952d8867fd6"
+    },
+    {
+      "path": "artifacts/p4/c/response-mobile-resolved.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 64308,
+      "sha256": "c58a14809385904f730dd8a54ee15de228eb7ef42ee9d356fbd9ce40fb5eb061"
+    },
+    {
+      "path": "artifacts/p4/c/response-narrow-response.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 63550,
+      "sha256": "3b47a88b14989599feffd863b31a6b3e41e4429482b0fac575af40abcb2076ae"
+    },
+    {
+      "path": "artifacts/p4/c/response-narrow-resolved.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 61926,
+      "sha256": "345f54a44845b8707cc41bbf1effcde681d558d0e2fc5bd69499b51bd2a01b24"
+    },
+    {
+      "path": "artifacts/p4/c/response-landscape-response.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 60994,
+      "sha256": "13f2627cb21669e1c5e96bb744dc427e50eef8ddc97d73008abad8006e7baa6d"
+    },
+    {
+      "path": "artifacts/p4/c/response-landscape-resolved.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 58932,
+      "sha256": "889332e81dfded45af24dcd8894057123be9b90936449b0c76f26e7f904e7fb0"
+    },
+    {
+      "path": "artifacts/p4/c/environment-desktop-response.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 114620,
+      "sha256": "97c2c34575639449b4816a273ecd1a035787c5a5f75f9670d9af1387719d10d4"
+    },
+    {
+      "path": "artifacts/p4/c/environment-desktop-resolved.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 111459,
+      "sha256": "5d0dac484e16cb1ab67cf7fd18764d0574474b52c20c528fa5b8476917c281c9"
+    },
+    {
+      "path": "artifacts/p4/c/environment-mobile-response.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 71083,
+      "sha256": "a9128dd5393c9334aff10e86c138c2f1a18088ea4fcc7f9b7366fca402727101"
+    },
+    {
+      "path": "artifacts/p4/c/environment-mobile-resolved.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 69960,
+      "sha256": "1b5911e4df53d4a7ff380edf93a72efc8645377c697fd795cc3ba9229f2112af"
+    },
+    {
+      "path": "artifacts/p4/c/environment-narrow-response.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 68420,
+      "sha256": "7c3cb61831b63a93c61056f9786fb97a9ef8ad46e8f540367652a382b83d9024"
+    },
+    {
+      "path": "artifacts/p4/c/environment-narrow-resolved.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 67471,
+      "sha256": "59fe2d8fbfd12bd37714c2ef9afd8941123770af6a0fc82a1732f3206d043311"
+    },
+    {
+      "path": "artifacts/p4/c/environment-landscape-response.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 64510,
+      "sha256": "bee57b1384012af076b5d31f6090caf1ad680f784b61727883a11103b9c1a53e"
+    },
+    {
+      "path": "artifacts/p4/c/environment-landscape-resolved.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 62834,
+      "sha256": "e16fa2aacdaae201a9520bd3bc33aa19c9d4b8239b05b1f4d2c278acb521126c"
+    },
+    {
+      "path": "artifacts/p4/c/medicine-desktop-ready.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 106967,
+      "sha256": "63285284ed36990823255ec2f66f3ed1a54da977f99ae05b1ab7fef9946b1eab"
+    },
+    {
+      "path": "artifacts/p4/c/medicine-desktop-healed.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 108514,
+      "sha256": "49236da01dc533d40eb3d742c9ce0022b048012a1d1fc09763df5e3f57847f27"
+    },
+    {
+      "path": "artifacts/p4/c/medicine-mobile-ready.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 69488,
+      "sha256": "f1180e31e66c2a656df60955d0c3152a44e835b24f33c156e9bdc35d3c0bc08a"
+    },
+    {
+      "path": "artifacts/p4/c/medicine-mobile-healed.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 70582,
+      "sha256": "2c04a980f88849cb2431afaf6bfc6a4967da54b40d9981f82db9364e08946e43"
+    },
+    {
+      "path": "artifacts/p4/c/medicine-narrow-ready.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 66709,
+      "sha256": "bcc1aa6a923023b416efa98d652fdb7691f07639605b4e8d1751677b73d2c03d"
+    },
+    {
+      "path": "artifacts/p4/c/medicine-narrow-healed.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 67769,
+      "sha256": "9337f09fd89b593b0af71a06e4598ce89976780b3c05363df14bff6e1900cab8"
+    },
+    {
+      "path": "artifacts/p4/c/medicine-landscape-ready.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 63120,
+      "sha256": "61997c1dddc90cd4fc24ea8626f92865560d85650072cdbbf2c78a6bb107729b"
+    },
+    {
+      "path": "artifacts/p4/c/medicine-landscape-healed.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 64257,
+      "sha256": "22bb76abfada9895fa1e6c576dfc421f01a19eb3b01a5564ef11056769822b17"
+    },
+    {
+      "path": "artifacts/p4/c/rescue-desktop-ready.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 106786,
+      "sha256": "f05e9ff58959abbd6a4ed10349a8211821c5d70f9760138565bb2c7dafa48ddb"
+    },
+    {
+      "path": "artifacts/p4/c/rescue-desktop-healed.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 104162,
+      "sha256": "8f51db9a3f48892ad82c972c5c6d8b282d23544075c94af4d8eefd8e3e78bd24"
+    },
+    {
+      "path": "artifacts/p4/c/rescue-mobile-ready.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 68530,
+      "sha256": "e2611b36291bf543dca84025abc6e3e5d897e28cc2b08f3f2f40ed6cf3792ee7"
+    },
+    {
+      "path": "artifacts/p4/c/rescue-mobile-healed.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 67190,
+      "sha256": "ee631c5bdec36cce6416ffdcd014a9e560d5b9db946086b1fe301639d7af1782"
+    },
+    {
+      "path": "artifacts/p4/c/rescue-narrow-ready.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 65820,
+      "sha256": "c9396ad87b84502f75af2c6f759271cc125eb033678fc0c2df7e88eafa59ec67"
+    },
+    {
+      "path": "artifacts/p4/c/rescue-narrow-healed.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 64657,
+      "sha256": "06836b3a1dd4bb6a03ab2dc3c4025d0ecf0fb6ddee6adfbda3534a7ba3371f3f"
+    },
+    {
+      "path": "artifacts/p4/c/rescue-landscape-ready.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 63533,
+      "sha256": "eda399fe3b3ba9d51d085d091ce9c764ec2f35cfcb73c544e930046206148187"
+    },
+    {
+      "path": "artifacts/p4/c/rescue-landscape-healed.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 60991,
+      "sha256": "18bd17a81f6801edca9f418f89af3eef2b89ff8b324f3cc015aefc5b1609e52a"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-desktop-watch.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 95382,
+      "sha256": "b7a2d6bfcacaad7e34b50afb2a1c0a870fd2fcd3e8f8d96ecc5cad7db484d208"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-desktop-left.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 6465,
+      "sha256": "df342f4e3eb35a4ff5381d865e8d9d8f301710762ea52351dea77991854074d8"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-mobile-watch.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 59994,
+      "sha256": "f9e0fb33570afaf5bd1b03d267cb84ce54158981d6b0761496aa3cc5a0af00ca"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-mobile-left.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 4082,
+      "sha256": "e43b8beb625735b4140457544862d4cbcdd4767fd6be8a183d194343daa3126c"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-narrow-watch.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 58240,
+      "sha256": "5e32401242c852cc98ff508253d2aa37463d6bc6adc028006509958951026f2f"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-narrow-left.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 3471,
+      "sha256": "1c6645919fe3d9105530973e832bda651d3386b36f506491d2dcbab923a50a32"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-landscape-watch.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 49678,
+      "sha256": "c36f6a4cf1f8af918cccfca177fb1cbce7c7b0aa3237d46d6faaf6bf54c54e83"
+    },
+    {
+      "path": "artifacts/p4/c/spectator-landscape-left.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 3177,
+      "sha256": "f400700c1e4521c051b91bc546b93d18bc47e6560a90653ef66b152c90b18462"
+    }
+  ],
+  "flows": [
+    {
+      "view": "desktop",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-004"
+          },
+          "ok": true,
+          "at": 1792831071484,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-004"
+          },
+          "ok": true,
+          "at": 1792831074888,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-004"
+          },
+          "ok": true,
+          "at": 1792831079764,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-004"
+          },
+          "ok": true,
+          "at": 1792831084630,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "run",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2"
+          },
+          "ok": true,
+          "at": 1792831089503,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2",
+            "id": "784a230d-c2aa-48c3-90ce-e058e208cb5a:4469e9e8-63ac-48be-9d16-0af2231a06bb:ui114",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "run",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2"
+          },
+          "ok": true,
+          "at": 1792831096704,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2",
+            "id": "e159d73a-0d53-424e-b8d1-d347612848ef:09ca718d-23a8-4916-b54a-37da7d7e7532:ui140",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "run",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2"
+          },
+          "ok": true,
+          "at": 1792831103700,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2",
+            "id": "618a25f4-a719-473f-a57e-b4ad6d02a460:7333ce28-5a6a-4143-a880-4615a7b6e949:ui166",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "run",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2"
+          },
+          "ok": true,
+          "at": 1792831110906,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2",
+            "id": "94e6326f-a647-4894-87b9-bf83510d0ddc:e0e4011b-ae66-407a-8a37-36b92023b59b:ui192",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "response",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4"
+          },
+          "ok": true,
+          "at": 1792831117904,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4",
+            "id": "667ba4ae-91f3-42da-874a-1901e40818aa:29d58c7f-d2a5-4171-a0b4-30a277d967c5:ui219",
+            "revision": 1,
+            "actor": 1
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "response",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4"
+          },
+          "ok": true,
+          "at": 1792831127857,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4",
+            "id": "533b348d-a945-4c39-9b7e-464c18347c9c:4acdaacd-93d3-4400-98b1-fab8a2786c5f:ui246",
+            "revision": 1,
+            "actor": 1
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "response",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4"
+          },
+          "ok": true,
+          "at": 1792831137862,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4",
+            "id": "83e1c9ed-3ec7-4b6f-bb07-2a7786ea8bb4:dcea6a48-ef57-4c1a-8a73-ba7ce59b2e49:ui273",
+            "revision": 1,
+            "actor": 1
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "response",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4"
+          },
+          "ok": true,
+          "at": 1792831147741,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4",
+            "id": "b53146c8-92cc-4a38-acd6-6f7dbdf5efaf:5fb233b6-9d6b-4703-ba58-3de870477600:ui300",
+            "revision": 1,
+            "actor": 1
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "environment",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c2"
+          },
+          "ok": true,
+          "at": 1792831157564,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c2",
+            "id": "dbe1c155-db91-4b7c-bee0-3423dbecab4e:38bae023-b6fb-4649-8760-6cdcb17e0ebe:ui327",
+            "revision": 1,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "environment",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c2"
+          },
+          "ok": true,
+          "at": 1792831171197,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c2",
+            "id": "16bf55e2-06a7-47f0-b144-06056aba4ea9:9e665efb-21c2-4b8c-98a3-2a1a741985e7:ui354",
+            "revision": 1,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "environment",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c2"
+          },
+          "ok": true,
+          "at": 1792831184769,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c2",
+            "id": "acb6886c-fcb7-4fd0-8fa4-063cbca4d052:712aa66b-3603-48d4-a287-ab5dedb69aa5:ui381",
+            "revision": 1,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "environment",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c2"
+          },
+          "ok": true,
+          "at": 1792831198410,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c2",
+            "id": "f09409f6-7209-4af6-a971-ca79ea06d298:4769f83f-f92d-485b-a658-de6a0b4242ee:ui408",
+            "revision": 1,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "medicine",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "medicine",
+            "target": 1
+          },
+          "ok": true,
+          "at": 1792831212097,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "medicine",
+            "target": 1,
+            "id": "f4655de6-62b4-4633-b66a-3bb500cfaf10:fc71bd49-f7fb-40ed-b387-b7457cb3734e:ui434",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "medicine",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "medicine",
+            "target": 1
+          },
+          "ok": true,
+          "at": 1792831219029,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "medicine",
+            "target": 1,
+            "id": "74943eb7-e700-418e-ac01-70a8d03ff837:46e4065e-1c2f-4137-96fd-9f63c64210e9:ui460",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "medicine",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "medicine",
+            "target": 1
+          },
+          "ok": true,
+          "at": 1792831225741,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "medicine",
+            "target": 1,
+            "id": "d0f2b15e-ffc3-471c-93d7-2669de9841b1:278c1c78-ab31-40d2-b6ee-9798d267d292:ui486",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "medicine",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "medicine",
+            "target": 1
+          },
+          "ok": true,
+          "at": 1792831232647,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "medicine",
+            "target": 1,
+            "id": "6474f674-e001-4770-a840-83d87485147f:de5ba3dc-ae4d-46f3-abd0-e8319c7bab93:ui512",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "rescue",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "accept": true,
+            "target": 1
+          },
+          "ok": true,
+          "at": 1792831239441,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "accept": true,
+            "target": 1,
+            "id": "e40df459-84ea-43fa-9d1d-74d55c7b9180:b38ce35a-147b-4c5c-89eb-644c80db60ee:ui539",
+            "revision": 1,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "rescue",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "accept": true,
+            "target": 1
+          },
+          "ok": true,
+          "at": 1792831245918,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "accept": true,
+            "target": 1,
+            "id": "b24708e9-43e3-4b1f-813f-4a0811738e44:150751c9-21df-4760-8916-156339b64e4c:ui566",
+            "revision": 1,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "rescue",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "accept": true,
+            "target": 1
+          },
+          "ok": true,
+          "at": 1792831252384,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "accept": true,
+            "target": 1,
+            "id": "8267b27e-853d-4400-bc82-b708c74f2159:0f8e4fb0-abc0-4c91-a77a-7008e74ef355:ui593",
+            "revision": 1,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "rescue",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "accept": true,
+            "target": 1
+          },
+          "ok": true,
+          "at": 1792831258804,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "accept": true,
+            "target": 1,
+            "id": "837117ad-cc27-4b18-8cc2-436bed53ee91:75c1d234-de90-436c-800a-f14987b374e8:ui620",
+            "revision": 1,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "spectator",
+      "logs": [
+        {
+          "type": "watch-leave",
+          "ok": true,
+          "at": 1792831265168
+        }
+      ],
+      "left": true
+    },
+    {
+      "view": "mobile",
+      "scenario": "spectator",
+      "logs": [
+        {
+          "type": "watch-leave",
+          "ok": true,
+          "at": 1792831270454
+        }
+      ],
+      "left": true
+    },
+    {
+      "view": "narrow",
+      "scenario": "spectator",
+      "logs": [
+        {
+          "type": "watch-leave",
+          "ok": true,
+          "at": 1792831275770
+        }
+      ],
+      "left": true
+    },
+    {
+      "view": "landscape",
+      "scenario": "spectator",
+      "logs": [
+        {
+          "type": "watch-leave",
+          "ok": true,
+          "at": 1792831281567
+        }
+      ],
+      "left": true
+    }
+  ],
+  "errors": []
+}

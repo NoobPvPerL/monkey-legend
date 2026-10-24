@@ -1,0 +1,550 @@
+{
+  "scope": "P4 C production boards, actual public.ml_room and ml_watch in isolatedPGlite; viewport emulation, not real mobile/production",
+  "screenshots": [
+    {
+      "path": "artifacts/p4/c/draft-desktop-course-select.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 98571,
+      "sha256": "8553917c5369203e6c909922d41b432b196608a9af17ed5f2eb0a090e0426834"
+    },
+    {
+      "path": "artifacts/p4/c/draft-desktop-course-picked.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 30037,
+      "sha256": "4756e26373968ce8260272e469a5184ef8c22c2fe00925a96a12e46977b5fbbb"
+    },
+    {
+      "path": "artifacts/p4/c/draft-mobile-course-select.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 44043,
+      "sha256": "43164ec27e08aff00f8dffea7c88576719ea48bbf6664abd0dba5604b4f886ad"
+    },
+    {
+      "path": "artifacts/p4/c/draft-mobile-course-picked.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 24273,
+      "sha256": "e97ee080007e046613e0cd3968b166bfd22d66b156e5210db2c7500eb5c238fa"
+    },
+    {
+      "path": "artifacts/p4/c/draft-narrow-course-select.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 35533,
+      "sha256": "265f06bbc328c9474144aad192a81fb77badbb5fe7190721dee8c09ef02c6720"
+    },
+    {
+      "path": "artifacts/p4/c/draft-narrow-course-picked.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 23654,
+      "sha256": "f3fdc0dba3d9e645f811347671c01299e05243a7e1d2eacee928feea4d0ad1e7"
+    },
+    {
+      "path": "artifacts/p4/c/draft-landscape-course-select.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 26827,
+      "sha256": "5388d90d2213e019be906d8361e86fe9f6c5c43300573c86b9fb8ef7ed7bba3a"
+    },
+    {
+      "path": "artifacts/p4/c/draft-landscape-course-picked.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 13123,
+      "sha256": "28b0f2895d453e128828dee52e52ca09f981dafcf3b60fdf5b96f0fc445946d9"
+    },
+    {
+      "path": "artifacts/p4/c/run-desktop-action.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 104794,
+      "sha256": "b11d977df4aa5f6b3b32a196b038dc3b549526b8670b5e549e9f1e17152dda8a"
+    },
+    {
+      "path": "artifacts/p4/c/run-desktop-card-selected.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 115776,
+      "sha256": "20595eccfd344db3bba792e41d962f1db86fe2d0492f0b5e2ab243980ed561e2"
+    },
+    {
+      "path": "artifacts/p4/c/run-desktop-blinked.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 116415,
+      "sha256": "9fb580c9f62aee7d3f16002772d8c008d3a845ab449626dc3cade4224f02f969"
+    },
+    {
+      "path": "artifacts/p4/c/run-desktop-rules.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 145893,
+      "sha256": "a9cb61fba6c0d217e399bb098e2f5c4252ac5f604516b8e44f93c23e0068cd89"
+    },
+    {
+      "path": "artifacts/p4/c/run-mobile-action.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 67668,
+      "sha256": "9fffbf001a4aa5f2096cad156b60d17c477026b06f16b6499ed36af0dbbd1f0f"
+    },
+    {
+      "path": "artifacts/p4/c/run-mobile-card-selected.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 72116,
+      "sha256": "fb15d4947aa4d505936c4fcc7e1a32a79fa219794f16ae68c1fb68551141113a"
+    },
+    {
+      "path": "artifacts/p4/c/run-mobile-blinked.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 73101,
+      "sha256": "235df0cec2ab9f46dfe705748f043ab1410c6a14606e50cd3e5a383e5a308b79"
+    },
+    {
+      "path": "artifacts/p4/c/run-mobile-rules.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 64167,
+      "sha256": "bb5eb55300872900e40865285161d9e9e3a198b1b397d622d1a179bb88bef471"
+    },
+    {
+      "path": "artifacts/p4/c/run-narrow-action.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 65149,
+      "sha256": "2945423e1652b3f7adcf8a01e7fcf707866f5567b8a4bf84e58d5d3f8477d690"
+    },
+    {
+      "path": "artifacts/p4/c/run-narrow-card-selected.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 69504,
+      "sha256": "8a5713108d6a2f75b526d18002ee6438c75fbe90a92a390b8d985585ada0375c"
+    },
+    {
+      "path": "artifacts/p4/c/run-narrow-blinked.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 70526,
+      "sha256": "68e29971147306915ca6ceda648a73f90e9f3db3a6659d53c05dd77b8e455d54"
+    },
+    {
+      "path": "artifacts/p4/c/run-narrow-rules.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 48614,
+      "sha256": "28d722c063786187fcd365f53acbbc78189208e81c2735d0ae5e97bb70d84ad7"
+    },
+    {
+      "path": "artifacts/p4/c/run-landscape-action.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 60971,
+      "sha256": "f8d8e6d3de97e065379aead287a4ddb2575de92922c0b707ca9148d4b4b75431"
+    },
+    {
+      "path": "artifacts/p4/c/run-landscape-card-selected.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 65765,
+      "sha256": "c0e36348a22fe022fcaac84e2253c58153dc4621a74a66b915be38d37475006f"
+    },
+    {
+      "path": "artifacts/p4/c/run-landscape-blinked.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 67344,
+      "sha256": "1b0241630e1ae8bff65c2bd863539307aa164c2e22f628c73b160462a02508de"
+    },
+    {
+      "path": "artifacts/p4/c/run-landscape-rules.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 63333,
+      "sha256": "5b96c7b766990fbbfdca0a74dc3462d3e82f43efc7c487c53d1c72302505d283"
+    },
+    {
+      "path": "artifacts/p4/c/response-desktop-response.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 103814,
+      "sha256": "defdde8b727e48ced923b8ca34ca3a6642cf006a0d7c4ae0cada950a599aee68"
+    },
+    {
+      "path": "artifacts/p4/c/response-desktop-resolved.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 99768,
+      "sha256": "ad880023dbf7a4e58050d844a83f52a9dae40daddaa270e238c533cc6bc45c3d"
+    },
+    {
+      "path": "artifacts/p4/c/response-mobile-response.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 65839,
+      "sha256": "e4787c2c92d6a2d41c684f0161e6a0dbc5d13de297c4750398e3bd5417785f75"
+    },
+    {
+      "path": "artifacts/p4/c/response-mobile-resolved.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 64337,
+      "sha256": "a58fd83304fd98be4d0779c7c6000827510a93925ce42483fab4d260e8359904"
+    },
+    {
+      "path": "artifacts/p4/c/response-narrow-response.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 63570,
+      "sha256": "ad0632cf84a31196375084b9e516fb83d0867625d02d6815d4aabf7a818e1261"
+    },
+    {
+      "path": "artifacts/p4/c/response-narrow-resolved.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 61940,
+      "sha256": "02ef4db03a2dca581e5a2516bcec7bf35487ddb7e0d9c5e6be9a899f7858f2ed"
+    },
+    {
+      "path": "artifacts/p4/c/response-landscape-response.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 61080,
+      "sha256": "742a80e45c802689fdc0d853b166fad8c906c4118de25f4c4c0c9a0bb6430008"
+    },
+    {
+      "path": "artifacts/p4/c/response-landscape-resolved.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 59015,
+      "sha256": "14f61fef801f1d1e3e941ebea6b7ba7e876115167a83a9d4af52a4c8f36b6b95"
+    },
+    {
+      "path": "artifacts/p4/c/environment-desktop-response.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 114584,
+      "sha256": "8d07d9223d97f5ac386f9cfc8141be3ff18dfd2b825b8790b70546817df9ee83"
+    }
+  ],
+  "flows": [
+    {
+      "view": "desktop",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-004"
+          },
+          "ok": true,
+          "at": 1792816275772,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-004"
+          },
+          "ok": true,
+          "at": 1792816281076,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-004"
+          },
+          "ok": true,
+          "at": 1792816286414,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-004"
+          },
+          "ok": true,
+          "at": 1792816291813,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "run",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2"
+          },
+          "ok": true,
+          "at": 1792816298442,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2",
+            "id": "4b03f4a3-1049-46ea-a783-0c697cd55404:ac86bc99-4359-46b8-be3b-d60c34a12483:ui463",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "run",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2"
+          },
+          "ok": true,
+          "at": 1792816306081,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2",
+            "id": "f1bfd86b-3d0e-494a-a748-8937b895c4a4:0fe6125f-9858-4a47-8aa8-d7f83248ed5d:ui489",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "run",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2"
+          },
+          "ok": true,
+          "at": 1792816313731,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2",
+            "id": "e565e21f-29a3-4e0c-87eb-c61857337997:214bd453-59d8-401d-9e1d-17364b544423:ui515",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "run",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2"
+          },
+          "ok": true,
+          "at": 1792816321252,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "run",
+            "cell": "r2c2",
+            "id": "7fb960d9-95ad-4a7a-9840-ffd945729fc8:6b09e9b3-185f-4353-9a93-4bc1d963e1d8:ui541",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "response",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4"
+          },
+          "ok": true,
+          "at": 1792816330088,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4",
+            "id": "593df44a-07b5-4666-a771-20cd9c9c7547:84c44fa2-94a7-4cb1-be13-4cb2a56f4e5a:ui568",
+            "revision": 1,
+            "actor": 1
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "response",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4"
+          },
+          "ok": true,
+          "at": 1792816341504,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4",
+            "id": "b612d8e7-01ec-4fa2-b73d-de6aa215e2e6:4e00c22a-9e0f-45a2-a3e9-8fd2cd7cf3a7:ui595",
+            "revision": 1,
+            "actor": 1
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "response",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4"
+          },
+          "ok": true,
+          "at": 1792816352156,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4",
+            "id": "4287bd6d-a521-44e7-980b-30c558233ff6:e2ba910c-d865-4780-bcb9-1362b00aafb0:ui622",
+            "revision": 1,
+            "actor": 1
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "response",
+      "logs": [
+        {
+          "intent": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4"
+          },
+          "ok": true,
+          "at": 1792816362709,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "choose",
+            "choice": 1,
+            "cell": "r1c4",
+            "id": "4fa05639-f8a1-4f2b-8283-d0564a780373:820cd234-9998-49d4-a229-a55172e5a3c8:ui649",
+            "revision": 1,
+            "actor": 1
+          }
+        }
+      ],
+      "role": "player"
+    }
+  ],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n5 !== 3\n\n    at file:///D:/Users/20753/Desktop/%E5%BA%94%E7%8C%B4%E4%BC%A0%E8%AF%B4/monkey-legend-p4/tools/verify-p4-c-browser.mjs:8:848"
+  ]
+}
