@@ -1,0 +1,17 @@
+import {expect,it} from 'vitest';
+import {fixture as base,give,equip} from '../p2/p3-fixture';
+import {p4Initialize} from '../../packages/game-core/src/p4-policy';
+import {dispatch,validateState} from '../../packages/game-core/src/index';
+import {stage4Actions} from '../../packages/game-core/src/stage4-view';
+import {p4DCardHits,p4DCardRecipientAllowed} from '../../packages/game-core/src/p4-d';
+import {prepareStage4Hit} from '../../packages/game-core/src/stage4-combat';
+import type {GameState,Command} from '../../packages/game-core/src/types';
+import type {PendingCard} from '../../packages/game-core/src/stage3-card-stack';
+import type {Stage3Ports} from '../../packages/game-core/src/stage3-engine';
+let serial=0;
+function fixture(source='character-022',target='character-048'){const s=base('web-v0.1.24',[source,target,'character-025','character-031']);p4Initialize(s,[null,'course-007',null,null]);s.players.forEach((p,a)=>{p.cell=['r4c6','r4c8','r1c2','r3c5'][a];p.hp=p.maxHp=10;});validateState(s);return s;}
+function go(s:GameState,body:any,ok=true){const r=dispatch(s,{id:'d-combat'+(++serial),revision:s.revision,actor:s.choice?.actor??s.active,...body} as Command,s.time+1);expect(r.ok,r.error).toBe(ok);if(ok)validateState(r.state);else expect(r.state).toEqual(s);return r.state;}
+it('D actual single card accepts exactly Manhattan2 and rejects1/3 before fees',()=>{for(const [cell,ok] of [['r4c6',true],['r4c7',false],['r4c5',false]] as const){let s=fixture();s.players[0].cell=cell;give(s,0,'basic-007#01');const ap=s.players[0].ap,hp=s.players[1].hp;s=go(s,{type:'play',card:'basic-007#01',targets:[1]},ok);expect(s.choice).toBeNull();expect(s.players[1].hp).toBe(ok?hp-2:hp);if(!ok)expect(s.players[0].ap).toBe(ap);}});
+it('D a group card with only one requested target remains group and cannot hit the academy holder',()=>{let s=fixture();give(s,0,'basic-010#01');expect(stage4Actions(s,0).cards['basic-010#01'].targets).not.toContain(1);s=go(s,{type:'play',card:'basic-010#01',targets:[1]},false);expect(s.players[1].hp).toBe(10);});
+it('D actual magma group skill pays once but academy immunity preserves HP/shield and guard durability',()=>{let s=fixture('character-052','character-041');s.players[0].cell='r4c8';s.players[1].shield=2;equip(s,1,'basic-070#01');s.stage4!.durability['basic-070#01']=2;const ap=s.players[0].ap;s=go(s,{type:'skill',kind:'magma'});expect(s.players[0].ap).toBe(ap-2);expect(s.players[1]).toMatchObject({hp:10,shield:2});expect(s.stage4!.durability['basic-070#01']).toBe(2);expect(s.events.some(e=>e.type==='damage'&&(e.data as any)?.target===1)).toBe(false);});
+it('D bath card tokens cancel only older queued card losses and leave later cards, role/environment and positive food eligible',()=>{const s=fixture(),card={serial:7,definition:'basic-019',actor:0} as PendingCard;s.p4!.d!.washThroughSerial[1]=7;expect(p4DCardRecipientAllowed(s,card,1)).toBe(false);expect(p4DCardRecipientAllowed(s,{...card,serial:8},1)).toBe(true);expect(p4DCardRecipientAllowed(s,{...card,definition:'basic-039'},1)).toBe(true);const old=p4DCardHits(s,card,[{source:0,target:1,amount:1,category:'attack'}])[0];expect(old.cardSerial).toBe(7);const p={emit:()=>{}} as unknown as Stage3Ports;expect(prepareStage4Hit(s,old,false,p)).toBeNull();expect(prepareStage4Hit(s,{source:null,target:1,amount:1,category:'environment'},true,p)).not.toBeNull();expect(prepareStage4Hit(s,{source:0,target:1,amount:1,category:'response'},false,p)).not.toBeNull();});

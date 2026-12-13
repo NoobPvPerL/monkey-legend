@@ -1,3 +1,4 @@
+import {p4DDamageAllowed,p4DCardLossCleared,p4DCardHits} from './p4-d';
 import {p4BAmount,p4BRageAllowed,p4BWeakened} from './p4-b';
 import {hEquipmentCards,hEquipmentSource,hEquipmentOwner,hEquipmentForget} from './p3-h-equipment';
 import {gCubeBoost} from './p3-g-cube';
@@ -42,6 +43,8 @@ function cardAttack(s:GameState,h:CombatHit){const c=s.cardStack!.stack.at(-1);r
 /** Returns null only when equipment fully prevents this hit. Caps are applied by
  * the shared damage function afterward; true damage only changes shield use. */
 export function prepareStage4Hit(s:GameState,hit:CombatHit,environment:boolean,p:Stage3Ports):CombatHit|null {
+ if(hit.cardSerial!==undefined&&p4DCardLossCleared(s,hit.target,hit.cardSerial))return null;
+ const pending=s.cardStack?.stack.at(-1),cardGroup=hit.category==='attack'&&!hit.originCard&&pending?.actor===hit.source&&Boolean(runtimeForVersion(s.version).cards[pending.definition as import('../../game-data/src/index').CardId].group);if(!p4DDamageAllowed(s,{...hit,group:hit.group??cardGroup}))return null;
  const prepared=prepareP3Hit(s,hit,environment,p.emit);if(!prepared||!p4BRageAllowed(s,prepared))return null;const f=fModifiers(s,prepared);if(!f)return null;let h={...f};const card=cardAttack(s,h);
  if(hasP3DRules(s.version)&&s.players[h.target].character==='character-029'&&card?.definition==='basic-009')return null;
  if(card&&!h.extra&&h.source!==null&&combatGear(s,h.source,'basic-053'))h.trueDamage=true;
@@ -92,7 +95,7 @@ export function stage4CombatTask(s:GameState,t:Task,now:number,p:Stage3Ports):bo
   p.select(s,'gear-cloak',target,now,{source:c.actor,data:{serial:c.serial,...(t.card?{card:t.card}:{})}});return true;
  }
  if(t.action==='ball-hit'){
-  const c=stack.currentCard(st(s));if(!c.cancelled.includes(target)&&onBoard(s,target)&&roles.cardEffectAllowed(st(s),target,c.definition,c.effect))s.queue.unshift(...p.damage(s,[{target,amount:(t.data as {amount:number}).amount,source:c.actor,category:'attack'}]));return true;
+  const c=stack.currentCard(st(s));if(!c.cancelled.includes(target)&&onBoard(s,target)&&roles.cardEffectAllowed(st(s),target,c.definition,c.effect))s.queue.unshift(...p.damage(s,p4DCardHits(s,c,[{target,amount:(t.data as {amount:number}).amount,source:c.actor,category:'attack'}])));return true;
  }
  if(t.action!=='effect')return false;
  const c=stack.currentCard(st(s));if(c.definition!=='basic-009')return false;

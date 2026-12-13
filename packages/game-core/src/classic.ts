@@ -1,3 +1,4 @@
+import {p4DEnvironmentAmount} from './p4-d';
 import {hasP4BRules,hasP4CRules} from '../../game-data/src/p4-courses';
 import {p4BAmount} from './p4-b';
 import {p4EnvironmentAmount} from './p4-policy';
@@ -58,7 +59,7 @@ export function classicEnvironmentHits(s:GameState){
  return s.players.filter(p=>onBoard(s,p.seat)).map(p=>{
   const region=map.map[p.cell].region,old=c.exposure[p.seat],danger=c.poison.includes(region)||c.bombs.includes(region);
   const streak=danger?(old.region===region?old.streak+1:1):0;
-  const amount=p4EnvironmentAmount(s,p.seat,danger?2**Math.min(30,streak-1):0),hit={target:p.seat,amount,source:null,category:'environment' as const};
+  const amount=p4DEnvironmentAmount(s,p.seat,p4EnvironmentAmount(s,p.seat,danger?2**Math.min(30,streak-1):0)),hit={target:p.seat,amount,source:null,category:'environment' as const};
   const settledAmount=hasP4BRules(s.version)?p4BAmount(s,hit,false):amount;
   const loss=Math.min(p.hp,Math.max(0,settledAmount-p.shield));
   c.exposure[p.seat]=loss>0?{region,streak}:{region:null,streak:0};

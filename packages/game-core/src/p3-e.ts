@@ -1,3 +1,5 @@
+import {p4DGroup} from './p4-d';
+import {p4DConsentGate,p4DConsentDenied,p4DTeleportAllowed} from './p4-d';
 import {hCircleGate} from './p3-h-circle';
 import {gCubeCanMove} from './p3-g-cube';
 import {fMovementGate} from './p3-f';
@@ -14,20 +16,21 @@ import {dPay} from './p3-d';
 export const eEnabled=hasP3ERules;
 export interface P3EState {current:string;permissions:Record<string,boolean>;eggUsed:Record<string,boolean>;moved:Record<string,boolean>;escapeUsed:boolean[]}
 type EGame=GameState&ResourceState&{stage3:Stage3Resources&{e:P3EState}};
-export interface ERelocationCause {actor:number|null;root?:string;placement?:boolean;preview?:boolean}
+export interface ERelocationCause {actor:number|null;root?:string;placement?:boolean;preview?:boolean;kind?:'move'|'teleport'|'placement'}
 export type EPorts=Omit<Stage3Ports,'relocate'>&{relocate:(s:GameState,a:number,cell:string,voluntary:boolean,carry?:boolean,reactive?:boolean,cause?:ERelocationCause)=>Task[]};
 const st=(s:GameState)=>s as EGame;
 const need=(v:unknown,m:string):void=>{if(!v)throw Error(m);};
 const task=(action:string,extra:Partial<Task>={}):Task=>({kind:'stage3',action,...extra});
-export function eTurnStart(s:ResourceState,a:number){if(!eEnabled(s.version))return;const r=s.stage3 as Stage3Resources&{e?:P3EState};r.e??={current:'initial',permissions:{},eggUsed:{},moved:{},escapeUsed:[false,false,false,false]};r.e.current=`turn${r.turn+1}`;r.e.permissions={};r.e.eggUsed={};r.e.moved={};r.e.escapeUsed[a]=false;}
+export function eTurnStart(s:ResourceState,a:number){if(!eEnabled(s.version))return;if(s.p4?.d)s.p4.d.consents={};const r=s.stage3 as Stage3Resources&{e?:P3EState};r.e??={current:'initial',permissions:{},eggUsed:{},moved:{},escapeUsed:[false,false,false,false]};r.e.current=`turn${r.turn+1}`;r.e.permissions={};r.e.eggUsed={};r.e.moved={};r.e.escapeUsed[a]=false;}
 export function eBeginAction(s:GameState){if(eEnabled(s.version))st(s).stage3.e.current=`revision${s.revision}`;}
 export function eRoot(s:GameState):string{return String(s.cardStack?.stack[0]?.serial??(s.movement?`move${s.movement.gearRoot}`:st(s).stage3.e.current));}
 export function eSetRoot(s:GameState,root:string){if(eEnabled(s.version))st(s).stage3.e.current=root;}
 const permissionKey=(s:GameState,target:number,source:number|null,root=eRoot(s))=>`${root}:${source??'environment'}:${target}`;
-export function eDenied(s:GameState,target:number,source:number|null){return eEnabled(s.version)&&s.players[target].character==='character-016'&&source!==target&&st(s).stage3.e.permissions[permissionKey(s,target,source)]===false;}
+export function eDenied(s:GameState,target:number,source:number|null){return p4DConsentDenied(s,target,source,eRoot(s))||eEnabled(s.version)&&s.players[target].character==='character-016'&&source!==target&&st(s).stage3.e.permissions[permissionKey(s,target,source)]===false;}
 /** null permits the operation; [] rejects; otherwise the caller queues consent. */
-export function eGate(s:GameState,target:number,source:number|null,resume:Task[],root=eRoot(s),placement=false):Task[]|null {
+export function eGate(s:GameState,target:number,source:number|null,resume:Task[],root=eRoot(s),placement=false,cell?:string|null,voluntary=false):Task[]|null {
  if(!placement&&!gCubeCanMove(s,target))return [];
+ if(source!==target){const academy=p4DConsentGate(s,target,source,resume,root,placement,cell??null,voluntary);if(academy!==null)return academy;}
  if(!eEnabled(s.version)||s.players[target].character!=='character-016'||source===target)return null;
  if(!onBoard(s,target))return [];
  const allowed=st(s).stage3.e.permissions[permissionKey(s,target,source,root)];
@@ -55,10 +58,10 @@ export function eSkill(s:GameState,a:number,kind:'gas'|'escape',region:string|un
 export function eEndTask(s:GameState):Task[]{return eEnabled(s.version)&&s.players[s.active].character==='character-038'?[task('e-highest',{actor:s.active,data:{root:`end${s.stage3!.turn}`}})]:[];}
 export function eTask(s:GameState,t:Task,now:number,p:EPorts):boolean {
  if(!eEnabled(s.version)||!t.action?.startsWith('e-'))return false;
- const a=t.actor??s.active,target=t.target!,data=t.data as ForceData&{source:number|null;resume:Task[];cell:string;voluntary:boolean;carry:boolean;reactive:boolean;origin:string};
+ const a=t.actor??s.active,target=t.target!,data=t.data as ForceData&{source:number|null;resume:Task[];cell:string;voluntary:boolean;carry:boolean;reactive:boolean;origin:string;kind?:ERelocationCause['kind']};
  if(data?.root)eSetRoot(s,data.root);
  if(t.action==='e-consent'){if(onBoard(s,a))p.select(s,'move-consent',a,now,{...(data.source!==null?{source:data.source}:{}),data});return true;}
- if(t.action==='e-relocate'){if(onBoard(s,a)&&boardEmptyEntry(st(s),a,data.cell,[a])&&canEnterWithMount(st(s),a,data.cell))s.queue.unshift(...p.relocate(s,a,data.cell,data.voluntary,data.carry,data.reactive,{actor:data.source,root:data.root}));return true;}
+ if(t.action==='e-relocate'){if(onBoard(s,a)&&boardEmptyEntry(st(s),a,data.cell,[a])&&canEnterWithMount(st(s),a,data.cell))s.queue.unshift(...p.relocate(s,a,data.cell,data.voluntary,data.carry,data.reactive,{actor:data.source,root:data.root,...(data.kind?{kind:data.kind}:{})}));return true;}
  if(t.action==='e-egg'){
   const root=data.root,r=st(s).stage3.e,egg=s.players.find(q=>q.character==='character-024'&&onBoard(s,q.seat));if(!egg||r.eggUsed[root]||!r.moved[root])return true;
   const cells=eNeighbours(s,egg.seat,true);if(cells.length){r.eggUsed[root]=true;p.select(s,'egg-move',egg.seat,now,{cells,data:{root}});}return true;
@@ -74,26 +77,26 @@ export function eTask(s:GameState,t:Task,now:number,p:EPorts):boolean {
  }
  if(t.action==='e-escape-hit'){
   if(!onBoard(s,a))return true;const others=s.order.filter(t=>t!==a&&onBoard(s,t)),max=Math.max(-1,...others.map(t=>eRegionDistance(s,t,data.region!)));
-  s.queue.unshift(...p.damage(s,others.filter(t=>eRegionDistance(s,t,data.region!)===max&&groupAllowed(s,a,t)).map(target=>({target,amount:1,source:a,category:'response' as const}))));return true;
+  s.queue.unshift(...p.damage(s,others.filter(t=>eRegionDistance(s,t,data.region!)===max&&groupAllowed(s,a,t)).map(target=>({target,amount:1,source:a,category:'response' as const,...p4DGroup(s)}))));return true;
  }
  if(t.action==='e-off-map'){
-  if(!onBoard(s,target))return true;const gate=eGate(s,target,a,[t],data.root);if(gate!==null){s.queue.unshift(...gate);return true;}
+  if(!onBoard(s,target))return true;const gate=eGate(s,target,a,[t],data.root,false,null);if(gate!==null){s.queue.unshift(...gate);return true;}
   const circle=hCircleGate(s,target,null,[t],data.root);if(circle!==null){s.queue.unshift(...circle);return true;}
   s.stage4!.offMap[target]=true;s.classic!.exposure[target]={region:null,streak:0};s.classic!.caveEnds![target]=0;p.emit(s,'off-map',`S${target+1} 移出地图，等待下个个人开始返回`);return true;
  }
  if(t.action==='e-swap'){
-  const c=s.cardStack?.stack.at(-1);if(!onBoard(s,a)||!onBoard(s,target)||!c||!cardEffectAllowed(st(s),a,c.definition,c.effect)||!cardEffectAllowed(st(s),target,c.definition,c.effect))return true;
-  const gate=eGate(s,target,a,[t],data.root);if(gate!==null){s.queue.unshift(...gate);return true;}
+  const c=s.cardStack?.stack.at(-1);if(!onBoard(s,a)||!onBoard(s,target)||!c||!p4DTeleportAllowed(s,a,s.players[target].cell)||!p4DTeleportAllowed(s,target,s.players[a].cell)||!cardEffectAllowed(st(s),a,c.definition,c.effect)||!cardEffectAllowed(st(s),target,c.definition,c.effect))return true;
+  const gate=eGate(s,target,a,[t],data.root,false,s.players[a].cell);if(gate!==null){s.queue.unshift(...gate);return true;}
   const from=s.players[a].cell,to=s.players[target].cell,b={...st(s),farmClosed:s.classic!.farmClosed},first=relocationCell(s,a,from,to,[target]),second=relocationCell(s,target,to,from,[a]);
-  if(!first||!second||first===second||!emptyEntry(b,a,first,[a,target])||!emptyEntry(b,target,second,[a,target])||!canEnterWithMount(st(s),a,first)||!canEnterWithMount(st(s),target,second)||mountMovementBlocked(st(s),a))return true;
+  if(!first||!second||!p4DTeleportAllowed(s,a,first)||!p4DTeleportAllowed(s,target,second)||first===second||!emptyEntry(b,a,first,[a,target])||!emptyEntry(b,target,second,[a,target])||!canEnterWithMount(st(s),a,first)||!canEnterWithMount(st(s),target,second)||mountMovementBlocked(st(s),a))return true;
   if(!fMovementGate(s,a,first,()=>p.die(s,'干枯',a),false,data.root)||!fMovementGate(s,target,second,()=>p.die(s,'干枯',target),false,data.root))return true;
   for(const [who,to] of [[a,first],[target,second]] as const){const circle=hCircleGate(s,who,to,[t],data.root);if(circle!==null){s.queue.unshift(...circle);return true;}}
-  s.stage4!.offMap[target]=true;const jobs=p.relocate(s,a,first,true,true,true,{actor:a,root:data.root});s.stage4!.offMap[target]=false;jobs.push(...p.relocate(s,target,second,false,true,true,{actor:a,root:data.root}));s.queue.unshift(...jobs);return true;
+  s.stage4!.offMap[target]=true;const jobs=p.relocate(s,a,first,true,true,true,{actor:a,root:data.root,kind:'teleport'});s.stage4!.offMap[target]=false;jobs.push(...p.relocate(s,target,second,false,true,true,{actor:a,root:data.root,kind:'teleport'}));s.queue.unshift(...jobs);return true;
  }
  if(t.action==='e-elbow'){
-  if(!onBoard(s,a)||!onBoard(s,target)||!boardEmptyEntry(st(s),target,data.cell,[target])||!canEnterWithMount(st(s),target,data.cell)||!canEnterWithMount(st(s),a,s.players[target].cell)||mountMovementBlocked(st(s),a))return true;
-  const gate=eGate(s,target,a,[t],data.root);if(gate!==null){s.queue.unshift(...gate);return true;}
-  const from=s.players[target].cell;if(!fMovementGate(s,target,data.cell,()=>p.die(s,'干枯',target),false,data.root)||!fMovementGate(s,a,from,()=>p.die(s,'干枯',a),false,data.root))return true;for(const [who,to] of [[target,data.cell],[a,from]] as const){const circle=hCircleGate(s,who,to,[t],data.root);if(circle!==null){s.queue.unshift(...circle);return true;}}s.queue.unshift(...p.relocate(s,target,data.cell,false,true,true,{actor:a,root:data.root}),...p.relocate(s,a,from,true,true,true,{actor:a,root:data.root}));return true;
+  if(!onBoard(s,a)||!onBoard(s,target)||!p4DTeleportAllowed(s,a,s.players[target].cell)||!boardEmptyEntry(st(s),target,data.cell,[target])||!canEnterWithMount(st(s),target,data.cell)||!canEnterWithMount(st(s),a,s.players[target].cell)||mountMovementBlocked(st(s),a))return true;
+  const gate=eGate(s,target,a,[t],data.root,false,data.cell);if(gate!==null){s.queue.unshift(...gate);return true;}
+  const from=s.players[target].cell;if(!fMovementGate(s,target,data.cell,()=>p.die(s,'干枯',target),false,data.root)||!fMovementGate(s,a,from,()=>p.die(s,'干枯',a),false,data.root))return true;for(const [who,to] of [[target,data.cell],[a,from]] as const){const circle=hCircleGate(s,who,to,[t],data.root);if(circle!==null){s.queue.unshift(...circle);return true;}}s.queue.unshift(...p.relocate(s,target,data.cell,false,true,true,{actor:a,root:data.root}),...p.relocate(s,a,from,true,true,true,{actor:a,root:data.root,kind:'teleport'}));return true;
  }
  throw Error('未知E批任务');
 }

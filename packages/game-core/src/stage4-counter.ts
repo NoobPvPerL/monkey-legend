@@ -1,3 +1,4 @@
+import {p4DCardHits,p4DCardRecipientAllowed} from './p4-d';
 import {gFoodPortions} from './p3-g-food';
 import {gEnabled} from './p3-g-state';
 import {gCardTargetAllowed} from './p3-g-observer';
@@ -54,24 +55,25 @@ export function stage4CounterTask(s:GameState,t:Task,now:number,p:Stage3Ports):b
   const parent=st.cardStack.stack.at(-2);need(parent&&parent.serial===c.responseTo,'反制父牌已过期');
   if(!c.countered&&roles.cardEffectAllowed(st,parent!.actor,c.definition,c.effect)){
    c.stage4={...c.stage4,counterEffective:true};
-   if(c.definition==='basic-028')s.queue.unshift(...p.damage(s,[{target:parent!.actor,amount:1,source:c.actor,category:'response'}]));
+   if(c.definition==='basic-028')s.queue.unshift(...p.damage(s,p4DCardHits(s,c,[{target:parent!.actor,amount:1,source:c.actor,category:'response'}])));
    if(c.definition==='basic-038'){if(gEnabled(s.version))s.queue.unshift(...gFoodPortions(c,[c.actor]));else{cMarkFood(s,c,[c.actor]);p.heal(s,c.actor,1,true);}}
    p.emit(s,'counter',`S${c.actor+1} ${STAGE4_CARDS[c.definition as Stage4CardId].name}抵消${STAGE4_CARDS[parent!.definition as Stage4CardId].name}`);
   }return true;
  }
  if(t.action==='stage4-deliver'){
-  const a=t.actor!;if(!onBoard(st,a))return true;
+  const a=t.actor!;if(!onBoard(st,a)||!p4DCardRecipientAllowed(s,c,a))return true;
   const def=c.definition,cards=st.players[a].hand.filter(card=>def==='basic-011'?STAGE4_CARDS[id(card)].type==='attack':STAGE4_CARDS[id(card)].tags.includes(def==='basic-012'?'外星':'普通'));
   if(cards.length)p.select(s,'forced-card',a,now,{cards,source:c.actor,data:{serial:c.serial}});
-  else s.queue.unshift(...p.damage(s,[{target:a,amount:1,source:c.actor,category:'attack',directHp:true}]));return true;
+  else s.queue.unshift(...p.damage(s,p4DCardHits(s,c,[{target:a,amount:1,source:c.actor,category:'attack',directHp:true}])));return true;
  }
  return false;
 }
 export function stage4CounterChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,p:Stage3Ports,timeout:boolean):void {
  const st=state(s),choice=s.choice!,a=choice.actor;
  if(choice.kind==='forced-card'){
+  const pending=stack.currentCard(st);if(!p4DCardRecipientAllowed(s,pending,a))return;
   if(cmd.card){need(choice.cards?.includes(cmd.card)&&st.players[a].hand.includes(cmd.card),'必须交出符合要求的手牌');st.players[a].hand=st.players[a].hand.filter(c=>c!==cmd.card);discardCards(s,[cmd.card]);p.emit(s,'deliver',`S${a+1} 交出1张牌（不发动牌效）`);}
-  else s.queue.unshift(...p.damage(s,[{target:a,amount:1,source:choice.source!,category:'attack',directHp:true}]));return;
+  else s.queue.unshift(...p.damage(s,p4DCardHits(s,pending,[{target:a,amount:1,source:choice.source!,category:'attack',directHp:true}])));return;
  }
  need(choice.kind==='card-counter','不是卡牌反制窗口');
  if(!cmd.card||timeout)return;

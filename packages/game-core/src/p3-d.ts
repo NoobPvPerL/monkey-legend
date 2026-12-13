@@ -39,7 +39,7 @@ export function dTask(s:GameState,t:Task,now:number,p:Stage3Ports){
  if(t.action==='encourage'){if(onBoard(s,a))p.select(s,'encourage',a,now,{data:t.data});return true;}
  if(t.action==='encourage-discard'){const source=(t.data as {source:number}).source;if(onBoard(s,source)&&s.players[source].hand.length&&roleEffectAllowed({origin:'role-active',actor:a,roleModifiers:[]},s.players[source]))p.select(s,'encourage-discard',source,now,{source:a,count:Math.min(2,s.players[source].hand.length),cards:[...s.players[source].hand]});return true;}
  if(t.action==='nailong-shake'){
-  if(onBoard(s,a)){const roll=p.die(s,'摇',a),direction=({1:'left',2:'right',3:'up',4:'down'} as const)[roll as 1|2|3|4];if(direction){const to=nextInDirection(s.players[a].cell,direction);if(to&&boardEmptyEntry(s as GameState&ResourceState,a,to,[a])&&canEnterWithMount(s as GameState&ResourceState,a,to))s.queue.unshift(...p.relocate(s,a,to,false));}}return true;
+  if(onBoard(s,a)){const roll=p.die(s,'摇',a),direction=({1:'left',2:'right',3:'up',4:'down'} as const)[roll as 1|2|3|4];if(direction){const to=nextInDirection(s.players[a].cell,direction);if(to&&boardEmptyEntry(s as GameState&ResourceState,a,to,[a])&&canEnterWithMount(s as GameState&ResourceState,a,to))s.queue.unshift(...p.relocate(s,a,to,false,true,true,{actor:a,kind:'move'}));}}return true;
  }return false;
 }
 export function dChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,p:Stage3Ports,timeout:boolean){

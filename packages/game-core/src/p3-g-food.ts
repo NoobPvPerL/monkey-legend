@@ -1,3 +1,4 @@
+import {p4DCardHits} from './p4-d';
 import {hActiveAllowed} from './p3-h-active';
 import {runtimeForVersion} from '../../game-data/src/index';
 import {gEnabled} from './p3-g-state';
@@ -32,7 +33,7 @@ function applyFood(s:GameState,c:PendingCard,target:number,thief:number|undefine
  if(!onBoard(s,target)||thief!==undefined&&(!cardEffectAllowed(st(s),target,c.definition,effect)||!terrainEffect(s,target,c.definition)))return;
  cMarkFood(s,c,[target]);
  if(c.definition==='basic-048'){
-  if(p.die(s,'油泼',c.actor)===6)s.queue.unshift(...p.damage(s,[{target,amount:1,source:c.actor,category:'attack'}]));
+  if(p.die(s,'油泼',c.actor)===6)s.queue.unshift(...p.damage(s,p4DCardHits(s,c,[{target,amount:1,source:c.actor,category:'attack'}])));
   else p.heal(s,target,fUncapped(st(s),target)?2:s.players[target].maxHp-s.players[target].hp,true);
   return;
  }

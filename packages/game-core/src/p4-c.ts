@@ -1,3 +1,4 @@
+import {p4DTeleportAllowed} from './p4-d';
 import {hasP4CRules} from '../../game-data/src/p4-courses';
 import {mapForVersion,runtimeForVersion} from '../../game-data/src/index';
 import {onBoard,boardEmptyEntry} from './stage4-board';
@@ -21,7 +22,7 @@ const allowed=(s:GameState,a:number,t:number)=>roleEffectAllowed({origin:'course
 export const p4CDying=(s:GameState,a:number)=>hasP4CRules(s.version)&&s.p4?.c?.rescue?.target===a;
 export const p4CRescuing=(s:GameState,a:number)=>hasP4CRules(s.version)&&s.p4?.c?.rescueTarget===a;
 export function p4CRunCells(s:GameState,a:number){if(!hasP4CRules(s.version)||!onBoard(s,a)||mountMovementBlocked(s as GameState&ResourceState,a))return [];
- return mapForVersion(s.version).cells.filter(c=>!s.players.some(p=>onBoard(s,p.seat)&&p.cell===c.id)&&boardEmptyEntry(s,a,c.id,[a])&&canEnterWithMount(s as GameState&ResourceState,a,c.id)&&stage4CardRange(s,a,{type:'attack',range:'same'} as CardDefinition,c.id)).map(c=>c.id);
+ return mapForVersion(s.version).cells.filter(c=>p4DTeleportAllowed(s,a,c.id)&&!s.players.some(p=>onBoard(s,p.seat)&&p.cell===c.id)&&boardEmptyEntry(s,a,c.id,[a])&&canEnterWithMount(s as GameState&ResourceState,a,c.id)&&stage4CardRange(s,a,{type:'attack',range:'same'} as CardDefinition,c.id)).map(c=>c.id);
 }
 function ready(s:GameState,a:number,kind:'run'|'medicine'){const c=s.p4?.c,course=kind==='run'?'course-004':'course-006',remaining=Math.max(0,(c?.[kind==='run'?'runReadyAt':'medicineReadyAt'][a]??0)-(s.stage3?.starts[a]??0));
  const reason=!hasP4CRules(s.version)||s.p4?.courses[a]!==course?'未修本课程':!onBoard(s,a)?'已淘汰或离场':!hActiveAllowed(s,a)?'主动技能被封禁':remaining?'课程冷却中':s.players[a].ap<cost(s,a)?'行动点不足':'';return {cost:cost(s,a),remaining,reason};
@@ -36,7 +37,7 @@ function inRange(s:GameState,c:PendingCard,t:number){if(c.definition==='basic-00
 export function p4CCardCleanup(s:GameState,c:PendingCard,p:Stage3Ports,force=false){if(!hasP4CRules(s.version)||!c.p4c)return;const r=state(s).cards[c.p4c.root];if(r&&c.countered)r.kept=true;if(c.g?.copy===1&&!force)return;if(r&&r.ran&&!r.kept&&r.cost>0&&s.players[c.actor].hp>0){s.players[c.actor].ap+=r.cost;p.emit(s,'refund',`S${c.actor+1} 跑饭使整张原牌失效，返还实付${r.cost}AP`);}delete state(s).cards[c.p4c.root];}
 interface RunContext {context:'attack'|'chase'|'environment'|'free';serial?:number;root?:number;source?:number}
 function run(s:GameState,a:number,cell:string,context:RunContext,p:Stage3Ports){const r=ready(s,a,'run');need(!r.reason,r.reason);need(p4CRunCells(s,a).includes(cell),'跑饭闪现落点不合法');dPay(s,a,r.cost);state(s).runReadyAt[a]=s.stage3!.starts[a]+2;if(context.root!==undefined){const record=state(s).cards[context.root];need(record,'跑饭原牌已失效');record.ran=true;}
- p.emit(s,'skill',`S${a+1} 跑饭：支付${r.cost}AP，闪现至${cell}`);s.phase='resolving';s.queue.unshift(...p.relocate(s,a,cell,true),task('p4c-run-after',{actor:a,data:context}));
+ p.emit(s,'skill',`S${a+1} 跑饭：支付${r.cost}AP，闪现至${cell}`);s.phase='resolving';s.queue.unshift(...p.relocate(s,a,cell,true,true,true,{actor:a,kind:'teleport'}),task('p4c-run-after',{actor:a,data:context}));
 }
 function medicine(s:GameState,a:number,extra:number|undefined,p:Stage3Ports,dying:number|null=null){const r=ready(s,a,'medicine');need(!r.reason,r.reason);const targets=s.order.filter(t=>ally(s,a,t)&&(onBoard(s,t)||t===dying)&&allowed(s,a,t)),extras=targets.filter(t=>t!==a);need(extra===undefined?extras.length===0:extras.includes(extra),'医学额外治疗须选择队友');dPay(s,a,r.cost);state(s).medicineReadyAt[a]=s.stage3!.starts[a]+2;state(s).rescueTarget=dying;
  const healed:{target:number;amount:number}[]=[];for(const target of targets){const before=s.players[target].hp;p.heal(s,target,0.5+(target===extra?1:0));healed.push({target,amount:s.players[target].hp-before});}state(s).rescueTarget=null;p.emit(s,'skill',`S${a+1} 树兰医学：支付${r.cost}AP${dying===null?'':'，濒死救援'}`,{actor:a,healed,rescue:dying!==null});

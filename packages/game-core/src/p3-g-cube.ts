@@ -1,3 +1,4 @@
+import {p4DTeleportAllowed} from './p4-d';
 import {gEnabled,gState} from './p3-g-state';
 import {roleEffectAllowed} from './character-effects';
 import {gainAp,mountMovementBlocked} from './stage3-resources';
@@ -19,7 +20,7 @@ export function gCubeTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean {
 export function gCubeDrawBonus(s:GameState,a:number):number{return gCubeFace(s,a)===3&&!s.stage4?.drawBlocked[a]?2:0;}
 export function gCubeDestinations(s:GameState,a:number):string[]{
  if(gCubeFace(s,a)!==6||s.players[a].moved||mountMovementBlocked(s as GameState&import('./stage3-resources').ResourceState,a))return [];
- return mapForVersion(s.version).cells.filter(c=>c.id!==s.players[a].cell&&boardEmptyEntry(s,a,c.id,[a])).map(c=>c.id);
+ return mapForVersion(s.version).cells.filter(c=>c.id!==s.players[a].cell&&p4DTeleportAllowed(s,a,c.id)&&boardEmptyEntry(s,a,c.id,[a])).map(c=>c.id);
 }
 /** Called once a hit passed immunity/equipment, before the existing caps and shield. */
 export function gCubeBoost(s:GameState,h:DamageHit,emit:Stage3Ports['emit']):DamageHit {

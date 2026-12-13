@@ -1,3 +1,6 @@
+import {p4DCardRecipientAllowed} from './p4-d';
+import {p4DGroup} from './p4-d';
+import {p4DTeleportAllowed} from './p4-d';
 import {hEquipmentCards,hEquipmentSource,hEquipmentForget,hEquipmentInstallTasks} from './p3-h-equipment';
 import {discardCards} from './exercise';
 import {gPrimeActive} from './p3-g-cards';
@@ -99,7 +102,7 @@ export function stage4EquipmentTask(s:GameState,t:Task,now:number,p:Stage3Ports)
   for(const card of hEquipmentCards(s,a)){const definition=resources.equipmentDefinition(st,card),effect={...hEquipmentSource(st,a,card),origin:'equipment' as const};
    if(definition!=='basic-050'&&definition!=='basic-064'||definition==='basic-050'&&here.region==='教学楼')continue;
    for(const q of s.players){const there=map[q.cell];if(q.seat===a||!onBoard(s,q.seat)||s.mode==='team'&&q.team===user.team||!roles.cardEffectAllowed(st,q.seat,definition,effect))continue;
-    if(definition==='basic-050'?here.region===there.region:(here.row===there.row||here.col===there.col)&&!resources.equipped(st,q.seat,'basic-063'))hits.push({target:q.seat,amount:1,source:a,category:'response'});
+    if(definition==='basic-050'?here.region===there.region:(here.row===there.row||here.col===there.col)&&!resources.equipped(st,q.seat,'basic-063'))hits.push({target:q.seat,amount:1,source:a,category:'response',...p4DGroup(s)});
    }
   }s.queue.unshift(...p.damage(s,hits));return true;
  }
@@ -136,7 +139,7 @@ export function stage4EquipmentTask(s:GameState,t:Task,now:number,p:Stage3Ports)
  if(t.action!=='effect')return false;
  const c=stack.currentCard(st),def=runtimeForVersion(s.version).cards[id(c.definition)];
  if(c.definition==='basic-024'){
-  resources.recordCombo(st,c.actor,c.definition);const jobs:Task[]=[];const target=c.targets.find(t=>onBoard(s,t)&&!c.cancelled.includes(t)&&roles.cardEffectAllowed(st,t,c.definition,c.effect)&&!c.stage4?.officeExempt?.includes(t));
+  resources.recordCombo(st,c.actor,c.definition);const jobs:Task[]=[];const target=c.targets.find(t=>p4DCardRecipientAllowed(s,c,t)&&onBoard(s,t)&&!c.cancelled.includes(t)&&roles.cardEffectAllowed(st,t,c.definition,c.effect)&&!c.stage4?.officeExempt?.includes(t));
   if(target!==undefined){
    if(c.stage4!.take==='hand'){for(let i=0;i<2&&s.players[target].hand.length;i++){const hand=s.players[target].hand;s.players[c.actor].hand.push(hand.splice(integer(s.random,hand.length),1)[0]);}p.emit(s,'transfer',`S${c.actor+1} 转学手册随机拿取手牌`);}
    else if(st.stage3.equipment[target].includes(c.stage4!.item!)){
@@ -161,6 +164,6 @@ export function stage4GearLossChoose(s:GameState,cmd:Extract<Command,{type:'choo
  const st=state(s),c=s.choice!,a=c.actor,g=c.data as GearSnapshot;if(timeout||!onBoard(s,a))return;
  if(cmd.accept&&g.definition==='basic-054')p.heal(s,a,2);
  else if(cmd.accept&&g.definition==='basic-059')p.heal(s,a,1);
- else if(cmd.cell&&g.definition==='basic-063'){need(c.cells?.includes(cmd.cell)&&boardEmptyEntry(st,a,cmd.cell,[a]),'山洞落点不合法');s.queue.unshift(...p.relocate(s,a,cmd.cell,true));}
+ else if(cmd.cell&&g.definition==='basic-063'){need(c.cells?.includes(cmd.cell)&&p4DTeleportAllowed(s,a,cmd.cell)&&boardEmptyEntry(st,a,cmd.cell,[a]),'山洞落点不合法');s.queue.unshift(...p.relocate(s,a,cmd.cell,true,true,true,{actor:a,kind:'teleport'}));}
  else if(cmd.target!==undefined&&g.definition==='basic-052'){need(c.targets?.includes(cmd.target)&&onBoard(s,cmd.target),'粉笔失去目标不合法');s.queue.unshift(...p.damage(s,[{target:cmd.target,amount:1,source:a,category:'response'}]));}
 }

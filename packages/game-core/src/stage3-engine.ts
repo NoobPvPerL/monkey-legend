@@ -1,3 +1,6 @@
+import {hasP4DRules} from '../../game-data/src/p4-courses';
+import {p4DCardHits,p4DTeleportAllowed} from './p4-d';
+import {p4DCardAttackAllowed,p4DPendingAttackAllowed,p4DTask} from './p4-d';
 import {p4CCardPaid,p4CCardStart,p4CCardCleanup,p4CTask} from './p4-c';
 import {p4Task} from './p4-courses';
 import {dadiwenTask,dadiwenChoose} from './p3-dadiwen';
@@ -94,11 +97,11 @@ export function stage3Play(s:GameState,cmd:Play,now:number,p:Stage3Ports,costOve
  if(boosted)quoted.effect={...modifiedByRole(quoted.effect,{actor,kind:'target'}),faction:quoted.effect.faction};
  need(user.ap>=quoted.cost,`需要${quoted.cost}AP`);need(new Set(cmd.targets).size===cmd.targets.length,'目标不能重复');
  let targets=[...cmd.targets];need(targets.every(t=>gCardTargetAllowed(s,actor,t,elbow?'basic-002':def.id)),'隐身角色不能被他人单体卡牌指定');
- if(elbow)need(targets.length===1&&roles.elbowTargets(board(st),actor,converted).includes(targets[0]),'主动肘击目标不合法');
+ if(elbow)need(targets.length===1&&roles.elbowTargets(board(st),actor,converted).includes(targets[0])&&p4DCardAttackAllowed(s,actor,targets[0],'basic-002'),'主动肘击目标不合法');
  else if(def.type==='attack'){
-  const legal=def.id==='basic-010'?roles.monkeyTargets(board(st),actor):stage3AttackTargets(s,actor,cmd.card,dodge);
+  const legal=def.id==='basic-010'?roles.monkeyTargets(board(st),actor).filter(t=>p4DCardAttackAllowed(s,actor,t,def.id)):stage3AttackTargets(s,actor,cmd.card,dodge);
   need(targets.length>=1&&targets.length<=(def.group?3:1)&&targets.every(t=>legal.includes(t)),'攻击目标不合法');
- }else if(def.id==='basic-016')need(targets.length===1&&targets[0]!==actor&&alive(s,targets[0])&&roles.mayVoluntarilyRelocate(st,actor)&&roles.emptyEntry(board(st),actor,s.players[targets[0]].cell,[actor,targets[0]])&&roles.emptyEntry(board(st),targets[0],user.cell,[actor,targets[0]]),'交换目标或坐骑位移限制不合法');
+ }else if(def.id==='basic-016')need(targets.length===1&&p4DTeleportAllowed(s,actor,s.players[targets[0]]?.cell)&&p4DTeleportAllowed(s,targets[0],user.cell)&&targets[0]!==actor&&alive(s,targets[0])&&roles.mayVoluntarilyRelocate(st,actor)&&roles.emptyEntry(board(st),actor,s.players[targets[0]].cell,[actor,targets[0]])&&roles.emptyEntry(board(st),targets[0],user.cell,[actor,targets[0]]),'交换目标或坐骑位移限制不合法');
  else if(def.id==='basic-037')need(targets.length===1&&resources.revivalCells(st,targets[0],s.classic!.farmClosed).length>0,'当前没有合法复活目标');
  else{need(targets.length===0,'此牌不接受外部目标');targets=def.id==='basic-041'?roles.assamTargets(board(st),actor):[actor];}
  targets=northTargets(st,targets,cmd.northGroup,def.type!=='attack'&&!elbow&&def.id!=='basic-016'&&def.id!=='basic-037');
@@ -115,8 +118,8 @@ export function stage3Play(s:GameState,cmd:Play,now:number,p:Stage3Ports,costOve
 }
 export function stage3AttackTargets(s:GameState,actor:number,card:string,asDodge=false):number[]{
  const st=state(s),def=cards(s)[asDodge?'basic-009':cardId(card)];if(!def||def.type!=='attack'||gCubeAttackBlocked(s,actor,true))return [];
- if(def.id==='basic-010')return roles.monkeyTargets(board(st),actor);
- const user=s.players[actor],map=mapForVersion(s.version),ids=s.players.filter(q=>onBoard(s,q.seat)&&gCardTargetAllowed(s,actor,q.seat,def.id)&&(def.id!=='basic-009'||dBallAllowed(s,actor,q.seat,asDodge))&&(!s.stage4||def.group||!boardSingleProtected(s,actor,q.seat))&&q.seat!==actor&&(!s.stage4||def.id!=='basic-006'||!resources.equipped(st,q.seat,'basic-057'))&&(s.mode==='ffa'||q.team!==user.team)&&!(def.group&&q.character==='character-027'&&q.hand.length===1)&&terrainCard(s,actor,def.id)&&(featherActive(st,actor)?roleEffectAllowed({origin:'role-active',actor,roleModifiers:[]},q):true)&&(s.stage4?stage4CardRange(s,actor,def,q.cell):(def.range==='global'||map.map[q.cell].region===map.map[user.cell].region||(def.range==='adjacent'&&neighboringForVersion(s.version,map.map[user.cell].region,map.map[q.cell].region))))).map(q=>q.seat);
+ if(def.id==='basic-010')return roles.monkeyTargets(board(st),actor).filter(a=>p4DCardAttackAllowed(s,actor,a,def.id));
+ const user=s.players[actor],map=mapForVersion(s.version),ids=s.players.filter(q=>onBoard(s,q.seat)&&p4DCardAttackAllowed(s,actor,q.seat,def.id)&&gCardTargetAllowed(s,actor,q.seat,def.id)&&(def.id!=='basic-009'||dBallAllowed(s,actor,q.seat,asDodge))&&(!s.stage4||def.group||!boardSingleProtected(s,actor,q.seat))&&q.seat!==actor&&(!s.stage4||def.id!=='basic-006'||!resources.equipped(st,q.seat,'basic-057'))&&(s.mode==='ffa'||q.team!==user.team)&&!(def.group&&q.character==='character-027'&&q.hand.length===1)&&terrainCard(s,actor,def.id)&&(featherActive(st,actor)?roleEffectAllowed({origin:'role-active',actor,roleModifiers:[]},q):true)&&(s.stage4?stage4CardRange(s,actor,def,q.cell):(def.range==='global'||map.map[q.cell].region===map.map[user.cell].region||(def.range==='adjacent'&&neighboringForVersion(s.version,map.map[user.cell].region,map.map[q.cell].region))))).map(q=>q.seat);
  const lmm=boardLmmTarget(st,actor,ids);if(!def.group&&lmm!==null)return [lmm];
  const lemon=ids.find(a=>s.players[a].character==='character-004');return !def.group&&lemon!==undefined?[lemon]:ids;
 }
@@ -139,20 +142,23 @@ export function stage3Actions(s:GameState,actor:number){
   cards:Object.fromEntries(p.hand.map(card=>{
    const def=cards(s)[cardId(card)],quote=st.stage3.costLocks[card],quoted=quote?.turn===st.stage3.turn?quote.cost:undefined;
    const cost=s.choice?.kind==='response'&&s.choice.actor===actor&&s.choice.cards?.includes(card)&&higherExerciseResponse(s.version,s.cardStack?.stack.at(-1)?.definition??'',card)?gPrimeActive(st,actor)?1:0:def.randomCost&&quoted===undefined?null:resources.cardApCost(st,actor,card,quoted).cost;
-   const targets=def.id==='basic-002'&&p.character==='character-023'?roles.elbowTargets(b,actor,false):def.type==='attack'?stage3AttackTargets(s,actor,card):def.id==='basic-037'?revivalTargets:def.id==='basic-016'?s.players.filter(q=>onBoard(s,q.seat)&&gCardTargetAllowed(s,actor,q.seat,def.id)&&q.seat!==actor&&roles.mayVoluntarilyRelocate(st,actor)&&roles.emptyEntry(b,actor,q.cell,[actor,q.seat])&&roles.emptyEntry(b,q.seat,p.cell,[actor,q.seat])).map(q=>q.seat):[];
-   return [card,{cost,needsQuote:def.randomCost===true&&quoted===undefined,targets,convertTargets:!hActiveAllowed(s,actor)?[]:p.character==='character-023'?roles.elbowTargets(b,actor,true):hasP3DRules(s.version)&&p.character==='character-029'?stage3AttackTargets(s,actor,card,true):[],equipment:def.type==='equipment'?resources.equipmentReplacements(st,actor,card):null,blocked:st.stage3.breadBlocked[actor]}];
+   const targets=def.id==='basic-002'&&p.character==='character-023'?roles.elbowTargets(b,actor,false).filter(t=>p4DCardAttackAllowed(s,actor,t,'basic-002')):def.type==='attack'?stage3AttackTargets(s,actor,card):def.id==='basic-037'?revivalTargets:def.id==='basic-016'?s.players.filter(q=>onBoard(s,q.seat)&&p4DCardAttackAllowed(s,actor,q.seat,def.id)&&gCardTargetAllowed(s,actor,q.seat,def.id)&&q.seat!==actor&&p4DTeleportAllowed(s,actor,q.cell)&&p4DTeleportAllowed(s,q.seat,p.cell)&&roles.mayVoluntarilyRelocate(st,actor)&&roles.emptyEntry(b,actor,q.cell,[actor,q.seat])&&roles.emptyEntry(b,q.seat,p.cell,[actor,q.seat])).map(q=>q.seat):[];
+   return [card,{cost,needsQuote:def.randomCost===true&&quoted===undefined,targets,convertTargets:!hActiveAllowed(s,actor)?[]:p.character==='character-023'?roles.elbowTargets(b,actor,true).filter(t=>p4DCardAttackAllowed(s,actor,t,'basic-002')):hasP3DRules(s.version)&&p.character==='character-029'?stage3AttackTargets(s,actor,card,true):[],equipment:def.type==='equipment'?resources.equipmentReplacements(st,actor,card):null,blocked:st.stage3.breadBlocked[actor]}];
   })),
   directionRequired:p.character==='character-040',basicMovesRemaining:Math.max(0,resources.basicMoveAllowance(st,actor)-st.stage3.basicUsed[actor]),
   moveCost:resources.equipped(st,actor,'basic-071')?0:resources.fixedApCost(st,actor,terrainMoveCost(s,actor)),movementBlocked:resources.mountMovementBlocked(st,actor)||Boolean(st.stage3.c?.blocked[actor]),locations:{ship:destinations('ship'),commute:destinations('commute')},
-  elbowPush:(p.character==='character-023'?Object.fromEntries(roles.elbowTargets(b,actor,false).map(target=>{const cells=roles.elbowPushCells(b,actor,target);return [target,Object.fromEntries(roles.DIRECTIONS.map(d=>[d,roles.nextInDirection(s.players[target].cell,d)]).filter(([,cell])=>cell!==null&&cells.includes(cell)))];})):{} ) as Record<number,Partial<Record<roles.Direction,string>>>,
+  elbowPush:(p.character==='character-023'?Object.fromEntries(roles.elbowTargets(b,actor,false).filter(t=>p4DCardAttackAllowed(s,actor,t,'basic-002')).map(target=>{const cells=roles.elbowPushCells(b,actor,target);return [target,Object.fromEntries(roles.DIRECTIONS.map(d=>[d,roles.nextInDirection(s.players[target].cell,d)]).filter(([,cell])=>cell!==null&&cells.includes(cell)))];})):{} ) as Record<number,Partial<Record<roles.Direction,string>>>,
  };
 }
 function responseOptions(s:State,a:number,card:stack.PendingCard):string[]{
  return s.players[a].hand.filter(c=>{const id=cardId(c);if(!gCardTargetAllowed(s,a,id==='basic-001'?a:card.actor,id))return false;return higherExerciseResponse(s.version,card.definition,c)?s.players[a].ap>=(gPrimeActive(s,a)?1:0):((id==='basic-001'&&card.definition!=='basic-009')||(id==='basic-002'&&card.definition==='basic-008'))&&s.players[a].ap>=resources.cardApCost(s,a,c).cost;});
 }
-function availableTargets(s:State,c:stack.PendingCard):number[]{return c.targets.filter(a=>alive(s,a)&&!c.cancelled.includes(a)&&roles.cardEffectAllowed(s,a,c.definition,c.effect)&&(s.stage4?!c.stage4?.officeExempt?.includes(a):locationEffectAllowed('web-v0.1.5',s.players[a].cell,c.definition)));}
-function queueDamage(s:State,p:Stage3Ports,hits:Parameters<Stage3Ports['damage']>[1]){return p.damage(s,hits);}
+function availableTargets(s:State,c:stack.PendingCard):number[]{return c.targets.filter(a=>alive(s,a)&&!c.cancelled.includes(a)&&roles.cardEffectAllowed(s,a,c.definition,c.effect)&&p4DPendingAttackAllowed(s,c,a)&&(s.stage4?!c.stage4?.officeExempt?.includes(a):locationEffectAllowed('web-v0.1.5',s.players[a].cell,c.definition)));}
+type CarrySnapshot={actor:number;origin:string};
+function carryData(data:unknown){return Array.isArray(data)?{snapshots:data as CarrySnapshot[],kind:'move' as const}:data as {snapshots:CarrySnapshot[];kind:'move'|'teleport'|'placement'};}
+function queueDamage(s:State,p:Stage3Ports,hits:Parameters<Stage3Ports['damage']>[1]){return p.damage(s,p4DCardHits(s,stack.currentCard(s),hits));}
 export function stage3Task(s:GameState,t:Task,now:number,p:Stage3Ports){
+ if(p4DTask(s,t,now,p))return;
  const st=state(s),a=t.actor??s.active,user=s.players[a];
  if(p4CTask(s,t,now,p)||p4Task(s,t,now,p)||dadiwenTask(s,t,now,p)||hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
  if(t.action==='f-card-resume'){stage3Task(s,{...t,action:'continue'},now,p);return;}
@@ -163,12 +169,12 @@ export function stage3Task(s:GameState,t:Task,now:number,p:Stage3Ports){
  if(t.action==='ledger'){const targets=(t.data as number[]).filter(t=>alive(s,t));if(alive(s,a)&&targets.length)p.select(s,'xie-ledger',a,now,{targets});return;}
  if(t.action==='elbow-hit'){
   const target=t.target!;if(!alive(s,a)||!alive(s,target))return;const origin=s.players[target].cell;
-  prepend(s,...p.damage(s,[{target,amount:1,source:a,category:'attack'}]),task('elbow-push',{actor:a,target,data:{origin,direction:stack.currentCard(st).pushDirection}}));return;
+  prepend(s,...p.damage(s,p4DCardHits(s,stack.currentCard(st),[{target,amount:1,source:a,category:'attack'}])),task('elbow-push',{actor:a,target,data:{origin,direction:stack.currentCard(st).pushDirection}}));return;
  }
- if(t.action==='carry'){const snapshots=t.data as {actor:number;origin:string}[],valid=snapshots.filter(x=>roles.carryDestinations(board(st),a,x.actor,x.origin).length);if(alive(s,a)&&valid.length)p.select(s,'west-carry',a,now,{targets:valid.map(x=>x.actor),data:valid,options:Object.fromEntries(valid.map(x=>[x.actor,roles.carryDestinations(board(st),a,x.actor,x.origin)]))});return;}
+ if(t.action==='carry'){const data=carryData(t.data),cells=(x:CarrySnapshot)=>roles.carryDestinations(board(st),a,x.actor,x.origin).filter(cell=>p4DTeleportAllowed(s,x.actor,cell,data.kind)),valid=data.snapshots.filter(x=>cells(x).length);if(alive(s,a)&&valid.length)p.select(s,'west-carry',a,now,{targets:valid.map(x=>x.actor),data:hasP4DRules(s.version)?{snapshots:valid,kind:data.kind}:valid,options:Object.fromEntries(valid.map(x=>[x.actor,cells(x)]))});return;}
  if(t.action==='elbow-push'){
   const target=t.target!,{origin,direction}=t.data as {origin:string;direction?:roles.Direction};if(!alive(s,a))return;
-  if(!alive(s,target)){if(roles.emptyEntry(board(st),a,origin))prepend(s,...p.relocate(s,a,origin,true));return;}
+  if(!alive(s,target)){if(p4DTeleportAllowed(s,a,origin)&&roles.emptyEntry(board(st),a,origin))prepend(s,...p.relocate(s,a,origin,true,true,true,{actor:a,kind:'teleport'}));return;}
   const cells=roles.elbowPushCells(board(st),a,target);if(!cells.length)return;
   const preferred=direction?roles.nextInDirection(s.players[target].cell,direction):null;
   if(preferred&&cells.includes(preferred)){if(eEnabled(s.version)){prepend(s,task('e-elbow',{actor:a,target,data:{cell:preferred,root:eRoot(s)}}));return;}const from=s.players[target].cell;prepend(s,...p.relocate(s,target,preferred,false),...p.relocate(s,a,from,true));return;}
@@ -283,7 +289,7 @@ export function stage3Choose(s:GameState,cmd:Choose,now:number,p:Stage3Ports,tim
   const target=c.source!,cells=roles.elbowPushCells(board(st),a,target),cell=timeout?cells[0]:cmd.cell;if(!cell){need(cells.length===0,'请选择一个撞飞方向');return false;}need(cells.includes(cell),'撞飞落点已失效');if(eEnabled(s.version)){prepend(s,task('e-elbow',{actor:a,target,data:{cell,root:eRoot(s)}}));return false;}const origin=(c.data as {origin:string}).origin;prepend(s,...p.relocate(s,target,cell,false),...p.relocate(s,a,origin,true));return false;
  }
  if(c.kind==='west-carry'){
-  if(cmd.target!==undefined){const snapshot=(c.data as {actor:number;origin:string}[]).find(x=>x.actor===cmd.target);need(snapshot&&typeof cmd.cell==='string'&&roles.carryDestinations(board(st),a,cmd.target,snapshot.origin).includes(cmd.cell),'同行对象或落点不合法');prepend(s,...p.relocate(s,cmd.target,cmd.cell!,false,false));}return false;
+  if(cmd.target!==undefined){const data=carryData(c.data),snapshot=data.snapshots.find(x=>x.actor===cmd.target);need(snapshot&&typeof cmd.cell==='string'&&p4DTeleportAllowed(s,cmd.target,cmd.cell,data.kind)&&roles.carryDestinations(board(st),a,cmd.target,snapshot.origin).includes(cmd.cell),'同行对象或落点不合法');const jobs=hasP4DRules(s.version)?p.relocate(s,cmd.target,cmd.cell!,false,false,true,{actor:a,kind:data.kind}):p.relocate(s,cmd.target,cmd.cell!,false,false);prepend(s,...jobs);}return false;
  }
  if(c.kind==='equipment-loss'){
   const card=(c.data as {card:string}).card;if(cardId(card)==='basic-054'&&cmd.accept)p.heal(s,a,2);else if(cardId(card)==='basic-063'&&cmd.cell){need(c.cells?.includes(cmd.cell),'山洞落点不合法');prepend(s,...p.relocate(s,a,cmd.cell,true));}return false;

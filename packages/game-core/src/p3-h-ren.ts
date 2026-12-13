@@ -1,3 +1,4 @@
+import {p4DTeleportAllowed} from './p4-d';
 import {mapForVersion,neighboringForVersion,distanceForVersion} from '../../game-data/src/index';
 import {hEnabled,hState} from './p3-h-state';
 import {hActiveAllowed} from './p3-h-active';
@@ -60,7 +61,7 @@ export function hRenBackCells(s:GameState,a:number,mover:number,anchor:string):s
 export function hRenExpelCells(s:GameState,a:number,t:number):string[]{
  if(!hEnabled(s.version)||!onBoard(s,a)||String(s.players[a].character)!=='character-034'||!onBoard(s,t)||!near(s,a,t)||!hActiveAllowed(s,a)||!permits(s,a,t))return [];
  const map=mapForVersion(s.version),origin=map.map[s.players[a].cell].region,outside=(cell:string)=>{const r=map.map[cell].region;return r!==origin&&!neighboringForVersion(s.version,origin,r);};
- return map.cells.filter(c=>outside(c.id)&&boardEmptyEntry(s,t,c.id,[t])&&canEnterWithMount(s as GameState&ResourceState,t,c.id)&&(()=>{const actual=relocationCell(s,t,s.players[t].cell,c.id);return actual!==null&&outside(actual);})()).map(c=>c.id);
+ return map.cells.filter(c=>outside(c.id)&&p4DTeleportAllowed(s,t,c.id)&&boardEmptyEntry(s,t,c.id,[t])&&canEnterWithMount(s as GameState&ResourceState,t,c.id)&&(()=>{const actual=relocationCell(s,t,s.players[t].cell,c.id);return actual!==null&&outside(actual);})()).map(c=>c.id);
 }
 /** One offer per actual injury event, in stable injury then action order. */
 export function hRenInjuries(s:GameState,hits:(DamageHit&{loss:number})[]):Task[]{
@@ -118,5 +119,5 @@ export function hRenChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:
   if(option==='source'||option==='both')s.queue.unshift(task('h-ren-back',{actor:a,target,data:{anchor:a,root}}));return true;
  }
  if(timeout||!cmd.cell)return true;const d=c.data as {anchor?:number;root:string},cells=c.kind==='h-ren-back'?hRenBackCells(s,a,target,s.players[d.anchor!].cell):hRenExpelCells(s,a,target);
- need(c.cells?.includes(cmd.cell)&&cells.includes(cmd.cell),'后退或厌蠢落点已失效');eSetRoot(s,d.root);s.queue.unshift(...p.relocate(s,target,cmd.cell,false,false,true,{actor:a,root:eRoot(s)}));return true;
+ need(c.cells?.includes(cmd.cell)&&cells.includes(cmd.cell),'后退或厌蠢落点已失效');eSetRoot(s,d.root);s.queue.unshift(...p.relocate(s,target,cmd.cell,false,false,true,{actor:a,root:eRoot(s),kind:c.kind==='h-ren-expel'?'teleport':'move'}));return true;
 }

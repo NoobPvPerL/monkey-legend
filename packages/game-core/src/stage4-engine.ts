@@ -1,3 +1,5 @@
+import {p4DCardHits,p4DTeleportAllowed} from './p4-d';
+import {p4DCardAttackAllowed,p4DPendingAttackAllowed} from './p4-d';
 import {p4CCardPaid,p4CCardCleanup} from './p4-c';
 import {hEquipmentWatchStart} from './p3-h-equipment';
 import {gHakiTask} from './p3-g-haki';
@@ -61,7 +63,7 @@ export function stage4Targets(s:GameState,a:number,card:string):number[]{
  if(!def||!terrainCard(s,a,def.id))return [];
  if(def.type==='attack')return stage3AttackTargets(s,a,card);
  const faction=['basic-029','basic-030','basic-035','basic-036'].includes(def.id);
- return s.players.filter(q=>onBoard(s,q.seat)&&gCardTargetAllowed(s,a,q.seat,def.id)&&(faction||q.seat!==a)&&
+ return s.players.filter(q=>onBoard(s,q.seat)&&p4DCardAttackAllowed(s,a,q.seat,def.id)&&gCardTargetAllowed(s,a,q.seat,def.id)&&(faction||q.seat!==a)&&
   (def.id!=='basic-035'||s.stage4!.conversion[q.seat]==='monkey')&&(def.id!=='basic-036'||s.stage4!.conversion[q.seat]==='dimon')&&
   (def.id!=='basic-007'||s.mode==='ffa'||q.team!==user.team)&&
   (def.id!=='basic-018'||map[q.cell].region!=='云上学府')&&
@@ -132,7 +134,7 @@ export function stage4Task(s:GameState,t:Task,now:number,p:Stage3Ports):boolean 
    if(first.responseTo!==null)return false;
    if(first.definition==='basic-002')return s.players[target].cell&&mapForVersion(s.version).map[s.players[target].cell].region===mapForVersion(s.version).map[s.players[a].cell].region&&!boardSingleProtected(s,a,target);
    if(def.type==='attack')return stage3AttackTargets(s,a,first.definition).includes(target);
-   if(first.definition==='basic-016')return target!==a&&roles.mayVoluntarilyRelocate(st,a)&&roles.emptyEntry({...st,farmClosed:s.classic!.farmClosed},a,s.players[target].cell,[a,target])&&roles.emptyEntry({...st,farmClosed:s.classic!.farmClosed},target,s.players[a].cell,[a,target]);
+   if(first.definition==='basic-016')return target!==a&&p4DTeleportAllowed(s,a,s.players[target].cell)&&p4DTeleportAllowed(s,target,s.players[a].cell)&&roles.mayVoluntarilyRelocate(st,a)&&roles.emptyEntry({...st,farmClosed:s.classic!.farmClosed},a,s.players[target].cell,[a,target])&&roles.emptyEntry({...st,farmClosed:s.classic!.farmClosed},target,s.players[a].cell,[a,target]);
    if(first.definition==='basic-041')return roles.assamTargets({...st,farmClosed:s.classic!.farmClosed},a).includes(target);
    if(first.definition==='basic-040')return s.players[target].faction==='帝汶家族';
    if(['basic-007','basic-018','basic-019','basic-022','basic-029','basic-030','basic-035','basic-036','basic-021','basic-024'].includes(first.definition))return stage4Targets(s,a,first.definition).includes(target);
@@ -151,17 +153,17 @@ export function stage4Task(s:GameState,t:Task,now:number,p:Stage3Ports):boolean 
  const exercise=['basic-003','basic-004','basic-005'].includes(c.definition)&&c.targets.some(a=>st.stage4.exerciseGuard[a]);
  if(!basic.has(c.definition)&&!(c.definition==='basic-009'&&c.stage4?.dodge)&&!exercise)return false;
  resources.recordCombo(st,c.actor,c.definition);
- const targets=c.targets.filter(a=>st.players[a].hp>0&&!c.cancelled.includes(a)&&roles.cardEffectAllowed(st,a,c.definition,c.effect)&&!(c.stage4?.officeExempt??[]).includes(a));
+ const targets=c.targets.filter(a=>st.players[a].hp>0&&!c.cancelled.includes(a)&&roles.cardEffectAllowed(st,a,c.definition,c.effect)&&p4DPendingAttackAllowed(s,c,a)&&!(c.stage4?.officeExempt??[]).includes(a));
  const after:Task[]=[];cMarkFood(s,c,targets);
  if(['basic-011','basic-012','basic-014'].includes(c.definition))after.push(...s.order.filter(a=>targets.includes(a)).map(actor=>task('stage4-deliver',{actor,serial:c.serial})));
- else if(c.definition==='basic-007')after.push(...p.damage(s,targets.map(target=>({target,amount:fRock(st,target)?3:2,source:c.actor,category:'attack' as const}))));
- else if(c.definition==='basic-009')after.push(...p.damage(s,targets.map(target=>({target,amount:2,source:c.actor,category:'attack' as const}))));
+ else if(c.definition==='basic-007')after.push(...p.damage(s,p4DCardHits(s,c,targets.map(target=>({target,amount:fRock(st,target)?3:2,source:c.actor,category:'attack' as const})))));
+ else if(c.definition==='basic-009')after.push(...p.damage(s,p4DCardHits(s,c,targets.map(target=>({target,amount:2,source:c.actor,category:'attack' as const})))));
  else if(exercise){
   const hits:Parameters<Stage3Ports['damage']>[1]=[];
   for(const target of targets){if(st.stage4.exerciseGuard[target]){st.stage4.exerciseGuard[target]=false;p.emit(s,'buff',`S${target+1} 农夫三拳免本次搏击操AP扣减`);continue;}
    const power=runtimeForVersion(s.version).cards[id(c.card)].power!,paid=Math.min(st.players[target].ap,power);st.players[target].ap-=paid;
    if(paid<power)hits.push({target,amount:power-paid,source:c.actor,category:'attack'});
-  }after.push(...p.damage(s,hits));
+  }after.push(...p.damage(s,p4DCardHits(s,c,hits)));
  }else if(c.definition==='basic-018')for(const target of targets){st.stage4.downPending[target]=true;st.stage3.coffeeRound[target]=true;st.stage3.coffeeUntilStart[target]=st.stage3.starts[target]+1;}
  else if(c.definition==='basic-019')for(const target of targets){const amount=Math.min(2,st.players[target].ap);st.players[target].ap-=amount;resources.gainAp(st,c.actor,amount);p.emit(s,'ap',`借我张纸拿取${amount}AP`);}
  else if(c.definition==='basic-022')for(const target of targets)st.stage3.breadPending[target]=true;
@@ -172,7 +174,7 @@ export function stage4Task(s:GameState,t:Task,now:number,p:Stage3Ports):boolean 
  }
  else for(const target of targets){
   if(c.definition==='basic-048'){
-   if(p.die(s,'油泼',c.actor)===6)after.push(...p.damage(s,[{target,amount:1,source:c.actor,category:'attack'}]));
+   if(p.die(s,'油泼',c.actor)===6)after.push(...p.damage(s,p4DCardHits(s,c,[{target,amount:1,source:c.actor,category:'attack'}])));
    else p.heal(s,target,fUncapped(st,target)?2:st.players[target].maxHp-st.players[target].hp,true);
   }else{
    p.heal(s,target,c.definition==='basic-040'&&st.players[target].character==='character-040'?st.players[target].maxHp-st.players[target].hp:1,true);

@@ -1,3 +1,4 @@
+import {hasP4DRules} from '../../game-data/src/p4-courses';
 import {hActiveAllowed} from './p3-h-active';
 import {gNow} from './p3-g-dice';
 import {gLogical} from './p3-g-cards';
@@ -11,6 +12,7 @@ import {hasPlaytestRules,runtimeForVersion} from '../../game-data/src/index';
 import type {EquipmentSource,ResourceState} from './stage3-resources';
 import type {Direction} from './stage3-roles';
 export interface PendingCard {
+ p4d?:{root:number};
  p4c?:{root:number;scanned:boolean};
  g?:GLogicalCard;
  gSubmitted?:boolean;gCounterOffered?:boolean;
@@ -35,7 +37,7 @@ export function beginCard(s:CardStackState,actor:number,card:string,definition:s
  if(responseTo!==null)need(currentCard(s).serial===responseTo&&!currentCard(s).counter,'父牌尚不可响应');
  const easy=s.players.find(p=>p.hp>0&&p.character==='character-002'&&p.ap>=1&&hActiveAllowed(s,p.seat));
  cMarkCard(s,actor);
- const g=gLogical(s,actor,targets,logicalCopy);if(g&&runtimeForVersion(s.version!).cards[definition as keyof ReturnType<typeof runtimeForVersion>['cards']].type==='equipment')gBeginPair(s,card);const pending:PendingCard={...(g?{g}:{}),serial:++s.cardStack.serial,actor,card,definition,targets:[...targets],effect:structuredClone(effect),cancelled:[],elbows:[],countered:false,counter:easy?{actor:easy.seat,deadline:at+(hasPlaytestRules(s.version)?30000:10000)}:null,responseTo,responseActor:responseTo===null?null:actor};s.cardStack.stack.push(pending);fCastHeal(s as unknown as GameState,actor,definition);return pending;
+ const g=gLogical(s,actor,targets,logicalCopy);if(g&&runtimeForVersion(s.version!).cards[definition as keyof ReturnType<typeof runtimeForVersion>['cards']].type==='equipment')gBeginPair(s,card);const pending:PendingCard={...(g?{g}:{}),serial:++s.cardStack.serial,actor,card,definition,targets:[...targets],effect:structuredClone(effect),cancelled:[],elbows:[],countered:false,counter:easy?{actor:easy.seat,deadline:at+(hasPlaytestRules(s.version)?30000:10000)}:null,responseTo,responseActor:responseTo===null?null:actor};if(hasP4DRules(s.version))pending.p4d={root:pending.serial};s.cardStack.stack.push(pending);fCastHeal(s as unknown as GameState,actor,definition);return pending;
 }
 export function counterCard(s:CardStackState,actor:number,accept:boolean,at:number,roll:()=>number):{attempted:boolean;roll:number|null;cancelled:boolean;done:boolean}{
  const pending=currentCard(s),window=pending.counter;need(window&&window.actor===actor,'不是当前反制者');

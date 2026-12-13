@@ -1,3 +1,4 @@
+import {p4DTeleportAllowed,p4DCardRecipientAllowed,p4DCardHits} from './p4-d';
 import {fArrival} from './p3-f';
 import {gEnabled} from './p3-g-state';
 import {eEnabled,eRoot,eGate} from './p3-e';
@@ -32,7 +33,7 @@ export function boardReturn(s:GameState,a:number,now:number,p:Stage3Ports):boole
  if(cells.length){p.select(s,'board-return',a,now,{cells});return true;}
  s.queue=s.queue.filter(t=>!(t.kind==='turn-start'&&t.actor===a));s.queue.unshift({kind:'next'});return true;
 }
-function allowed(s:State,c:stack.PendingCard){return c.targets.filter(a=>onBoard(s,a)&&!c.cancelled.includes(a)&&roles.cardEffectAllowed(s,a,c.definition,c.effect)&&!c.stage4?.officeExempt?.includes(a));}
+function allowed(s:State,c:stack.PendingCard){return c.targets.filter(a=>p4DCardRecipientAllowed(s,c,a)&&onBoard(s,a)&&!c.cancelled.includes(a)&&roles.cardEffectAllowed(s,a,c.definition,c.effect)&&!c.stage4?.officeExempt?.includes(a));}
 export function stage4MapEffect(s:GameState,now:number,p:Stage3Ports):boolean {
  const st=state(s),c=stack.currentCard(st),a=c.actor;
  if(!MAP_CARD_IDS.includes(c.definition))return false;
@@ -119,13 +120,13 @@ export function stage4MapTask(s:GameState,t:Task,now:number,p:Stage3Ports):boole
   const targets=allowed(st,c).filter(t=>t!==c.actor);
   if(c.definition==='basic-013'){
    const max=Math.max(-1,...targets.map(t=>forcedRegionDistance(st,t,'操场')));
-   s.queue.unshift(...p.damage(s,targets.filter(t=>forcedRegionDistance(st,t,'操场')===max).map(target=>({target,amount:1,source:c.actor,category:'attack' as const,directHp:true}))));
+   s.queue.unshift(...p.damage(s,p4DCardHits(s,c,targets.filter(t=>forcedRegionDistance(st,t,'操场')===max).map(target=>({target,amount:1,source:c.actor,category:'attack' as const,directHp:true})))));
   }else s.queue.unshift(...s.order.filter(t=>targets.includes(t)&&s.players[t].team!==s.players[c.actor].team&&mapForVersion(s.version).map[s.players[t].cell].region==='教学楼').map(actor=>task('board-pay',{actor,source:c.actor,data:{mode:'tribute'}})));
   return true;
  }
  if(t.action==='board-teleport'){
   if(!onBoard(st,t.target!)||!onBoard(st,c.actor))return true;
-  const cells=mapForVersion(s.version).cells.filter(cell=>boardEmptyEntry(st,t.target!,cell.id,[t.target!])).map(cell=>cell.id);
+  const cells=mapForVersion(s.version).cells.filter(cell=>p4DTeleportAllowed(s,t.target!,cell.id)&&boardEmptyEntry(st,t.target!,cell.id,[t.target!])).map(cell=>cell.id);
   if(cells.length)p.select(s,'board-cell',c.actor,now,{cells,source:t.target,data:{serial:c.serial}});
   else if(hasCardFeedbackRules(s.version))p.emit(s,'effect','卫汶找你：没有合法传送落点，位置不变');return true;
  }
@@ -162,7 +163,7 @@ export function stage4MapChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>
   if(timeout||cmd.guess!==die)s.queue.unshift(task('board-teleport',{target:a,serial:c.serial}));return;
  }
  if(choice.kind==='board-cell'){
-  if(cmd.cell){need(choice.cells?.includes(cmd.cell)&&boardEmptyEntry(st,choice.source!,cmd.cell,[choice.source!]),'传送落点不合法');s.queue.unshift(...p.relocate(s,choice.source!,cmd.cell,false));}
+  if(cmd.cell){need(choice.cells?.includes(cmd.cell)&&p4DTeleportAllowed(s,choice.source!,cmd.cell)&&boardEmptyEntry(st,choice.source!,cmd.cell,[choice.source!]),'传送落点不合法');s.queue.unshift(...p.relocate(s,choice.source!,cmd.cell,false,true,true,{actor:a,kind:'teleport'}));}
   else if(hasCardFeedbackRules(s.version))p.emit(s,'effect',`卫汶找你：S${a+1}${timeout?'选择超时':'放弃传送'}，位置不变`);return;
  }
  if(choice.kind==='board-return'){
