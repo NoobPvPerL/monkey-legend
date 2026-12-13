@@ -12,7 +12,9 @@ it('P3.9 four-seat latency, projections, idle view, fencing and rollback',async(
  const db=await database(undefined,30);
  const patch=(name:string)=>readFile('database/performance/'+name+'.sql','utf8').then(sql=>db.exec(sql));
  const sockets:Socket[]=[],views:Snapshot[]=[];
- const server=createGateway({origin:'http://localhost',pollMs:2000,rpc:async(method,args)=>{
+ // This regression intentionally uses the revision-30 P3.9 database fixture.
+ const server=createGateway({origin:'http://localhost',pollMs:2000,
+  databaseRequirement:{ruleVersion:'web-v0.1.19',engineRevision:30,stage4:true},rpc:async(method,args)=>{
   if(method==='ml_health')return (await db.query<{v:unknown}>('select public.ml_health() v')).rows[0].v;
   if(method==='ml_maintenance')return {};
   return (await db.query<{v:unknown}>(`select public.${method}($1::jsonb) v`,[JSON.stringify(args.p_request)])).rows[0].v;

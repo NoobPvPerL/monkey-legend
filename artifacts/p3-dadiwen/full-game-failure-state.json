@@ -1,0 +1,7184 @@
+{
+  "state": {
+    "version": "web-v0.1.20",
+    "revision": 91,
+    "time": 1091,
+    "mode": "ffa",
+    "players": [
+      {
+        "seat": 0,
+        "character": "character-008",
+        "team": "S1",
+        "faction": "帝汶家族",
+        "hp": 0,
+        "maxHp": 5,
+        "ap": 0,
+        "shield": 0,
+        "cell": "r1c1",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 1,
+        "eliminated": 15
+      },
+      {
+        "seat": 1,
+        "character": "character-030",
+        "team": "S2",
+        "faction": "帝汶家族",
+        "hp": 0,
+        "maxHp": 5,
+        "ap": 0,
+        "shield": 0,
+        "cell": "r2c2",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 0,
+        "eliminated": 24
+      },
+      {
+        "seat": 2,
+        "character": "character-034",
+        "team": "S3",
+        "faction": "中立",
+        "hp": 0,
+        "maxHp": 3,
+        "ap": 0,
+        "shield": 0,
+        "cell": "r1c6",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 5,
+        "eliminated": 23
+      },
+      {
+        "seat": 3,
+        "character": "character-024",
+        "team": "S4",
+        "faction": "中立",
+        "hp": 3,
+        "maxHp": 4,
+        "ap": 3,
+        "shield": 0,
+        "cell": "r1c7",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 1,
+        "damage": 3,
+        "eliminated": null
+      }
+    ],
+    "order": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "cursor": 3,
+    "active": 2,
+    "round": 3,
+    "phase": "action",
+    "deck": [
+      "basic-007#02",
+      "basic-006#06",
+      "basic-055#02",
+      "basic-039#04",
+      "basic-052#02",
+      "basic-069#01",
+      "basic-040#01",
+      "basic-066#02",
+      "basic-011#01",
+      "basic-001#06",
+      "basic-006#05",
+      "basic-006#04",
+      "basic-034#02",
+      "basic-036#02",
+      "basic-009#01",
+      "basic-028#02",
+      "basic-064#01",
+      "basic-009#04",
+      "basic-051#02",
+      "basic-043#02",
+      "basic-018#02",
+      "basic-045#02",
+      "basic-062#01",
+      "basic-049#02",
+      "basic-029#02",
+      "basic-006#08",
+      "basic-013#02",
+      "basic-006#02",
+      "basic-006#07",
+      "basic-005#02",
+      "basic-015#01",
+      "basic-067#01",
+      "basic-008#02",
+      "basic-038#02",
+      "basic-038#01",
+      "basic-009#09",
+      "basic-033#01",
+      "basic-037#01",
+      "basic-065#01",
+      "basic-042#01",
+      "basic-006#01",
+      "basic-060#02",
+      "basic-056#02",
+      "basic-009#05",
+      "basic-058#01",
+      "basic-025#02",
+      "basic-009#10",
+      "basic-002#01",
+      "basic-020#02",
+      "basic-003#01",
+      "basic-068#02",
+      "basic-001#05",
+      "basic-043#01",
+      "basic-053#01",
+      "basic-035#01",
+      "basic-057#01",
+      "basic-009#11",
+      "basic-008#04",
+      "basic-004#02",
+      "basic-010#02",
+      "basic-073#01",
+      "basic-024#02",
+      "basic-039#03",
+      "basic-049#01",
+      "basic-059#02",
+      "basic-016#02",
+      "basic-076#02",
+      "basic-026#01",
+      "basic-057#02",
+      "basic-039#02",
+      "basic-040#02",
+      "basic-001#07",
+      "basic-035#02",
+      "basic-052#01",
+      "basic-031#01",
+      "basic-047#02",
+      "basic-075#01",
+      "basic-027#02",
+      "basic-058#02",
+      "basic-005#01",
+      "basic-030#01",
+      "basic-001#03",
+      "basic-044#02",
+      "basic-061#01",
+      "basic-050#01",
+      "basic-051#01",
+      "basic-039#01",
+      "basic-062#02",
+      "basic-019#02",
+      "basic-008#05",
+      "basic-013#01",
+      "basic-046#02",
+      "basic-041#02",
+      "basic-056#01",
+      "basic-001#02",
+      "basic-002#02",
+      "basic-050#02",
+      "basic-023#02",
+      "basic-001#04",
+      "basic-046#01",
+      "basic-054#01",
+      "basic-059#01",
+      "basic-072#02",
+      "basic-009#02",
+      "basic-071#01",
+      "basic-001#08",
+      "basic-073#02",
+      "basic-028#01",
+      "basic-003#07",
+      "basic-002#03",
+      "basic-003#06",
+      "basic-025#01",
+      "basic-066#01",
+      "basic-009#08",
+      "basic-018#01",
+      "basic-008#06",
+      "basic-002#04",
+      "basic-019#01",
+      "basic-069#02",
+      "basic-009#03",
+      "basic-011#02",
+      "basic-041#01",
+      "basic-048#01",
+      "basic-029#01",
+      "basic-063#02",
+      "basic-045#01",
+      "basic-016#01",
+      "basic-009#12",
+      "basic-042#02",
+      "basic-021#02",
+      "basic-074#01",
+      "basic-071#02",
+      "basic-014#02",
+      "basic-072#01",
+      "basic-060#01",
+      "basic-032#01",
+      "basic-003#08",
+      "basic-034#01",
+      "basic-026#02",
+      "basic-047#03",
+      "basic-021#01",
+      "basic-044#01",
+      "basic-070#01",
+      "basic-076#01",
+      "basic-006#03",
+      "basic-017#02",
+      "basic-075#02",
+      "basic-012#01",
+      "basic-047#04",
+      "basic-001#01",
+      "basic-053#02",
+      "basic-020#01",
+      "basic-010#01",
+      "basic-009#06",
+      "basic-074#02",
+      "basic-007#01",
+      "basic-070#02",
+      "basic-017#01",
+      "basic-003#04",
+      "basic-004#04"
+    ],
+    "discard": [
+      "basic-003#03",
+      "basic-055#01",
+      "basic-009#07",
+      "basic-012#02",
+      "basic-003#02",
+      "basic-033#02",
+      "basic-032#02",
+      "basic-004#01",
+      "basic-014#01",
+      "basic-003#05",
+      "basic-015#02",
+      "basic-023#01",
+      "basic-067#02",
+      "basic-024#01",
+      "basic-004#03",
+      "basic-027#01",
+      "basic-022#01",
+      "basic-047#01",
+      "basic-022#02",
+      "basic-064#02",
+      "basic-008#01",
+      "basic-030#02",
+      "basic-068#01",
+      "basic-031#02",
+      "basic-036#01",
+      "basic-008#03",
+      "basic-048#02",
+      "basic-054#02",
+      "basic-065#02"
+    ],
+    "resolving": [],
+    "random": {
+      "seed": 3448580338,
+      "dice": [],
+      "bombs": [],
+      "reshuffles": [],
+      "sortedReshuffles": false
+    },
+    "queue": [],
+    "choice": null,
+    "choiceSerial": 40,
+    "attack": null,
+    "movement": null,
+    "safe": [
+      "r1c1",
+      "r1c2",
+      "r1c3",
+      "r1c6",
+      "r1c7",
+      "r2c2",
+      "r2c3",
+      "r2c4",
+      "r2c7",
+      "r2c8",
+      "r3c1",
+      "r3c2",
+      "r3c4",
+      "r4c1",
+      "r4c2",
+      "r4c4",
+      "r4c5",
+      "r4c6",
+      "r4c7"
+    ],
+    "bomb": null,
+    "forecast": null,
+    "clock": {
+      "remaining": 60000,
+      "since": 1090
+    },
+    "events": [
+      {
+        "seq": 1,
+        "type": "setup",
+        "text": "四人各自为战 · web-v0.1.20"
+      },
+      {
+        "seq": 2,
+        "type": "draw",
+        "text": "S1 大帝汶 摸4张",
+        "data": {
+          "actor": 0,
+          "count": 4
+        }
+      },
+      {
+        "seq": 3,
+        "type": "draw",
+        "text": "S2 南帝汶 摸4张",
+        "data": {
+          "actor": 1,
+          "count": 4
+        }
+      },
+      {
+        "seq": 4,
+        "type": "draw",
+        "text": "S3 壬人心 摸4张",
+        "data": {
+          "actor": 2,
+          "count": 4
+        }
+      },
+      {
+        "seq": 5,
+        "type": "draw",
+        "text": "S4 卤蛋 摸4张",
+        "data": {
+          "actor": 3,
+          "count": 4
+        }
+      },
+      {
+        "seq": 6,
+        "type": "round",
+        "text": "第1轮开始，毒区：云上学府、XDF"
+      },
+      {
+        "seq": 7,
+        "type": "turn",
+        "text": "S4 卤蛋 开始行动"
+      },
+      {
+        "seq": 8,
+        "type": "play",
+        "text": "S4 使用搏击操Ⅰ，支付3AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-003#03",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 9,
+        "type": "ap",
+        "text": "S1 被扣1AP → 4"
+      },
+      {
+        "seq": 10,
+        "type": "play",
+        "text": "S4 使用面包车，支付1AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-064#02",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 11,
+        "type": "equip",
+        "text": "S4 装备面包车"
+      },
+      {
+        "seq": 12,
+        "type": "dice",
+        "text": "随机费用：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 13,
+        "type": "dice",
+        "text": "随机费用：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 14,
+        "type": "play",
+        "text": "S4 使用植物，支付2AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-061#02",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 15,
+        "type": "equip",
+        "text": "S4 装备植物"
+      },
+      {
+        "seq": 16,
+        "type": "damage",
+        "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 0,
+          "amount": 1,
+          "source": 3,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 2
+        }
+      },
+      {
+        "seq": 17,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：gear-plant"
+      },
+      {
+        "seq": 18,
+        "type": "move",
+        "text": "S1 大帝汶 → r1c1"
+      },
+      {
+        "seq": 19,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 20,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c4"
+      },
+      {
+        "seq": 21,
+        "type": "choice",
+        "text": "S1 大帝汶 等待选择：语汶：免费获得2AP"
+      },
+      {
+        "seq": 22,
+        "type": "skill",
+        "text": "S1 语汶：获得2AP，晓虫收取0AP"
+      },
+      {
+        "seq": 23,
+        "type": "turn",
+        "text": "S1 大帝汶 开始行动"
+      },
+      {
+        "seq": 24,
+        "type": "play",
+        "text": "S1 使用来玩，支付2AP",
+        "data": {
+          "actor": 0,
+          "card": "basic-012#02",
+          "targets": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "seq": 25,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：card-counter"
+      },
+      {
+        "seq": 26,
+        "type": "effect",
+        "text": "来玩结算"
+      },
+      {
+        "seq": 27,
+        "type": "damage",
+        "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 3,
+          "amount": 1,
+          "source": 0,
+          "category": "attack",
+          "directHp": true,
+          "blocked": 0,
+          "loss": 1,
+          "batch": 3
+        }
+      },
+      {
+        "seq": 28,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：forced-card"
+      },
+      {
+        "seq": 29,
+        "type": "deliver",
+        "text": "S2 交出1张牌（不发动牌效）"
+      },
+      {
+        "seq": 30,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：forced-card"
+      },
+      {
+        "seq": 31,
+        "type": "deliver",
+        "text": "S3 交出1张牌（不发动牌效）"
+      },
+      {
+        "seq": 32,
+        "type": "play",
+        "text": "S1 使用高胜胜牌小白马，支付1AP",
+        "data": {
+          "actor": 0,
+          "card": "basic-067#02",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 33,
+        "type": "equip",
+        "text": "S1 装备高胜胜牌小白马"
+      },
+      {
+        "seq": 34,
+        "type": "play",
+        "text": "S1 使用搏击操Ⅰ，支付3AP",
+        "data": {
+          "actor": 0,
+          "card": "basic-003#02",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 35,
+        "type": "ap",
+        "text": "S2 被扣1AP → 4"
+      },
+      {
+        "seq": 36,
+        "type": "dice",
+        "text": "随机费用：d6 = 2",
+        "data": 2
+      },
+      {
+        "seq": 37,
+        "type": "play",
+        "text": "S1 使用汶泽，支付1AP",
+        "data": {
+          "actor": 0,
+          "card": "basic-033#02",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 38,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：card-counter"
+      },
+      {
+        "seq": 39,
+        "type": "effect",
+        "text": "basic-033地图效果结算"
+      },
+      {
+        "seq": 40,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：native-shore"
+      },
+      {
+        "seq": 41,
+        "type": "move",
+        "text": "S2 南帝汶 → r2c2"
+      },
+      {
+        "seq": 42,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 43,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c5"
+      },
+      {
+        "seq": 44,
+        "type": "turn",
+        "text": "S2 南帝汶 开始行动"
+      },
+      {
+        "seq": 45,
+        "type": "skill",
+        "text": "S2 南南合作：与S4交换1张手牌，等待对方选牌"
+      },
+      {
+        "seq": 46,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：南南合作：选择等量交换手牌"
+      },
+      {
+        "seq": 47,
+        "type": "transfer",
+        "text": "S2 南南合作：与S4交换1张手牌，建立联系"
+      },
+      {
+        "seq": 48,
+        "type": "dice",
+        "text": "随机费用：d6 = 6",
+        "data": 6
+      },
+      {
+        "seq": 49,
+        "type": "dice",
+        "text": "随机费用：d6 = 6",
+        "data": 6
+      },
+      {
+        "seq": 50,
+        "type": "play",
+        "text": "S2 使用王漠，支付4AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-032#02",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 51,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：card-counter"
+      },
+      {
+        "seq": 52,
+        "type": "effect",
+        "text": "basic-032地图效果结算"
+      },
+      {
+        "seq": 53,
+        "type": "turn",
+        "text": "S3 壬人心 开始行动"
+      },
+      {
+        "seq": 54,
+        "type": "dice",
+        "text": "随机费用：d6 = 4",
+        "data": 4
+      },
+      {
+        "seq": 55,
+        "type": "play",
+        "text": "S3 使用搏击操Ⅱ，支付4AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-004#01",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 56,
+        "type": "ap",
+        "text": "S1 被扣0AP → 0"
+      },
+      {
+        "seq": 57,
+        "type": "damage",
+        "text": "S1 普通伤害2，护盾抵挡0，实际失血2",
+        "data": {
+          "target": 0,
+          "amount": 2,
+          "source": 2,
+          "category": "attack",
+          "blocked": 0,
+          "loss": 2,
+          "batch": 7
+        }
+      },
+      {
+        "seq": 58,
+        "type": "choice",
+        "text": "S1 大帝汶 等待选择：语汶：免费获得2AP"
+      },
+      {
+        "seq": 59,
+        "type": "skill",
+        "text": "S1 语汶：获得2AP，晓虫收取0AP"
+      },
+      {
+        "seq": 60,
+        "type": "play",
+        "text": "S3 使用樱花舞，支付2AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-014#01",
+          "targets": [
+            0,
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "seq": 61,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：card-counter"
+      },
+      {
+        "seq": 62,
+        "type": "effect",
+        "text": "樱花舞结算"
+      },
+      {
+        "seq": 63,
+        "type": "damage",
+        "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 3,
+          "amount": 1,
+          "source": 2,
+          "category": "attack",
+          "directHp": true,
+          "blocked": 0,
+          "loss": 1,
+          "batch": 8
+        }
+      },
+      {
+        "seq": 64,
+        "type": "skill",
+        "text": "S2 南南合作：向S2同步失血1"
+      },
+      {
+        "seq": 65,
+        "type": "damage",
+        "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 1,
+          "amount": 1,
+          "source": 1,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 9
+        }
+      },
+      {
+        "seq": 66,
+        "type": "damage",
+        "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 0,
+          "amount": 1,
+          "source": 2,
+          "category": "attack",
+          "directHp": true,
+          "blocked": 0,
+          "loss": 1,
+          "batch": 10
+        }
+      },
+      {
+        "seq": 67,
+        "type": "choice",
+        "text": "S1 大帝汶 等待选择：语汶：免费获得2AP"
+      },
+      {
+        "seq": 68,
+        "type": "skill",
+        "text": "S1 语汶：获得2AP，晓虫收取0AP"
+      },
+      {
+        "seq": 69,
+        "type": "damage",
+        "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 1,
+          "amount": 1,
+          "source": 2,
+          "category": "attack",
+          "directHp": true,
+          "blocked": 0,
+          "loss": 1,
+          "batch": 11
+        }
+      },
+      {
+        "seq": 70,
+        "type": "environment",
+        "text": "第1轮末，轰炸：红素洋、淘安泽"
+      },
+      {
+        "seq": 71,
+        "type": "ap",
+        "text": "S1 大帝汶 轮开始获得3AP → 7"
+      },
+      {
+        "seq": 72,
+        "type": "ap",
+        "text": "S2 南帝汶 轮开始获得3AP → 3"
+      },
+      {
+        "seq": 73,
+        "type": "ap",
+        "text": "S3 壬人心 轮开始获得2AP → 2"
+      },
+      {
+        "seq": 74,
+        "type": "ap",
+        "text": "S4 卤蛋 轮开始获得3AP → 3"
+      },
+      {
+        "seq": 75,
+        "type": "round",
+        "text": "第2轮开始，毒区：云上学府、XDF、红素洋、秀松苑"
+      },
+      {
+        "seq": 76,
+        "type": "turn",
+        "text": "S4 卤蛋 开始行动"
+      },
+      {
+        "seq": 77,
+        "type": "draw",
+        "text": "S4 卤蛋 摸2张",
+        "data": {
+          "actor": 3,
+          "count": 2
+        }
+      },
+      {
+        "seq": 78,
+        "type": "play",
+        "text": "S4 使用搏击操Ⅰ，支付3AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-003#05",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 79,
+        "type": "ap",
+        "text": "S1 被扣1AP → 6"
+      },
+      {
+        "seq": 80,
+        "type": "play",
+        "text": "S4 使用咖啡，支付0AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-015#02",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 81,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：card-counter"
+      },
+      {
+        "seq": 82,
+        "type": "ap",
+        "text": "S4 咖啡获得8AP，晓虫收取0AP"
+      },
+      {
+        "seq": 83,
+        "type": "play",
+        "text": "S4 使用占座，支付1AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-023#01",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 84,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：card-counter"
+      },
+      {
+        "seq": 85,
+        "type": "effect",
+        "text": "basic-023地图效果结算"
+      },
+      {
+        "seq": 86,
+        "type": "damage",
+        "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 0,
+          "amount": 1,
+          "source": 3,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 15
+        }
+      },
+      {
+        "seq": 87,
+        "type": "damage",
+        "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 2,
+          "amount": 1,
+          "source": 3,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 15
+        }
+      },
+      {
+        "seq": 88,
+        "type": "eliminate",
+        "text": "S1 大帝汶 淘汰（批次15）"
+      },
+      {
+        "seq": 89,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：gear-plant"
+      },
+      {
+        "seq": 90,
+        "type": "move",
+        "text": "S3 壬人心 → r1c1"
+      },
+      {
+        "seq": 91,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：board-tax"
+      },
+      {
+        "seq": 92,
+        "type": "tax",
+        "text": "S3 沙漠税"
+      },
+      {
+        "seq": 93,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 94,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c6"
+      },
+      {
+        "seq": 95,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：做自己喜欢的教育"
+      },
+      {
+        "seq": 96,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：教育：选择后退方向"
+      },
+      {
+        "seq": 97,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c7"
+      },
+      {
+        "seq": 98,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 99,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c8"
+      },
+      {
+        "seq": 100,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：教育：选择后退方向"
+      },
+      {
+        "seq": 101,
+        "type": "move",
+        "text": "S3 壬人心 → r2c1"
+      },
+      {
+        "seq": 102,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：厌蠢：选择移出地区"
+      },
+      {
+        "seq": 103,
+        "type": "move",
+        "text": "S3 壬人心 → r1c4"
+      },
+      {
+        "seq": 104,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 105,
+        "type": "move",
+        "text": "S4 卤蛋 → r2c8"
+      },
+      {
+        "seq": 106,
+        "type": "turn",
+        "text": "S2 南帝汶 开始行动"
+      },
+      {
+        "seq": 107,
+        "type": "draw",
+        "text": "S2 南帝汶 摸2张",
+        "data": {
+          "actor": 1,
+          "count": 2
+        }
+      },
+      {
+        "seq": 108,
+        "type": "skill",
+        "text": "S2 南南合作：与S3交换1张手牌，等待对方选牌"
+      },
+      {
+        "seq": 109,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：南南合作：选择等量交换手牌"
+      },
+      {
+        "seq": 110,
+        "type": "transfer",
+        "text": "S2 南南合作：与S3交换1张手牌，建立联系"
+      },
+      {
+        "seq": 111,
+        "type": "play",
+        "text": "S2 使用转学手册，支付2AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-024#01",
+          "targets": [
+            2
+          ]
+        }
+      },
+      {
+        "seq": 112,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：card-counter"
+      },
+      {
+        "seq": 113,
+        "type": "transfer",
+        "text": "S2 转学手册随机拿取手牌"
+      },
+      {
+        "seq": 114,
+        "type": "dice",
+        "text": "随机费用：d6 = 1",
+        "data": 1
+      },
+      {
+        "seq": 115,
+        "type": "play",
+        "text": "S2 使用关烁（本人），支付1AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-068#01",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 116,
+        "type": "equip",
+        "text": "S2 装备关烁（本人）"
+      },
+      {
+        "seq": 117,
+        "type": "dice",
+        "text": "随机费用：d6 = 5",
+        "data": 5
+      },
+      {
+        "seq": 118,
+        "type": "turn",
+        "text": "S3 壬人心 开始行动"
+      },
+      {
+        "seq": 119,
+        "type": "draw",
+        "text": "S3 壬人心 摸2张",
+        "data": {
+          "actor": 2,
+          "count": 2
+        }
+      },
+      {
+        "seq": 120,
+        "type": "skill",
+        "text": "S3 化学金牌教练：与S2第1次拼点"
+      },
+      {
+        "seq": 121,
+        "type": "dice",
+        "text": "化学金牌教练本人一：d6 = 5",
+        "data": 5
+      },
+      {
+        "seq": 122,
+        "type": "dice",
+        "text": "化学金牌教练本人二：d6 = 2",
+        "data": 2
+      },
+      {
+        "seq": 123,
+        "type": "dice",
+        "text": "化学金牌教练对方：d6 = 4",
+        "data": 4
+      },
+      {
+        "seq": 124,
+        "type": "skill",
+        "text": "S3 化学金牌教练：5对4，获胜，转移1AP／3张手牌"
+      },
+      {
+        "seq": 125,
+        "type": "equip",
+        "text": "S3 装备关烁（本人）"
+      },
+      {
+        "seq": 126,
+        "type": "dice",
+        "text": "随机费用：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 127,
+        "type": "play",
+        "text": "S3 使用爆浆冰淇淋面包，支付2AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-054#02",
+          "targets": [
+            2
+          ]
+        }
+      },
+      {
+        "seq": 128,
+        "type": "equip",
+        "text": "S3 装备爆浆冰淇淋面包"
+      },
+      {
+        "seq": 129,
+        "type": "dice",
+        "text": "随机费用：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 130,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：discard"
+      },
+      {
+        "seq": 131,
+        "type": "discard",
+        "text": "S3 壬人心 自选弃牌2张",
+        "data": [
+          "basic-004#03",
+          "basic-027#01"
+        ]
+      },
+      {
+        "seq": 132,
+        "type": "environment",
+        "text": "第2轮末，轰炸：高唐农场、帝汶岛"
+      },
+      {
+        "seq": 133,
+        "type": "damage",
+        "text": "S3 环境伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 2,
+          "amount": 1,
+          "source": null,
+          "category": "environment",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 18
+        }
+      },
+      {
+        "seq": 134,
+        "type": "skill",
+        "text": "S2 南南合作：向S2同步失血1"
+      },
+      {
+        "seq": 135,
+        "type": "damage",
+        "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 1,
+          "amount": 1,
+          "source": 1,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 19
+        }
+      },
+      {
+        "seq": 136,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：厌蠢：选择移出地区"
+      },
+      {
+        "seq": 137,
+        "type": "move",
+        "text": "S2 南帝汶 → r1c1"
+      },
+      {
+        "seq": 138,
+        "type": "tax",
+        "text": "S2 沙漠税，资源不足受1伤"
+      },
+      {
+        "seq": 139,
+        "type": "damage",
+        "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 1,
+          "amount": 1,
+          "source": 1,
+          "category": "attack",
+          "directHp": true,
+          "blocked": 0,
+          "loss": 1,
+          "batch": 20
+        }
+      },
+      {
+        "seq": 140,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 141,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c8"
+      },
+      {
+        "seq": 142,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：gear-react"
+      },
+      {
+        "seq": 143,
+        "type": "move",
+        "text": "S3 壬人心 → r1c3"
+      },
+      {
+        "seq": 144,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 145,
+        "type": "move",
+        "text": "S4 卤蛋 → r2c8"
+      },
+      {
+        "seq": 146,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：厌蠢：选择移出地区"
+      },
+      {
+        "seq": 147,
+        "type": "move",
+        "text": "S3 壬人心 → r1c6"
+      },
+      {
+        "seq": 148,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 149,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c8"
+      },
+      {
+        "seq": 150,
+        "type": "ap",
+        "text": "S2 南帝汶 轮开始获得3AP → 3"
+      },
+      {
+        "seq": 151,
+        "type": "ap",
+        "text": "S3 壬人心 轮开始获得2AP → 3"
+      },
+      {
+        "seq": 152,
+        "type": "round",
+        "text": "第3轮开始，毒区：云上学府、XDF、红素洋、秀松苑、飞船、樱花大道"
+      },
+      {
+        "seq": 153,
+        "type": "turn",
+        "text": "S4 卤蛋 开始行动"
+      },
+      {
+        "seq": 154,
+        "type": "draw",
+        "text": "S4 卤蛋 摸2张",
+        "data": {
+          "actor": 3,
+          "count": 2
+        }
+      },
+      {
+        "seq": 155,
+        "type": "play",
+        "text": "S4 使用谣言，支付1AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-022#01",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 156,
+        "type": "effect",
+        "text": "谣言结算"
+      },
+      {
+        "seq": 157,
+        "type": "play",
+        "text": "S4 使用营养快线，支付2AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-047#01",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 158,
+        "type": "heal",
+        "text": "S4 卤蛋 回复1生命"
+      },
+      {
+        "seq": 159,
+        "type": "draw",
+        "text": "S4 卤蛋 摸2张",
+        "data": {
+          "actor": 3,
+          "count": 2
+        }
+      },
+      {
+        "seq": 160,
+        "type": "effect",
+        "text": "营养快线结算"
+      },
+      {
+        "seq": 161,
+        "type": "play",
+        "text": "S4 使用谣言，支付1AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-022#02",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 162,
+        "type": "effect",
+        "text": "谣言结算"
+      },
+      {
+        "seq": 163,
+        "type": "play",
+        "text": "S4 使用哈基米，支付0AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-063#01",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 164,
+        "type": "equip",
+        "text": "S4 装备哈基米"
+      },
+      {
+        "seq": 165,
+        "type": "dice",
+        "text": "基础移动：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 166,
+        "type": "cost",
+        "text": "S4 卤蛋 移动结束扣费，获得2步"
+      },
+      {
+        "seq": 167,
+        "type": "move",
+        "text": "S4 卤蛋 → r2c8，消耗1步，余0"
+      },
+      {
+        "seq": 168,
+        "type": "cost",
+        "text": "S4 卤蛋 移动结束支付1AP"
+      },
+      {
+        "seq": 169,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 170,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c8"
+      },
+      {
+        "seq": 171,
+        "type": "turn",
+        "text": "S2 南帝汶 开始行动"
+      },
+      {
+        "seq": 172,
+        "type": "draw",
+        "text": "S2 南帝汶 摸3张",
+        "data": {
+          "actor": 1,
+          "count": 3
+        }
+      },
+      {
+        "seq": 173,
+        "type": "skill",
+        "text": "S2 南南合作：与S3交换1张手牌，等待对方选牌"
+      },
+      {
+        "seq": 174,
+        "type": "choice",
+        "text": "S3 壬人心 等待选择：南南合作：选择等量交换手牌"
+      },
+      {
+        "seq": 175,
+        "type": "transfer",
+        "text": "S2 南南合作：与S3交换1张手牌，建立联系"
+      },
+      {
+        "seq": 176,
+        "type": "dice",
+        "text": "基础移动：d6 = 1",
+        "data": 1
+      },
+      {
+        "seq": 177,
+        "type": "cost",
+        "text": "S2 南帝汶 移动结束扣费，获得1步"
+      },
+      {
+        "seq": 178,
+        "type": "move",
+        "text": "S2 南帝汶 → r2c1，消耗1步，余0"
+      },
+      {
+        "seq": 179,
+        "type": "cost",
+        "text": "S2 南帝汶 移动结束支付1AP"
+      },
+      {
+        "seq": 180,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 181,
+        "type": "move",
+        "text": "S4 卤蛋 → r2c8"
+      },
+      {
+        "seq": 182,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：discard"
+      },
+      {
+        "seq": 183,
+        "type": "discard",
+        "text": "S2 南帝汶 自选弃牌2张",
+        "data": [
+          "basic-008#01",
+          "basic-030#02"
+        ]
+      },
+      {
+        "seq": 184,
+        "type": "ap",
+        "text": "S3 壬人心 尚德荟获得1AP → 4"
+      },
+      {
+        "seq": 185,
+        "type": "turn",
+        "text": "S3 壬人心 开始行动"
+      },
+      {
+        "seq": 186,
+        "type": "draw",
+        "text": "S3 壬人心 摸2张",
+        "data": {
+          "actor": 2,
+          "count": 2
+        }
+      },
+      {
+        "seq": 187,
+        "type": "dice",
+        "text": "随机费用：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 188,
+        "type": "play",
+        "text": "S3 使用承汉骑，支付1AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-065#02",
+          "targets": [
+            2
+          ]
+        }
+      },
+      {
+        "seq": 189,
+        "type": "equip",
+        "text": "S3 装备承汉骑"
+      },
+      {
+        "seq": 190,
+        "type": "play",
+        "text": "S3 使用上课铃，支付3AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-031#02",
+          "targets": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "seq": 191,
+        "type": "effect",
+        "text": "basic-031地图效果结算"
+      },
+      {
+        "seq": 192,
+        "type": "move",
+        "text": "S4 卤蛋 → r2c7"
+      },
+      {
+        "seq": 193,
+        "type": "choice",
+        "text": "S4 卤蛋 等待选择：egg-move"
+      },
+      {
+        "seq": 194,
+        "type": "move",
+        "text": "S4 卤蛋 → r1c7"
+      },
+      {
+        "seq": 195,
+        "type": "move",
+        "text": "S2 南帝汶 → r2c2"
+      },
+      {
+        "seq": 196,
+        "type": "choice",
+        "text": "S2 南帝汶 等待选择：board-tax"
+      },
+      {
+        "seq": 197,
+        "type": "tax",
+        "text": "S2 上课铃上交"
+      },
+      {
+        "seq": 198,
+        "type": "skill",
+        "text": "S3 化学金牌教练：与S4第1次拼点"
+      },
+      {
+        "seq": 199,
+        "type": "dice",
+        "text": "化学金牌教练本人一：d6 = 1",
+        "data": 1
+      },
+      {
+        "seq": 200,
+        "type": "dice",
+        "text": "化学金牌教练本人二：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 201,
+        "type": "dice",
+        "text": "化学金牌教练对方：d6 = 5",
+        "data": 5
+      },
+      {
+        "seq": 202,
+        "type": "skill",
+        "text": "S3 化学金牌教练：3对5，失败，自受1伤"
+      },
+      {
+        "seq": 203,
+        "type": "damage",
+        "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 2,
+          "amount": 1,
+          "source": 2,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 23
+        }
+      },
+      {
+        "seq": 204,
+        "type": "eliminate",
+        "text": "S3 壬人心 淘汰（批次23）"
+      },
+      {
+        "seq": 205,
+        "type": "skill",
+        "text": "S2 南南合作：向S2同步失血1"
+      },
+      {
+        "seq": 206,
+        "type": "damage",
+        "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 1,
+          "amount": 1,
+          "source": 1,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 24
+        }
+      },
+      {
+        "seq": 207,
+        "type": "eliminate",
+        "text": "S2 南帝汶 淘汰（批次24）"
+      }
+    ],
+    "eventSerial": 207,
+    "batch": 24,
+    "reshuffleCount": 0,
+    "seen": [
+      "full-p3-1",
+      "full-p3-2",
+      "full-p3-3",
+      "full-p3-4",
+      "full-p3-5",
+      "full-p3-6",
+      "full-p3-7",
+      "full-p3-8",
+      "full-p3-9",
+      "full-p3-10",
+      "full-p3-11",
+      "full-p3-12",
+      "full-p3-13",
+      "full-p3-14",
+      "full-p3-15",
+      "full-p3-16",
+      "full-p3-17",
+      "full-p3-18",
+      "full-p3-19",
+      "full-p3-20",
+      "full-p3-21",
+      "full-p3-22",
+      "full-p3-23",
+      "full-p3-24",
+      "full-p3-25",
+      "full-p3-26",
+      "full-p3-27",
+      "full-p3-28",
+      "full-p3-29",
+      "full-p3-30",
+      "full-p3-31",
+      "full-p3-32",
+      "full-p3-33",
+      "full-p3-34",
+      "full-p3-35",
+      "full-p3-36",
+      "full-p3-37",
+      "full-p3-38",
+      "full-p3-39",
+      "full-p3-40",
+      "full-p3-41",
+      "full-p3-42",
+      "full-p3-43",
+      "full-p3-44",
+      "full-p3-45",
+      "full-p3-46",
+      "full-p3-47",
+      "full-p3-48",
+      "full-p3-49",
+      "full-p3-50",
+      "full-p3-51",
+      "full-p3-52",
+      "full-p3-53",
+      "full-p3-54",
+      "full-p3-55",
+      "full-p3-56",
+      "full-p3-57",
+      "full-p3-58",
+      "full-p3-59",
+      "full-p3-60",
+      "full-p3-61",
+      "full-p3-62",
+      "full-p3-63",
+      "full-p3-64",
+      "full-p3-65",
+      "full-p3-66",
+      "full-p3-67",
+      "full-p3-68",
+      "full-p3-69",
+      "full-p3-70",
+      "full-p3-71",
+      "full-p3-72",
+      "full-p3-73",
+      "full-p3-74",
+      "full-p3-75",
+      "full-p3-76",
+      "full-p3-77",
+      "full-p3-78",
+      "full-p3-79",
+      "full-p3-80",
+      "full-p3-81",
+      "full-p3-82",
+      "full-p3-83",
+      "full-p3-84",
+      "full-p3-85",
+      "full-p3-86",
+      "full-p3-87",
+      "full-p3-88",
+      "full-p3-89",
+      "full-p3-90",
+      "full-p3-91"
+    ],
+    "result": null,
+    "classic": {
+      "poison": [
+        "云上学府",
+        "XDF",
+        "红素洋",
+        "秀松苑",
+        "飞船",
+        "樱花大道"
+      ],
+      "bombs": [
+        "高唐农场",
+        "帝汶岛"
+      ],
+      "exposure": [
+        {
+          "region": null,
+          "streak": 0
+        },
+        {
+          "region": null,
+          "streak": 0
+        },
+        {
+          "region": null,
+          "streak": 0
+        },
+        {
+          "region": null,
+          "streak": 0
+        }
+      ],
+      "shipUsed": [],
+      "farmClosed": false,
+      "bombRound": 2,
+      "caveEnds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stage3": {
+      "turn": 10,
+      "completedTurn": 9,
+      "starts": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "ends": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "deathTurns": [
+        5,
+        10,
+        10,
+        null
+      ],
+      "equipment": [
+        [],
+        [],
+        [],
+        [
+          "basic-061#02",
+          "basic-063#01"
+        ]
+      ],
+      "equipmentSources": {
+        "basic-061#02": {
+          "origin": "equipment",
+          "actor": 3,
+          "faction": "中立",
+          "roleModifiers": []
+        },
+        "basic-063#01": {
+          "origin": "equipment",
+          "actor": 3,
+          "faction": "中立",
+          "roleModifiers": []
+        }
+      },
+      "costLocks": {
+        "basic-031#02": {
+          "turn": 10,
+          "cost": 3
+        }
+      },
+      "basicUsed": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "voluntaryMoved": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "previousBasic": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "doubleMove": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "horseLocks": [],
+      "horseSources": {},
+      "breadReadyAt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "breadPending": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "breadBlocked": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "coffeeRound": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "coffeeUntilStart": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "jjFree": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "jjExposed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "jjUsed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "combos": {
+        "S4": [
+          "basic-003",
+          "basic-064",
+          "basic-061",
+          "basic-015",
+          "basic-023",
+          "basic-022",
+          "basic-047",
+          "basic-063"
+        ],
+        "S1": [
+          "basic-012",
+          "basic-067",
+          "basic-003",
+          "basic-033"
+        ],
+        "S2": [
+          "basic-032",
+          "basic-024",
+          "basic-068"
+        ],
+        "S3": [
+          "basic-004",
+          "basic-014",
+          "basic-054",
+          "basic-065",
+          "basic-031"
+        ]
+      },
+      "c": {
+        "feather": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "blocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "used": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "sleep": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "d": {
+        "clanUsed": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "e": {
+        "current": "revision90",
+        "permissions": {},
+        "eggUsed": {
+          "22": true
+        },
+        "moved": {
+          "22": true
+        },
+        "escapeUsed": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "f": {
+        "firstDeath": true,
+        "wounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unlimitedCeil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "home": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "executeUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "dry": {},
+        "entered": {},
+        "hitSerial": 24,
+        "results": {}
+      },
+      "g": {
+        "invisEndTurn": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "programUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "counterUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "invisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "face": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "marks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "forecast": null,
+        "pairs": {},
+        "gearBreadReadyAt": {},
+        "gearTerrain": {}
+      },
+      "h": {
+        "frozenBy": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "freezeReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "lowest": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "pendingTurns": [],
+        "extraReturn": null,
+        "rerollRoots": {},
+        "circles": [],
+        "circleUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "circlePermissions": {},
+        "cooperation": {
+          "used": [
+            false,
+            true,
+            false,
+            false
+          ],
+          "serial": 3,
+          "muted": false,
+          "pending": null,
+          "links": []
+        },
+        "ren": {
+          "used": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "attempts": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "won": [
+            [
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false
+            ],
+            [
+              false,
+              true,
+              false,
+              false
+            ],
+            [
+              false,
+              false,
+              false,
+              false
+            ]
+          ],
+          "pending": null
+        }
+      }
+    },
+    "cardStack": {
+      "serial": 22,
+      "stack": []
+    },
+    "stage4": {
+      "buffSources": {},
+      "terrainIgnore": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "watches": {},
+      "gearMarks": {},
+      "tongPending": {},
+      "tongBlocked": {},
+      "copies": {},
+      "durability": {},
+      "costs": {
+        "turn": 10,
+        "locks": {
+          "basic-031#02": {
+            "turn": 10,
+            "die": 3,
+            "cost": 3
+          }
+        }
+      },
+      "tea": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "dodge": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "exerciseFree": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "exerciseGuard": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "downPending": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "drawBlocked": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "baseFactions": [
+        "帝汶家族",
+        "帝汶家族",
+        "中立",
+        "中立"
+      ],
+      "baseTeams": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "conversion": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "toiletUntil": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "lmmUntil": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "toiletEffects": {},
+      "lmmEffects": {},
+      "lmmSerial": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water": {
+        "帝汶岛": {
+          "owner": 0,
+          "effect": {
+            "origin": "card",
+            "actor": 0,
+            "faction": "帝汶家族",
+            "roleModifiers": []
+          }
+        }
+      },
+      "deserts": {
+        "高唐农场": {
+          "owner": 1,
+          "effect": {
+            "origin": "card",
+            "actor": 1,
+            "faction": "帝汶家族",
+            "roleModifiers": []
+          }
+        }
+      },
+      "blocks": [],
+      "offMap": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "interrupts": [],
+      "interruptTurn": null,
+      "interruptSkipEnd": false
+    },
+    "exercise": {
+      "owners": {
+        "basic-003#02": 0,
+        "basic-004#01": 2,
+        "basic-003#03": 3,
+        "basic-003#05": 3,
+        "basic-004#03": 2
+      }
+    }
+  },
+  "command": {
+    "id": "full-p3-92",
+    "revision": 91,
+    "actor": 2,
+    "type": "end"
+  },
+  "at": 1092,
+  "ts": {
+    "state": {
+      "version": "web-v0.1.20",
+      "revision": 91,
+      "time": 1091,
+      "mode": "ffa",
+      "players": [
+        {
+          "seat": 0,
+          "character": "character-008",
+          "team": "S1",
+          "faction": "帝汶家族",
+          "hp": 0,
+          "maxHp": 5,
+          "ap": 0,
+          "shield": 0,
+          "cell": "r1c1",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 1,
+          "eliminated": 15
+        },
+        {
+          "seat": 1,
+          "character": "character-030",
+          "team": "S2",
+          "faction": "帝汶家族",
+          "hp": 0,
+          "maxHp": 5,
+          "ap": 0,
+          "shield": 0,
+          "cell": "r2c2",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 0,
+          "eliminated": 24
+        },
+        {
+          "seat": 2,
+          "character": "character-034",
+          "team": "S3",
+          "faction": "中立",
+          "hp": 0,
+          "maxHp": 3,
+          "ap": 0,
+          "shield": 0,
+          "cell": "r1c6",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 5,
+          "eliminated": 23
+        },
+        {
+          "seat": 3,
+          "character": "character-024",
+          "team": "S4",
+          "faction": "中立",
+          "hp": 3,
+          "maxHp": 4,
+          "ap": 3,
+          "shield": 0,
+          "cell": "r1c7",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 1,
+          "damage": 3,
+          "eliminated": null
+        }
+      ],
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "cursor": 3,
+      "active": 2,
+      "round": 3,
+      "phase": "action",
+      "deck": [
+        "basic-007#02",
+        "basic-006#06",
+        "basic-055#02",
+        "basic-039#04",
+        "basic-052#02",
+        "basic-069#01",
+        "basic-040#01",
+        "basic-066#02",
+        "basic-011#01",
+        "basic-001#06",
+        "basic-006#05",
+        "basic-006#04",
+        "basic-034#02",
+        "basic-036#02",
+        "basic-009#01",
+        "basic-028#02",
+        "basic-064#01",
+        "basic-009#04",
+        "basic-051#02",
+        "basic-043#02",
+        "basic-018#02",
+        "basic-045#02",
+        "basic-062#01",
+        "basic-049#02",
+        "basic-029#02",
+        "basic-006#08",
+        "basic-013#02",
+        "basic-006#02",
+        "basic-006#07",
+        "basic-005#02",
+        "basic-015#01",
+        "basic-067#01",
+        "basic-008#02",
+        "basic-038#02",
+        "basic-038#01",
+        "basic-009#09",
+        "basic-033#01",
+        "basic-037#01",
+        "basic-065#01",
+        "basic-042#01",
+        "basic-006#01",
+        "basic-060#02",
+        "basic-056#02",
+        "basic-009#05",
+        "basic-058#01",
+        "basic-025#02",
+        "basic-009#10",
+        "basic-002#01",
+        "basic-020#02",
+        "basic-003#01",
+        "basic-068#02",
+        "basic-001#05",
+        "basic-043#01",
+        "basic-053#01",
+        "basic-035#01",
+        "basic-057#01",
+        "basic-009#11",
+        "basic-008#04",
+        "basic-004#02",
+        "basic-010#02",
+        "basic-073#01",
+        "basic-024#02",
+        "basic-039#03",
+        "basic-049#01",
+        "basic-059#02",
+        "basic-016#02",
+        "basic-076#02",
+        "basic-026#01",
+        "basic-057#02",
+        "basic-039#02",
+        "basic-040#02",
+        "basic-001#07",
+        "basic-035#02",
+        "basic-052#01",
+        "basic-031#01",
+        "basic-047#02",
+        "basic-075#01",
+        "basic-027#02",
+        "basic-058#02",
+        "basic-005#01",
+        "basic-030#01",
+        "basic-001#03",
+        "basic-044#02",
+        "basic-061#01",
+        "basic-050#01",
+        "basic-051#01",
+        "basic-039#01",
+        "basic-062#02",
+        "basic-019#02",
+        "basic-008#05",
+        "basic-013#01",
+        "basic-046#02",
+        "basic-041#02",
+        "basic-056#01",
+        "basic-001#02",
+        "basic-002#02",
+        "basic-050#02",
+        "basic-023#02",
+        "basic-001#04",
+        "basic-046#01",
+        "basic-054#01",
+        "basic-059#01",
+        "basic-072#02",
+        "basic-009#02",
+        "basic-071#01",
+        "basic-001#08",
+        "basic-073#02",
+        "basic-028#01",
+        "basic-003#07",
+        "basic-002#03",
+        "basic-003#06",
+        "basic-025#01",
+        "basic-066#01",
+        "basic-009#08",
+        "basic-018#01",
+        "basic-008#06",
+        "basic-002#04",
+        "basic-019#01",
+        "basic-069#02",
+        "basic-009#03",
+        "basic-011#02",
+        "basic-041#01",
+        "basic-048#01",
+        "basic-029#01",
+        "basic-063#02",
+        "basic-045#01",
+        "basic-016#01",
+        "basic-009#12",
+        "basic-042#02",
+        "basic-021#02",
+        "basic-074#01",
+        "basic-071#02",
+        "basic-014#02",
+        "basic-072#01",
+        "basic-060#01",
+        "basic-032#01",
+        "basic-003#08",
+        "basic-034#01",
+        "basic-026#02",
+        "basic-047#03",
+        "basic-021#01",
+        "basic-044#01",
+        "basic-070#01",
+        "basic-076#01",
+        "basic-006#03",
+        "basic-017#02",
+        "basic-075#02",
+        "basic-012#01",
+        "basic-047#04",
+        "basic-001#01",
+        "basic-053#02",
+        "basic-020#01",
+        "basic-010#01",
+        "basic-009#06",
+        "basic-074#02",
+        "basic-007#01",
+        "basic-070#02",
+        "basic-017#01",
+        "basic-003#04",
+        "basic-004#04"
+      ],
+      "discard": [
+        "basic-003#03",
+        "basic-055#01",
+        "basic-009#07",
+        "basic-012#02",
+        "basic-003#02",
+        "basic-033#02",
+        "basic-032#02",
+        "basic-004#01",
+        "basic-014#01",
+        "basic-003#05",
+        "basic-015#02",
+        "basic-023#01",
+        "basic-067#02",
+        "basic-024#01",
+        "basic-004#03",
+        "basic-027#01",
+        "basic-022#01",
+        "basic-047#01",
+        "basic-022#02",
+        "basic-064#02",
+        "basic-008#01",
+        "basic-030#02",
+        "basic-068#01",
+        "basic-031#02",
+        "basic-036#01",
+        "basic-008#03",
+        "basic-048#02",
+        "basic-054#02",
+        "basic-065#02"
+      ],
+      "resolving": [],
+      "random": {
+        "seed": 3448580338,
+        "dice": [],
+        "bombs": [],
+        "reshuffles": [],
+        "sortedReshuffles": false
+      },
+      "queue": [],
+      "choice": null,
+      "choiceSerial": 40,
+      "attack": null,
+      "movement": null,
+      "safe": [
+        "r1c1",
+        "r1c2",
+        "r1c3",
+        "r1c6",
+        "r1c7",
+        "r2c2",
+        "r2c3",
+        "r2c4",
+        "r2c7",
+        "r2c8",
+        "r3c1",
+        "r3c2",
+        "r3c4",
+        "r4c1",
+        "r4c2",
+        "r4c4",
+        "r4c5",
+        "r4c6",
+        "r4c7"
+      ],
+      "bomb": null,
+      "forecast": null,
+      "clock": {
+        "remaining": 60000,
+        "since": 1090
+      },
+      "events": [
+        {
+          "seq": 1,
+          "type": "setup",
+          "text": "四人各自为战 · web-v0.1.20"
+        },
+        {
+          "seq": 2,
+          "type": "draw",
+          "text": "S1 大帝汶 摸4张",
+          "data": {
+            "actor": 0,
+            "count": 4
+          }
+        },
+        {
+          "seq": 3,
+          "type": "draw",
+          "text": "S2 南帝汶 摸4张",
+          "data": {
+            "actor": 1,
+            "count": 4
+          }
+        },
+        {
+          "seq": 4,
+          "type": "draw",
+          "text": "S3 壬人心 摸4张",
+          "data": {
+            "actor": 2,
+            "count": 4
+          }
+        },
+        {
+          "seq": 5,
+          "type": "draw",
+          "text": "S4 卤蛋 摸4张",
+          "data": {
+            "actor": 3,
+            "count": 4
+          }
+        },
+        {
+          "seq": 6,
+          "type": "round",
+          "text": "第1轮开始，毒区：云上学府、XDF"
+        },
+        {
+          "seq": 7,
+          "type": "turn",
+          "text": "S4 卤蛋 开始行动"
+        },
+        {
+          "seq": 8,
+          "type": "play",
+          "text": "S4 使用搏击操Ⅰ，支付3AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-003#03",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 9,
+          "type": "ap",
+          "text": "S1 被扣1AP → 4"
+        },
+        {
+          "seq": 10,
+          "type": "play",
+          "text": "S4 使用面包车，支付1AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-064#02",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 11,
+          "type": "equip",
+          "text": "S4 装备面包车"
+        },
+        {
+          "seq": 12,
+          "type": "dice",
+          "text": "随机费用：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 13,
+          "type": "dice",
+          "text": "随机费用：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 14,
+          "type": "play",
+          "text": "S4 使用植物，支付2AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-061#02",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 15,
+          "type": "equip",
+          "text": "S4 装备植物"
+        },
+        {
+          "seq": 16,
+          "type": "damage",
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 0,
+            "amount": 1,
+            "source": 3,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 2
+          }
+        },
+        {
+          "seq": 17,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：gear-plant"
+        },
+        {
+          "seq": 18,
+          "type": "move",
+          "text": "S1 大帝汶 → r1c1"
+        },
+        {
+          "seq": 19,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 20,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c4"
+        },
+        {
+          "seq": 21,
+          "type": "choice",
+          "text": "S1 大帝汶 等待选择：语汶：免费获得2AP"
+        },
+        {
+          "seq": 22,
+          "type": "skill",
+          "text": "S1 语汶：获得2AP，晓虫收取0AP"
+        },
+        {
+          "seq": 23,
+          "type": "turn",
+          "text": "S1 大帝汶 开始行动"
+        },
+        {
+          "seq": 24,
+          "type": "play",
+          "text": "S1 使用来玩，支付2AP",
+          "data": {
+            "actor": 0,
+            "card": "basic-012#02",
+            "targets": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "seq": 25,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：card-counter"
+        },
+        {
+          "seq": 26,
+          "type": "effect",
+          "text": "来玩结算"
+        },
+        {
+          "seq": 27,
+          "type": "damage",
+          "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 3,
+            "amount": 1,
+            "source": 0,
+            "category": "attack",
+            "directHp": true,
+            "blocked": 0,
+            "loss": 1,
+            "batch": 3
+          }
+        },
+        {
+          "seq": 28,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：forced-card"
+        },
+        {
+          "seq": 29,
+          "type": "deliver",
+          "text": "S2 交出1张牌（不发动牌效）"
+        },
+        {
+          "seq": 30,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：forced-card"
+        },
+        {
+          "seq": 31,
+          "type": "deliver",
+          "text": "S3 交出1张牌（不发动牌效）"
+        },
+        {
+          "seq": 32,
+          "type": "play",
+          "text": "S1 使用高胜胜牌小白马，支付1AP",
+          "data": {
+            "actor": 0,
+            "card": "basic-067#02",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 33,
+          "type": "equip",
+          "text": "S1 装备高胜胜牌小白马"
+        },
+        {
+          "seq": 34,
+          "type": "play",
+          "text": "S1 使用搏击操Ⅰ，支付3AP",
+          "data": {
+            "actor": 0,
+            "card": "basic-003#02",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 35,
+          "type": "ap",
+          "text": "S2 被扣1AP → 4"
+        },
+        {
+          "seq": 36,
+          "type": "dice",
+          "text": "随机费用：d6 = 2",
+          "data": 2
+        },
+        {
+          "seq": 37,
+          "type": "play",
+          "text": "S1 使用汶泽，支付1AP",
+          "data": {
+            "actor": 0,
+            "card": "basic-033#02",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 38,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：card-counter"
+        },
+        {
+          "seq": 39,
+          "type": "effect",
+          "text": "basic-033地图效果结算"
+        },
+        {
+          "seq": 40,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：native-shore"
+        },
+        {
+          "seq": 41,
+          "type": "move",
+          "text": "S2 南帝汶 → r2c2"
+        },
+        {
+          "seq": 42,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 43,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c5"
+        },
+        {
+          "seq": 44,
+          "type": "turn",
+          "text": "S2 南帝汶 开始行动"
+        },
+        {
+          "seq": 45,
+          "type": "skill",
+          "text": "S2 南南合作：与S4交换1张手牌，等待对方选牌"
+        },
+        {
+          "seq": 46,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：南南合作：选择等量交换手牌"
+        },
+        {
+          "seq": 47,
+          "type": "transfer",
+          "text": "S2 南南合作：与S4交换1张手牌，建立联系"
+        },
+        {
+          "seq": 48,
+          "type": "dice",
+          "text": "随机费用：d6 = 6",
+          "data": 6
+        },
+        {
+          "seq": 49,
+          "type": "dice",
+          "text": "随机费用：d6 = 6",
+          "data": 6
+        },
+        {
+          "seq": 50,
+          "type": "play",
+          "text": "S2 使用王漠，支付4AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-032#02",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 51,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：card-counter"
+        },
+        {
+          "seq": 52,
+          "type": "effect",
+          "text": "basic-032地图效果结算"
+        },
+        {
+          "seq": 53,
+          "type": "turn",
+          "text": "S3 壬人心 开始行动"
+        },
+        {
+          "seq": 54,
+          "type": "dice",
+          "text": "随机费用：d6 = 4",
+          "data": 4
+        },
+        {
+          "seq": 55,
+          "type": "play",
+          "text": "S3 使用搏击操Ⅱ，支付4AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-004#01",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 56,
+          "type": "ap",
+          "text": "S1 被扣0AP → 0"
+        },
+        {
+          "seq": 57,
+          "type": "damage",
+          "text": "S1 普通伤害2，护盾抵挡0，实际失血2",
+          "data": {
+            "target": 0,
+            "amount": 2,
+            "source": 2,
+            "category": "attack",
+            "blocked": 0,
+            "loss": 2,
+            "batch": 7
+          }
+        },
+        {
+          "seq": 58,
+          "type": "choice",
+          "text": "S1 大帝汶 等待选择：语汶：免费获得2AP"
+        },
+        {
+          "seq": 59,
+          "type": "skill",
+          "text": "S1 语汶：获得2AP，晓虫收取0AP"
+        },
+        {
+          "seq": 60,
+          "type": "play",
+          "text": "S3 使用樱花舞，支付2AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-014#01",
+            "targets": [
+              0,
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "seq": 61,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：card-counter"
+        },
+        {
+          "seq": 62,
+          "type": "effect",
+          "text": "樱花舞结算"
+        },
+        {
+          "seq": 63,
+          "type": "damage",
+          "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 3,
+            "amount": 1,
+            "source": 2,
+            "category": "attack",
+            "directHp": true,
+            "blocked": 0,
+            "loss": 1,
+            "batch": 8
+          }
+        },
+        {
+          "seq": 64,
+          "type": "skill",
+          "text": "S2 南南合作：向S2同步失血1"
+        },
+        {
+          "seq": 65,
+          "type": "damage",
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 1,
+            "amount": 1,
+            "source": 1,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 9
+          }
+        },
+        {
+          "seq": 66,
+          "type": "damage",
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 0,
+            "amount": 1,
+            "source": 2,
+            "category": "attack",
+            "directHp": true,
+            "blocked": 0,
+            "loss": 1,
+            "batch": 10
+          }
+        },
+        {
+          "seq": 67,
+          "type": "choice",
+          "text": "S1 大帝汶 等待选择：语汶：免费获得2AP"
+        },
+        {
+          "seq": 68,
+          "type": "skill",
+          "text": "S1 语汶：获得2AP，晓虫收取0AP"
+        },
+        {
+          "seq": 69,
+          "type": "damage",
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 1,
+            "amount": 1,
+            "source": 2,
+            "category": "attack",
+            "directHp": true,
+            "blocked": 0,
+            "loss": 1,
+            "batch": 11
+          }
+        },
+        {
+          "seq": 70,
+          "type": "environment",
+          "text": "第1轮末，轰炸：红素洋、淘安泽"
+        },
+        {
+          "seq": 71,
+          "type": "ap",
+          "text": "S1 大帝汶 轮开始获得3AP → 7"
+        },
+        {
+          "seq": 72,
+          "type": "ap",
+          "text": "S2 南帝汶 轮开始获得3AP → 3"
+        },
+        {
+          "seq": 73,
+          "type": "ap",
+          "text": "S3 壬人心 轮开始获得2AP → 2"
+        },
+        {
+          "seq": 74,
+          "type": "ap",
+          "text": "S4 卤蛋 轮开始获得3AP → 3"
+        },
+        {
+          "seq": 75,
+          "type": "round",
+          "text": "第2轮开始，毒区：云上学府、XDF、红素洋、秀松苑"
+        },
+        {
+          "seq": 76,
+          "type": "turn",
+          "text": "S4 卤蛋 开始行动"
+        },
+        {
+          "seq": 77,
+          "type": "draw",
+          "text": "S4 卤蛋 摸2张",
+          "data": {
+            "actor": 3,
+            "count": 2
+          }
+        },
+        {
+          "seq": 78,
+          "type": "play",
+          "text": "S4 使用搏击操Ⅰ，支付3AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-003#05",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 79,
+          "type": "ap",
+          "text": "S1 被扣1AP → 6"
+        },
+        {
+          "seq": 80,
+          "type": "play",
+          "text": "S4 使用咖啡，支付0AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-015#02",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 81,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：card-counter"
+        },
+        {
+          "seq": 82,
+          "type": "ap",
+          "text": "S4 咖啡获得8AP，晓虫收取0AP"
+        },
+        {
+          "seq": 83,
+          "type": "play",
+          "text": "S4 使用占座，支付1AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-023#01",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 84,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：card-counter"
+        },
+        {
+          "seq": 85,
+          "type": "effect",
+          "text": "basic-023地图效果结算"
+        },
+        {
+          "seq": 86,
+          "type": "damage",
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 0,
+            "amount": 1,
+            "source": 3,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 15
+          }
+        },
+        {
+          "seq": 87,
+          "type": "damage",
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 2,
+            "amount": 1,
+            "source": 3,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 15
+          }
+        },
+        {
+          "seq": 88,
+          "type": "eliminate",
+          "text": "S1 大帝汶 淘汰（批次15）"
+        },
+        {
+          "seq": 89,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：gear-plant"
+        },
+        {
+          "seq": 90,
+          "type": "move",
+          "text": "S3 壬人心 → r1c1"
+        },
+        {
+          "seq": 91,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：board-tax"
+        },
+        {
+          "seq": 92,
+          "type": "tax",
+          "text": "S3 沙漠税"
+        },
+        {
+          "seq": 93,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 94,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c6"
+        },
+        {
+          "seq": 95,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：做自己喜欢的教育"
+        },
+        {
+          "seq": 96,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：教育：选择后退方向"
+        },
+        {
+          "seq": 97,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c7"
+        },
+        {
+          "seq": 98,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 99,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c8"
+        },
+        {
+          "seq": 100,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：教育：选择后退方向"
+        },
+        {
+          "seq": 101,
+          "type": "move",
+          "text": "S3 壬人心 → r2c1"
+        },
+        {
+          "seq": 102,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：厌蠢：选择移出地区"
+        },
+        {
+          "seq": 103,
+          "type": "move",
+          "text": "S3 壬人心 → r1c4"
+        },
+        {
+          "seq": 104,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 105,
+          "type": "move",
+          "text": "S4 卤蛋 → r2c8"
+        },
+        {
+          "seq": 106,
+          "type": "turn",
+          "text": "S2 南帝汶 开始行动"
+        },
+        {
+          "seq": 107,
+          "type": "draw",
+          "text": "S2 南帝汶 摸2张",
+          "data": {
+            "actor": 1,
+            "count": 2
+          }
+        },
+        {
+          "seq": 108,
+          "type": "skill",
+          "text": "S2 南南合作：与S3交换1张手牌，等待对方选牌"
+        },
+        {
+          "seq": 109,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：南南合作：选择等量交换手牌"
+        },
+        {
+          "seq": 110,
+          "type": "transfer",
+          "text": "S2 南南合作：与S3交换1张手牌，建立联系"
+        },
+        {
+          "seq": 111,
+          "type": "play",
+          "text": "S2 使用转学手册，支付2AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-024#01",
+            "targets": [
+              2
+            ]
+          }
+        },
+        {
+          "seq": 112,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：card-counter"
+        },
+        {
+          "seq": 113,
+          "type": "transfer",
+          "text": "S2 转学手册随机拿取手牌"
+        },
+        {
+          "seq": 114,
+          "type": "dice",
+          "text": "随机费用：d6 = 1",
+          "data": 1
+        },
+        {
+          "seq": 115,
+          "type": "play",
+          "text": "S2 使用关烁（本人），支付1AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-068#01",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 116,
+          "type": "equip",
+          "text": "S2 装备关烁（本人）"
+        },
+        {
+          "seq": 117,
+          "type": "dice",
+          "text": "随机费用：d6 = 5",
+          "data": 5
+        },
+        {
+          "seq": 118,
+          "type": "turn",
+          "text": "S3 壬人心 开始行动"
+        },
+        {
+          "seq": 119,
+          "type": "draw",
+          "text": "S3 壬人心 摸2张",
+          "data": {
+            "actor": 2,
+            "count": 2
+          }
+        },
+        {
+          "seq": 120,
+          "type": "skill",
+          "text": "S3 化学金牌教练：与S2第1次拼点"
+        },
+        {
+          "seq": 121,
+          "type": "dice",
+          "text": "化学金牌教练本人一：d6 = 5",
+          "data": 5
+        },
+        {
+          "seq": 122,
+          "type": "dice",
+          "text": "化学金牌教练本人二：d6 = 2",
+          "data": 2
+        },
+        {
+          "seq": 123,
+          "type": "dice",
+          "text": "化学金牌教练对方：d6 = 4",
+          "data": 4
+        },
+        {
+          "seq": 124,
+          "type": "skill",
+          "text": "S3 化学金牌教练：5对4，获胜，转移1AP／3张手牌"
+        },
+        {
+          "seq": 125,
+          "type": "equip",
+          "text": "S3 装备关烁（本人）"
+        },
+        {
+          "seq": 126,
+          "type": "dice",
+          "text": "随机费用：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 127,
+          "type": "play",
+          "text": "S3 使用爆浆冰淇淋面包，支付2AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-054#02",
+            "targets": [
+              2
+            ]
+          }
+        },
+        {
+          "seq": 128,
+          "type": "equip",
+          "text": "S3 装备爆浆冰淇淋面包"
+        },
+        {
+          "seq": 129,
+          "type": "dice",
+          "text": "随机费用：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 130,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：discard"
+        },
+        {
+          "seq": 131,
+          "type": "discard",
+          "text": "S3 壬人心 自选弃牌2张",
+          "data": [
+            "basic-004#03",
+            "basic-027#01"
+          ]
+        },
+        {
+          "seq": 132,
+          "type": "environment",
+          "text": "第2轮末，轰炸：高唐农场、帝汶岛"
+        },
+        {
+          "seq": 133,
+          "type": "damage",
+          "text": "S3 环境伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 2,
+            "amount": 1,
+            "source": null,
+            "category": "environment",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 18
+          }
+        },
+        {
+          "seq": 134,
+          "type": "skill",
+          "text": "S2 南南合作：向S2同步失血1"
+        },
+        {
+          "seq": 135,
+          "type": "damage",
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 1,
+            "amount": 1,
+            "source": 1,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 19
+          }
+        },
+        {
+          "seq": 136,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：厌蠢：选择移出地区"
+        },
+        {
+          "seq": 137,
+          "type": "move",
+          "text": "S2 南帝汶 → r1c1"
+        },
+        {
+          "seq": 138,
+          "type": "tax",
+          "text": "S2 沙漠税，资源不足受1伤"
+        },
+        {
+          "seq": 139,
+          "type": "damage",
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 1,
+            "amount": 1,
+            "source": 1,
+            "category": "attack",
+            "directHp": true,
+            "blocked": 0,
+            "loss": 1,
+            "batch": 20
+          }
+        },
+        {
+          "seq": 140,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 141,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c8"
+        },
+        {
+          "seq": 142,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：gear-react"
+        },
+        {
+          "seq": 143,
+          "type": "move",
+          "text": "S3 壬人心 → r1c3"
+        },
+        {
+          "seq": 144,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 145,
+          "type": "move",
+          "text": "S4 卤蛋 → r2c8"
+        },
+        {
+          "seq": 146,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：厌蠢：选择移出地区"
+        },
+        {
+          "seq": 147,
+          "type": "move",
+          "text": "S3 壬人心 → r1c6"
+        },
+        {
+          "seq": 148,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 149,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c8"
+        },
+        {
+          "seq": 150,
+          "type": "ap",
+          "text": "S2 南帝汶 轮开始获得3AP → 3"
+        },
+        {
+          "seq": 151,
+          "type": "ap",
+          "text": "S3 壬人心 轮开始获得2AP → 3"
+        },
+        {
+          "seq": 152,
+          "type": "round",
+          "text": "第3轮开始，毒区：云上学府、XDF、红素洋、秀松苑、飞船、樱花大道"
+        },
+        {
+          "seq": 153,
+          "type": "turn",
+          "text": "S4 卤蛋 开始行动"
+        },
+        {
+          "seq": 154,
+          "type": "draw",
+          "text": "S4 卤蛋 摸2张",
+          "data": {
+            "actor": 3,
+            "count": 2
+          }
+        },
+        {
+          "seq": 155,
+          "type": "play",
+          "text": "S4 使用谣言，支付1AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-022#01",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 156,
+          "type": "effect",
+          "text": "谣言结算"
+        },
+        {
+          "seq": 157,
+          "type": "play",
+          "text": "S4 使用营养快线，支付2AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-047#01",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 158,
+          "type": "heal",
+          "text": "S4 卤蛋 回复1生命"
+        },
+        {
+          "seq": 159,
+          "type": "draw",
+          "text": "S4 卤蛋 摸2张",
+          "data": {
+            "actor": 3,
+            "count": 2
+          }
+        },
+        {
+          "seq": 160,
+          "type": "effect",
+          "text": "营养快线结算"
+        },
+        {
+          "seq": 161,
+          "type": "play",
+          "text": "S4 使用谣言，支付1AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-022#02",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 162,
+          "type": "effect",
+          "text": "谣言结算"
+        },
+        {
+          "seq": 163,
+          "type": "play",
+          "text": "S4 使用哈基米，支付0AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-063#01",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 164,
+          "type": "equip",
+          "text": "S4 装备哈基米"
+        },
+        {
+          "seq": 165,
+          "type": "dice",
+          "text": "基础移动：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 166,
+          "type": "cost",
+          "text": "S4 卤蛋 移动结束扣费，获得2步"
+        },
+        {
+          "seq": 167,
+          "type": "move",
+          "text": "S4 卤蛋 → r2c8，消耗1步，余0"
+        },
+        {
+          "seq": 168,
+          "type": "cost",
+          "text": "S4 卤蛋 移动结束支付1AP"
+        },
+        {
+          "seq": 169,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 170,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c8"
+        },
+        {
+          "seq": 171,
+          "type": "turn",
+          "text": "S2 南帝汶 开始行动"
+        },
+        {
+          "seq": 172,
+          "type": "draw",
+          "text": "S2 南帝汶 摸3张",
+          "data": {
+            "actor": 1,
+            "count": 3
+          }
+        },
+        {
+          "seq": 173,
+          "type": "skill",
+          "text": "S2 南南合作：与S3交换1张手牌，等待对方选牌"
+        },
+        {
+          "seq": 174,
+          "type": "choice",
+          "text": "S3 壬人心 等待选择：南南合作：选择等量交换手牌"
+        },
+        {
+          "seq": 175,
+          "type": "transfer",
+          "text": "S2 南南合作：与S3交换1张手牌，建立联系"
+        },
+        {
+          "seq": 176,
+          "type": "dice",
+          "text": "基础移动：d6 = 1",
+          "data": 1
+        },
+        {
+          "seq": 177,
+          "type": "cost",
+          "text": "S2 南帝汶 移动结束扣费，获得1步"
+        },
+        {
+          "seq": 178,
+          "type": "move",
+          "text": "S2 南帝汶 → r2c1，消耗1步，余0"
+        },
+        {
+          "seq": 179,
+          "type": "cost",
+          "text": "S2 南帝汶 移动结束支付1AP"
+        },
+        {
+          "seq": 180,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 181,
+          "type": "move",
+          "text": "S4 卤蛋 → r2c8"
+        },
+        {
+          "seq": 182,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：discard"
+        },
+        {
+          "seq": 183,
+          "type": "discard",
+          "text": "S2 南帝汶 自选弃牌2张",
+          "data": [
+            "basic-008#01",
+            "basic-030#02"
+          ]
+        },
+        {
+          "seq": 184,
+          "type": "ap",
+          "text": "S3 壬人心 尚德荟获得1AP → 4"
+        },
+        {
+          "seq": 185,
+          "type": "turn",
+          "text": "S3 壬人心 开始行动"
+        },
+        {
+          "seq": 186,
+          "type": "draw",
+          "text": "S3 壬人心 摸2张",
+          "data": {
+            "actor": 2,
+            "count": 2
+          }
+        },
+        {
+          "seq": 187,
+          "type": "dice",
+          "text": "随机费用：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 188,
+          "type": "play",
+          "text": "S3 使用承汉骑，支付1AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-065#02",
+            "targets": [
+              2
+            ]
+          }
+        },
+        {
+          "seq": 189,
+          "type": "equip",
+          "text": "S3 装备承汉骑"
+        },
+        {
+          "seq": 190,
+          "type": "play",
+          "text": "S3 使用上课铃，支付3AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-031#02",
+            "targets": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "seq": 191,
+          "type": "effect",
+          "text": "basic-031地图效果结算"
+        },
+        {
+          "seq": 192,
+          "type": "move",
+          "text": "S4 卤蛋 → r2c7"
+        },
+        {
+          "seq": 193,
+          "type": "choice",
+          "text": "S4 卤蛋 等待选择：egg-move"
+        },
+        {
+          "seq": 194,
+          "type": "move",
+          "text": "S4 卤蛋 → r1c7"
+        },
+        {
+          "seq": 195,
+          "type": "move",
+          "text": "S2 南帝汶 → r2c2"
+        },
+        {
+          "seq": 196,
+          "type": "choice",
+          "text": "S2 南帝汶 等待选择：board-tax"
+        },
+        {
+          "seq": 197,
+          "type": "tax",
+          "text": "S2 上课铃上交"
+        },
+        {
+          "seq": 198,
+          "type": "skill",
+          "text": "S3 化学金牌教练：与S4第1次拼点"
+        },
+        {
+          "seq": 199,
+          "type": "dice",
+          "text": "化学金牌教练本人一：d6 = 1",
+          "data": 1
+        },
+        {
+          "seq": 200,
+          "type": "dice",
+          "text": "化学金牌教练本人二：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 201,
+          "type": "dice",
+          "text": "化学金牌教练对方：d6 = 5",
+          "data": 5
+        },
+        {
+          "seq": 202,
+          "type": "skill",
+          "text": "S3 化学金牌教练：3对5，失败，自受1伤"
+        },
+        {
+          "seq": 203,
+          "type": "damage",
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 2,
+            "amount": 1,
+            "source": 2,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 23
+          }
+        },
+        {
+          "seq": 204,
+          "type": "eliminate",
+          "text": "S3 壬人心 淘汰（批次23）"
+        },
+        {
+          "seq": 205,
+          "type": "skill",
+          "text": "S2 南南合作：向S2同步失血1"
+        },
+        {
+          "seq": 206,
+          "type": "damage",
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 1,
+            "amount": 1,
+            "source": 1,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 24
+          }
+        },
+        {
+          "seq": 207,
+          "type": "eliminate",
+          "text": "S2 南帝汶 淘汰（批次24）"
+        }
+      ],
+      "eventSerial": 207,
+      "batch": 24,
+      "reshuffleCount": 0,
+      "seen": [
+        "full-p3-1",
+        "full-p3-2",
+        "full-p3-3",
+        "full-p3-4",
+        "full-p3-5",
+        "full-p3-6",
+        "full-p3-7",
+        "full-p3-8",
+        "full-p3-9",
+        "full-p3-10",
+        "full-p3-11",
+        "full-p3-12",
+        "full-p3-13",
+        "full-p3-14",
+        "full-p3-15",
+        "full-p3-16",
+        "full-p3-17",
+        "full-p3-18",
+        "full-p3-19",
+        "full-p3-20",
+        "full-p3-21",
+        "full-p3-22",
+        "full-p3-23",
+        "full-p3-24",
+        "full-p3-25",
+        "full-p3-26",
+        "full-p3-27",
+        "full-p3-28",
+        "full-p3-29",
+        "full-p3-30",
+        "full-p3-31",
+        "full-p3-32",
+        "full-p3-33",
+        "full-p3-34",
+        "full-p3-35",
+        "full-p3-36",
+        "full-p3-37",
+        "full-p3-38",
+        "full-p3-39",
+        "full-p3-40",
+        "full-p3-41",
+        "full-p3-42",
+        "full-p3-43",
+        "full-p3-44",
+        "full-p3-45",
+        "full-p3-46",
+        "full-p3-47",
+        "full-p3-48",
+        "full-p3-49",
+        "full-p3-50",
+        "full-p3-51",
+        "full-p3-52",
+        "full-p3-53",
+        "full-p3-54",
+        "full-p3-55",
+        "full-p3-56",
+        "full-p3-57",
+        "full-p3-58",
+        "full-p3-59",
+        "full-p3-60",
+        "full-p3-61",
+        "full-p3-62",
+        "full-p3-63",
+        "full-p3-64",
+        "full-p3-65",
+        "full-p3-66",
+        "full-p3-67",
+        "full-p3-68",
+        "full-p3-69",
+        "full-p3-70",
+        "full-p3-71",
+        "full-p3-72",
+        "full-p3-73",
+        "full-p3-74",
+        "full-p3-75",
+        "full-p3-76",
+        "full-p3-77",
+        "full-p3-78",
+        "full-p3-79",
+        "full-p3-80",
+        "full-p3-81",
+        "full-p3-82",
+        "full-p3-83",
+        "full-p3-84",
+        "full-p3-85",
+        "full-p3-86",
+        "full-p3-87",
+        "full-p3-88",
+        "full-p3-89",
+        "full-p3-90",
+        "full-p3-91"
+      ],
+      "result": null,
+      "classic": {
+        "poison": [
+          "云上学府",
+          "XDF",
+          "红素洋",
+          "秀松苑",
+          "飞船",
+          "樱花大道"
+        ],
+        "bombs": [
+          "高唐农场",
+          "帝汶岛"
+        ],
+        "exposure": [
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          }
+        ],
+        "shipUsed": [],
+        "farmClosed": false,
+        "bombRound": 2,
+        "caveEnds": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stage3": {
+        "turn": 10,
+        "completedTurn": 9,
+        "starts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "ends": [
+          1,
+          3,
+          2,
+          3
+        ],
+        "deathTurns": [
+          5,
+          10,
+          10,
+          null
+        ],
+        "equipment": [
+          [],
+          [],
+          [],
+          [
+            "basic-061#02",
+            "basic-063#01"
+          ]
+        ],
+        "equipmentSources": {
+          "basic-061#02": {
+            "origin": "equipment",
+            "actor": 3,
+            "faction": "中立",
+            "roleModifiers": []
+          },
+          "basic-063#01": {
+            "origin": "equipment",
+            "actor": 3,
+            "faction": "中立",
+            "roleModifiers": []
+          }
+        },
+        "costLocks": {
+          "basic-031#02": {
+            "turn": 10,
+            "cost": 3
+          }
+        },
+        "basicUsed": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "voluntaryMoved": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "previousBasic": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "doubleMove": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "horseLocks": [],
+        "horseSources": {},
+        "breadReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "breadPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadBlocked": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "coffeeRound": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "coffeeUntilStart": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "jjFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjExposed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "combos": {
+          "S4": [
+            "basic-003",
+            "basic-064",
+            "basic-061",
+            "basic-015",
+            "basic-023",
+            "basic-022",
+            "basic-047",
+            "basic-063"
+          ],
+          "S1": [
+            "basic-012",
+            "basic-067",
+            "basic-003",
+            "basic-033"
+          ],
+          "S2": [
+            "basic-032",
+            "basic-024",
+            "basic-068"
+          ],
+          "S3": [
+            "basic-004",
+            "basic-014",
+            "basic-054",
+            "basic-065",
+            "basic-031"
+          ]
+        },
+        "c": {
+          "feather": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "blocked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "used": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "sleep": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "d": {
+          "clanUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "e": {
+          "current": "revision90",
+          "permissions": {},
+          "eggUsed": {
+            "22": true
+          },
+          "moved": {
+            "22": true
+          },
+          "escapeUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "f": {
+          "firstDeath": true,
+          "wounds": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "unlimitedCeil": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "home": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "executeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "dry": {},
+          "entered": {},
+          "hitSerial": 24,
+          "results": {}
+        },
+        "g": {
+          "invisEndTurn": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "programUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "counterUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "invisible": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "face": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marks": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "forecast": null,
+          "pairs": {},
+          "gearBreadReadyAt": {},
+          "gearTerrain": {}
+        },
+        "h": {
+          "frozenBy": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "freezeReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lowest": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "pendingTurns": [],
+          "extraReturn": null,
+          "rerollRoots": {},
+          "circles": [],
+          "circleUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "circlePermissions": {},
+          "cooperation": {
+            "used": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "serial": 3,
+            "muted": false,
+            "pending": null,
+            "links": []
+          },
+          "ren": {
+            "used": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "attempts": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "won": [
+              [
+                false,
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                true,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false,
+                false
+              ]
+            ],
+            "pending": null
+          }
+        }
+      },
+      "cardStack": {
+        "serial": 22,
+        "stack": []
+      },
+      "stage4": {
+        "buffSources": {},
+        "terrainIgnore": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "watches": {},
+        "gearMarks": {},
+        "tongPending": {},
+        "tongBlocked": {},
+        "copies": {},
+        "durability": {},
+        "costs": {
+          "turn": 10,
+          "locks": {
+            "basic-031#02": {
+              "turn": 10,
+              "die": 3,
+              "cost": 3
+            }
+          }
+        },
+        "tea": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "dodge": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseGuard": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "downPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "drawBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "baseFactions": [
+          "帝汶家族",
+          "帝汶家族",
+          "中立",
+          "中立"
+        ],
+        "baseTeams": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "conversion": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "toiletUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lmmUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "toiletEffects": {},
+        "lmmEffects": {},
+        "lmmSerial": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "water": {
+          "帝汶岛": {
+            "owner": 0,
+            "effect": {
+              "origin": "card",
+              "actor": 0,
+              "faction": "帝汶家族",
+              "roleModifiers": []
+            }
+          }
+        },
+        "deserts": {
+          "高唐农场": {
+            "owner": 1,
+            "effect": {
+              "origin": "card",
+              "actor": 1,
+              "faction": "帝汶家族",
+              "roleModifiers": []
+            }
+          }
+        },
+        "blocks": [],
+        "offMap": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "interrupts": [],
+        "interruptTurn": null,
+        "interruptSkipEnd": false
+      },
+      "exercise": {
+        "owners": {
+          "basic-003#02": 0,
+          "basic-004#01": 2,
+          "basic-003#03": 3,
+          "basic-003#05": 3,
+          "basic-004#03": 2
+        }
+      }
+    },
+    "ok": false,
+    "error": "只有当前存活行动者可操作"
+  },
+  "sql": {
+    "ok": false,
+    "error": "只有当前存活行动者可操作",
+    "state": {
+      "bomb": null,
+      "deck": [
+        "basic-007#02",
+        "basic-006#06",
+        "basic-055#02",
+        "basic-039#04",
+        "basic-052#02",
+        "basic-069#01",
+        "basic-040#01",
+        "basic-066#02",
+        "basic-011#01",
+        "basic-001#06",
+        "basic-006#05",
+        "basic-006#04",
+        "basic-034#02",
+        "basic-036#02",
+        "basic-009#01",
+        "basic-028#02",
+        "basic-064#01",
+        "basic-009#04",
+        "basic-051#02",
+        "basic-043#02",
+        "basic-018#02",
+        "basic-045#02",
+        "basic-062#01",
+        "basic-049#02",
+        "basic-029#02",
+        "basic-006#08",
+        "basic-013#02",
+        "basic-006#02",
+        "basic-006#07",
+        "basic-005#02",
+        "basic-015#01",
+        "basic-067#01",
+        "basic-008#02",
+        "basic-038#02",
+        "basic-038#01",
+        "basic-009#09",
+        "basic-033#01",
+        "basic-037#01",
+        "basic-065#01",
+        "basic-042#01",
+        "basic-006#01",
+        "basic-060#02",
+        "basic-056#02",
+        "basic-009#05",
+        "basic-058#01",
+        "basic-025#02",
+        "basic-009#10",
+        "basic-002#01",
+        "basic-020#02",
+        "basic-003#01",
+        "basic-068#02",
+        "basic-001#05",
+        "basic-043#01",
+        "basic-053#01",
+        "basic-035#01",
+        "basic-057#01",
+        "basic-009#11",
+        "basic-008#04",
+        "basic-004#02",
+        "basic-010#02",
+        "basic-073#01",
+        "basic-024#02",
+        "basic-039#03",
+        "basic-049#01",
+        "basic-059#02",
+        "basic-016#02",
+        "basic-076#02",
+        "basic-026#01",
+        "basic-057#02",
+        "basic-039#02",
+        "basic-040#02",
+        "basic-001#07",
+        "basic-035#02",
+        "basic-052#01",
+        "basic-031#01",
+        "basic-047#02",
+        "basic-075#01",
+        "basic-027#02",
+        "basic-058#02",
+        "basic-005#01",
+        "basic-030#01",
+        "basic-001#03",
+        "basic-044#02",
+        "basic-061#01",
+        "basic-050#01",
+        "basic-051#01",
+        "basic-039#01",
+        "basic-062#02",
+        "basic-019#02",
+        "basic-008#05",
+        "basic-013#01",
+        "basic-046#02",
+        "basic-041#02",
+        "basic-056#01",
+        "basic-001#02",
+        "basic-002#02",
+        "basic-050#02",
+        "basic-023#02",
+        "basic-001#04",
+        "basic-046#01",
+        "basic-054#01",
+        "basic-059#01",
+        "basic-072#02",
+        "basic-009#02",
+        "basic-071#01",
+        "basic-001#08",
+        "basic-073#02",
+        "basic-028#01",
+        "basic-003#07",
+        "basic-002#03",
+        "basic-003#06",
+        "basic-025#01",
+        "basic-066#01",
+        "basic-009#08",
+        "basic-018#01",
+        "basic-008#06",
+        "basic-002#04",
+        "basic-019#01",
+        "basic-069#02",
+        "basic-009#03",
+        "basic-011#02",
+        "basic-041#01",
+        "basic-048#01",
+        "basic-029#01",
+        "basic-063#02",
+        "basic-045#01",
+        "basic-016#01",
+        "basic-009#12",
+        "basic-042#02",
+        "basic-021#02",
+        "basic-074#01",
+        "basic-071#02",
+        "basic-014#02",
+        "basic-072#01",
+        "basic-060#01",
+        "basic-032#01",
+        "basic-003#08",
+        "basic-034#01",
+        "basic-026#02",
+        "basic-047#03",
+        "basic-021#01",
+        "basic-044#01",
+        "basic-070#01",
+        "basic-076#01",
+        "basic-006#03",
+        "basic-017#02",
+        "basic-075#02",
+        "basic-012#01",
+        "basic-047#04",
+        "basic-001#01",
+        "basic-053#02",
+        "basic-020#01",
+        "basic-010#01",
+        "basic-009#06",
+        "basic-074#02",
+        "basic-007#01",
+        "basic-070#02",
+        "basic-017#01",
+        "basic-003#04",
+        "basic-004#04"
+      ],
+      "mode": "ffa",
+      "safe": [
+        "r1c1",
+        "r1c2",
+        "r1c3",
+        "r1c6",
+        "r1c7",
+        "r2c2",
+        "r2c3",
+        "r2c4",
+        "r2c7",
+        "r2c8",
+        "r3c1",
+        "r3c2",
+        "r3c4",
+        "r4c1",
+        "r4c2",
+        "r4c4",
+        "r4c5",
+        "r4c6",
+        "r4c7"
+      ],
+      "seen": [
+        "full-p3-1",
+        "full-p3-2",
+        "full-p3-3",
+        "full-p3-4",
+        "full-p3-5",
+        "full-p3-6",
+        "full-p3-7",
+        "full-p3-8",
+        "full-p3-9",
+        "full-p3-10",
+        "full-p3-11",
+        "full-p3-12",
+        "full-p3-13",
+        "full-p3-14",
+        "full-p3-15",
+        "full-p3-16",
+        "full-p3-17",
+        "full-p3-18",
+        "full-p3-19",
+        "full-p3-20",
+        "full-p3-21",
+        "full-p3-22",
+        "full-p3-23",
+        "full-p3-24",
+        "full-p3-25",
+        "full-p3-26",
+        "full-p3-27",
+        "full-p3-28",
+        "full-p3-29",
+        "full-p3-30",
+        "full-p3-31",
+        "full-p3-32",
+        "full-p3-33",
+        "full-p3-34",
+        "full-p3-35",
+        "full-p3-36",
+        "full-p3-37",
+        "full-p3-38",
+        "full-p3-39",
+        "full-p3-40",
+        "full-p3-41",
+        "full-p3-42",
+        "full-p3-43",
+        "full-p3-44",
+        "full-p3-45",
+        "full-p3-46",
+        "full-p3-47",
+        "full-p3-48",
+        "full-p3-49",
+        "full-p3-50",
+        "full-p3-51",
+        "full-p3-52",
+        "full-p3-53",
+        "full-p3-54",
+        "full-p3-55",
+        "full-p3-56",
+        "full-p3-57",
+        "full-p3-58",
+        "full-p3-59",
+        "full-p3-60",
+        "full-p3-61",
+        "full-p3-62",
+        "full-p3-63",
+        "full-p3-64",
+        "full-p3-65",
+        "full-p3-66",
+        "full-p3-67",
+        "full-p3-68",
+        "full-p3-69",
+        "full-p3-70",
+        "full-p3-71",
+        "full-p3-72",
+        "full-p3-73",
+        "full-p3-74",
+        "full-p3-75",
+        "full-p3-76",
+        "full-p3-77",
+        "full-p3-78",
+        "full-p3-79",
+        "full-p3-80",
+        "full-p3-81",
+        "full-p3-82",
+        "full-p3-83",
+        "full-p3-84",
+        "full-p3-85",
+        "full-p3-86",
+        "full-p3-87",
+        "full-p3-88",
+        "full-p3-89",
+        "full-p3-90",
+        "full-p3-91"
+      ],
+      "time": 1091,
+      "batch": 24,
+      "clock": {
+        "since": 1090,
+        "remaining": 60000
+      },
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "phase": "action",
+      "queue": [],
+      "round": 3,
+      "active": 2,
+      "attack": null,
+      "choice": null,
+      "cursor": 3,
+      "events": [
+        {
+          "seq": 1,
+          "text": "四人各自为战 · web-v0.1.20",
+          "type": "setup"
+        },
+        {
+          "seq": 2,
+          "data": {
+            "actor": 0,
+            "count": 4
+          },
+          "text": "S1 大帝汶 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 3,
+          "data": {
+            "actor": 1,
+            "count": 4
+          },
+          "text": "S2 南帝汶 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 4,
+          "data": {
+            "actor": 2,
+            "count": 4
+          },
+          "text": "S3 壬人心 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 5,
+          "data": {
+            "actor": 3,
+            "count": 4
+          },
+          "text": "S4 卤蛋 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 6,
+          "text": "第1轮开始，毒区：云上学府、XDF",
+          "type": "round"
+        },
+        {
+          "seq": 7,
+          "text": "S4 卤蛋 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 8,
+          "data": {
+            "card": "basic-003#03",
+            "actor": 3,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S4 使用搏击操Ⅰ，支付3AP",
+          "type": "play"
+        },
+        {
+          "seq": 9,
+          "text": "S1 被扣1AP → 4",
+          "type": "ap"
+        },
+        {
+          "seq": 10,
+          "data": {
+            "card": "basic-064#02",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用面包车，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 11,
+          "text": "S4 装备面包车",
+          "type": "equip"
+        },
+        {
+          "seq": 12,
+          "data": 3,
+          "text": "随机费用：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 13,
+          "data": 3,
+          "text": "随机费用：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 14,
+          "data": {
+            "card": "basic-061#02",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用植物，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 15,
+          "text": "S4 装备植物",
+          "type": "equip"
+        },
+        {
+          "seq": 16,
+          "data": {
+            "loss": 1,
+            "batch": 2,
+            "amount": 1,
+            "source": 3,
+            "target": 0,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 17,
+          "text": "S4 卤蛋 等待选择：gear-plant",
+          "type": "choice"
+        },
+        {
+          "seq": 18,
+          "text": "S1 大帝汶 → r1c1",
+          "type": "move"
+        },
+        {
+          "seq": 19,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 20,
+          "text": "S4 卤蛋 → r1c4",
+          "type": "move"
+        },
+        {
+          "seq": 21,
+          "text": "S1 大帝汶 等待选择：语汶：免费获得2AP",
+          "type": "choice"
+        },
+        {
+          "seq": 22,
+          "text": "S1 语汶：获得2AP，晓虫收取0AP",
+          "type": "skill"
+        },
+        {
+          "seq": 23,
+          "text": "S1 大帝汶 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 24,
+          "data": {
+            "card": "basic-012#02",
+            "actor": 0,
+            "targets": [
+              1,
+              2,
+              3
+            ]
+          },
+          "text": "S1 使用来玩，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 25,
+          "text": "S2 南帝汶 等待选择：card-counter",
+          "type": "choice"
+        },
+        {
+          "seq": 26,
+          "text": "来玩结算",
+          "type": "effect"
+        },
+        {
+          "seq": 27,
+          "data": {
+            "loss": 1,
+            "batch": 3,
+            "amount": 1,
+            "source": 0,
+            "target": 3,
+            "blocked": 0,
+            "category": "attack",
+            "directHp": true
+          },
+          "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 28,
+          "text": "S2 南帝汶 等待选择：forced-card",
+          "type": "choice"
+        },
+        {
+          "seq": 29,
+          "text": "S2 交出1张牌（不发动牌效）",
+          "type": "deliver"
+        },
+        {
+          "seq": 30,
+          "text": "S3 壬人心 等待选择：forced-card",
+          "type": "choice"
+        },
+        {
+          "seq": 31,
+          "text": "S3 交出1张牌（不发动牌效）",
+          "type": "deliver"
+        },
+        {
+          "seq": 32,
+          "data": {
+            "card": "basic-067#02",
+            "actor": 0,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S1 使用高胜胜牌小白马，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 33,
+          "text": "S1 装备高胜胜牌小白马",
+          "type": "equip"
+        },
+        {
+          "seq": 34,
+          "data": {
+            "card": "basic-003#02",
+            "actor": 0,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S1 使用搏击操Ⅰ，支付3AP",
+          "type": "play"
+        },
+        {
+          "seq": 35,
+          "text": "S2 被扣1AP → 4",
+          "type": "ap"
+        },
+        {
+          "seq": 36,
+          "data": 2,
+          "text": "随机费用：d6 = 2",
+          "type": "dice"
+        },
+        {
+          "seq": 37,
+          "data": {
+            "card": "basic-033#02",
+            "actor": 0,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S1 使用汶泽，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 38,
+          "text": "S2 南帝汶 等待选择：card-counter",
+          "type": "choice"
+        },
+        {
+          "seq": 39,
+          "text": "basic-033地图效果结算",
+          "type": "effect"
+        },
+        {
+          "seq": 40,
+          "text": "S2 南帝汶 等待选择：native-shore",
+          "type": "choice"
+        },
+        {
+          "seq": 41,
+          "text": "S2 南帝汶 → r2c2",
+          "type": "move"
+        },
+        {
+          "seq": 42,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 43,
+          "text": "S4 卤蛋 → r1c5",
+          "type": "move"
+        },
+        {
+          "seq": 44,
+          "text": "S2 南帝汶 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 45,
+          "text": "S2 南南合作：与S4交换1张手牌，等待对方选牌",
+          "type": "skill"
+        },
+        {
+          "seq": 46,
+          "text": "S4 卤蛋 等待选择：南南合作：选择等量交换手牌",
+          "type": "choice"
+        },
+        {
+          "seq": 47,
+          "text": "S2 南南合作：与S4交换1张手牌，建立联系",
+          "type": "transfer"
+        },
+        {
+          "seq": 48,
+          "data": 6,
+          "text": "随机费用：d6 = 6",
+          "type": "dice"
+        },
+        {
+          "seq": 49,
+          "data": 6,
+          "text": "随机费用：d6 = 6",
+          "type": "dice"
+        },
+        {
+          "seq": 50,
+          "data": {
+            "card": "basic-032#02",
+            "actor": 1,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S2 使用王漠，支付4AP",
+          "type": "play"
+        },
+        {
+          "seq": 51,
+          "text": "S2 南帝汶 等待选择：card-counter",
+          "type": "choice"
+        },
+        {
+          "seq": 52,
+          "text": "basic-032地图效果结算",
+          "type": "effect"
+        },
+        {
+          "seq": 53,
+          "text": "S3 壬人心 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 54,
+          "data": 4,
+          "text": "随机费用：d6 = 4",
+          "type": "dice"
+        },
+        {
+          "seq": 55,
+          "data": {
+            "card": "basic-004#01",
+            "actor": 2,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S3 使用搏击操Ⅱ，支付4AP",
+          "type": "play"
+        },
+        {
+          "seq": 56,
+          "text": "S1 被扣0AP → 0",
+          "type": "ap"
+        },
+        {
+          "seq": 57,
+          "data": {
+            "loss": 2,
+            "batch": 7,
+            "amount": 2,
+            "source": 2,
+            "target": 0,
+            "blocked": 0,
+            "category": "attack"
+          },
+          "text": "S1 普通伤害2，护盾抵挡0，实际失血2",
+          "type": "damage"
+        },
+        {
+          "seq": 58,
+          "text": "S1 大帝汶 等待选择：语汶：免费获得2AP",
+          "type": "choice"
+        },
+        {
+          "seq": 59,
+          "text": "S1 语汶：获得2AP，晓虫收取0AP",
+          "type": "skill"
+        },
+        {
+          "seq": 60,
+          "data": {
+            "card": "basic-014#01",
+            "actor": 2,
+            "targets": [
+              0,
+              1,
+              3
+            ]
+          },
+          "text": "S3 使用樱花舞，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 61,
+          "text": "S2 南帝汶 等待选择：card-counter",
+          "type": "choice"
+        },
+        {
+          "seq": 62,
+          "text": "樱花舞结算",
+          "type": "effect"
+        },
+        {
+          "seq": 63,
+          "data": {
+            "loss": 1,
+            "batch": 8,
+            "amount": 1,
+            "source": 2,
+            "target": 3,
+            "blocked": 0,
+            "category": "attack",
+            "directHp": true
+          },
+          "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 64,
+          "text": "S2 南南合作：向S2同步失血1",
+          "type": "skill"
+        },
+        {
+          "seq": 65,
+          "data": {
+            "loss": 1,
+            "batch": 9,
+            "amount": 1,
+            "source": 1,
+            "target": 1,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 66,
+          "data": {
+            "loss": 1,
+            "batch": 10,
+            "amount": 1,
+            "source": 2,
+            "target": 0,
+            "blocked": 0,
+            "category": "attack",
+            "directHp": true
+          },
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 67,
+          "text": "S1 大帝汶 等待选择：语汶：免费获得2AP",
+          "type": "choice"
+        },
+        {
+          "seq": 68,
+          "text": "S1 语汶：获得2AP，晓虫收取0AP",
+          "type": "skill"
+        },
+        {
+          "seq": 69,
+          "data": {
+            "loss": 1,
+            "batch": 11,
+            "amount": 1,
+            "source": 2,
+            "target": 1,
+            "blocked": 0,
+            "category": "attack",
+            "directHp": true
+          },
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 70,
+          "text": "第1轮末，轰炸：红素洋、淘安泽",
+          "type": "environment"
+        },
+        {
+          "seq": 71,
+          "text": "S1 大帝汶 轮开始获得3AP → 7",
+          "type": "ap"
+        },
+        {
+          "seq": 72,
+          "text": "S2 南帝汶 轮开始获得3AP → 3",
+          "type": "ap"
+        },
+        {
+          "seq": 73,
+          "text": "S3 壬人心 轮开始获得2AP → 2",
+          "type": "ap"
+        },
+        {
+          "seq": 74,
+          "text": "S4 卤蛋 轮开始获得3AP → 3",
+          "type": "ap"
+        },
+        {
+          "seq": 75,
+          "text": "第2轮开始，毒区：云上学府、XDF、红素洋、秀松苑",
+          "type": "round"
+        },
+        {
+          "seq": 76,
+          "text": "S4 卤蛋 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 77,
+          "data": {
+            "actor": 3,
+            "count": 2
+          },
+          "text": "S4 卤蛋 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 78,
+          "data": {
+            "card": "basic-003#05",
+            "actor": 3,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S4 使用搏击操Ⅰ，支付3AP",
+          "type": "play"
+        },
+        {
+          "seq": 79,
+          "text": "S1 被扣1AP → 6",
+          "type": "ap"
+        },
+        {
+          "seq": 80,
+          "data": {
+            "card": "basic-015#02",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用咖啡，支付0AP",
+          "type": "play"
+        },
+        {
+          "seq": 81,
+          "text": "S2 南帝汶 等待选择：card-counter",
+          "type": "choice"
+        },
+        {
+          "seq": 82,
+          "text": "S4 咖啡获得8AP，晓虫收取0AP",
+          "type": "ap"
+        },
+        {
+          "seq": 83,
+          "data": {
+            "card": "basic-023#01",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用占座，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 84,
+          "text": "S2 南帝汶 等待选择：card-counter",
+          "type": "choice"
+        },
+        {
+          "seq": 85,
+          "text": "basic-023地图效果结算",
+          "type": "effect"
+        },
+        {
+          "seq": 86,
+          "data": {
+            "loss": 1,
+            "batch": 15,
+            "amount": 1,
+            "source": 3,
+            "target": 0,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 87,
+          "data": {
+            "loss": 1,
+            "batch": 15,
+            "amount": 1,
+            "source": 3,
+            "target": 2,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 88,
+          "text": "S1 大帝汶 淘汰（批次15）",
+          "type": "eliminate"
+        },
+        {
+          "seq": 89,
+          "text": "S4 卤蛋 等待选择：gear-plant",
+          "type": "choice"
+        },
+        {
+          "seq": 90,
+          "text": "S3 壬人心 → r1c1",
+          "type": "move"
+        },
+        {
+          "seq": 91,
+          "text": "S3 壬人心 等待选择：board-tax",
+          "type": "choice"
+        },
+        {
+          "seq": 92,
+          "text": "S3 沙漠税",
+          "type": "tax"
+        },
+        {
+          "seq": 93,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 94,
+          "text": "S4 卤蛋 → r1c6",
+          "type": "move"
+        },
+        {
+          "seq": 95,
+          "text": "S3 壬人心 等待选择：做自己喜欢的教育",
+          "type": "choice"
+        },
+        {
+          "seq": 96,
+          "text": "S3 壬人心 等待选择：教育：选择后退方向",
+          "type": "choice"
+        },
+        {
+          "seq": 97,
+          "text": "S4 卤蛋 → r1c7",
+          "type": "move"
+        },
+        {
+          "seq": 98,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 99,
+          "text": "S4 卤蛋 → r1c8",
+          "type": "move"
+        },
+        {
+          "seq": 100,
+          "text": "S3 壬人心 等待选择：教育：选择后退方向",
+          "type": "choice"
+        },
+        {
+          "seq": 101,
+          "text": "S3 壬人心 → r2c1",
+          "type": "move"
+        },
+        {
+          "seq": 102,
+          "text": "S3 壬人心 等待选择：厌蠢：选择移出地区",
+          "type": "choice"
+        },
+        {
+          "seq": 103,
+          "text": "S3 壬人心 → r1c4",
+          "type": "move"
+        },
+        {
+          "seq": 104,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 105,
+          "text": "S4 卤蛋 → r2c8",
+          "type": "move"
+        },
+        {
+          "seq": 106,
+          "text": "S2 南帝汶 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 107,
+          "data": {
+            "actor": 1,
+            "count": 2
+          },
+          "text": "S2 南帝汶 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 108,
+          "text": "S2 南南合作：与S3交换1张手牌，等待对方选牌",
+          "type": "skill"
+        },
+        {
+          "seq": 109,
+          "text": "S3 壬人心 等待选择：南南合作：选择等量交换手牌",
+          "type": "choice"
+        },
+        {
+          "seq": 110,
+          "text": "S2 南南合作：与S3交换1张手牌，建立联系",
+          "type": "transfer"
+        },
+        {
+          "seq": 111,
+          "data": {
+            "card": "basic-024#01",
+            "actor": 1,
+            "targets": [
+              2
+            ]
+          },
+          "text": "S2 使用转学手册，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 112,
+          "text": "S3 壬人心 等待选择：card-counter",
+          "type": "choice"
+        },
+        {
+          "seq": 113,
+          "text": "S2 转学手册随机拿取手牌",
+          "type": "transfer"
+        },
+        {
+          "seq": 114,
+          "data": 1,
+          "text": "随机费用：d6 = 1",
+          "type": "dice"
+        },
+        {
+          "seq": 115,
+          "data": {
+            "card": "basic-068#01",
+            "actor": 1,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S2 使用关烁（本人），支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 116,
+          "text": "S2 装备关烁（本人）",
+          "type": "equip"
+        },
+        {
+          "seq": 117,
+          "data": 5,
+          "text": "随机费用：d6 = 5",
+          "type": "dice"
+        },
+        {
+          "seq": 118,
+          "text": "S3 壬人心 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 119,
+          "data": {
+            "actor": 2,
+            "count": 2
+          },
+          "text": "S3 壬人心 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 120,
+          "text": "S3 化学金牌教练：与S2第1次拼点",
+          "type": "skill"
+        },
+        {
+          "seq": 121,
+          "data": 5,
+          "text": "化学金牌教练本人一：d6 = 5",
+          "type": "dice"
+        },
+        {
+          "seq": 122,
+          "data": 2,
+          "text": "化学金牌教练本人二：d6 = 2",
+          "type": "dice"
+        },
+        {
+          "seq": 123,
+          "data": 4,
+          "text": "化学金牌教练对方：d6 = 4",
+          "type": "dice"
+        },
+        {
+          "seq": 124,
+          "text": "S3 化学金牌教练：5对4，获胜，转移1AP／3张手牌",
+          "type": "skill"
+        },
+        {
+          "seq": 125,
+          "text": "S3 装备关烁（本人）",
+          "type": "equip"
+        },
+        {
+          "seq": 126,
+          "data": 3,
+          "text": "随机费用：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 127,
+          "data": {
+            "card": "basic-054#02",
+            "actor": 2,
+            "targets": [
+              2
+            ]
+          },
+          "text": "S3 使用爆浆冰淇淋面包，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 128,
+          "text": "S3 装备爆浆冰淇淋面包",
+          "type": "equip"
+        },
+        {
+          "seq": 129,
+          "data": 3,
+          "text": "随机费用：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 130,
+          "text": "S3 壬人心 等待选择：discard",
+          "type": "choice"
+        },
+        {
+          "seq": 131,
+          "data": [
+            "basic-004#03",
+            "basic-027#01"
+          ],
+          "text": "S3 壬人心 自选弃牌2张",
+          "type": "discard"
+        },
+        {
+          "seq": 132,
+          "text": "第2轮末，轰炸：高唐农场、帝汶岛",
+          "type": "environment"
+        },
+        {
+          "seq": 133,
+          "data": {
+            "loss": 1,
+            "batch": 18,
+            "amount": 1,
+            "source": null,
+            "target": 2,
+            "blocked": 0,
+            "category": "environment"
+          },
+          "text": "S3 环境伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 134,
+          "text": "S2 南南合作：向S2同步失血1",
+          "type": "skill"
+        },
+        {
+          "seq": 135,
+          "data": {
+            "loss": 1,
+            "batch": 19,
+            "amount": 1,
+            "source": 1,
+            "target": 1,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 136,
+          "text": "S3 壬人心 等待选择：厌蠢：选择移出地区",
+          "type": "choice"
+        },
+        {
+          "seq": 137,
+          "text": "S2 南帝汶 → r1c1",
+          "type": "move"
+        },
+        {
+          "seq": 138,
+          "text": "S2 沙漠税，资源不足受1伤",
+          "type": "tax"
+        },
+        {
+          "seq": 139,
+          "data": {
+            "loss": 1,
+            "batch": 20,
+            "amount": 1,
+            "source": 1,
+            "target": 1,
+            "blocked": 0,
+            "category": "attack",
+            "directHp": true
+          },
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 140,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 141,
+          "text": "S4 卤蛋 → r1c8",
+          "type": "move"
+        },
+        {
+          "seq": 142,
+          "text": "S3 壬人心 等待选择：gear-react",
+          "type": "choice"
+        },
+        {
+          "seq": 143,
+          "text": "S3 壬人心 → r1c3",
+          "type": "move"
+        },
+        {
+          "seq": 144,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 145,
+          "text": "S4 卤蛋 → r2c8",
+          "type": "move"
+        },
+        {
+          "seq": 146,
+          "text": "S3 壬人心 等待选择：厌蠢：选择移出地区",
+          "type": "choice"
+        },
+        {
+          "seq": 147,
+          "text": "S3 壬人心 → r1c6",
+          "type": "move"
+        },
+        {
+          "seq": 148,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 149,
+          "text": "S4 卤蛋 → r1c8",
+          "type": "move"
+        },
+        {
+          "seq": 150,
+          "text": "S2 南帝汶 轮开始获得3AP → 3",
+          "type": "ap"
+        },
+        {
+          "seq": 151,
+          "text": "S3 壬人心 轮开始获得2AP → 3",
+          "type": "ap"
+        },
+        {
+          "seq": 152,
+          "text": "第3轮开始，毒区：云上学府、XDF、红素洋、秀松苑、飞船、樱花大道",
+          "type": "round"
+        },
+        {
+          "seq": 153,
+          "text": "S4 卤蛋 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 154,
+          "data": {
+            "actor": 3,
+            "count": 2
+          },
+          "text": "S4 卤蛋 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 155,
+          "data": {
+            "card": "basic-022#01",
+            "actor": 3,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S4 使用谣言，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 156,
+          "text": "谣言结算",
+          "type": "effect"
+        },
+        {
+          "seq": 157,
+          "data": {
+            "card": "basic-047#01",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用营养快线，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 158,
+          "text": "S4 卤蛋 回复1生命",
+          "type": "heal"
+        },
+        {
+          "seq": 159,
+          "data": {
+            "actor": 3,
+            "count": 2
+          },
+          "text": "S4 卤蛋 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 160,
+          "text": "营养快线结算",
+          "type": "effect"
+        },
+        {
+          "seq": 161,
+          "data": {
+            "card": "basic-022#02",
+            "actor": 3,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S4 使用谣言，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 162,
+          "text": "谣言结算",
+          "type": "effect"
+        },
+        {
+          "seq": 163,
+          "data": {
+            "card": "basic-063#01",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用哈基米，支付0AP",
+          "type": "play"
+        },
+        {
+          "seq": 164,
+          "text": "S4 装备哈基米",
+          "type": "equip"
+        },
+        {
+          "seq": 165,
+          "data": 3,
+          "text": "基础移动：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 166,
+          "text": "S4 卤蛋 移动结束扣费，获得2步",
+          "type": "cost"
+        },
+        {
+          "seq": 167,
+          "text": "S4 卤蛋 → r2c8，消耗1步，余0",
+          "type": "move"
+        },
+        {
+          "seq": 168,
+          "text": "S4 卤蛋 移动结束支付1AP",
+          "type": "cost"
+        },
+        {
+          "seq": 169,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 170,
+          "text": "S4 卤蛋 → r1c8",
+          "type": "move"
+        },
+        {
+          "seq": 171,
+          "text": "S2 南帝汶 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 172,
+          "data": {
+            "actor": 1,
+            "count": 3
+          },
+          "text": "S2 南帝汶 摸3张",
+          "type": "draw"
+        },
+        {
+          "seq": 173,
+          "text": "S2 南南合作：与S3交换1张手牌，等待对方选牌",
+          "type": "skill"
+        },
+        {
+          "seq": 174,
+          "text": "S3 壬人心 等待选择：南南合作：选择等量交换手牌",
+          "type": "choice"
+        },
+        {
+          "seq": 175,
+          "text": "S2 南南合作：与S3交换1张手牌，建立联系",
+          "type": "transfer"
+        },
+        {
+          "seq": 176,
+          "data": 1,
+          "text": "基础移动：d6 = 1",
+          "type": "dice"
+        },
+        {
+          "seq": 177,
+          "text": "S2 南帝汶 移动结束扣费，获得1步",
+          "type": "cost"
+        },
+        {
+          "seq": 178,
+          "text": "S2 南帝汶 → r2c1，消耗1步，余0",
+          "type": "move"
+        },
+        {
+          "seq": 179,
+          "text": "S2 南帝汶 移动结束支付1AP",
+          "type": "cost"
+        },
+        {
+          "seq": 180,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 181,
+          "text": "S4 卤蛋 → r2c8",
+          "type": "move"
+        },
+        {
+          "seq": 182,
+          "text": "S2 南帝汶 等待选择：discard",
+          "type": "choice"
+        },
+        {
+          "seq": 183,
+          "data": [
+            "basic-008#01",
+            "basic-030#02"
+          ],
+          "text": "S2 南帝汶 自选弃牌2张",
+          "type": "discard"
+        },
+        {
+          "seq": 184,
+          "text": "S3 壬人心 尚德荟获得1AP → 4",
+          "type": "ap"
+        },
+        {
+          "seq": 185,
+          "text": "S3 壬人心 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 186,
+          "data": {
+            "actor": 2,
+            "count": 2
+          },
+          "text": "S3 壬人心 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 187,
+          "data": 3,
+          "text": "随机费用：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 188,
+          "data": {
+            "card": "basic-065#02",
+            "actor": 2,
+            "targets": [
+              2
+            ]
+          },
+          "text": "S3 使用承汉骑，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 189,
+          "text": "S3 装备承汉骑",
+          "type": "equip"
+        },
+        {
+          "seq": 190,
+          "data": {
+            "card": "basic-031#02",
+            "actor": 2,
+            "targets": [
+              1,
+              3
+            ]
+          },
+          "text": "S3 使用上课铃，支付3AP",
+          "type": "play"
+        },
+        {
+          "seq": 191,
+          "text": "basic-031地图效果结算",
+          "type": "effect"
+        },
+        {
+          "seq": 192,
+          "text": "S4 卤蛋 → r2c7",
+          "type": "move"
+        },
+        {
+          "seq": 193,
+          "text": "S4 卤蛋 等待选择：egg-move",
+          "type": "choice"
+        },
+        {
+          "seq": 194,
+          "text": "S4 卤蛋 → r1c7",
+          "type": "move"
+        },
+        {
+          "seq": 195,
+          "text": "S2 南帝汶 → r2c2",
+          "type": "move"
+        },
+        {
+          "seq": 196,
+          "text": "S2 南帝汶 等待选择：board-tax",
+          "type": "choice"
+        },
+        {
+          "seq": 197,
+          "text": "S2 上课铃上交",
+          "type": "tax"
+        },
+        {
+          "seq": 198,
+          "text": "S3 化学金牌教练：与S4第1次拼点",
+          "type": "skill"
+        },
+        {
+          "seq": 199,
+          "data": 1,
+          "text": "化学金牌教练本人一：d6 = 1",
+          "type": "dice"
+        },
+        {
+          "seq": 200,
+          "data": 3,
+          "text": "化学金牌教练本人二：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 201,
+          "data": 5,
+          "text": "化学金牌教练对方：d6 = 5",
+          "type": "dice"
+        },
+        {
+          "seq": 202,
+          "text": "S3 化学金牌教练：3对5，失败，自受1伤",
+          "type": "skill"
+        },
+        {
+          "seq": 203,
+          "data": {
+            "loss": 1,
+            "batch": 23,
+            "amount": 1,
+            "source": 2,
+            "target": 2,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 204,
+          "text": "S3 壬人心 淘汰（批次23）",
+          "type": "eliminate"
+        },
+        {
+          "seq": 205,
+          "text": "S2 南南合作：向S2同步失血1",
+          "type": "skill"
+        },
+        {
+          "seq": 206,
+          "data": {
+            "loss": 1,
+            "batch": 24,
+            "amount": 1,
+            "source": 1,
+            "target": 1,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 207,
+          "text": "S2 南帝汶 淘汰（批次24）",
+          "type": "eliminate"
+        }
+      ],
+      "random": {
+        "dice": [],
+        "seed": 3448580338,
+        "bombs": [],
+        "reshuffles": [],
+        "sortedReshuffles": false
+      },
+      "result": null,
+      "stage3": {
+        "c": {
+          "used": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "sleep": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "blocked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "feather": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "d": {
+          "clanUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "e": {
+          "moved": {
+            "22": true
+          },
+          "current": "revision90",
+          "eggUsed": {
+            "22": true
+          },
+          "escapeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "permissions": {}
+        },
+        "f": {
+          "dry": {},
+          "home": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "wounds": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "entered": {},
+          "results": {},
+          "hitSerial": 24,
+          "firstDeath": true,
+          "executeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "unlimitedCeil": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "g": {
+          "face": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marks": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "pairs": {},
+          "forecast": null,
+          "invisible": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "counterUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "gearTerrain": {},
+          "programUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "invisEndTurn": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "gearBreadReadyAt": {}
+        },
+        "h": {
+          "ren": {
+            "won": [
+              [
+                false,
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false,
+                false
+              ],
+              [
+                false,
+                true,
+                false,
+                false
+              ],
+              [
+                false,
+                false,
+                false,
+                false
+              ]
+            ],
+            "used": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "pending": null,
+            "attempts": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "lowest": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "circles": [],
+          "frozenBy": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "circleUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "cooperation": {
+            "used": [
+              false,
+              true,
+              false,
+              false
+            ],
+            "links": [],
+            "muted": false,
+            "serial": 3,
+            "pending": null
+          },
+          "extraReturn": null,
+          "rerollRoots": {},
+          "pendingTurns": [],
+          "freezeReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "circlePermissions": {}
+        },
+        "ends": [
+          1,
+          3,
+          2,
+          3
+        ],
+        "turn": 10,
+        "combos": {
+          "S1": [
+            "basic-012",
+            "basic-067",
+            "basic-003",
+            "basic-033"
+          ],
+          "S2": [
+            "basic-032",
+            "basic-024",
+            "basic-068"
+          ],
+          "S3": [
+            "basic-004",
+            "basic-014",
+            "basic-054",
+            "basic-065",
+            "basic-031"
+          ],
+          "S4": [
+            "basic-003",
+            "basic-064",
+            "basic-061",
+            "basic-015",
+            "basic-023",
+            "basic-022",
+            "basic-047",
+            "basic-063"
+          ]
+        },
+        "jjFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "starts": [
+          1,
+          3,
+          3,
+          3
+        ],
+        "basicUsed": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "costLocks": {
+          "basic-031#02": {
+            "cost": 3,
+            "turn": 10
+          }
+        },
+        "equipment": [
+          [],
+          [],
+          [],
+          [
+            "basic-061#02",
+            "basic-063#01"
+          ]
+        ],
+        "jjExposed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "deathTurns": [
+          5,
+          10,
+          10,
+          null
+        ],
+        "doubleMove": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "horseLocks": [],
+        "coffeeRound": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadBlocked": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "breadPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "horseSources": {},
+        "completedTurn": 9,
+        "previousBasic": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "voluntaryMoved": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "coffeeUntilStart": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "equipmentSources": {
+          "basic-061#02": {
+            "actor": 3,
+            "origin": "equipment",
+            "faction": "中立",
+            "roleModifiers": []
+          },
+          "basic-063#01": {
+            "actor": 3,
+            "origin": "equipment",
+            "faction": "中立",
+            "roleModifiers": []
+          }
+        }
+      },
+      "stage4": {
+        "tea": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "costs": {
+          "turn": 10,
+          "locks": {
+            "basic-031#02": {
+              "die": 3,
+              "cost": 3,
+              "turn": 10
+            }
+          }
+        },
+        "dodge": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "water": {
+          "帝汶岛": {
+            "owner": 0,
+            "effect": {
+              "actor": 0,
+              "origin": "card",
+              "faction": "帝汶家族",
+              "roleModifiers": []
+            }
+          }
+        },
+        "blocks": [],
+        "copies": {},
+        "offMap": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "deserts": {
+          "高唐农场": {
+            "owner": 1,
+            "effect": {
+              "actor": 1,
+              "origin": "card",
+              "faction": "帝汶家族",
+              "roleModifiers": []
+            }
+          }
+        },
+        "watches": {},
+        "lmmUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "baseTeams": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "gearMarks": {},
+        "lmmSerial": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conversion": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "durability": {},
+        "interrupts": [],
+        "lmmEffects": {},
+        "buffSources": {},
+        "downPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "drawBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "toiletUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "tongBlocked": {},
+        "tongPending": {},
+        "baseFactions": [
+          "帝汶家族",
+          "帝汶家族",
+          "中立",
+          "中立"
+        ],
+        "exerciseFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseGuard": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "interruptTurn": null,
+        "terrainIgnore": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "toiletEffects": {},
+        "interruptSkipEnd": false
+      },
+      "classic": {
+        "bombs": [
+          "高唐农场",
+          "帝汶岛"
+        ],
+        "poison": [
+          "云上学府",
+          "XDF",
+          "红素洋",
+          "秀松苑",
+          "飞船",
+          "樱花大道"
+        ],
+        "caveEnds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exposure": [
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          }
+        ],
+        "shipUsed": [],
+        "bombRound": 2,
+        "farmClosed": false
+      },
+      "discard": [
+        "basic-003#03",
+        "basic-055#01",
+        "basic-009#07",
+        "basic-012#02",
+        "basic-003#02",
+        "basic-033#02",
+        "basic-032#02",
+        "basic-004#01",
+        "basic-014#01",
+        "basic-003#05",
+        "basic-015#02",
+        "basic-023#01",
+        "basic-067#02",
+        "basic-024#01",
+        "basic-004#03",
+        "basic-027#01",
+        "basic-022#01",
+        "basic-047#01",
+        "basic-022#02",
+        "basic-064#02",
+        "basic-008#01",
+        "basic-030#02",
+        "basic-068#01",
+        "basic-031#02",
+        "basic-036#01",
+        "basic-008#03",
+        "basic-048#02",
+        "basic-054#02",
+        "basic-065#02"
+      ],
+      "players": [
+        {
+          "ap": 0,
+          "hp": 0,
+          "cell": "r1c1",
+          "hand": [],
+          "seat": 0,
+          "team": "S1",
+          "kills": 0,
+          "maxHp": 5,
+          "moved": false,
+          "damage": 1,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "帝汶家族",
+          "rewarded": [],
+          "character": "character-008",
+          "skillUsed": false,
+          "eliminated": 15
+        },
+        {
+          "ap": 0,
+          "hp": 0,
+          "cell": "r2c2",
+          "hand": [],
+          "seat": 1,
+          "team": "S2",
+          "kills": 0,
+          "maxHp": 5,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "帝汶家族",
+          "rewarded": [],
+          "character": "character-030",
+          "skillUsed": false,
+          "eliminated": 24
+        },
+        {
+          "ap": 0,
+          "hp": 0,
+          "cell": "r1c6",
+          "hand": [],
+          "seat": 2,
+          "team": "S3",
+          "kills": 0,
+          "maxHp": 3,
+          "moved": false,
+          "damage": 5,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-034",
+          "skillUsed": false,
+          "eliminated": 23
+        },
+        {
+          "ap": 3,
+          "hp": 3,
+          "cell": "r1c7",
+          "hand": [],
+          "seat": 3,
+          "team": "S4",
+          "kills": 1,
+          "maxHp": 4,
+          "moved": false,
+          "damage": 3,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-024",
+          "skillUsed": false,
+          "eliminated": null
+        }
+      ],
+      "version": "web-v0.1.20",
+      "exercise": {
+        "owners": {
+          "basic-003#02": 0,
+          "basic-003#03": 3,
+          "basic-003#05": 3,
+          "basic-004#01": 2,
+          "basic-004#03": 2
+        }
+      },
+      "forecast": null,
+      "movement": null,
+      "revision": 91,
+      "cardStack": {
+        "stack": [],
+        "serial": 22
+      },
+      "resolving": [],
+      "eventSerial": 207,
+      "choiceSerial": 40,
+      "reshuffleCount": 0
+    }
+  }
+}

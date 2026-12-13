@@ -1,0 +1,15 @@
+{
+  "characters": {
+    "character-008": {
+      "id": "character-008",
+      "name": "大帝汶",
+      "source": "docs/cards/角色牌.md#character-008",
+      "text": "- 主动技 语汶：当你受到伤害的时候，你可以获得两点行动点。\n- 被动技 强壮：你无法被他人撞开。",
+      "notes": "原始牌面保留；运行裁定已由负责人2026-10-23确认，见docs/p3-dadiwen-decisions.md。",
+      "printedHp": "5",
+      "spawnRegion": "办公室",
+      "printedFaction": null,
+      "waterNative": true
+    }
+  }
+}

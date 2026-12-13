@@ -1,0 +1,32 @@
+{
+  "scope": "Normal v20 factories and isolated031, including inherited H scenarios; no production deployment",
+  "mode": "team",
+  "seed": 42,
+  "characters": [
+    "character-008",
+    "character-023",
+    "character-045",
+    "character-052"
+  ],
+  "commands": 117,
+  "rounds": 7,
+  "entities": 191,
+  "allCommandsCompared": true,
+  "winners": [
+    0,
+    2,
+    3
+  ],
+  "events": 283,
+  "choiceResolutionsAndSkills": {
+    "skill:magma": 6,
+    "board-path": 1,
+    "skill:quote-cost": 19,
+    "discard": 6,
+    "dadiwen-ap": 4,
+    "forced-card": 4,
+    "card-counter": 3,
+    "board-guess": 1,
+    "board-cell": 1
+  }
+}

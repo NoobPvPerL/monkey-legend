@@ -1,3 +1,4 @@
+import {dadiwenInjuries} from './p3-dadiwen';
 import {initialP3C} from './p3-c';
 import {hSmallCrossed} from './p3-h-small';
 import {hBlocks,hSmall} from './p3-h-occupancy';
@@ -20,7 +21,7 @@ import type {DamageHit} from './types';
 import {eEnabled,eTurnStart,eBeginAction,eRoot,eSetRoot,eGate,eDenied,eMoved,eMovementEnd,eEndTask} from './p3-e';
 import type {ERelocationCause} from './p3-e';
 import {dPay,dInjuryTasks} from './p3-d';
-import {hasP3DRules} from '../../game-data/src/index';
+import {hasP3DRules,hasDadiwenRules} from '../../game-data/src/index';
 import {discardCards,rememberExerciseOwner} from './exercise';
 import {choiceWindowMs,roleChoice,relocationCell} from './playtest';
 import {hasP3CRules,hasPotatoRules,hasP3Characters,hasPlaytestRules} from '../../game-data/src/index';
@@ -153,7 +154,7 @@ function completeDamage(s:GameState,injured:(Hit&{loss:number})[],environment:bo
   else if(p.character==='character-037')tasks.push({kind:'trigger',actor,trigger:'teleport'});
  }
  if(hasStage3(s.version)&&!suppressPursuit)for(const h of injured){if(h.source===null||h.source===h.target||!alive(s.players[h.source])||!alive(s.players[h.target])||s.players[h.source].character!=='character-005'||!roleEffectAllowed({origin:'role-active',actor:h.source,roleModifiers:[]},s.players[h.target]))continue;const root=s.cardStack?.stack[0];if(root?.pursuits?.includes(h.target))continue;if(root)root.pursuits=[...(root.pursuits??[]),h.target];tasks.push({kind:'stage3',action:'qb',actor:h.source,target:h.target});}
- return [...tasks,...dInjuryTasks(s,injured),...hRenInjuries(s,injured)];
+ return [...tasks,...dInjuryTasks(s,injured),...hRenInjuries(s,injured),...dadiwenInjuries(s,injured)];
 }
 function scores(s:GameState):Ranking[] {
  const groups=s.mode==='ffa'?s.players.map(p=>[p.seat]):[s.players.filter(p=>p.team==='A').map(p=>p.seat),s.players.filter(p=>p.team==='B').map(p=>p.seat)].filter(ids=>!hasStage4(s.version)||ids.length>0);
@@ -223,7 +224,7 @@ function pump(s:GameState,now:number):void {
  let guard=0;
  while(!s.choice&&s.phase!=='over'){
   now=gNow(s,now);hObserveHp(s);
-  if(hasStage3(s.version)&&stage3Overflow(s,now,stage3Ports))break;if(hasStage4(s.version)&&beginStage4Interrupt(s,now,stage3Ports))continue;if(hShouldYield(s)){endTurn(s,now);return;}if(!s.queue.length)break;
+  if(hasStage3(s.version)&&stage3Overflow(s,now,stage3Ports))break;if(hasStage4(s.version)&&beginStage4Interrupt(s,now,stage3Ports))continue;if(hShouldYield(s)){endTurn(s,now);return;}if(!s.queue.length){if(hasDadiwenRules(s.version)&&!alive(s.players[s.active])&&!finish(s,false,now)){s.queue.push({kind:'next'});continue;}break;}
   requireRule(++guard<200,'内部流程未收敛');const task=s.queue.shift()!;const actor=task.actor??s.active;const p=s.players[actor];
   switch(task.kind){
    case 'stage3':if(!hasStage4(s.version)||!stage4Task(s,task,now,stage3Ports))stage3Task(s,task,now,stage3Ports);if(s.phase==='action'&&!s.choice)resume(s,now);break;
@@ -380,7 +381,7 @@ function choose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,time
  else if(hasStage4(s.version)&&c.kind==='gear-loss'){stage4GearLossChoose(s,cmd,now,stage3Ports,timeout);}
  else if(hasStage4(s.version)&&isBoardChoice(c.kind)){stage4MapChoose(s,cmd,now,stage3Ports,timeout);}
  else if(hasStage4(s.version)&&['card-counter','forced-card'].includes(c.kind)){stage4CounterChoose(s,cmd,now,stage3Ports,timeout);}
- else if(hasStage3(s.version)&&(hEnabled(s.version)&&['h-equip-draw','h-small','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract'].includes(c.kind)||gEnabled(s.version)&&['g-haki','g-food','g-invisible','g-counter','g-discard','g-white-eye'].includes(c.kind)||fEnabled(s.version)&&c.kind.startsWith('f-')||['move-consent','egg-move','force-step','encourage','encourage-discard','primitive-food','easy','qb-pursuit','east-start','xiao-overflow','xie-ledger','elbow-push','west-carry','equipment-loss','revival-confirm'].includes(c.kind)||c.kind==='response'&&s.cardStack!.stack.length)){
+ else if(hasStage3(s.version)&&(hasDadiwenRules(s.version)&&c.kind==='dadiwen-ap'||hEnabled(s.version)&&['h-equip-draw','h-small','h-respect','h-ren-retreat','h-ren-back','h-ren-expel','h-ren-gear','h-cooperate','h-circle-pay','h-attract'].includes(c.kind)||gEnabled(s.version)&&['g-haki','g-food','g-invisible','g-counter','g-discard','g-white-eye'].includes(c.kind)||fEnabled(s.version)&&c.kind.startsWith('f-')||['move-consent','egg-move','force-step','encourage','encourage-discard','primitive-food','easy','qb-pursuit','east-start','xiao-overflow','xie-ledger','elbow-push','west-carry','equipment-loss','revival-confirm'].includes(c.kind)||c.kind==='response'&&s.cardStack!.stack.length)){
   if(stage3Choose(s,cmd,now,stage3Ports,timeout))return;
  }else switch(c.kind){
   case 'draw-start':case 'draw-end':if(cmd.accept)draw(s,c.actor,1);break;

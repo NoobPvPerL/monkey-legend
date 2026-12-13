@@ -9,20 +9,23 @@ import {createGame,createHDevelopmentGame,dispatch,validateState,legalSteps} fro
 import {stage3Actions} from '../../packages/game-core/src/stage3-engine';
 import {stage4Actions} from '../../packages/game-core/src/stage4-view';
 import type {Command,GameState} from '../../packages/game-core/src/types';
-export async function registerHFullGameSuite(activated=false){
-const db=await database(undefined,activated?30:29);afterAll(()=>db.close());
+export async function registerHFullGameSuite(activated=false,dadiwen=false){
+const db=await database(undefined,dadiwen?31:activated?30:29);afterAll(()=>db.close());
 if(!activated){const previous=(await db.query<{v:any}>("select value v from ml_private.catalog where key='ruleset:web-v0.1.18'")).rows[0].v;await db.exec(await hDevelopmentSQL(hProfile(previous)));}
 const create=activated?createGame:createHDevelopmentGame;
 const sqlFactory=activated?'create_game':'p3h_create_development';
-const prefix=activated?'activated':'private';
+const prefix=dadiwen?'dadiwen':activated?'activated':'private';
+const ruleVersion=dadiwen?'web-v0.1.20':'web-v0.1.19';
 let serial=0;let coverage:Record<string,number>={};
 async function step(s:GameState,body:Record<string,unknown>,at=s.time+1){
  const cmd={id:'full-p3-'+(++serial),revision:s.revision,actor:s.choice?.actor??s.active,...body} as Command;
  const ts=dispatch(s,cmd,at),sql=(await db.query<{v:any}>('select ml_private.dispatch($1::jsonb,$2::jsonb,$3) v',[JSON.stringify(s),JSON.stringify(cmd),at])).rows[0].v;
+ if(dadiwen&&!ts.ok)await writeFile('artifacts/p3-dadiwen/full-game-failure-state.json',JSON.stringify({state:s,command:cmd,at,ts,sql},null,2)+'\n');
  expect(ts.ok,JSON.stringify(cmd)+': '+ts.error).toBe(true);expect(sql.ok,sql.error).toBe(true);const diffs:string[]=[];const diff=(a:any,b:any,p='')=>{if(JSON.stringify(a)===JSON.stringify(b))return;if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))diff(a[k],b[k],p+'.'+k);}else diffs.push(`${p}: TS=${JSON.stringify(a)} SQL=${JSON.stringify(b)}`);};diff(JSON.parse(JSON.stringify(ts.state)),sql.state);if(diffs.length)throw Error(JSON.stringify(cmd)+'\n'+diffs.slice(0,20).join('\n'));validateState(ts.state);if(s.choice)coverage[s.choice.kind]=(coverage[s.choice.kind]??0)+1;if(cmd.type==='skill')coverage['skill:'+cmd.kind]=(coverage['skill:'+cmd.kind]??0)+1;return ts.state;
 }
 function choice(s:GameState):Record<string,unknown>{
  const c=s.choice!,p=s.players[c.actor],base={type:'choose',choice:c.id};
+ if(c.kind==='dadiwen-ap')return {...base,accept:true};
  if(c.kind==='h-equip-draw')return {...base,accept:true};
  if(c.kind==='h-small')return {...base,accept:true};
  if(c.kind==='h-ren-retreat')return {...base,option:(c.data as {options:string[]}).options.includes('both')?'both':'pass'};
@@ -58,8 +61,8 @@ function choice(s:GameState):Record<string,unknown>{
  return {...base,accept:false};
 }
 for(const mode of ['ffa','team'] as const)for(const seed of [42,917,1201,1202,1203,1204,1205,1206,1207,1208,1209,1210,1211])it(`${prefix} complete191-card ${mode} seed${seed} settles with matching TS/SQL at every command`,async()=>{
- coverage={};let s=create({mode,ruleVersion:'web-v0.1.19',seed,seats:[0,1,2,3],first:seed%4,characters:seed===1210?['character-050','character-011','character-021','character-034']:seed===1211?['character-050','character-035','character-041','character-016']:seed===1208?['character-041','character-011','character-029','character-042']:seed===1209?['character-041','character-035','character-036','character-016']:seed===1206?['character-035','character-036','character-016','character-024']:seed===1207?['character-035','character-001','character-011','character-039']:seed===1204?['character-034','character-030','character-011','character-039']:seed===1205?['character-034','character-021','character-033','character-042']:seed===1202?['character-030','character-019','character-025','character-042']:seed===1203?['character-030','character-011','character-039','character-015']:seed===1201?['character-011','character-015','character-039','character-021']:seed===42?['character-001','character-015','character-039','character-021']:['character-001','character-015','character-039','character-033']},1000);
- const sql=(await db.query<{v:GameState}>(`select ml_private.${sqlFactory}($1::jsonb,1000) v`,[JSON.stringify({mode,ruleVersion:'web-v0.1.19',seed,seats:[0,1,2,3],first:seed%4,characters:s.players.map(p=>p.character)})])).rows[0].v;expect(sql).toEqual(s);
+ coverage={};let s=create({mode,ruleVersion,seed,seats:[0,1,2,3],first:seed%4,characters:dadiwen&&seed===42?['character-008','character-023','character-045','character-052']:dadiwen&&seed===1201?['character-008','character-043','character-036','character-039']:dadiwen&&seed===1203?['character-008','character-030','character-034','character-024']:seed===1210?['character-050','character-011','character-021','character-034']:seed===1211?['character-050','character-035','character-041','character-016']:seed===1208?['character-041','character-011','character-029','character-042']:seed===1209?['character-041','character-035','character-036','character-016']:seed===1206?['character-035','character-036','character-016','character-024']:seed===1207?['character-035','character-001','character-011','character-039']:seed===1204?['character-034','character-030','character-011','character-039']:seed===1205?['character-034','character-021','character-033','character-042']:seed===1202?['character-030','character-019','character-025','character-042']:seed===1203?['character-030','character-011','character-039','character-015']:seed===1201?['character-011','character-015','character-039','character-021']:seed===42?['character-001','character-015','character-039','character-021']:['character-001','character-015','character-039','character-033']},1000);
+ const sql=(await db.query<{v:GameState}>(`select ml_private.${sqlFactory}($1::jsonb,1000) v`,[JSON.stringify({mode,ruleVersion,seed,seats:[0,1,2,3],first:seed%4,characters:s.players.map(p=>p.character)})])).rows[0].v;expect(sql).toEqual(s);
  let currentTurn=-1,plays=0,commands=0,gasUsed=false;
  while(!s.result&&commands++<1200){
   if(s.stage3!.turn!==currentTurn){currentTurn=s.stage3!.turn;plays=0;gasUsed=false;}
@@ -92,7 +95,7 @@ for(const mode of ['ffa','team'] as const)for(const seed of [42,917,1201,1202,12
   s=await step(s,{type:'end'});
  }
  expect(commands).toBeLessThan(1200);expect(s.result).not.toBeNull();expect(s.resolving).toEqual([]);expect(s.choice).toBeNull();expect(s.cardStack!.stack).toEqual([]);validateState(s);
- await writeFile(`artifacts/p3-batch-h/${prefix}-full-game-${mode}-${seed}.json`,JSON.stringify({scope:activated?'Normal H factories and isolated030 SQL; no production deployment':'H private TS and isolated PostgreSQL harness based on frozen029; this harness does not install030',mode,seed,characters:s.players.map(p=>p.character),commands,rounds:s.round,entities:191,allCommandsCompared:true,winners:s.result!.winners,events:s.events.length,choiceResolutionsAndSkills:coverage},null,2)+'\n');
+ await writeFile(`artifacts/${dadiwen?'p3-dadiwen':'p3-batch-h'}/${prefix}-full-game-${mode}-${seed}.json`,JSON.stringify({scope:dadiwen?'Normal v20 factories and isolated031, including inherited H scenarios; no production deployment':activated?'Normal H factories and isolated030 SQL; no production deployment':'H private TS and isolated PostgreSQL harness based on frozen029; this harness does not install030',mode,seed,characters:s.players.map(p=>p.character),commands,rounds:s.round,entities:191,allCommandsCompared:true,winners:s.result!.winners,events:s.events.length,choiceResolutionsAndSkills:coverage},null,2)+'\n');
 },60000);
 
 }

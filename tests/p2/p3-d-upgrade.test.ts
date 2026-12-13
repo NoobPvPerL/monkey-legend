@@ -16,6 +16,16 @@ it('025→026 rolls back, repeats safely, preserves saved v1-v14 and drafts, and
  for(let a=1;a<4;a++)expect((await call(a,'join',{requestId:'d-join',code:first.snapshot.code})).ok).toBe(true);
  for(let a=0;a<4;a++){const s=(await call(a,'view',{roomId:id})).snapshot;expect((await call(a,'ready',{roomId:id,requestId:'d-ready',roomRevision:s.roomRevision,ready:true})).ok).toBe(true);}
  const v=(await call(0,'view',{roomId:id})).snapshot,started=await call(0,'start',{roomId:id,requestId:'d-start',roomRevision:v.roomRevision});expect(started.ok).toBe(true);
+ // Pin a legal P3.C draft in the local fixture. Random opening choices can
+ // expose a known early-init bug at rev 26; revs 30/31 cover it separately.
+ const teams=['S1','S2','S3','S4'];
+ const eligible=['character-002','character-003','character-006','character-023','character-040','character-044','character-048','character-013','character-025'];
+ const savedDraft=await q('select ml_private.create_draft($1::jsonb,1000) v',[JSON.stringify({
+  mode:'ffa',catalogVersion:'web-v0.1.14',order:[0,1,2,3],teams,
+  pools:Object.fromEntries(teams.map(team=>[team,eligible])),
+  random:{seed:42,dice:[],bombs:[],reshuffles:[],secure:false,sortedReshuffles:false},
+ })]);
+ await db.query('update ml_private.rooms set draft=$2::jsonb where id=$1',[id,JSON.stringify(savedDraft)]);
  const room=await q('select to_jsonb(r) v from ml_private.rooms r where id=$1',[id]),intakes=await q('select jsonb_agg(to_jsonb(p) order by token_hash,request_id) v from ml_private.intakes p'),profiles=await db.query('select key,value from ml_private.catalog order by key');expect(room.draft.catalogVersion).toBe('web-v0.1.14');
  const migration=await readFile('database/migrations/026_p3_batch_d.sql','utf8');expect(databaseReadyD(await q('select public.ml_health() v'))).toBe(false);
  await expect(db.query(atomic(migration+'\nselect 1/0;'))).rejects.toThrow(/division by zero/);expect((await q('select public.ml_health() v')).engineRevision).toBe(25);

@@ -17,5 +17,5 @@ export function hActiveBlocker(s:HActiveBoard,actor:number):number|null {
 }
 export const hActiveAllowed=(s:HActiveBoard,actor:number)=>hActiveBlocker(s,actor)===null;
 /** Optional offers whose actor is the skill owner, never a forced recipient. */
-export const hActiveChoice=(kind:string)=>['h-small','h-respect','h-ren-expel','east-start','qb-pursuit','xie-ledger','west-carry','lemon-support','runner-roll','runner-pay','encourage','egg-move','f-self-harm','f-sting','primitive-food','g-invisible'].includes(kind);
+export const hActiveChoice=(kind:string)=>['dadiwen-ap','h-small','h-respect','h-ren-expel','east-start','qb-pursuit','xie-ledger','west-carry','lemon-support','runner-roll','runner-pay','encourage','egg-move','f-self-harm','f-sting','primitive-food','g-invisible'].includes(kind);
 export const hActiveSkill=(kind:string)=>['ren','freeze','dog','execute','magma','gas','escape','clan','feather','mayi','jj','cooperate','circle'].includes(kind);

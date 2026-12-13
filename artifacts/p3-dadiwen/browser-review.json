@@ -1,0 +1,304 @@
+{
+  "scope": "Production OnlineBoard; arranged local damage scenarios, actual UI intents; viewport emulation, not cloud or physical devices.",
+  "screenshots": [
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-desktop-choice.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 103691,
+      "sha256": "23ee605268a11220e8b51cd09fe3402a0aa2e27cc149f50e5bfdff15dcfb491c"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-desktop-settled.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 101169,
+      "sha256": "bf6f518073a790e00301fdd903abd90637691a276ca9fe0b17122b59f6e9cbb2"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-desktop-rules.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 144106,
+      "sha256": "ce1f6d7f9ef8168e16cf8c619c9599decf2c266f154df3005310e302587021ec"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-desktop-reference.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 121383,
+      "sha256": "94d9ebe7c7bac368319c88a97990f8eaad5ce5095be2124c5b20f2936d7b33b7"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-mobile-choice.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 66274,
+      "sha256": "2201d956d671c39f4e875fd49b91655ba7628001b92fc4c8db4a723182264df6"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-mobile-settled.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 65051,
+      "sha256": "c7d188b1bd622b136c90b7315306fd9eff7ce7f6163ae0fe9a72663880bea4f1"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-mobile-rules.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 66496,
+      "sha256": "bc3ca79597bc9ffbe11fbba1226ea447048c0e03eea594ded024d37c7d9a5f8c"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-mobile-reference.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 73712,
+      "sha256": "a1eae3bd651cddcf75e8a151cbf9a023e73061a0828a575400366321642e4ac5"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-narrow-choice.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 63805,
+      "sha256": "97744ffb1cfc9a7545cf7ddc382e5a3fcb11f7e70f406f81c5fcab06bcbc7abe"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-narrow-settled.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 62449,
+      "sha256": "aa2f3b60bd737892116c839412ce80fbb237ae37768b3ebbb997e0067321b74f"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-narrow-rules.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 49654,
+      "sha256": "87e0f468114fd3dca5f039453217a815cce3b16a299dfbbaf9948e0a9290d7b6"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-narrow-reference.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 57188,
+      "sha256": "fc06dfaaf5ffef988143fb1d4ca5067a7393b5c0100c3a858ab0a1bf87b1e7df"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-landscape-choice.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 59994,
+      "sha256": "e3d5764a8348be42c26e84fcf75011e73120945998bea433475369bf3502af93"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-landscape-settled.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 58098,
+      "sha256": "db9e28747672566db58db8da90efdc419a6ffaa19290c203b131c9b36527f813"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-landscape-rules.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 58423,
+      "sha256": "788fd3b3a63c6c3f85b0dc085ea07d7fcca4091babc6754e92bfd763bd2831a8"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-landscape-reference.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 56320,
+      "sha256": "e56c69709aa2a599bd106ab9818cfa1f9b3dfeaf2bba49bcbeb9eb47b530e606"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-desktop-choice.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 103703,
+      "sha256": "1b571a61399cd3d5992eb6950dc33e176cc1ff8d2f62c202a4c764cdd27c9612"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-desktop-settled.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 97747,
+      "sha256": "e13c5d2fdad270aefea626f95d847d658b1303192b6c39f218a432d2e26ec650"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-desktop-rules.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 141673,
+      "sha256": "2f3a5d642212af12dba412dc66eaf5ed466edcdd116b76319e5666af57eb7ef0"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-desktop-reference.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 118796,
+      "sha256": "3adea9507883a59e6115cf907949c94437e9463939171a379b2dd923fd8f34d5"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-mobile-choice.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 66121,
+      "sha256": "ff2a994922ecb2cbc6cee7b78991789f190c1c27c4e80e5afdc29ef288282256"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-mobile-settled.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 62851,
+      "sha256": "79fe5caef2eb9c5932504ff1bfdc87e854733d9f5f23b01696a5b8120c83ca0e"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-mobile-rules.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 63067,
+      "sha256": "24723dacd1c3fa9aa688e7160f98b05351ccc5c8b4504aa473645fb1d12842b2"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-mobile-reference.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 71300,
+      "sha256": "eaa39f96f3d34142767e2df8b79d13aa8bd6ece5f1873375c5de5328c2e70a35"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-narrow-choice.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 63642,
+      "sha256": "f7d4013ccd952ffe487d7f7b08f5b4c8f02e4196d29f0ff922933173bce6c5a4"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-narrow-settled.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 60397,
+      "sha256": "8818e9996f164dad8f306275bcbfb92be030b0934c1a212bb4c9b02aadffd8f2"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-narrow-rules.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 46211,
+      "sha256": "ea1d8b0621cb891e249270893593734dc2e1de0280ed02551389d053ccd84b0f"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-narrow-reference.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 53916,
+      "sha256": "f30c3869d1b216153e026edf17de8a7ee7b23c8f0fa93ae2c858525027a47ef7"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-landscape-choice.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 59871,
+      "sha256": "c7c93c945099b2adbb27e99e4217a0a1d5dd8473b4a30843877617a5c6f2031c"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-landscape-settled.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 56470,
+      "sha256": "4ac5be088697138e3dd1979048f7a106ad002f7cd8d16cc7c822bbde89feeaf6"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-landscape-rules.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 58269,
+      "sha256": "c1d2663ce936d84c00f8e89dbb96fe7194a9dadd876821a0507d252c5bb44b2a"
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-landscape-reference.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 56152,
+      "sha256": "50bfdc217cc6fcfb83c2f6069974536ea3dbdc6067340e5263c0816bb50cc4aa"
+    }
+  ],
+  "flows": [
+    {
+      "scenario": "yuwen",
+      "view": "desktop",
+      "intents": 1
+    },
+    {
+      "scenario": "yuwen",
+      "view": "mobile",
+      "intents": 1
+    },
+    {
+      "scenario": "yuwen",
+      "view": "narrow",
+      "intents": 1
+    },
+    {
+      "scenario": "yuwen",
+      "view": "landscape",
+      "intents": 1
+    },
+    {
+      "scenario": "strong",
+      "view": "desktop",
+      "intents": 1
+    },
+    {
+      "scenario": "strong",
+      "view": "mobile",
+      "intents": 1
+    },
+    {
+      "scenario": "strong",
+      "view": "narrow",
+      "intents": 1
+    },
+    {
+      "scenario": "strong",
+      "view": "landscape",
+      "intents": 1
+    }
+  ],
+  "errors": []
+}

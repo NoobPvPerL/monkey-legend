@@ -100,7 +100,7 @@ def assemble(config, suffix, snapshot):
     dm['sourceSnapshotSha256'] = sm['sourceSnapshotSha256']
     write_json(sql/'manifest.json', dm)
     delivery.mkdir()
-    for base in range(18, 30):
+    for base in range(18, PROFILE['engineRevision']):
         name = f'UPGRADE-FROM-{base:03d}-ONE-STATEMENT.sql'
         (delivery/name).write_bytes((sql/name).read_bytes())
     archives = []
@@ -109,10 +109,11 @@ def assemble(config, suffix, snapshot):
         zip_folder(folder, archive)
         archives.append(archive)
     # Read guide/review notes from the captured source, never newer workspace text.
-    guide = (source/'docs/p3-workbuddy.md').read_text(encoding='utf-8')
+    guide_name = 'p3-dadiwen-workbuddy.md' if PROFILE['engineRevision'] >= 31 else 'p3-workbuddy.md'
+    guide = (source/'docs'/guide_name).read_text(encoding='utf-8')
     guide += '\n\n源码提交：'+sm['sourceCommit']+'\n源码快照SHA256：'+sm['sourceSnapshotSha256']+'\n'
     (delivery/'PROMPT-TO-WORKBUDDY.md').write_text(guide, encoding='utf-8')
-    (delivery/'RELEASE-NOTES.md').write_bytes((source/'docs/web-rules-v0.1.19.md').read_bytes())
+    (delivery/'RELEASE-NOTES.md').write_bytes((source/'docs'/(PROFILE['ruleVersion'].replace('web-', 'web-rules-')+'.md')).read_bytes())
     cache = ROOT/'.release-cache'/('p3-package-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
     extracted = cache/'独立解压验证'
     extracted.mkdir(parents=True, exist_ok=False)

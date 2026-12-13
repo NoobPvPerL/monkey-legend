@@ -1,0 +1,54 @@
+{
+  "scope": "Replay actual browser commands from arranged initial scenarios through isolated031 PostgreSQL; compare entire states, no production.",
+  "flows": [
+    {
+      "scenario": "yuwen",
+      "view": "desktop",
+      "commands": 1,
+      "passed": true
+    },
+    {
+      "scenario": "yuwen",
+      "view": "mobile",
+      "commands": 1,
+      "passed": true
+    },
+    {
+      "scenario": "yuwen",
+      "view": "narrow",
+      "commands": 1,
+      "passed": true
+    },
+    {
+      "scenario": "yuwen",
+      "view": "landscape",
+      "commands": 1,
+      "passed": true
+    },
+    {
+      "scenario": "strong",
+      "view": "desktop",
+      "commands": 1,
+      "passed": true
+    },
+    {
+      "scenario": "strong",
+      "view": "mobile",
+      "commands": 1,
+      "passed": true
+    },
+    {
+      "scenario": "strong",
+      "view": "narrow",
+      "commands": 1,
+      "passed": true
+    },
+    {
+      "scenario": "strong",
+      "view": "landscape",
+      "commands": 1,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

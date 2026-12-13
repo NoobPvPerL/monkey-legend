@@ -1,3 +1,4 @@
+import {dadiwenStrong} from './p3-dadiwen';
 import {hBlocks,hSmall} from './p3-h-occupancy';
 import {hActiveAllowed} from './p3-h-active';
 import {gCardTargetAllowed} from './p3-g-observer';
@@ -68,14 +69,14 @@ export function emptyEntry(s:RoleBoard,a:number,cell:string,ignore:readonly numb
  return fPreviewMovement(s,a,cell)&&(!hasPlaytestRules(s.version)||relocationCell(s,a,s.players[a].cell,cell,ignore)!==null)&&Boolean(map.map[cell])&&!(s.farmClosed&&map.map[cell].region==='高唐农场')&&canEnterWithMount(s,a,cell)&&!s.players.some(p=>onBoard(s,p.seat)&&p.cell===cell&&!ignore.includes(p.seat)&&hBlocks(s,a,p.seat));
 }
 export function elbowPushCells(s:RoleBoard,user:number,target:number):string[]{
- if(!alive(s,target))return [];return DIRECTIONS.map(d=>nextInDirection(s.players[target].cell,d)).filter((c):c is string=>c!==null&&emptyEntry(s,target,c,[target]));
+ if(!alive(s,target)||dadiwenStrong(s,target,user))return [];return DIRECTIONS.map(d=>nextInDirection(s.players[target].cell,d)).filter((c):c is string=>c!==null&&emptyEntry(s,target,c,[target]));
 }
 export function elbowTargets(s:RoleBoard,a:number,converted:boolean):number[]{
  if(s.players[a].character!=='character-023')return [];
  return roleTargets(s,a,converted?'role-active':'role-locked').filter(t=>gCardTargetAllowed(s,a,t,'basic-002')&&!boardSingleProtected(s,a,t)&&map.map[s.players[a].cell].region===map.map[s.players[t].cell].region);
 }
 export function collisionPath(s:RoleBoard,user:number,target:number,direction:Direction):string[]{
- if(s.players[user].character!=='character-045'||!roleEffectAllowed({origin:'role-locked',actor:user,roleModifiers:[]},s.players[target]))return [];
+ if(dadiwenStrong(s,target,user)||s.players[user].character!=='character-045'||!roleEffectAllowed({origin:'role-locked',actor:user,roleModifiers:[]},s.players[target]))return [];
  const path:string[]=[];let from=s.players[target].cell;
  while(true){const next=nextInDirection(from,direction);if(!next||!emptyEntry(s,target,next,[target]))break;path.push(next);from=next;if(map.map[next].region==='山洞')break;}
  return path;
