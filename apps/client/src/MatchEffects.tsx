@@ -18,8 +18,8 @@ export default function MatchEffects({room,dealMatchId,enabled}:{room:RoomSnapsh
  useEffect(()=>{if(!deal)return;const timer=setTimeout(()=>setDeal(false),1200);return()=>clearTimeout(timer);},[deal]);
  const dice=queue[0];
  useEffect(()=>{if(!dice)return;const timer=setTimeout(()=>setQueue(old=>old.slice(1)),2500);return()=>clearTimeout(timer);},[dice?.seq,room.matchId]);
- return <div className="match-effects" aria-live="polite">
+ return <div className="match-effects c-match-effects" aria-live="polite">
   {dice&&<div className="dice-effect" key={`${room.matchId}:${dice.seq}`}><strong className="dice-face" aria-label={`骰子结果${dice.roll}`}>{dice.roll}</strong><span>{dice.text}</span><button onClick={()=>setQueue(old=>old.slice(1))}>跳过</button></div>}
-  {deal&&<div className="deal-effect"><strong>角色已分配 · 正在发牌</strong><div>{game.players.map((player,index)=><div className="deal-card" style={{animationDelay:`${index*100}ms`}} key={player.seat}><span>{room.members[player.seat]?.name}</span><b>{catalog.characters[player.character].name}</b><small>手牌 {player.handCount} 张</small></div>)}</div><button onClick={()=>setDeal(false)}>跳过动画</button></div>}
+  {deal&&<div className="deal-effect"><strong>角色已分配 · 正在发牌</strong><div>{game.players.map((player,index)=><div className="deal-card" data-seat={player.seat} style={{animationDelay:`${index*100}ms`}} key={player.seat}><span>{room.members[player.seat]?.name}</span><b>{catalog.characters[player.character].name}</b><small>手牌 {player.handCount} 张</small></div>)}</div><button onClick={()=>setDeal(false)}>跳过动画</button></div>}
  </div>;
 }

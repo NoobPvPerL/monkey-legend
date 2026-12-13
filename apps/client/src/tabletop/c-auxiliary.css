@@ -1,0 +1,159 @@
+/* The portal is mounted under body, not in the board's theme scope. */
+body:has(> .c-dialog-backdrop) { overflow: hidden }
+body .online-dialog-backdrop.c-dialog-backdrop {
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+           max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: #061e1ac9; overscroll-behavior: contain;
+}
+body .online-dialog.c-dialog {
+  --mint:#165344; --muted:#645b46; --border:#c9b888; --text:#302d25;
+  min-width: 0; max-height: min(92dvh, 100%); color: var(--text);
+  background: linear-gradient(110deg,#fff9e7,#fff4d7);
+  border: 2px solid #e0b170; border-radius: 14px;
+  box-shadow: 0 4px #975d2b, 0 8px 0 #081e1a66, 0 20px 65px #061e1a80;
+}
+body .online-dialog.c-dialog > header {
+  padding: 11px clamp(14px, 3vw, 24px); flex: none;
+  background: linear-gradient(120deg,#174a40,#10372f); color: #fff6de;
+  border-bottom: 3px solid #dbad6d;
+}
+body .online-dialog.c-dialog > header h2 {
+  overflow-wrap: anywhere; font: bold clamp(20px, 3vw, 26px)/1.3 STKaiti,KaiTi,serif;
+}
+body .c-dialog.online-dialog button:not(.cell,.primary) {
+  color: #fff6de; background: #174a40; border: 1px solid #427662;
+}
+body .c-dialog.online-dialog button.primary {
+  color: #302d25; background: #ffcf66; border-color: #bb7f2d; font-weight: 700;
+}
+body .c-dialog.online-dialog:not(.map-dialog) button,
+body .c-dialog.online-dialog > header button {
+  padding: 7px 13px; min-height: 40px; max-width: 100%; font-size: 14px; line-height: 1.4;
+  border-radius: 8px; box-shadow: 0 2px #47300e55; overflow-wrap: anywhere;
+}
+body .c-dialog.online-dialog > header button:not(.primary,.cell) {
+  flex: none; background: #10372f; border-color: #92ae94;
+}
+body .c-dialog.online-dialog button:hover:not(:disabled,.cell) { filter: brightness(1.12) }
+body .c-dialog.online-dialog button:active:not(:disabled,.cell) { box-shadow: none }
+body .online-dialog.c-dialog :is(button,input,a,[tabindex]):focus-visible,
+.c-match-effects.match-effects button:focus-visible {
+  outline: 3px solid #e08511; outline-offset: -3px;
+}
+body .c-dialog.online-dialog:not(.map-dialog) > .online-dialog-body {
+  min-height: 0; padding: clamp(14px, 3vw, 24px); font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.75; scrollbar-color: #a48856 transparent;
+}
+.c-dialog:not(.map-dialog) .online-dialog-body p { margin: .65em 0 }
+.c-dialog .online-dialog-body > button { margin: 3px 6px 4px 0 }
+.c-dialog .online-dialog-body > :first-child,
+.c-dialog .online-rules > p:first-child { margin-top: 0 }
+.c-dialog .online-dialog-body > :last-child { margin-bottom: 0 }
+.c-dialog .online-dialog-body h3 {
+  margin: 1.4em 0 .45em; padding-left: .55em; border-left: 4px solid #d99a3a;
+  font-size: 1.12em; line-height: 1.45; color: #174a40;
+}
+.c-dialog .online-dialog-body > article {
+  padding: .85em 1em; border: 1px solid #dec99a; border-radius: 10px;
+  background: #fffbed; box-shadow: 0 2px #dac398;
+}
+.c-dialog .online-dialog-body > article + article { margin-top: 14px }
+.c-dialog .online-dialog-body > article h3 { margin-top: 0 }
+.c-dialog .online-dialog-body > article p:last-child { margin-bottom: 0 }
+.c-dialog .online-dialog-body :is(.equipment-line,.equipment-line b,.combo-progress,.combo-progress strong) {
+  font-size: 14px; color: #554b35;
+}
+.c-dialog .online-dialog-body .equipment-line { gap: 8px; align-items: center }
+.c-dialog .online-dialog-body .combo-progress { padding: 0 0 10px }
+.c-dialog .online-reference img {
+  display: block; margin: 0 auto 14px; border-radius: 9px; box-shadow: 0 4px 9px #663d1a3b;
+}
+.c-dialog.c-effect-dialog { width: min(100%, 510px) }
+.c-dialog.c-effect-dialog .online-dialog-body > strong { font-size: 1.18em; color: #174a40 }
+.c-dialog.c-effect-dialog .online-dialog-body p { white-space: pre-line }
+.c-dialog.c-effect-dialog small { display: block; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 12px }
+.online-board .card-effect-summary { background: #10372f; border-color: #c9ac6a; border-radius: 9px; color: #fff6de }
+.online-board .card-effect-inline strong { color: #ffcf66 }
+
+/* Public log: compact and full descriptions share the same alignment. */
+.c-dialog .online-dialog-body .compact-log p {
+  margin: 0; display: grid; grid-template-columns: 4.5em minmax(0,1fr);
+  gap: 6px; align-items: start; padding: .75em 0; border-bottom: 1px dashed #cfb884;
+}
+.c-dialog .compact-log p > span:first-child { font: 600 .85em/1.8 monospace; color: #705c39 }
+.c-dialog .compact-log .compact-event, .c-dialog .compact-log .compact-event span { color: #302d25; font-size: inherit }
+.c-dialog .compact-log .compact-event .event-effect {
+  background: #f5e4b8; border-color: #ddc596; white-space: normal; max-width: 100%;
+}
+
+.c-dialog .compact-log .compact-event .seat-0, .c-match-effects .deal-card[data-seat="0"] { --seat:#216cab }
+.c-dialog .compact-log .compact-event .seat-1, .c-match-effects .deal-card[data-seat="1"] { --seat:#bc4334 }
+.c-dialog .compact-log .compact-event .seat-2, .c-match-effects .deal-card[data-seat="2"] { --seat:#197756 }
+.c-dialog .compact-log .compact-event .seat-3, .c-match-effects .deal-card[data-seat="3"] { --seat:#784d84 }
+/* The original application's global seat colors are marked !important. */
+.c-dialog .compact-log .compact-event .event-seat {
+  color: white !important; background: var(--seat,#174a40) !important; font-size: .88em;
+}
+
+/* Keep the composer reachable even when the viewport is short. */
+body .c-dialog.chat-dialog { width: min(100%, 570px) }
+.c-dialog.chat-dialog .chat-controls { font-size: 13px }
+.c-dialog.chat-dialog .chat-controls button { flex-shrink: 0 }
+body .online-dialog.c-dialog .chat-history {
+  background: #174a40; border: 2px solid #d7b275; padding: 10px; border-radius: 10px;
+  scrollbar-color: #edcf95 transparent; height: clamp(120px, 100dvh - 330px, 385px);
+}
+body .c-dialog .chat-history .subtle { color: #fff6de; font-size: 14px; text-align: center; margin-top: 18px }
+body .online-dialog.c-dialog .chat-history article {
+  max-width: 90%; width: fit-content; padding: 8px 13px; margin: 0 0 10px;
+  border-radius: 3px 12px 12px 12px; color: #302d25; background: #fff6de;
+  border: 1px solid #decd9c; box-shadow: 0 2px #0c3028;
+}
+body .online-dialog.c-dialog .chat-history article.own-message {
+  margin-left: auto; background: #ffdc89; border-color: #e4b451; border-radius: 12px 3px 12px 12px;
+}
+.c-dialog.chat-dialog .chat-history strong { align-items: baseline; color: #174a40; font-size: 13px }
+.c-dialog.chat-dialog .chat-history small { flex: none; color: #544d37; font-size: 12px }
+.c-dialog.chat-dialog .chat-history article p { font-size: 15px; margin: 2px 0 0 }
+.c-dialog.chat-dialog .chat-form label { font-size: 13px; color: #174a40; font-weight: 700 }
+body .online-dialog.c-dialog .chat-form input { background: #fffdf3; border: 1px solid #b9985a; border-radius: 8px; font-weight: 400 }
+body .online-dialog.c-dialog .chat-form button { min-height: 48px; padding-inline: 20px; font-size: 16px }
+.c-dialog.chat-dialog .chat-error { color: #a02c21; font-size: 14px }
+.danmaku-layer .chat-bullet { background: #10372ff5; color: #fff6de; border-color: #dfb676 }
+
+body .c-dialog.settlement-dialog .settlement-ranking li > b { flex: none; color: #174a40 }
+.c-dialog.settlement-dialog :is(.settlement-note,.settlement-ranking span,.settlement-stats p) { font-size: .88em }
+.c-dialog.settlement-dialog .settlement-stats table { font-size: .93em }
+.c-dialog.settlement-dialog .settlement-stats caption { font-size: 1.15em; color: #174a40 }
+.c-dialog.settlement-dialog .settlement-stats :is(th,td) { padding: .55em .28em }
+.c-dialog.settlement-dialog .settlement-stats tbody tr:nth-child(even) { background: #f4e6bf80 }
+.c-dialog.settlement-dialog .c-survivor { color: #17664b; font-weight: 700 }
+.c-dialog.settlement-dialog .settlement-actions { margin-top: 1em }
+.c-match-effects.match-effects :is(.deal-effect,.dice-effect) {
+  color: #fff6de; background: #10372ff7; border: 2px solid #dfb676;
+  border-radius: 12px; box-shadow: 0 4px #88542d,0 12px 28px #061e1a88; overflow-wrap: anywhere;
+}
+.c-match-effects.match-effects .deal-card {
+  background: #fff6de; color: #302d25; border-color: #d9ba83; border-top: 5px solid var(--seat);
+  box-shadow: 0 3px #835229;
+}
+.c-match-effects.match-effects .deal-effect > strong { color: #ffcf66; font-size: 16px }
+.c-match-effects.match-effects .dice-face { color: #174a40; background: #fff6de; box-shadow: 0 3px #d5aa6c }
+.c-match-effects.match-effects .dice-effect span { font-size: 13px; margin: 10px 0 }
+.c-match-effects.match-effects button { font-size: 13px; padding: 6px 12px; background: #ffcf66; color: #302d25 }
+
+@media (max-height: 520px) {
+  body .online-dialog.c-dialog { max-height: 100% }
+  body .online-dialog.c-dialog > header { padding-block: 5px }
+  body .online-dialog.c-dialog:not(.map-dialog) > .online-dialog-body { padding-block: 9px }
+  .c-dialog.chat-dialog .chat-history { margin: 5px 0 }
+  .c-dialog.chat-dialog .chat-form { margin-top: 4px }
+  body .online-dialog.c-dialog .chat-history { height: clamp(74px,100dvh - 235px,220px) }
+  .c-match-effects.match-effects { top: 12px }
+  .c-match-effects.match-effects .deal-effect { top: 7% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-dialog.online-dialog *, .c-match-effects.match-effects *, .danmaku-layer .chat-bullet {
+    animation: none !important; transition: none !important; scroll-behavior: auto;
+  }
+}

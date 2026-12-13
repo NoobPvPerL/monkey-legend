@@ -1,0 +1,364 @@
+@import "./art.css";
+
+/* Keep the lobby, draft and modal privacy layers independent of the table. */
+body :is(.online-app:has(.online-board),.table-app:has(.game-layout),.map-dialog-board){
+ --paper:#fff6de;--ink:#302d25;--mint:#ffd16a;--muted:#d3e6d8;
+ --border:#507b69;--panel:#123d34;color:var(--paper);background:#174a40;
+}
+body :is(.online-app:has(.online-board),.table-app:has(.game-layout)) .topbar{background:#0d362f}
+body .topbar .wordmark{font-family:STKaiti,KaiTi,serif;color:var(--mint);font-size:21px}
+body .online-board :is(.match-status,.latest-action,.compact-hand,.compact-actions,.ordinary-actions,.stage4-skills){
+ background:var(--panel);border-color:var(--border);border-radius:9px
+}
+body .online-board .match-status.your-turn{background:#215747;border-color:#d9ba6d}
+body .online-board .match-status b:not(.urgent){color:var(--mint)}
+body .online-board :is(.match-status,.compact-buttons,.compact-hand header,.map-toolbar) button:not(.primary,.compact-card,[aria-pressed=true]){
+ background:#10382f;border-color:#639584;color:#fff7df
+}
+body .online-board .compact-buttons button.primary,.skill-preview button.primary{background:#ffd16a;color:#302d25;border-color:#e9b246}
+body .online-board button:focus-visible{outline:3px solid #ffb529;outline-offset:-3px}
+body .online-board .compact-player,body .game-layout .player{
+ --muted:#5b5946;color:var(--ink);background:var(--paper);border:2px solid #dac49a;border-radius:9px;
+ box-shadow:0 3px #0c352c
+}
+body .online-board .compact-player.active,body .game-layout .player.active{border-color:#ffcb50;background:#ffefbd}
+body .online-board .compact-player.targeted{border-color:#be3728;outline-color:#be3728}
+body .online-board .compact-player.benefit{border-color:#29bc79;outline-color:#29bc79}
+body .online-board .compact-player :is(p,.compact-character,.equipment-line,.equipment-line button),
+body .game-layout .player :is(.player-top,.stats,.stats b,.player-meta,details){color:#374638}
+body .online-board .compact-player .compact-character{font-weight:700}
+body .online-board .compact-player .compact-target{color:white;background:#883d26}
+body .online-board .compact-player .seat,body .online-board .cell .piece{
+ background:var(--pawn) center/contain no-repeat!important;color:transparent!important;
+ border:0;box-shadow:none;flex-shrink:0;padding:0;font-size:0;
+ width:clamp(22px,3vw,44px);height:clamp(22px,3vw,44px);min-width:0;min-height:0
+}
+body .online-board .compact-player .seat{width:28px;height:28px}
+body .online-board .compact-grid,body .board-wrap .board{
+ background:#e7b574;border:2px solid #a86437;box-shadow:0 4px #794625;border-radius:10px;padding:7px;gap:1px
+}
+body :is(.online-board,.board-wrap) .cell[data-region]{
+ --land:#cbe1a5;
+ background:var(--land)!important;color:#293227;border:1px solid #92774d;border-radius:5px;
+ align-items:center;justify-items:center;position:relative;isolation:isolate
+}
+body :is(.online-board,.board-wrap) .cell:is([data-region="教学楼"],[data-region="办公室"],[data-region="食堂"]){--land:#ebeabd}
+body :is(.online-board,.board-wrap) .cell.water{--land:#acdcdf}
+body :is(.online-board,.board-wrap) .cell.desert-overlay{--land:#f6d793}
+body :is(.online-board,.board-wrap) .cell.poison{--land:#f1c8bb;border-color:#a14238}
+body :is(.online-board,.board-wrap) .cell.closed-region{--land:#ceccc4}
+body :is(.online-board,.board-wrap) .cell.bombed{box-shadow:inset 0 -4px #b74921}
+body :is(.online-board,.board-wrap) .cell:is(.reachable,.targetable){--land:#fff0b6;outline:2px dashed #8a511b;outline-offset:-3px}
+body :is(.online-board,.board-wrap) .cell.picked{--land:#ffe1af;outline:3px solid #c63725;outline-offset:-3px}
+body .online-board .cell.picked.benefit{--land:#d5facf;outline-color:#0c774a}
+body .online-board .cell .piece.marked{outline:2px solid #b83322;border-radius:50%}
+body .online-board .cell.benefit .piece.marked{outline-color:#0c774a}
+body .online-board .cell .pieces{justify-content:center;width:100%;gap:0;align-self:center}
+body .online-board .cell .pieces:empty{background:var(--place) center/contain no-repeat;height:100%}
+body .online-board .cell .pieces:has(>:nth-child(2)) .piece{width:25%;flex-grow:1;max-width:45%}
+body .board-wrap .cell .pieces:empty{background:var(--place) center/contain no-repeat;width:100%;height:48px}
+body .online-board .cell .region-name{font-weight:650;letter-spacing:0;color:#273025;margin:0;text-align:center}
+body .online-board .compact-card,body .game-layout .card{
+ background:var(--paper);border-color:#dbc490;color:var(--ink);border-radius:8px;box-shadow:0 3px #092f27
+}
+body .online-board .compact-card.selected,body .game-layout .card.selected{
+ background:#fff0bc;border-color:#ffca4d;outline:2px solid #ffca4d;transform:translateY(-3px)
+}
+body .online-board .compact-card :is(span,small){color:#55513d}
+body .online-board .compact-card.unavailable{opacity:.8}
+body .online-board .compact-card[data-kind=attack]{--icon:url("./card0.png")}
+body .online-board .compact-card[data-card="basic-006"]{--icon:url("./card1.png")}
+body .online-board .compact-card[data-kind=food]{--icon:url("./card2.png")}
+body .online-board .compact-card[data-kind=response]{--icon:url("./card3.png")}
+.skill-preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.skill-preview span{width:100%;color:#fff4cf}
+@media(min-width:1000px){
+ body .online-board .compact-grid .cell{grid-template-rows:22px minmax(26px,1fr) 21px;padding:4px 2px;gap:0}
+ body .online-board .compact-grid .region-name{font-size:14px}
+ body .online-board .compact-grid .cell-coord{top:auto;bottom:5px}
+ body .online-board .compact-grid .map-markers{justify-self:start;padding-left:4px}
+ body .online-board .compact-card{flex-basis:140px;min-height:145px;align-items:center}
+ body .online-board .compact-card>span{width:100%;display:flex;justify-content:space-between}
+ body .online-board .compact-card>strong:before{content:"";display:block;background:var(--icon) center/contain no-repeat;height:43px;margin-bottom:4px}
+ body .online-board .compact-card small{font-size:12px}
+ body .online-board .compact-buttons button{min-height:38px}
+ body .online-board .compact-grid{margin-bottom:6px}
+}
+@media(max-width:999px){
+ body .online-board.stage3-board:not(.map-dialog-board) .compact-grid{padding:3px;gap:0}
+ body .online-board .compact-player .seat{height:16px;width:16px}
+ body .online-board.stage3-board:not(.map-dialog-board) .cell .piece{height:100%;width:22px;min-height:0}
+ body .online-board.stage3-board:not(.map-dialog-board) .cell .pieces{height:100%;min-height:0}
+ body .online-board.stage3-board:not(.map-dialog-board) .compact-grid .cell{
+  grid-template-rows:auto minmax(12px,1fr) auto;align-content:stretch;gap:0;padding:2px 0
+ }
+ body .online-board.stage3-board:not(.map-dialog-board) .cell .region-name{font-size:11px;line-height:1.05;text-wrap:balance;white-space:normal}
+ body .online-board.stage3-board:not(.map-dialog-board) .cell .map-markers:empty{display:none}
+ body .online-board .compact-grid .cell.picked{outline-width:2px}
+ body .online-board .compact-card.selected{transform:none;outline-offset:-2px}
+ body .online-board .compact-player{border-width:1px}
+ body .skill-preview{gap:4px;font-size:12px}
+}
+@media(max-height:720px) and (max-width:999px){
+ body .online-board.stage3-board:not(.map-dialog-board) .cell .region-name{font-size:9px;white-space:nowrap}
+}
+@media(hover:hover){
+ body .online-board .cell:is(.reachable,.targetable):hover{filter:brightness(1.06)}
+ body .online-board .compact-buttons button:hover:not(:disabled){filter:brightness(1.18)}
+}
+@media(prefers-reduced-motion:reduce){.online-board *{transition:none!important}}
+
+/* Keep the seat and the board legible when the viewport is short. */
+body .online-board .cell .pieces:has(>.piece:only-child) .piece{outline:0}
+body .online-board .compact-player .online-dot{background:#20714d}
+body .online-board .compact-player .offline-dot{background:#ae3d35}
+body .online-board .compact-player .equipment-line button{background:#eee2bc;border-color:#cbba8e}
+body .online-board .compact-player .compact-character{color:var(--ink)}
+body .online-board .compact-actions:has(.skill-preview) .skill-preview{width:100%;gap:6px}
+body .online-board .skill-preview button.primary{flex:1}
+body .online-board .compact-grid .cell .pieces .piece{max-height:44px}
+@media(min-width:1000px) and (min-height:810px){
+ body .online-board.stage3-board:not(.spectator-board):not(.map-dialog-board){grid-template-columns:minmax(0,1fr) clamp(346px,30vw,430px);column-gap:20px}
+ body .online-board .board-controls .compact-cards:has(>:nth-child(3)):not(:has(>:nth-child(5))){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;gap:10px;padding:6px 9px 10px
+ }
+ body .online-board .board-controls .compact-card{height:145px;overflow:hidden;gap:4px}
+ body .online-board .board-controls .compact-card small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ body .online-board .compact-player{padding:9px 14px}
+ body .online-board .compact-player .compact-character{font-size:16px}
+ body .online-board .compact-player p{font-size:14px}
+ body .online-board .map-toolbar{font-size:17px}
+}
+@media(max-width:999px) and (min-height:750px){
+ body .online-board.stage3-board:not(.spectator-board):not(.map-dialog-board){grid-template-rows:44px 24px 88px minmax(0,1fr) auto;gap:6px;padding:6px 9px}
+ body .online-board.stage3-board>.match-status strong{font-size:15px;line-height:20px}
+ body .online-board.stage3-board>.match-status span{font-size:11px;line-height:14px}
+ body .online-board.stage3-board>.match-status nav button{min-height:32px;font-size:12px}
+ body .online-board.stage3-board>.latest-action,body .online-board.stage3-board>.latest-action button{height:24px;font-size:11px}
+ body .online-board.stage3-board .compact-player>div{font-size:11px;height:20px}
+ body .online-board.stage3-board .compact-player p{font-size:11px;line-height:14px}
+ body .online-board.stage3-board .compact-player .compact-character{height:19px;font-size:13px}
+ body .online-board.stage3-board .map-toolbar{height:30px;font-size:14px}
+ body .online-board.stage3-board .map-toolbar button{height:26px;font-size:12px}
+ body .online-board.stage3-board:not(.map-dialog-board) .cell .region-name{font-size:12px}
+ body .online-board.stage3-board:not(.map-dialog-board) .cell .pieces .piece{width:32px;max-height:32px}
+ body .online-board.stage3-board:not(.map-dialog-board) .cell .pieces:empty{max-height:45px}
+ body .online-board.stage3-board>.board-controls{grid-template-rows:142px auto}
+ body .online-board .board-controls .compact-hand{height:142px}
+ body .online-board .compact-hand>header{height:30px;font-size:13px}
+ body .online-board .compact-hand>header button{min-height:24px;font-size:11px}
+ body .online-board .compact-hand .compact-card{flex-basis:calc((100% - 15px)/4);min-width:80px;align-items:center;justify-content:space-evenly}
+ body .online-board .compact-card>span{display:flex;width:100%;justify-content:space-between;font-size:10px}
+ body .online-board .compact-card>strong{font-size:13px;max-width:100%;text-overflow:ellipsis;overflow:hidden}
+ body .online-board .compact-card>strong:before{content:"";display:block;background:var(--icon) center/contain no-repeat;height:30px;margin-bottom:2px}
+ body .online-board .compact-card small{font-size:10px;line-height:12px}
+ body .online-board .compact-buttons button{min-height:35px;font-size:12px}
+ body .online-board .compact-actions .action-context{font-size:12px;line-height:15px;height:30px;max-height:30px}
+}
+@media(max-width:999px) and (max-height:480px) and (min-width:620px){
+ body .online-board.stage3-board:not(.map-dialog-board):not(.spectator-board){
+ grid-template-columns:minmax(0,1.35fr) minmax(276px,1fr);grid-template-areas:"status status" "roster roster" "map controls";grid-template-rows:26px 54px minmax(0,1fr)}
+ body .online-board.stage3-board:not(.spectator-board)>.board-controls{overflow-y:auto;align-content:start}
+ body .online-board.stage3-board .compact-grid .cell{padding:1px}
+}
+
+
+/* The pass-and-play table keeps its own commands and private handoff. */
+body .game-layout :is(.environment,.hand-panel,.action-bar,.side-panel){background:#103b33;color:var(--paper)}
+body .game-layout .environment,body .game-layout .event p,body .game-layout .board-legend{color:#d5e5d9}
+body .game-layout .board-wrap{background:none;padding:0;border:none}
+body .game-layout .player .health-track i.filled{background:#408464}
+body .game-layout .player .health-track i:not(.filled){background:#d8d0ba}
+body .game-layout .board .piece{background:var(--pawn) center/contain no-repeat!important;color:transparent!important;
+ font-size:0;height:40px;width:40px;padding:0;box-shadow:none}
+body .game-layout .board .pieces{justify-content:center}
+body .game-layout .board .cell .cell-terrain{opacity:1}
+body .game-layout .board .cell.poison .cell-terrain{color:#8a1920}
+body .game-layout .board .cell{min-height:90px}
+body .game-layout .hand-cards{min-height:0;padding:10px}
+body .game-layout .hand-cards .card{min-height:136px}
+body .game-layout .hand-cards .card strong{margin:8px 0}
+body .game-layout .hand-cards .card small{color:#504735}
+body .game-layout .board-legend{padding:8px 0 12px;flex-wrap:wrap}
+body .game-layout .hand-heading{padding:9px 12px}
+body .game-layout .action-bar{padding:10px}
+body .game-layout .action-bar button{min-height:38px}
+body .local-return:has(+ .table-app .game-layout){position:static;float:right;margin:8px;box-shadow:none}
+body .table-app:has(.game-layout)>.topbar{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 14px;gap:10px}
+body .game-layout .board .cell .pieces:has(>:nth-child(2)){width:100%}
+body .game-layout .board .piece small{font-size:0}
+@media(max-width:820px){
+ body .local-return:has(+ .table-app .game-layout){font-size:11px;padding:8px}
+ body .table-app:has(.game-layout) .topbar{font-size:11px;gap:6px}
+ body .table-app:has(.game-layout) .topbar button{padding:7px}
+ body .game-layout .battlefield{order:-1;padding:10px;min-width:0}
+ body .game-layout .battle-heading{margin:0 0 8px;align-items:center}
+ body .game-layout .battle-heading h2{font-size:18px;margin:0}
+ body .game-layout .battle-heading .eyebrow{display:none}
+ body .game-layout .environment{padding:7px}
+ body .game-layout .board{min-width:0;grid-template-columns:repeat(8,minmax(0,1fr));padding:3px}
+ body .game-layout .board .cell{min-height:66px;gap:2px;padding:3px 0}
+ body .game-layout .cell .region-name{font-size:11px;line-height:12px;white-space:normal;text-wrap:balance;letter-spacing:0;text-align:center;margin:0}
+ body .game-layout .cell .cell-coord{display:none}
+ body .game-layout .cell .cell-terrain{font-size:9px;margin:0}
+ body .game-layout .board .cell .pieces{padding:0;height:24px;gap:0}
+ body .game-layout .board .cell .piece{height:24px;width:24px;min-width:0}
+ body .game-layout .hand-heading{gap:4px}
+ body .game-layout .hand-cards .card{flex-basis:108px;padding:7px}
+ body .game-layout .hand-cards{gap:6px;padding:8px}
+ body .game-layout .action-bar{gap:6px}
+ body .game-layout .roster{padding:8px 10px;gap:6px}
+}
+
+
+@media(min-width:1000px){
+ body .online-board.stage3-board.spectator-board:not(.map-dialog-board){
+  display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"status status" "latest latest" "roster roster" "map hand";grid-template-rows:auto auto auto max-content;
+  align-content:start;overflow-y:auto
+ }
+ body .spectator-board>.match-status{grid-area:status}
+ body .spectator-board>.latest-action{grid-area:latest}
+ body .spectator-board>.compact-roster{grid-area:roster}
+ body .spectator-board>.compact-map{grid-area:map}
+ body .spectator-board>.spectator-hands{grid-area:hand;align-self:start;overflow:auto;min-width:0;min-height:0;max-height:max(380px,calc(100dvh - 320px))}
+ body .spectator-board>.spectator-hands .compact-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1000px) and (max-height:790px){
+ body .online-board.stage3-board:not(.map-dialog-board){gap:6px;padding-block:6px}
+ body .online-board.stage3-board:not(.map-dialog-board)>.latest-action{padding-block:1px;min-height:30px}
+ body .online-board.stage3-board>.compact-roster .compact-player{padding-block:5px}
+ body .online-board.stage3-board:not(.map-dialog-board) .compact-grid{grid-template-rows:repeat(4,minmax(79px,1fr));min-height:337px;margin-bottom:4px}
+ body .online-board.stage3-board:not(.map-dialog-board) .compact-grid .cell{grid-template-rows:18px minmax(26px,1fr) 20px}
+ body .online-board.stage3-board:not(.map-dialog-board) .compact-grid .piece{max-height:100%}
+}
+@media(max-width:999px){
+ body .online-board.spectator-board .compact-card strong:before{display:none}
+ body .online-board.spectator-board .compact-player .compact-character{height:14px;font-size:11px}
+ body .online-board.spectator-board .compact-player p{font-size:9px;line-height:10px}
+}
+
+/* A spectator's hand is a reference tray, not another row to squeeze below
+   the board. Short screens can scroll the table without shrinking its cells. */
+body .spectator-board .spectator-tabs button{color:#fff6de;background:#194d41;border-color:#639584}
+body .spectator-board .spectator-tabs button[aria-selected=true]{color:#302d25;background:#ffd16a;border-color:#ffde94;font-weight:700}
+@media(max-width:999px) and (max-height:620px){
+ body .online-board.stage3-board.spectator-board:not(.map-dialog-board){
+  overflow-y:auto;align-content:start;grid-template-rows:max-content 20px 70px minmax(222px,1fr) 116px
+ }
+ body .online-board.stage3-board.spectator-board:not(.map-dialog-board) .compact-grid{
+  flex:1 0 186px;grid-template-rows:repeat(4,minmax(44px,1fr))
+ }
+}
+@media(min-width:600px) and (max-width:999px) and (max-height:620px){
+ body .online-board.stage3-board.spectator-board:not(.map-dialog-board){
+  grid-template-columns:minmax(0,1fr) clamp(216px,32vw,312px);
+  grid-template-areas:"status status" "latest latest" "roster roster" "map hand";
+  grid-template-rows:max-content 18px 58px minmax(220px,1fr);gap:3px;padding-bottom:7px
+ }
+ body .spectator-board.stage3-board>.match-status{display:flex;flex-wrap:nowrap;min-height:32px}
+ body .spectator-board.stage3-board>.match-status nav{flex-shrink:0}
+ body .spectator-board.stage3-board>.match-status strong{max-width:100%}
+ body .spectator-board.stage3-board>.match-status nav button,
+ body .spectator-board.stage3-board .map-toolbar button{min-height:23px;font-size:11px}
+ body .spectator-board.stage3-board .map-toolbar{height:24px;font-size:12px;padding:0}
+ body .spectator-board.stage3-board:not(.map-dialog-board) .map-status{height:auto;line-height:14px;font-size:10px}
+ body .online-board.stage3-board.spectator-board:not(.map-dialog-board) .compact-grid{
+  flex-basis:182px;grid-template-rows:repeat(4,minmax(43px,1fr))
+ }
+ body .online-board.stage3-board.spectator-board:not(.map-dialog-board) .cell .region-name{
+  font-size:clamp(10px,1.35vw,12px);line-height:1.1;white-space:normal
+ }
+ body .spectator-board.stage3-board>.spectator-hands{height:auto;min-width:0;align-self:stretch;padding:4px;gap:4px}
+ body .spectator-board.stage3-board .spectator-tabs{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;gap:3px
+ }
+ body .spectator-board.stage3-board .spectator-tabs button{height:28px;min-width:0;font-size:11px}
+ body .spectator-board.stage3-board>.spectator-hands>header{font-size:12px;min-height:22px;overflow-wrap:anywhere;height:auto}
+ body .spectator-board.stage3-board .compact-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:89px;overflow:auto;align-content:start;padding:3px}
+ body .spectator-board.stage3-board .compact-card{min-width:0;padding:5px;gap:4px}
+ body .spectator-board.stage3-board .compact-card strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:15px}
+ body .spectator-board.stage3-board .compact-card small{font-size:10px;line-height:13px;-webkit-line-clamp:3}
+}
+/* With three or four pawns in a cell the fixed-width pawn rules must
+   never force a second row over the terrain markers. */
+body .online-board .compact-grid .cell .pieces:has(>:nth-child(2)){flex-wrap:nowrap}
+body .online-board .compact-grid .cell .pieces:has(>:nth-child(2)) .piece{flex:1 1 0;min-width:0}
+
+/* Local setup uses the same illustrated folio as the online registration. */
+body .local-return{color:#fff6de;border:1px solid #82aa91;background:#10382f;border-radius:8px;padding:9px 14px;font-size:13px}
+body .local-return:has(+ .local-setup){position:absolute;top:12px;right:14px;bottom:auto}
+body .local-setup.entry-welcome{padding-top:max(62px,5vh);padding-bottom:clamp(26px,5vh,64px)}
+body .local-setup input[hidden]{display:none}
+body .local-setup .local-intro{font-size:14px;line-height:1.6;margin:0 0 16px;color:#505740}
+body .local-setup .mode-picker{margin:0 0 12px}
+body .local-setup .seed-label{align-items:stretch}
+body .local-setup .entry-paper .mode-picker button{padding:12px 9px;background:#f6e8bf;color:#244434;border:1px solid #baa475;border-radius:8px;font-weight:700}
+body .local-setup .mode-picker small{color:inherit;font-weight:400}
+body .local-setup .entry-paper .mode-picker button.chosen{background:#164b3f;color:#fff6de;border-color:#10382f;box-shadow:0 3px #0a3129}
+body .local-setup .mode-picker button.chosen small{color:#ffdc8d}
+body .local-setup .start{margin-top:0;align-items:center}
+body .local-setup footer{color:#655941;font-size:12px;margin-top:10px}
+body .game-layout .player-top .seat{background:var(--pawn) center/contain no-repeat;width:25px;height:25px;font-size:0}
+body .game-layout .character-name{color:#234135}
+body .game-layout .character-name:hover:not(:disabled){background:#e4ce91}
+body .game-layout .player.targeted{outline:3px solid #ffd16a;outline-offset:1px}
+body .game-layout .event>span{color:#accbbb}
+body .game-layout .tabs button{color:#cce1d3}
+body .game-layout .tabs button.selected{color:#ffd16a;border-color:#ffd16a}
+body .game-layout .board .cell .pieces:has(>:nth-child(2)) .piece{min-width:0;flex:1 1 0;max-width:40px}
+body .game-layout .card-instance{color:#62583d}
+body .game-layout .board-legend i.legend-land{background:#cbe1a5}
+body .game-layout .board-legend i.legend-water{background:#acdcdf}
+body .game-layout .board-legend i.legend-poison{background:#f1c8bb}
+body .table-app .handoff{
+ background:#0d352ff5;padding:16px;overflow:auto;overscroll-behavior:contain
+}
+body .table-app .handoff>div,body .table-app .result-banner,body .online-dialog.settlement-dialog{
+ --mint:#205641;--muted:#545a44;--border:#c7b682;color:#302d25;background:#fff6de;
+ border:2px solid #ddb470;border-radius:14px;box-shadow:0 5px #97602d,0 18px 48px #061d1b66
+}
+body .table-app .handoff>div{padding:clamp(16px,4vw,34px);max-height:100%;overflow:auto}
+body .table-app .handoff h2{margin:12px 0;line-height:1.5;font-size:clamp(21px,5vw,30px);font-weight:700;color:#154739}
+body .table-app .handoff p{margin:0}
+body .table-app .handoff small{color:var(--muted);font-size:11px}
+body .table-app .handoff .primary{background:#ffd16a;border-color:#c69539;box-shadow:0 3px #a76931;color:#302d25}
+@media(max-height:500px){
+ body .table-app .handoff>div{padding:14px 22px}
+ body .table-app .handoff h2{font-size:21px;line-height:1.3;margin:6px 0}
+ body .table-app .handoff .primary{margin:10px 0;padding:11px}
+}
+
+/* Dialog portals live directly under body, outside the themed application. */
+body .online-dialog-backdrop,body .table-app .modal-backdrop{background:#061e1ad9}
+body .online-dialog,body .table-app :is(.confirm-modal,.reference-modal){
+ --mint:#ffd16a;--muted:#d3e6d8;--border:#528270;--panel:#123d34;
+ color:#fff6de;background:#174a40;border:2px solid #dfb676;border-radius:12px;
+ box-shadow:0 5px #88542d,0 16px 56px #071d19aa
+}
+body .table-app .confirm-modal{max-height:90dvh;overflow:auto}
+body .table-app .reference-modal{max-width:min(700px,100%);align-items:flex-start}
+body .table-app .reference-modal img{max-width:100%}
+body .online-dialog>header{background:#10382f;color:#fff6de;flex-shrink:0}
+body .online-dialog>header h2,body .table-app .result-banner h2{font-family:STKaiti,KaiTi,serif;font-weight:700}
+body .online-dialog button:not(.primary,.cell),body .table-app :is(.confirm-modal,.reference-modal) button:not(.primary){
+ background:#10382f;color:#fff6de;border-color:#6b9985
+}
+body .online-dialog button:focus-visible,body .table-app:not(.online-app) button:focus-visible{outline:3px solid #e59017;outline-offset:-3px}
+body .online-dialog .chat-history{background:#0d362f}
+body .online-dialog .chat-history article{background:#215647;border:1px solid #477362}
+body .online-dialog .chat-history article.own-message{background:#fff6de;color:#302d25;--mint:#205641;--muted:#545a44}
+body .online-dialog .chat-form input{background:#fff6de;color:#302d25;border-color:#e7b574}
+body .online-dialog .chat-form input::placeholder{color:#635f4d}
+body .table-app .result-banner{top:50%;transform:translate(-50%,-50%);max-height:90dvh;overflow:auto}
+body .table-app .result-banner h2,body .table-app .ranking>div>b{color:#164b3f}
+body .table-app .ranking>div>span,body .online-dialog .settlement-stats p{color:#545a44}
+body .table-app .ranking>div,body .online-dialog .settlement-ranking li{border-top:1px dashed #c5ac75;gap:12px;padding:10px 6px}
+body .table-app .ranking>div:first-child,body .online-dialog .settlement-ranking li:first-child{background:#f9e5af;border-radius:7px;border-top-color:transparent}
+body .table-app .ranking>div>b,body .online-dialog .settlement-ranking li>b{
+ display:grid;place-items:center;min-width:36px;height:36px;border:1px solid #c8ad75;
+ border-radius:50%;font-size:16px;font-weight:800;background:#fff6de;font-variant-numeric:tabular-nums
+}
+body .online-dialog .settlement-stats :is(th,td){border-bottom:1px solid #dac89e;font-variant-numeric:tabular-nums}
+body .online-dialog .settlement-stats thead,body .table-app .result-banner button{color:#fff6de;background:#174a40}
+body .table-app .result-banner button{margin:4px}
+body .settlement-dialog .online-dialog-body button.primary{background:#ffd16a;color:#302d25;border-color:#c69539}

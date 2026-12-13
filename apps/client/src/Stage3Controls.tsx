@@ -1,3 +1,4 @@
+import {useAreaPreview,useSeatPreview,areaPreview} from './tabletop/preview';
 import {equipmentSourceLabel} from './Stage3Status';
 import {useEffect,useState} from 'react';
 import CardEffectSummary from './CardEffectSummary';
@@ -6,17 +7,20 @@ import type {Intent,OnlineGame} from '../../../packages/online/src/protocol';
 import type {Direction} from '../../../packages/game-core/src/stage3-roles';
 import {actionBlockReason,playBlockReason} from './interaction-guards';
 export interface Stage3ControlProps {
- game:OnlineGame;seat:number;busy:boolean;now:number;selected:string|null;targets:number[];hideCardForm?:boolean;
+ game:OnlineGame;seat:number;busy:boolean;now:number;selected:string|null;targets:number[];hideCardForm?:boolean;mode?:'flight'|'gift'|null;
  asElbow:boolean;setAsElbow:(v:boolean)=>void;replacement:string;setReplacement:(v:string)=>void;
  direction:Direction|'';setDirection:(v:Direction|'')=>void;breadMode:boolean;setBreadMode:(v:boolean)=>void;
  setTargets:(v:number[])=>void;discard:string[];send:(intent:Intent)=>void;
  locationMode:'ship'|'commute'|'cube'|'leap'|null;setLocationMode:(v:'ship'|'commute'|'cube'|'leap'|null)=>void;
 }
 export default function Stage3Controls(props:Stage3ControlProps){
+ const [pending,setPending]=useState<'magma'|'gas'|'clan'|'circle'|'jj'|'feather'|null>(null);
  const [breadCard,setBreadCard]=useState('');
  const {game,seat,busy,now,selected,targets,hideCardForm=false,asElbow,setAsElbow,replacement,setReplacement,direction,setDirection,breadMode,setBreadMode,setTargets,discard,send,locationMode,setLocationMode}=props;
  const me=game.players[seat],passingOccupied=Boolean(game.movement?.haki&&game.players.some(q=>q.seat!==seat&&q.hp>0&&!game.stage4?.offMap[q.seat]&&q.cell===game.players[seat].cell)),c=game.choice,actions=game.actions.stage3,blocked=actionBlockReason(game,seat,busy,now)!==null;
  useEffect(()=>{if(breadMode&&!actions?.breadTargets.length){setBreadMode(false);setTargets([]);setBreadCard('');}},[breadMode,actions?.breadTargets.length]);
+ useEffect(()=>setPending(null),[game.revision,selected,breadMode,locationMode,blocked,props.mode]);
+ useAreaPreview(game,seat,pending,Boolean(pending)&&!blocked);
  if(!actions)return <p>正在同步角色操作…</p>;
  const pick=(extra:Omit<Extract<Intent,{type:'choose'}>,'type'|'choice'>)=>{if(c)send({type:'choose',choice:c.id,...extra});};
  if((c?.actor??game.active)!==seat||me.hp===0)return <span className="waiting-action">可左右滑动手牌，点击查看牌面与角色。</span>;
@@ -65,6 +69,15 @@ export default function Stage3Controls(props:Stage3ControlProps){
  const d=selected?cardForVersion(definitionId(selected),game.version):null,info=selected?actions.cards[selected]:null;
  const elbow=me.character==='character-023'&&(asElbow||d?.id==='basic-002'),pushes=elbow&&targets.length===1?actions.elbowPush[targets[0]]:undefined;
  const playReason=selected?playBlockReason(game,seat,selected,targets,busy,now,{...(asElbow?{as:'elbow'}:{}),...(replacement?{replacement}:{}),...(elbow&&direction?{direction}:{})}):null;
+ if(pending&&!blocked){
+  const labels={magma:'岩浆之力 · 2 AP',gas:'释放毒气 · 1 AP',clan:'鸡犬升天 · 弃全部手牌',circle:'画圆 · 0 AP',jj:'懒得喷 · 0 AP',feather:'手长 · 0 AP'};
+  const preview=areaPreview(game,seat,pending);
+  const list=preview.regions??preview.seats.map(t=>`S${t+1} ${runtimeForVersion(game.version).characters[game.players[t].character].name}`);
+  return <div className="skill-preview"><span role="status">{list.length?'作用范围：'+list.join('、'):'当前没有符合条件的目标'}</span>
+   <button onClick={()=>setPending(null)}>取消</button>
+   <button className="primary" onClick={()=>{setPending(null);send({type:'skill',kind:pending});}}>确认{labels[pending]}</button>
+  </div>;
+ }
  return <>
   {actions.directionRequired&&<span>拖泥带水：起步时正交相邻的合法角色，可在结束移动后带至终点邻接空格。</span>}{actions.directionRequired&&<label className="stage3-direction">移动方向 <select aria-label="西帝汶声明移动方向" value={direction} disabled={blocked} onChange={e=>setDirection(e.target.value as Direction|'')}><option value="">请选择</option><option value="up">上 ↑</option><option value="right">右 →</option><option value="down">下 ↓</option><option value="left">左 ←</option></select></label>}
   {me.character==='character-035'?<button className="character-skill-button leap-control" disabled={blocked||me.moved||actions.movementBlocked||me.ap<actions.moveCost||!actions.leap?.cells.length} onClick={()=>{setBreadMode(false);setLocationMode('leap');}}>Leap传送 · {actions.moveCost} AP{actions.basicMovesRemaining>1?` · 余${actions.basicMovesRemaining}次`:''}</button>:actions.cube?.face===6?<button className="character-skill-button" disabled={blocked||me.moved||actions.movementBlocked||me.ap<actions.moveCost||!actions.cube.teleportCells.length} onClick={()=>{setBreadMode(false);setLocationMode('cube');}}>魔方传送 · {actions.moveCost} AP{actions.basicMovesRemaining>1?` · 余${actions.basicMovesRemaining}次`:''}</button>:<button disabled={blocked||me.moved||actions.movementBlocked||me.ap<actions.moveCost||actions.directionRequired&&!direction} onClick={()=>send({type:'move',...(direction?{direction}:{})})}>移动 · {actions.moveCost===0?'免费':`结束扣${actions.moveCost} AP`}{actions.basicMovesRemaining>1?` · 余${actions.basicMovesRemaining}次`:''}</button>}
@@ -72,19 +85,19 @@ export default function Stage3Controls(props:Stage3ControlProps){
   {locationMode?<button onClick={()=>setLocationMode(null)}>{locationMode==='leap'?'取消Leap传送':locationMode==='cube'?'取消魔方传送':'取消地点传送'}</button>:<>{actions.locations.ship.length>0&&<button disabled={blocked} onClick={()=>{setBreadMode(false);setLocationMode('ship');}}>飞船传送 · 免费</button>}{actions.locations.commute.length>0&&<button disabled={blocked} onClick={()=>{setBreadMode(false);setLocationMode('commute');}}>通校 · 耗尽AP</button>}</>}
   {game.stage3?.h?.cooperation?.links.filter(l=>l.actor===seat||l.target===seat).map(l=><span className="skill-block-reason" key={l.actor}>南南合作联系：S{l.actor+1} ↔ S{l.target+1} · {game.stage4?.offMap[l.actor]||game.stage4?.offMap[l.target]?'离场暂停':'至来源下次个人结束'}</span>)}
   {actions.activeBlocker!=null&&<span className="skill-block-reason" role="status">又开始叫了：同地区 S{actions.activeBlocker+1} 封禁新的主动技能；已提交效果保留。</span>}
-  {me.character==='character-011'&&actions.circle&&<button className="character-skill-button" disabled={blocked||!actions.circle.available} onClick={()=>send({type:'skill',kind:'circle'})}>{actions.circle.used?'画圆 · 本回合已使用':'画圆 · 0 AP'}</button>}
+  {me.character==='character-011'&&actions.circle&&<button className="character-skill-button" disabled={blocked||!actions.circle.available} onClick={()=>setPending('circle')}>{actions.circle.used?'画圆 · 本回合已使用':'画圆 · 0 AP'}</button>}
   {me.character==='character-034'&&actions.ren&&<RenControl game={game} blocked={blocked} send={send}/>}
   {me.character==='character-030'&&actions.cooperate&&<CooperateControl game={game} seat={seat} blocked={blocked} send={send}/>}
   {me.character==='character-039'&&actions.freeze&&<FreezeControl game={game} blocked={blocked} send={send}/>}
-  {me.character==='character-053'&&actions.clan&&<button className="character-skill-button" disabled={blocked||!actions.clan.available} title={actions.clan.targets.map(t=>`S${t+1} +2AP`).join('、')} onClick={()=>send({type:'skill',kind:'clan'})}>{actions.clan.used?'鸡犬升天 · 本回合已使用':'弃全部手牌 · 鸡犬升天 · 0 AP'}</button>}
-  {me.character==='character-014'&&actions.gas&&<button className="character-skill-button" disabled={blocked||!actions.gas.available} onClick={()=>send({type:'skill',kind:'gas'})}>释放毒气 · 1 AP</button>}
+  {me.character==='character-053'&&actions.clan&&<button className="character-skill-button" disabled={blocked||!actions.clan.available} title={actions.clan.targets.map(t=>`S${t+1} +2AP`).join('、')} onClick={()=>setPending('clan')}>{actions.clan.used?'鸡犬升天 · 本回合已使用':'弃全部手牌 · 鸡犬升天 · 0 AP'}</button>}
+  {me.character==='character-014'&&actions.gas&&<button className="character-skill-button" disabled={blocked||!actions.gas.available} onClick={()=>setPending('gas')}>释放毒气 · 1 AP</button>}
   {me.character==='character-007'&&actions.execute&&<ExecuteControl game={game} selected={selected} blocked={blocked} send={send}/>}
-  {me.character==='character-052'&&actions.magma&&<button className="character-skill-button" disabled={blocked||!actions.magma.available} onClick={()=>send({type:'skill',kind:'magma'})}>岩浆之力 · 同地区其他所有人伤1 · 2 AP</button>}
+  {me.character==='character-052'&&actions.magma&&<button className="character-skill-button" disabled={blocked||!actions.magma.available} onClick={()=>setPending('magma')}>岩浆之力 · 同地区其他所有人伤1 · 2 AP</button>}
   {me.character==='character-038'&&actions.escape&&<EscapeControl game={game} blocked={blocked} send={send}/>}
-  {me.character==='character-046'&&actions.feather&&<button className="character-skill-button" disabled={blocked||!actions.feather.available} onClick={()=>send({type:'skill',kind:'feather'})}>{actions.feather.active?'手长 · 本回合已发动':'手长 · 0 AP'}</button>}
+  {me.character==='character-046'&&actions.feather&&<button className="character-skill-button" disabled={blocked||!actions.feather.available} onClick={()=>setPending('feather')}>{actions.feather.active?'手长 · 本回合已发动':'手长 · 0 AP'}</button>}
   {me.character==='character-025'&&actions.mayi&&<MayiControl game={game} seat={seat} blocked={blocked} send={send}/>}
   {me.character==='character-022'&&actions.dog&&<DogControl game={game} blocked={blocked} send={send}/>}
-  {me.character==='character-003'&&<button className="character-skill-button" disabled={blocked||!actions.jj} onClick={()=>send({type:'skill',kind:'jj'})}>{actions.activeBlocker!=null?'懒得喷 · 当前受封':actions.jj?'懒得喷 · 0 AP':'懒得喷 · 本回合已发动'}</button>}
+  {me.character==='character-003'&&<button className="character-skill-button" disabled={blocked||!actions.jj} onClick={()=>setPending('jj')}>{actions.activeBlocker!=null?'懒得喷 · 当前受封':actions.jj?'懒得喷 · 0 AP':'懒得喷 · 本回合已发动'}</button>}
   {actions.breadTargets.length>0&&<button className="character-skill-button" aria-pressed={breadMode} disabled={blocked} onClick={()=>{setBreadMode(!breadMode);setTargets([]);setLocationMode(null);}}>面包黏稠 · {game.stage3?.jjFree[seat]?0:2} AP</button>}
   {breadMode?<>{game.actions.stage4?.equipmentSkills&&<label>使用哪件面包 <select aria-label="面包装备件" value={game.actions.stage4.equipmentSkills.bread.includes(breadCard)?breadCard:game.actions.stage4.equipmentSkills.bread[0]??''} onChange={e=>setBreadCard(e.target.value)}>{game.actions.stage4.equipmentSkills.bread.map((card,i)=><option key={card} value={card}>面包 {i+1}{equipmentSourceLabel(game,seat,card)} · 已就绪</option>)}</select></label>}<button className="primary" disabled={blocked||targets.length!==1||me.ap<(game.stage3?.jjFree[seat]?0:2)} onClick={()=>send({type:'skill',kind:'bread',target:targets[0],...(game.actions.stage4?.equipmentSkills?{card:game.actions.stage4.equipmentSkills.bread.includes(breadCard)?breadCard:game.actions.stage4.equipmentSkills.bread[0]}:{})})}>令所选角色下次不能出牌</button><button onClick={()=>{setBreadMode(false);setTargets([]);}}>取消技能</button></>:!hideCardForm&&d&&selected&&info&&<>
    <CardEffectSummary game={game} seat={seat} card={selected} asElbow={asElbow}/>
@@ -99,17 +112,19 @@ export default function Stage3Controls(props:Stage3ControlProps){
 
 function DogControl({game,blocked,send}:{game:OnlineGame;blocked:boolean;send:(intent:Intent)=>void}){
  const [target,setTarget]=useState(''),[direction,setDirection]=useState<Direction|''>(''),skill=game.actions.stage3?.dog;
- useEffect(()=>{setTarget(old=>old&&skill?.targets.includes(Number(old))?old:'');},[game.revision]);
+ useSeatPreview(blocked?'':target,false);
+ useEffect(()=>setTarget(''),[game.revision]);
  if(!skill)return null;return <div className="character-skill-control"><label>狗头军师目标 <select aria-label="狗头军师目标" value={target} disabled={blocked} onChange={e=>setTarget(e.target.value)}><option value="">请选择角色</option>{skill.targets.map(a=><option key={a} value={String(a)}>S{a+1} · {runtimeForVersion(game.version).characters[game.players[a].character].name}</option>)}</select></label><label>推动方向 <select aria-label="狗头军师方向" value={direction} disabled={blocked} onChange={e=>setDirection(e.target.value as Direction|'')}><option value="">请选择方向</option>{(['up','right','down','left'] as const).map(d=><option key={d} value={d}>{{up:'上 ↑',right:'右 →',down:'下 ↓',left:'左 ←'}[d]}</option>)}</select></label><button className="character-skill-button" disabled={blocked||!skill.available||target===''||direction===''} onClick={()=>send({type:'skill',kind:'dog',target:Number(target),direction:direction as Direction})}>狗头军师 · 1 AP</button></div>;
 }
 
 function MayiControl({game,seat,blocked,send}:{game:OnlineGame;seat:number;blocked:boolean;send:(intent:Intent)=>void}){
  const [confirm,setConfirm]=useState(false);useEffect(()=>setConfirm(false),[game.revision]);
+ useAreaPreview(game,seat,'mayi',confirm&&!blocked);
  const skill=game.actions.stage3?.mayi;if(!skill)return null;
  return confirm?<><div className="mayi-preview" role="status">治疗预览：{skill.targets.map(a=>`S${a+1} ${runtimeForVersion(game.version).characters[game.players[a].character].name}`).join('、')} 各回复1HP</div><button className="character-skill-button primary" disabled={blocked||!skill.available} onClick={()=>{setConfirm(false);send({type:'skill',kind:'mayi'});}}>确认樱岛麻衣 · 3 AP</button><button onClick={()=>setConfirm(false)}>取消治疗</button></>:<button className="character-skill-button" disabled={blocked||!skill.available} onClick={()=>setConfirm(true)}>樱岛麻衣 · 3 AP</button>;
 }
 function EscapeControl({game,blocked,send}:{game:OnlineGame;blocked:boolean;send:(intent:Intent)=>void}){
- const [region,setRegion]=useState('');const skill=game.actions.stage3?.escape;if(!skill)return null;
+ const [region,setRegion]=useState('');useEffect(()=>setRegion(''),[game.revision]);useAreaPreview(game,game.active,'escape',Boolean(region)&&!blocked);const skill=game.actions.stage3?.escape;if(!skill)return null;
  return <><label className="stage3-direction">逃生地区 <select aria-label="逃生演习目标地区" value={region} disabled={blocked||!skill.available} onChange={e=>setRegion(e.target.value)}><option value="">请选择地区</option>{skill.regions.map(r=><option key={r} value={r}>{r}</option>)}</select></label><button className="character-skill-button" disabled={blocked||!skill.available||!skill.regions.includes(region)} onClick={()=>send({type:'skill',kind:'escape',region})}>{skill.used?'逃生演习 · 本回合已使用':'逃生演习 · 2 AP'}</button></>;
 }
 function TenacityControl({game,blocked,send}:{game:OnlineGame;blocked:boolean;send:(intent:Intent)=>void}){
@@ -118,16 +133,20 @@ function TenacityControl({game,blocked,send}:{game:OnlineGame;blocked:boolean;se
 }
 function ExecuteControl({game,selected,blocked,send}:{game:OnlineGame;selected:string|null;blocked:boolean;send:(intent:Intent)=>void}){
  const [target,setTarget]=useState(''),skill=game.actions.stage3!.execute!;useEffect(()=>setTarget(''),[game.revision]);
+ useSeatPreview(blocked?'':target,false);
  return <><label>斩杀目标 <select aria-label="斩杀目标" value={target} disabled={blocked||!skill.available} onChange={e=>setTarget(e.target.value)}><option value="">请选择同地区1—2HP角色</option>{skill.targets.map(a=><option key={a} value={a}>S{a+1} · {game.players[a].hp}HP</option>)}</select></label><button className="character-skill-button" disabled={blocked||!skill.available||!selected||target===''||!skill.targets.includes(Number(target))} onClick={()=>send({type:'skill',kind:'execute',card:selected!,target:Number(target)})}>{skill.used?'斩杀 · 本回合已使用':'弃选中手牌 · 斩杀 · 0 AP'}</button></>;
 }
 
 function FreezeControl({game,blocked,send}:{game:OnlineGame;blocked:boolean;send:(intent:Intent)=>void}){
- const [target,setTarget]=useState(''),skill=game.actions.stage3?.freeze;useEffect(()=>setTarget(''),[game.revision]);if(!skill)return null;
+ const [target,setTarget]=useState(''),skill=game.actions.stage3?.freeze;useEffect(()=>setTarget(''),[game.revision]);
+ useSeatPreview(blocked?'':target,false);
+ if(!skill)return null;
  return <div className="character-skill-control"><label>冰封之力目标 <select aria-label="冰封之力目标" value={target} disabled={blocked||!skill.available} onChange={e=>setTarget(e.target.value)}><option value="">请选择角色</option>{skill.targets.map(a=><option key={a} value={a}>S{a+1} · {runtimeForVersion(game.version).characters[game.players[a].character].name}</option>)}</select></label><button className="character-skill-button" disabled={blocked||!skill.available||target===''||!skill.targets.includes(Number(target))} onClick={()=>send({type:'skill',kind:'freeze',target:Number(target)})}>{skill.remaining?`冰封之力 · 还需${skill.remaining}次自己开始`:'冰封之力 · 2 AP'}</button></div>;
 }
 
 function CooperateControl({game,seat,blocked,send}:{game:OnlineGame;seat:number;blocked:boolean;send:(intent:Intent)=>void}){
  const [target,setTarget]=useState(''),[cards,setCards]=useState<string[]>([]),skill=game.actions.stage3!.cooperate!,hand=game.players[seat].hand??[];
+ useSeatPreview(blocked?'':target,true);
  useEffect(()=>{setTarget('');setCards([]);},[game.revision]);
  const limit=target===''?hand.length:game.players[Number(target)].handCount;
  if(skill.used)return <button className="character-skill-button" disabled>南南合作 · 本回合已使用</button>;
@@ -135,6 +154,8 @@ function CooperateControl({game,seat,blocked,send}:{game:OnlineGame;seat:number;
 }
 
 function RenControl({game,blocked,send}:{game:OnlineGame;blocked:boolean;send:(intent:Intent)=>void}){
- const [target,setTarget]=useState(''),skill=game.actions.stage3?.ren;useEffect(()=>setTarget(''),[game.revision]);if(!skill)return null;
+ const [target,setTarget]=useState(''),skill=game.actions.stage3?.ren;useEffect(()=>setTarget(''),[game.revision]);
+ useSeatPreview(blocked?'':target,false);
+ if(!skill)return null;
  return <div className="character-skill-control ren-control"><label>化学金牌教练目标 <select aria-label="化学金牌教练目标" value={target} disabled={blocked||!skill.available} onChange={e=>setTarget(e.target.value)}><option value="">请选择同／相邻地区角色</option>{skill.targets.map(a=><option key={a} value={a}>S{a+1} · {runtimeForVersion(game.version).characters[game.players[a].character].name} · 第{skill.attempts[a]+1}次</option>)}</select></label><button className="character-skill-button" disabled={blocked||!skill.available||target===''||!skill.targets.includes(Number(target))} onClick={()=>send({type:'skill',kind:'ren',target:Number(target)})}>{skill.used?'化学金牌教练 · 本回合已使用':'化学金牌教练 · 0 AP'}</button></div>;
 }
