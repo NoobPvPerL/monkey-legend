@@ -1,3 +1,4 @@
+import {dadiwenTask,dadiwenChoose} from './p3-dadiwen';
 import {hEquipmentTask,hEquipmentChoose,hEquipmentSource} from './p3-h-equipment';
 import {hSmallTask,hSmallChoose} from './p3-h-small';
 import {hLeapCells,hLeapTask,hLeapChoose} from './p3-h-leap';
@@ -151,7 +152,7 @@ function availableTargets(s:State,c:stack.PendingCard):number[]{return c.targets
 function queueDamage(s:State,p:Stage3Ports,hits:Parameters<Stage3Ports['damage']>[1]){return p.damage(s,hits);}
 export function stage3Task(s:GameState,t:Task,now:number,p:Stage3Ports){
  const st=state(s),a=t.actor??s.active,user=s.players[a];
- if(hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
+ if(dadiwenTask(s,t,now,p)||hEquipmentTask(s,t,now,p)||hSmallTask(s,t,now,p)||hLeapTask(s,t,now,p)||hRenTask(s,t,now,p)||hCooperateTask(s,t,p)||hCircleTask(s,t,now,p)||hMovementTask(s,t,now,p))return;
  if(t.action==='f-card-resume'){stage3Task(s,{...t,action:'continue'},now,p);return;}
  if(fTask(s,t,now,p)||eTask(s,t,now,p)||dTask(s,t,now,p))return;
  if(t.action==='primitive-food'){cFoodTask(s,a,now,p);return;}
@@ -261,6 +262,7 @@ export function stage3Choose(s:GameState,cmd:Choose,now:number,p:Stage3Ports,tim
  if(gHakiChoose(s,cmd,now,p,timeout)||gFoodChoose(s,cmd,now,p,timeout)||gObserverChoose(s,cmd,now,p,timeout)||gCardChoose(s,cmd,now,p,timeout))return false;
  if(fEnabled(s.version)&&c.kind.startsWith('f-')){fChoose(s,cmd,now,p,timeout);return s.choice?.id!==c.id;}
  if(eEnabled(s.version)&&['move-consent','egg-move','force-step'].includes(c.kind)){eChoose(s,cmd,now,p,timeout);return false;}
+ if(c.kind==='dadiwen-ap'){dadiwenChoose(s,cmd,p,timeout);return false;}
  if(c.kind==='encourage'||c.kind==='encourage-discard'){dChoose(s,cmd,now,p,timeout);return false;}
  if(c.kind==='primitive-food'){if(!timeout&&cmd.accept&&onBoard(s,a)){if(p.die(s,'你要不要吃',a)>=5)p.heal(s,a,1);}return false;}
  if(c.kind==='easy'){

@@ -24,7 +24,7 @@ try{
  assert.deepEqual(Object.keys(current.archiveHashes).sort(),[source.split(sep).at(-1)+'.zip',sql.split(sep).at(-1)+'.zip'].sort());
  for(const [name,sha] of Object.entries(current.archiveHashes))assert.equal(hash(await readFile(containedPath(delivery,name))),sha,name);
  for(const [file,sha] of Object.entries(dm.files).filter(([f])=>f.startsWith('migrations/')))assert.equal(hash(await readFile(containedPath(source,'database/'+file))),sha,file);
- for(let base=18;base<30;base++){const name=p3UpgradeFile(base);assert.equal(hash(await readFile(join(delivery,name))),dm.files[name]);}
+ for(let base=18;base<profile.engineRevision;base++){const name=p3UpgradeFile(base);assert.equal(hash(await readFile(join(delivery,name))),dm.files[name]);}
  assert.equal(JSON.parse(await readFile(join(source,'package.json'),'utf8')).version,profile.version);
  mark('every manifest file, archive binding, source/SQL snapshot and migration byte');
  // Resolve dependencies from this extraction; a parent checkout is never a fallback.
@@ -37,14 +37,14 @@ try{
  const bundled=await build({absWorkingDir:source,entryPoints:['packages/game-data/src/index.ts'],bundle:true,write:false,format:'esm',platform:'node'}),data=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64')),runtime=data.runtimeForVersion(profile.ruleVersion);
  assert.deepEqual(Object.keys(refs).sort(),[...Object.keys(runtime.cards),...runtime.characterIds].sort());
  assert.equal(Object.keys(refs).length,Number(profile.cardDefinitions)+Number(profile.characterDefinitions));
- assert(!Object.hasOwn(refs,'character-008'));
+ assert.equal(Object.hasOwn(refs,'character-008'),Number(profile.engineRevision)>=31);
  for(const [id,url] of Object.entries(refs)){assert(/^(basic|character)-\d{3}$/.test(id));assert.equal(url.split('/').slice(0,2).join('/'),'/references');const built=await readFile(containedPath(join(source,'dist'),url.slice(1)));assert(built.length>0);const original=await readFile(containedPath(source,'public'+url));assert.equal(hash(built),hash(original));}
  const originals=JSON.parse(await readFile(join(source,'docs/assets-manifest.json'),'utf8'));
  for(const f of [...(originals.images??originals.assets),...originals.sourceDocuments])assert.equal(hash(await readFile(containedPath(source,f.path))),f.sha256,'Packaged original: '+f.path);
- mark('self-contained package dependencies, public configuration and128 actual reference assets');
+ mark('self-contained package dependencies, public configuration and actual reference assets');
  const migrations=(await readdir(join(source,'database/migrations'))).filter(f=>/^\d{3}_.+\.sql$/.test(f)).sort();
- assert.equal(migrations.length,31);
- for(const base of [4,...Array.from({length:12},(_,i)=>18+i)]){
+ assert.equal(migrations.length,Number(profile.engineRevision)+1);
+ for(const base of [4,...Array.from({length:Number(profile.engineRevision)-18},(_,i)=>18+i)]){
   const db=new PGlite();await db.waitReady;try{
    await db.exec('create role anon;create role authenticated;');
    for(const name of migrations.filter(f=>Number(f.slice(0,3))<=base))await db.exec(await readFile(join(source,'database/migrations',name),'utf8'));
@@ -55,12 +55,12 @@ try{
    await assert.rejects(db.query(fault),/division by zero/);assert.deepEqual((await db.query('select public.ml_health() v')).rows[0].v,oldHealth);assert.deepEqual(await saved(),before);
    await db.query(text);const health=(await db.query('select public.ml_health() v')).rows[0].v;
    assert.equal(health.engineRevision,profile.engineRevision);assert.equal(health.ruleVersion,profile.ruleVersion);assert.equal(health.characterDefinitions,profile.characterDefinitions);assert.equal(health.cardInstances,191);
-   for(const [key,value] of Object.entries(health))if(key.endsWith('Ready'))assert.equal(value,true,key);assert.equal(health.batchHReady,true);
+   for(const [key,value] of Object.entries(health))if(key.endsWith('Ready'))assert.equal(value,true,key);assert.equal(health.batchHReady,true);if(Number(profile.engineRevision)>=31)assert.equal(health.dadiwenReady,true);
    assert((await db.query("select to_regprocedure('ml_private.p3h_birth_begin(jsonb,double precision)')::text v")).rows[0].v);
    for(const role of ['anon','authenticated']){await db.exec('set role '+role);try{assert.equal((await db.query('select public.ml_health() v')).rows[0].v.batchHReady,true);await assert.rejects(db.query('select * from ml_private.rooms'),e=>e.code==='42501');await assert.rejects(db.query("select ml_private.p3h_birth_begin('{}'::jsonb,1000::double precision)"),e=>e.code==='42501');}finally{await db.exec('reset role');}}
    for(const result of await db.exec(await readFile(join(sql,'verify.sql'),'utf8')))for(const row of result.rows)for(const [key,value] of Object.entries(row))if(key.endsWith('_ready'))assert.equal(value,true,key);
    await db.query(text);assert.deepEqual(await saved(),before);for(const c of catalogs)assert.deepEqual((await db.query('select value from ml_private.catalog where key=$1',[c.key])).rows[0].value,c.value);
-   mark(`packaged ${base===4?'schema1':base}→30 SQL, rollback/repeat, ready/ACL and saved identity/catalogs`);
+   mark(`packaged ${base===4?'schema1':base}→${profile.engineRevision} SQL, rollback/repeat, ready/ACL and saved identity/catalogs`);
   }finally{await db.close();}
  }
  // These are artifacts made by a build in this extraction, not files copied from the host checkout.

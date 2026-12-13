@@ -1,9 +1,9 @@
 {
-  "version": "0.3.8-p3.9",
-  "ruleVersion": "web-v0.1.19",
+  "version": "0.3.9-p3.10",
+  "ruleVersion": "web-v0.1.20",
   "schemaVersion": 2,
-  "engineRevision": 30,
-  "characterDefinitions": 52,
+  "engineRevision": 31,
+  "characterDefinitions": 53,
   "cardDefinitions": 76,
   "cardInstances": 191
 }

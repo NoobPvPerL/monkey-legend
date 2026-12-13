@@ -18,7 +18,7 @@ import {cTurnStart,cTurnEnd,featherEffect} from './p3-c';
 import type {P3CState} from './p3-c';
 import {discardCards} from './exercise';
 import {monkeyEightEffect} from './p3-characters';
-import {hasPlaytestRules,characterTraitsForVersion} from '../../game-data/src/index';
+import {hasP3HRules,hasPlaytestRules,characterTraitsForVersion} from '../../game-data/src/index';
 import {nearestShore} from './playtest';
 import {boardEntryAllowed,boardWater,onBoard} from './stage4-board';
 import type {Stage4State} from './stage4-state';
@@ -130,7 +130,7 @@ export function recordDeathResources(s:ResourceState,a:number){
 export function revivalCells(s:ResourceState,target:number,farmClosed:boolean):string[]{
  const p=s.players[target],death=s.stage3.deathTurns[target];if(!p||p.hp>0||death===null||s.stage3.completedTurn>death)return [];
  if(fEnabled(s.version)&&(p.maxHp<=0||death===-1))return [];
- const custom=s.version==='web-v0.1.19'&&p.character==='character-035'?s.stage3.h?.birth?.[target]:null;
+ const custom=hasP3HRules(s.version)&&p.character==='character-035'?s.stage3.h?.birth?.[target]:null;
  const region=custom?mapForVersion(s.version!).map[custom]?.region:fEnabled(s.version)?characterTraitsForVersion(s.version!,p.character).spawnRegion:STAGE3_CHARACTERS[p.character]?.spawnRegion;
  return mapForVersion('web-v0.1.5').cells.filter(c=>c.region===region&&(!hasPlaytestRules(s.version)||!characterTraitsForVersion(s.version!,p.character).waterNative||!boardWater(s,c.id,target)||nearestShore({...s,players:s.players.map(q=>q.seat===target?{...q,hp:1,cell:c.id}:q)},target).length>0)&&(!s.stage4||boardEntryAllowed(s,target,c.id))&&!(farmClosed&&c.region==='高唐农场')&&!s.players.some(q=>onBoard(s,q.seat)&&q.cell===c.id&&hBlocks(s,target,q.seat))).map(c=>c.id);
 }
@@ -165,4 +165,4 @@ export function comboTeams(s:ResourceState):string[]{
 }
 
 /** Refresh virtual movement benefits only for a game containing the H equipment role. */
-export function refreshSharedEquipment(s:ResourceState){if(s.version!=='web-v0.1.19'||!s.players.some(q=>q.character==='character-050'))return;hEquipmentPruneWatches(s);for(const q of s.players){const a=q.seat;if(s.stage4)s.stage4.terrainIgnore[a]=hEquipmentCards(s,a).some(c=>equipmentDefinition(s,c)==='basic-069'&&s.stage3.g?.gearTerrain[c]);s.stage3.doubleMove[a]=equipped(s,a,'basic-066')&&s.stage3.previousBasic[a]===false;(q as ResourcePlayer&{moved:boolean}).moved=s.stage3.basicUsed[a]>=basicMoveAllowance(s,a);}}
+export function refreshSharedEquipment(s:ResourceState){if(!hasP3HRules(s.version)||!s.players.some(q=>q.character==='character-050'))return;hEquipmentPruneWatches(s);for(const q of s.players){const a=q.seat;if(s.stage4)s.stage4.terrainIgnore[a]=hEquipmentCards(s,a).some(c=>equipmentDefinition(s,c)==='basic-069'&&s.stage3.g?.gearTerrain[c]);s.stage3.doubleMove[a]=equipped(s,a,'basic-066')&&s.stage3.previousBasic[a]===false;(q as ResourcePlayer&{moved:boolean}).moved=s.stage3.basicUsed[a]>=basicMoveAllowance(s,a);}}

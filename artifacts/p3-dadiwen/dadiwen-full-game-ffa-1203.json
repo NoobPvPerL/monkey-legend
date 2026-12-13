@@ -1,0 +1,37 @@
+{
+  "scope": "Normal v20 factories and isolated031, including inherited H scenarios; no production deployment",
+  "mode": "ffa",
+  "seed": 1203,
+  "characters": [
+    "character-008",
+    "character-030",
+    "character-034",
+    "character-024"
+  ],
+  "commands": 91,
+  "rounds": 3,
+  "entities": 191,
+  "allCommandsCompared": true,
+  "winners": [
+    3
+  ],
+  "events": 208,
+  "choiceResolutionsAndSkills": {
+    "skill:quote-cost": 11,
+    "gear-plant": 2,
+    "egg-move": 11,
+    "dadiwen-ap": 3,
+    "card-counter": 7,
+    "forced-card": 2,
+    "native-shore": 1,
+    "skill:cooperate": 3,
+    "h-cooperate": 3,
+    "board-tax": 2,
+    "h-ren-retreat": 1,
+    "h-ren-back": 2,
+    "h-ren-expel": 3,
+    "skill:ren": 2,
+    "discard": 2,
+    "gear-react": 1
+  }
+}

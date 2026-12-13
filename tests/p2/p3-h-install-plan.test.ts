@@ -3,10 +3,11 @@ import {readFile,readdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {PGlite} from '@electric-sql/pglite';
 import {database} from './database';
-import {databaseReady} from '../../packages/online/src/version';
+import {databaseReady as checkDatabaseReady} from '../../packages/online/src/version';
+const databaseReady=(health:unknown)=>checkDatabaseReady(health,{ruleVersion:'web-v0.1.19',engineRevision:30,stage4:true});
 import {databasePackagePlan,DATABASE_UPGRADE_BASES} from '../../tools/database-package-plan.mjs';
 
-const migrations=await Promise.all((await readdir('database/migrations')).filter(file=>file.endsWith('.sql')).map(async file=>({file,body:await readFile('database/migrations/'+file,'utf8')})));
+const migrations=await Promise.all((await readdir('database/migrations')).filter(file=>file.endsWith('.sql')&&Number(file.slice(0,3))<=30).map(async file=>({file,body:await readFile('database/migrations/'+file,'utf8')})));
 const fresh=databasePackagePlan('0.3.8-p3.9',migrations),upgrade=databasePackagePlan('0.3.8-p3.9',migrations,true);
 const report:{scope:string;cases:Record<string,unknown>[]}={scope:'Pure package SQL assembly tested through isolated PostgreSQL prepared queries. No delivery folder/archive created, no production connection.',cases:[]};
 afterAll(async()=>{await writeFile('artifacts/p3-batch-h/install-plan-matrix.json',JSON.stringify(report,null,2)+'\n');});

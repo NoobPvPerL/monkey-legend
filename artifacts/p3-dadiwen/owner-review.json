@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-23",
+  "timezone": "Asia/Hong_Kong",
+  "userRequest": "先处理大帝汶吧",
+  "userApproval": "确认",
+  "scope": "Approved proposed Dadiwen rules, v20/revision31, local implementation, TS/SQL and old-version/combination tests, PC/mobile screenshots; no new delivery build, GitHub publication or production operation authorized.",
+  "character": "character-008",
+  "rules": {
+    "hp": 5,
+    "spawnRegion": "办公室",
+    "faction": "帝汶家族",
+    "waterNative": true,
+    "yuwen": "Each survived actual damage event optionally gains2AP; includes environment/self/true damage; shield-only/max-only/fatal excluded; free30s, no usage limit or action clock reset; active seal and Xiaochong apply.",
+    "strong": "Self passive blocks others collision/elbow/Linweiye pushes including allies; movement only, not damage; other relocation unchanged; not disabled by active seal or initiator immunity."
+  },
+  "productionAuthorized": false,
+  "phaseAccepted": false
+}
