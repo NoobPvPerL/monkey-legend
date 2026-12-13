@@ -1,3 +1,4 @@
+@import "./tabletop/theme.css";
 /* Hide scrollbar chrome throughout the app, while preserving normal scrolling. */
 *{scrollbar-width:none!important;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
