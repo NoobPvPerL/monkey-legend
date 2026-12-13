@@ -1,0 +1,213 @@
+/* C 版正式桌。只约束桌面和观战，不干涉大厅、弹窗内的独立放大棋盘。 */
+body .online-app:has(#c-battle) {
+  height:auto; min-height:100dvh; overflow:visible; background:#174a40;
+  --paper:#fff6de; --mint:#ffd26d; --panel:#0d362f; --ink:#302d25;
+  font-family:"Microsoft YaHei",sans-serif;
+}
+.online-app:has(#c-battle)::after {
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:url("./c-battle-noise.png"); mix-blend-mode:overlay; opacity:.18; z-index:20;
+}
+.online-app:has(#c-battle) .topbar {background:#0d362f; padding-inline:max(2.5%,(100% - 1370px)/2)}
+.online-app:has(#c-battle) .wordmark {font:bold 28px STKaiti,KaiTi,serif}
+#c-battle {
+  --tile-h:clamp(78px,min(11vh,7.9vw),112px);
+  --card-h:calc(var(--tile-h)*1.65);
+  width:min(95%,1370px); margin:0 auto; min-height:0; height:auto; padding:0 0 80px;
+  flex:none; display:grid; align-items:start; overflow:visible; gap:10px 26px;
+  grid-template-columns:minmax(0,2.33fr) minmax(306px,1fr);
+  grid-template-rows:auto auto auto auto auto;
+  grid-template-areas:"status status" "roster roster" "map hand" "latest hand" "actions hand";
+}
+#c-battle.spectator-board {grid-template-areas:"status status" "roster roster" "map hand" "latest hand"}
+#c-battle .board-controls {display:contents}
+#c-battle .match-status, #c-battle .latest-action, #c-battle .compact-hand,
+#c-battle .compact-map, #c-battle .compact-actions:not(.expanded-mobile-actions) {
+  background:none; border:0; border-radius:0; padding:0; height:auto; min-height:0; min-width:0;
+  overflow:visible; box-shadow:none;
+}
+#c-battle .match-status {grid-area:status;display:flex;align-items:center;gap:16px;min-height:54px}
+#c-battle .match-status>div {display:flex;align-items:center;flex-direction:row;gap:14px;flex:1}
+#c-battle .match-status strong {font-size:22px;line-height:1.25}
+#c-battle .match-status span {font-size:15px;line-height:1.3;color:var(--paper)}
+#c-battle .match-status .c-ap {color:var(--mint);white-space:nowrap}
+#c-battle .match-status>b {font-size:17px;min-width:3ch}
+#c-battle .match-status nav {gap:8px}
+#c-battle .match-status nav button, #c-battle .map-toolbar button, #c-battle .compact-hand header button, #c-battle .latest-action button {
+  display:inline-block; min-height:36px; height:auto; border:0; background:transparent;
+  font-size:14px; color:var(--paper); padding:2px 5px; line-height:1.3; white-space:nowrap;
+}
+#c-battle .latest-action {grid-area:latest;display:flex;gap:10px;align-items:center;font-size:14px}
+#c-battle .latest-action>span {display:none}
+#c-battle .latest-action p {font-size:inherit;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+#c-battle .compact-roster {grid-area:roster;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;overflow:visible;height:auto}
+#c-battle .compact-player {
+  --seat-color:#216cab; position:relative; padding:8px 8px 8px clamp(56px,5vw,76px);
+  display:flex; flex-direction:column; justify-content:center; gap:3px;
+  min-height:76px; min-width:0; height:auto; background:var(--paper); box-shadow:0 4px #0b3129;
+}
+#c-battle .compact-player[data-seat="1"] {--seat-color:#bc4334}
+#c-battle .compact-player[data-seat="2"] {--seat-color:#197756}
+#c-battle .compact-player[data-seat="3"] {--seat-color:#784d84}
+#c-battle .compact-player.active {border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),0 4px #0b3129}
+#c-battle .compact-player>div:first-child {display:flex;align-items:center;gap:4px;height:auto;font-size:16px;line-height:1.2}
+#c-battle .compact-player .seat {position:absolute;left:6px;top:50%;transform:translateY(-50%);width:clamp(46px,4vw,60px);height:58px}
+#c-battle .compact-player .compact-character {text-align:left;min-height:18px;height:auto;padding:0;font-size:13px;line-height:1.3}
+#c-battle .compact-player p {display:flex;gap:4px 9px;flex-wrap:wrap;font-size:13px;line-height:1.25;margin:0}
+#c-battle .compact-player .c-vital {display:flex;gap:3px;height:5px;width:96%;max-width:150px}
+#c-battle .c-vital i {flex:1;height:100%;border-radius:3px;background:#d7d2be}
+#c-battle .c-vital i.full {background:var(--seat-color)}
+#c-battle .compact-player .equipment-line:not(:has(button,b,.shared-equipment-line)) {display:none}
+#c-battle .compact-player .compact-target {position:static;min-height:28px;height:auto;font-size:13px;border-radius:5px;padding:3px}
+/* Tile sizing is driven by the artwork, not spare viewport height. */
+#c-battle .compact-map {grid-area:map;display:flex;flex-direction:column;gap:0}
+#c-battle .map-toolbar, #c-battle .compact-hand header {
+  display:flex; align-items:center; justify-content:space-between; padding:0; gap:6px;
+  background:none; border:0; min-height:40px; height:auto; font-size:18px;
+}
+#c-battle .map-toolbar strong, #c-battle .compact-hand header strong {font-size:inherit;line-height:1.3;color:var(--paper)}
+#c-battle .map-status, #c-battle .compact-hand header>span {
+  display:flex; align-items:center; gap:4px 10px; flex-wrap:wrap; padding:0 0 6px;
+  background:none; border:0; min-height:26px; height:auto; width:100%; order:0;
+  font-size:13px; line-height:1.45; color:var(--mint); white-space:normal; overflow:visible;
+}
+#c-battle .compact-hand header {flex-wrap:wrap;gap:0 5px}
+#c-battle .compact-hand header>span {order:3}
+#c-battle .map-status span {display:inline;margin:0}
+#c-battle .compact-grid {
+  display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(4,var(--tile-h)); flex:none;
+  height:auto; min-height:0; gap:0; padding:10px; margin:0; border:2px solid #bf8147;
+  background:#e5ac68; box-shadow:0 5px #8f572e,0 8px #12352b; border-radius:12px;
+}
+#c-battle .compact-grid .cell {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:0;
+  min-width:0; gap:0; padding:1px; height:100%; line-height:1.2;
+}
+#c-battle .cell .cell-coord {display:none}
+#c-battle .cell .region-name {
+  order:2; align-self:center; border-radius:5px; background:var(--paper); padding:2px 6px; margin:0;
+  color:var(--ink); font-size:clamp(12px,1.05vw,15px); line-height:1.22; font-weight:700; white-space:nowrap;
+}
+#c-battle .cell.poison .region-name {color:#9b2828;background:#ffe3d1}
+#c-battle .cell.c-self:not(.picked) {box-shadow:inset 0 0 0 3px #216cab}
+#c-battle .cell .pieces {order:1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:96%;min-height:0;height:58%;gap:0}
+#c-battle .cell .pieces .piece {height:100%;width:64%;min-height:0;min-width:0;flex-shrink:1}
+#c-battle .cell .map-markers {display:flex;position:absolute;inset:3px auto auto 3px;height:auto;min-height:0;gap:1px;padding:0}
+#c-battle .cell .map-markers .water-badge {display:none}
+#c-battle .cell .map-markers span {width:16px;height:16px;font-size:12px}
+/* Two rows per hand page. Overflow remains horizontal for drag, wheel and touch. */
+#c-battle .compact-hand {grid-area:hand;display:flex;flex-direction:column;gap:0;align-self:start}
+#c-battle .compact-cards {
+  display:grid; grid-template-rows:repeat(2,var(--card-h)); grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 14px)/2); height:auto; min-height:0; gap:14px;
+  flex:none; padding:6px 3px 10px; margin:-6px -3px 0; overflow-x:auto; overflow-y:hidden;
+}
+#c-battle .compact-cards:not(:has(>:nth-child(3))) {grid-template-rows:var(--card-h)}
+#c-battle .compact-card {
+  display:flex; align-items:center; justify-content:space-evenly; flex-direction:column;
+  position:relative; height:100%; width:100%; min-width:0; min-height:0;
+  padding:6px 10px; gap:2px; border:2px solid #ddc795; border-radius:10px;
+  box-shadow:0 4px #0b3129; text-align:center; opacity:1;
+}
+#c-battle .compact-card::before {content:"";position:absolute;inset:3px;border:1px solid #dab879;border-radius:6px;pointer-events:none}
+#c-battle .compact-card>span {display:flex;width:100%;justify-content:space-between;font-size:13px;line-height:1.3}
+#c-battle .compact-card strong {font-size:clamp(15px,1.4vw,20px);line-height:1.2;white-space:normal}
+#c-battle .compact-card strong::before {content:"";display:block;height:calc(var(--card-h)*.32);margin-bottom:3px;background:var(--icon) center/contain no-repeat}
+#c-battle .compact-card[data-kind=tactic] {--icon:url("./place6.png")}
+#c-battle .compact-card[data-kind=equipment] {--icon:url("./card3.png")}
+#c-battle .compact-card small {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.25}
+#c-battle .compact-card.selected {border-color:#ffca4d;outline:2px solid #ffca4d}
+#c-battle .compact-actions:not(.expanded-mobile-actions) {grid-area:actions}
+#c-battle .compact-actions .compact-buttons {display:flex;flex-wrap:wrap;gap:7px;overflow:visible}
+#c-battle .compact-actions .compact-buttons button {min-height:38px;height:auto;padding:6px 10px;font-size:14px;line-height:1.3}
+#c-battle .action-context {font-size:14px;line-height:1.4;height:auto;max-height:none;margin:0 0 6px}
+#c-battle .spectator-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;overflow:visible;height:auto;padding:0;margin-bottom:6px}
+#c-battle .spectator-tabs button {min-height:32px;height:auto;min-width:0;font-size:13px}
+#c-battle .map-status .bomb-history {flex-basis:auto}
+#c-battle .map-status {justify-content:flex-start}
+#c-battle .compact-card strong, #c-battle .match-status strong, #c-battle .compact-player strong {font-weight:800}
+#c-battle .action-toast:not(:has(.toast-card-effects)) {
+  position:fixed; top:6px; left:50%; max-width: min(410px,90vw); padding:5px 36px 5px 12px;
+  font-size:14px; pointer-events:none; border:1px solid var(--mint);
+}
+#c-battle .action-toast:not(:has(.toast-card-effects)) p {display:inline;font-size:14px;margin-left:8px}
+#c-battle .action-toast:not(:has(.toast-card-effects)) button {top:0;right:3px;line-height:1}
+@media(min-width:1000px){
+  #c-battle .compact-cards:has(>:nth-child(3))>:nth-child(4n+1),
+  #c-battle .compact-cards:has(>:nth-child(3))>:nth-child(4n+2) {grid-row:1}
+  #c-battle .compact-cards:has(>:nth-child(3))>:nth-child(4n+3),
+  #c-battle .compact-cards:has(>:nth-child(3))>:nth-child(4n+4) {grid-row:2}
+  #c-battle .compact-cards {grid-auto-flow:column dense}
+}
+@media(max-width:999px){
+  #c-battle, #c-battle.spectator-board {
+    --tile-h:clamp(55px,9.3vw,78px); --card-h:clamp(111px,15vw,138px);
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto;
+    grid-template-areas:"status" "roster" "map" "latest" "hand" "actions"; gap:7px;
+  }
+  #c-battle .compact-roster {gap:6px}
+  #c-battle .compact-player {padding:6px 5px 6px 40px}
+  #c-battle .compact-player .seat {width:32px;height:40px;left:3px}
+  #c-battle .compact-player>div:first-child {font-size:13px}
+  #c-battle .compact-player p {font-size:11px;gap:2px 5px}
+  #c-battle .compact-player .compact-character {font-size:11px;min-height:14px}
+  #c-battle .match-status {gap:8px;min-height:38px}
+  #c-battle .match-status strong {font-size:16px}
+  #c-battle .match-status span {font-size:12px}
+  #c-battle .compact-grid {padding:4px;border-radius:8px}
+  #c-battle .compact-hand header, #c-battle .map-toolbar {min-height:32px;font-size:16px}
+  #c-battle .compact-cards, #c-battle .compact-cards:not(:has(>:nth-child(3))) {
+    grid-template-rows:var(--card-h); grid-auto-columns:calc((100% - 18px)/4); gap:6px;
+  }
+  #c-battle .spectator-tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #c-battle .compact-card {padding:5px;gap:1px}
+  #c-battle .compact-card strong {font-size:15px}
+  #c-battle .compact-card>span, #c-battle .compact-card small {font-size:11px}
+  #c-battle .compact-card strong::before {height:calc(var(--card-h)*.27)}
+  #c-battle .compact-actions .compact-buttons button {min-height:36px;font-size:13px}
+  #c-battle .latest-action {font-size:12px}
+  #c-battle .map-status, #c-battle .compact-hand header>span {font-size:11px;min-height:20px}
+  #c-battle .compact-actions.expanded-mobile-actions {background:var(--panel);border:1px solid #bf9253}
+  #c-battle .compact-actions:not(.expanded-mobile-actions) .stage4-options {flex-wrap:wrap}
+  .online-app:has(#c-battle) .wordmark {font-size:18px}
+}
+@media(max-width:680px){
+  #c-battle, #c-battle.spectator-board {width:calc(100% - 16px);--tile-h:clamp(56px,15.5vw,77px)}
+  #c-battle .match-status>div {flex-direction:column;align-items:start;gap:0}
+  #c-battle .match-status strong {font-size:14px}
+  #c-battle .match-status span {font-size:10px}
+  #c-battle .match-status nav {gap:1px}
+  #c-battle .match-status>b {font-size:13px}
+  #c-battle .match-status nav button, #c-battle .map-toolbar button, #c-battle .compact-hand header button, #c-battle .latest-action button {font-size:12px;min-height:30px;padding:2px}
+  #c-battle .compact-roster {gap:4px}
+  #c-battle .compact-player {padding:3px;align-items:center;gap:2px;min-height:78px}
+  #c-battle .compact-player>div:first-child {width:100%;font-size:11px;justify-content:center;gap:1px}
+  #c-battle .compact-player .seat {position:static;transform:none;width:19px;height:22px}
+  #c-battle .compact-player p {display:grid;grid-template-columns:1fr 1fr;font-size:10px;gap:1px 4px}
+  #c-battle .compact-player .compact-character {max-width:100%;font-size:11px;line-height:14px}
+  #c-battle .compact-player .compact-target {padding:2px;font-size:11px}
+  #c-battle .compact-player .c-vital {height:4px}
+  #c-battle .compact-grid {padding:3px}
+  #c-battle .cell .pieces {height:45%}
+  #c-battle .cell .region-name {white-space:normal;word-break:break-all;text-wrap:balance;line-height:1.08;font-size:clamp(10px,2.9vw,13px);background:none;padding:0}
+  #c-battle .cell .region-name[data-long] {width:2em}
+  #c-battle .cell .map-markers {top:0;left:0}
+  #c-battle .cell .map-markers span {width:10px;height:10px;font-size:9px}
+  #c-battle .cell.c-self:not(.picked) {box-shadow:inset 0 0 0 2px #216cab}
+  #c-battle .spectator-tabs button {font-size:11px;white-space:normal;padding:3px}
+  #c-battle .compact-card strong {font-size:clamp(12px,3.6vw,15px)}
+  #c-battle .compact-card>span, #c-battle .compact-card small {font-size:clamp(10px,2.8vw,12px)}
+  #c-battle .compact-card {padding:5px 4px}
+  #c-battle .compact-card::before {inset:2px}
+}
+#c-battle .compact-player .equipment-line b {color:#754122}
+#c-battle .cell.land.water .map-markers .water-badge {display:inline-flex;background:#175869}
+#c-battle .cell.closed-region .region-name::after {content:none}
+#c-battle .cell.closed-region .region-name {text-decoration:line-through}
+#c-battle .compact-cards:has(>.empty:only-child) {grid-template-rows:auto;grid-auto-columns:100%;padding-top:16px}
+#c-battle .compact-cards .empty {padding:8px 0}
+@media(max-width:680px){
+  #c-battle .compact-player .mobile-equipment-count {display:none}
+  #c-battle .compact-player .compact-character {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+#c-battle .compact-card strong{font-family:"Microsoft YaHei",Inter,"Noto Sans CJK SC",sans-serif}

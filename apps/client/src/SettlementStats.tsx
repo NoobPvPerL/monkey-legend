@@ -13,5 +13,5 @@ export function eliminationCauses(events:OnlineGame['events']):Map<number,string
 }
 export default function SettlementStats({game,members}:{game:OnlineGame;members:(Member|null)[]}){
  const causes=eliminationCauses(game.events);
- return <div className="settlement-stats"><table><caption>个人战绩</caption><thead><tr><th>玩家</th><th>击杀</th><th>伤害</th><th>状态</th></tr></thead><tbody>{game.players.map(player=><tr key={player.seat}><th scope="row">{members[player.seat]?.name??`S${player.seat+1}`}</th><td>{player.kills}</td><td>{player.damage}</td><td>{player.hp>0?'存活':causes.get(player.seat)??'已淘汰'}</td></tr>)}</tbody></table><p>击杀只计对敌人造成致命伤害；毒圈、轰炸或野人淘汰不计玩家击杀。伤害只计敌人实际损失的生命。</p></div>;
+ return <div className="settlement-stats"><table><caption>个人战绩</caption><thead><tr><th scope="col">玩家</th><th scope="col">击杀</th><th scope="col">伤害</th><th scope="col">状态</th></tr></thead><tbody>{game.players.map(player=><tr key={player.seat}><th scope="row">{members[player.seat]?.name??`S${player.seat+1}`}</th><td>{player.kills}</td><td>{player.damage}</td><td><span className={player.hp>0?'c-survivor':undefined}>{player.hp>0?'存活':causes.get(player.seat)??'已淘汰'}</span></td></tr>)}</tbody></table><p>击杀只计对敌人造成致命伤害；毒圈、轰炸或野人淘汰不计玩家击杀。伤害只计敌人实际损失的生命。</p></div>;
 }
