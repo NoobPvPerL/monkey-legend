@@ -21,3 +21,36 @@ it('D SQL group card keeps group identity even with one selected target',async()
 it('D SQL actual magma plus Small sharing academy is immune before shield/guard consumption',async()=>{let s=fixture([null,'course-007',null,null],['character-052','character-041','character-025','character-031']);s.players[0].cell='r4c8';s.players[1].hp=s.players[1].maxHp=10;s.players[1].shield=2;equip(s,1,'basic-070#01');s.stage4!.durability['basic-070#01']=2;s=await go(s,{type:'skill',kind:'magma'});expect(s.players[1]).toMatchObject({hp:10,shield:2});expect(s.stage4!.durability['basic-070#01']).toBe(2);});
 it('D SQL consent timeout and merged monkey18 permission persist exactly across JSON save',async()=>{for(const accept of [true,false]){let s=fixture([null,'course-007',null,null],['character-022','character-016','character-025','character-031']);s=await go(s,{type:'skill',kind:'dog',target:1,direction:'left'});const choice=s.choice!.id,deadline=s.choice!.deadline;s=JSON.parse(JSON.stringify(s));s=accept?await go(s,{type:'choose',choice,accept:true}):await go(s,{type:'tick'},true,deadline);expect(s.choice).toBeNull();expect(Object.values(s.stage3!.e!.permissions)).toContain(accept);expect(s.events.filter(e=>e.type==='choice'&&e.text.endsWith('course-leave'))).toHaveLength(1);}});
 it('D migration preserves saved v23 dispatch and does not attach D courses/state',async()=>{let s=base('web-v0.1.23',['character-048','character-008','character-025','character-031']);p4Initialize(s,['course-004',null,null,null]);s=await go(s,{type:'course',kind:'run',cell:'r3c4'});expect(s.version).toBe('web-v0.1.23');expect(s.p4).not.toHaveProperty('d');});
+
+for(const [kind,hasCourse] of [['teleport',false],['teleport',true],['move',false]] as const){
+ it(`D SQL west carry ${kind} with passenger commute=${hasCourse} matches TS at every command`,async()=>{
+  let s=fixture([null,hasCourse?'course-007':null,null,null],['character-040','character-048','character-025','character-031']);
+  s.players[0].cell='r3c7';
+  s.players[1].cell='r2c7';
+  const flight=kind==='teleport',allowed=!flight||hasCourse;
+  if(flight)equip(s,0,'basic-074#01');
+  else s.random.dice=[2,2];
+  validateState(s);
+  if(flight)s=await go(s,{type:'skill',kind:'flight',cell:'r3c8'});
+  else {
+   s=await go(s,{type:'move',direction:'right'});
+   s=await go(s,{type:'step',path:['r3c8']});
+  }
+  expect(s.choice).toMatchObject({kind:'west-carry',actor:0,data:{kind}});
+  const saved=JSON.stringify(s);
+  s=JSON.parse(saved);
+  for(const seat of [0,1,2,3]){
+   const view=await q('select ml_private.public_view($1::jsonb,$2) v',[saved,seat]);
+   expect(view.choice).toEqual(JSON.parse(JSON.stringify(publicView(s,seat).choice)));
+   expect(view.p4).not.toHaveProperty('d');
+   if(seat===0)expect(view.choice.options['1'].includes('r4c8')).toBe(allowed);
+   else for(const key of ['data','options','targets'])expect(view.choice).not.toHaveProperty(key);
+  }
+  const choose={type:'choose',choice:s.choice!.id,target:1,cell:'r4c8'};
+  if(!allowed)s=await go(s,choose,false);
+  const cell=allowed?'r4c8':'r3c7';
+  s=await go(s,{...choose,cell});
+  expect(s.players[1].cell).toBe(cell);
+  expect(s.choice).toBeNull();
+ });
+}
