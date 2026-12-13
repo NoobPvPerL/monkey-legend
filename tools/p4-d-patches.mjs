@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 const replace=(s,a,b)=>{assert(s.includes(a),'Missing D patch '+a.slice(0,140));return s.replaceAll(a,()=>b);};
 function cardDamageCalls(s){const marker='ml_p4d.damage(s,';let at=0;while((at=s.indexOf(marker,at))>=0){const start=at+marker.length;let i=start,depth=1,quoted=false;for(;i<s.length;i++){if(s[i]==="'"){if(quoted&&s[i+1]==="'"){i++;continue;}quoted=!quoted;continue;}if(quoted)continue;if(s[i]==='(')depth++;if(s[i]===')'){depth--;if(depth===0)break;}if(s[i]===','&&depth===1)break;}assert(i<s.length,'Balanced card damage');const expr=s.slice(start,i),wrapped="ml_p4d.p4d_card_hits(s,s#>'{cardStack,stack,-1}',"+expr+')';s=s.slice(0,start)+wrapped+s.slice(i);at=start+wrapped.length;}return s;}
 export function patchP4D(name,raw){let s=raw;
+ // watch_view starts from seat 0, which may be the west-carry chooser.
+ if(name==='watch_view')s=replace(s,"if g->'choice'<>'null'::jsonb then",`if g#>>'{choice,kind}'='west-carry' then
+   g:=jsonb_set(g,'{choice}',jsonb_build_object('id',g#>'{choice,id}','kind',g#>'{choice,kind}','actor',g#>'{choice,actor}','deadline',g#>'{choice,deadline}'));
+  elsif g->'choice'<>'null'::jsonb then`);
  if(['p3_potato_cells','p3g_cube_cells','p3h_leap_cells','p4c_run_cells'].includes(name))s=replace(s,'where ',"where ml_p4d.p4d_teleport_allowed(s,a,c->>'id') and ");
  if(name==='stage3_locations')s=replace(s,'where ml_p4d.stage3_can_enter',"where ml_p4d.p4d_teleport_allowed(s,a,c#>>'{}') and ml_p4d.stage3_can_enter");
  if(name==='p4c_run'||name==='p3h_leap_move')s=replace(s,'ml_p4d.stage3_relocate(s,a,cell,true)','ml_p4d.stage3_relocate(s,a,cell,true,true,\'teleport\')');
@@ -47,7 +51,12 @@ export function patchP4D(name,raw){let s=raw;
  if(name==='p4a_actions'||name==='p4a_public')s=s.replace('function ml_p4d.'+name+'(','function ml_p4d.'+name.replace('p4a_','p4c_')+'_base(');
  if(name==='p3g_dispatch_core')s=replace(s,'ml_p4d.p4c_course(s,cmd,at)','ml_p4d.p4d_course(s,cmd,at)');
  if(name==='stage3_handle_task')s=s.replace(/\bbegin\b/i,"begin if t->>'action'='carry' then return ml_p4d.p4d_carry_task(s,t,at);end if;if t->>'action'='p4d-consent' then return ml_p4d.p4d_task(s,t,at);end if;");
- if(name==='choose_before_stage4')s=s.replace(/\bbegin\b/i,"begin if kind='west-carry' then return ml_p4d.p4d_carry_choose(s,cmd);end if;");
+ // Keep choice validation and the common pump/resume path around D's carry logic.
+ if(name==='choose_before_stage4'){
+  const branch=/^ when 'west-carry' then if target is not null then .*?end if;$/gm;
+  assert.equal(s.match(branch)?.length,1,'Expected one west-carry branch');
+  s=s.replace(branch," when 'west-carry' then s:=ml_p4d.p4d_carry_choose(s,cmd);");
+ }
  if(name==='playtest_role_choice')s=replace(s,"('course-run','course-rescue','course-refresh')","('course-leave','course-run','course-rescue','course-refresh')");
  if(name==='choose')s=s.replace(/\bbegin\b/i,"begin if c->>'kind'='course-leave' then perform ml_p4d.need(cmd->'choice'=c->'id' and (cmd->>'actor')::int=(c->>'actor')::int,'选择窗口已过期');s:=ml_p4d.p4d_choose(s,cmd,timeout);if timeout then s:=ml_p4d.emit(s,'timeout',ml_p4d.name(s,(c->>'actor')::int)||' 选择超时：'||(c->>'kind'));end if;s:=s||jsonb_build_object('choice',null,'phase','resolving');s:=ml_p4d.pump(s,at);if s->'choice'='null'::jsonb and s->'queue'='[]'::jsonb and s->>'phase'='resolving' and s->'movement'='null'::jsonb and ml_p4d.stage3_alive(s,(s->>'active')::int) then s:=ml_p4d.resume(jsonb_set(s,'{phase}','\"action\"'),at);end if;return s;end if;");
  if(name==='p3e_start')s=s.replace(/\bbegin\b/i,"begin s:=jsonb_set(s,'{p4,d,consents}','{}');");

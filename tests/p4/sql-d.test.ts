@@ -54,3 +54,32 @@ for(const [kind,hasCourse] of [['teleport',false],['teleport',true],['move',fals
   expect(s.choice).toBeNull();
  });
 }
+
+for(const scenario of ['wrong actor','stale choice','skip','timeout'] as const){
+ it(`D SQL west carry after reload: ${scenario}`,async()=>{
+  let s=fixture([null,null,null,null],['character-040','character-048','character-025','character-031']);
+  s.players[0].cell='r3c7';
+  s.players[1].cell='r2c7';
+  equip(s,0,'basic-074#01');
+  s=JSON.parse(JSON.stringify(await go(s,{type:'skill',kind:'flight',cell:'r3c8'})));
+  expect(s.choice).toMatchObject({kind:'west-carry',actor:0});
+  const {id,deadline}=s.choice!;
+  const valid={type:'choose',choice:id,target:1,cell:'r3c7'};
+  const budget=s.clock.remaining;
+  if(scenario==='wrong actor'||scenario==='stale choice'){
+   const invalid=scenario==='wrong actor'?{...valid,actor:2}:{...valid,choice:id+1};
+   s=await go(s,invalid,false);
+   expect(s.choice?.id).toBe(id);
+   s=await go(s,valid);
+   expect(s.players[1].cell).toBe('r3c7');
+  }else{
+   s=scenario==='timeout'?await go(s,{type:'tick'},true,deadline):await go(s,{type:'choose',choice:id});
+   expect(s.players[1].cell).toBe('r2c7');
+  }
+  expect(s.choice).toBeNull();
+  expect(s.queue).toEqual([]);
+  expect(s.phase).toBe('action');
+  expect(s.clock).toMatchObject({remaining:budget,since:s.time});
+  expect(s.players[0].ap).toBe(18);
+ });
+}
