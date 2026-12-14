@@ -4,7 +4,7 @@ import {readFile,readdir,writeFile,realpath} from 'node:fs/promises';
 import {resolve,join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
-import {spawn} from 'node:child_process';
+import {spawn,execFileSync} from 'node:child_process';
 import {createServer} from 'node:net';
 import assert from 'node:assert/strict';
 import {PGlite} from '@electric-sql/pglite';
@@ -27,6 +27,10 @@ try{
  for(let base=18;base<profile.engineRevision;base++){const name=p3UpgradeFile(base);assert.equal(hash(await readFile(join(delivery,name))),dm.files[name]);}
  assert.equal(JSON.parse(await readFile(join(source,'package.json'),'utf8')).version,profile.version);
  mark('every manifest file, archive binding, source/SQL snapshot and migration byte');
+ if(profile.engineRevision>=31){
+  execFileSync(process.execPath,['tools/generate-performance-v31.mjs','--check'],{cwd:source});
+  mark('extracted performance overlay matches release engine, fragments and generated SQL (not applied)');
+ }
  // Resolve dependencies from this extraction; a parent checkout is never a fallback.
  const require=createRequire(join(source,'package.json')),pkg=JSON.parse(await readFile(join(source,'package.json'),'utf8'));
  for(const name of [...Object.keys(pkg.dependencies),'@electric-sql/pglite','esbuild'])assert((await realpath(require.resolve(name))).startsWith(join(source,'node_modules')+sep),'Dependency fell back outside extraction: '+name);

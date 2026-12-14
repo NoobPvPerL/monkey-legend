@@ -163,6 +163,11 @@ def main():
     parser.add_argument('--snapshot', action='store_true')
     parser.add_argument('--state', type=Path, default=ROOT/'.release-cache/p3-package-current.json')
     args = parser.parse_args()
+    if (args.check or args.assemble) and PROFILE['engineRevision'] >= 31:
+        # Verify the reviewed post-migration overlay without applying SQL or
+        # changing the JSON-only stdout contract of --check.
+        subprocess.run(['node', 'tools/generate-performance-v31.mjs', '--check'],
+                       cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     if args.check:
         paths = plan(args.suffix)
         print(json.dumps({'profile': PROFILE, 'outputs': {k: str(v) for k, v in paths.items()},

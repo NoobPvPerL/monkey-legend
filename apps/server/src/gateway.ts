@@ -42,6 +42,15 @@ export function createGateway(options:Options) {
    if(!reply.ok&&/接管|凭据|座位|已关闭|不存在/.test(reply.error??''))fence(reply.error!);
   };
   let group:Set<()=>void>|undefined,roomKey='',pending=false,nextChat=0;
+  // Only the periodic fallback may reuse a recent observation. Start a new
+  // interval on successful, same-binding snapshots, never on transport errors.
+  let freshUntil=0;
+  const observe=(reply:RoomReply,start:number)=>{
+   const snap=reply.snapshot;
+   if(!closed&&bound&&reply.ok&&!reply.left&&!reply.duplicate&&snap&&snap.roomId===bound.roomId&&
+      snap.epoch===bound.epoch&&snap.memberId===latest?.memberId&&snap.seat===latest?.seat)
+    freshUntil=start+Math.min(options.pollMs??2000,1000);
+  };
   const notify=()=>{
    const recipients=group;
    // Flush the initiator's ack before starting the other seats' projections.
@@ -85,7 +94,10 @@ export function createGateway(options:Options) {
     try {
      if(bound.kind==='spectator'&&parsed.data.op!=='watch-leave'||bound.kind==='player'&&parsed.data.op==='watch-leave'){respond({ok:false,error:'观众不能操作玩家座位'});return;}
      const payload=parsed.data.op==='watch-leave'?{op:'leave',requestId:parsed.data.requestId}:parsed.data;
+     freshUntil=0;
+     const start=performance.now();
      const reply=await options.rpc(roomRpc(),{p_request:{...identity(),...payload}}) as RoomReply;
+     observe(reply,start);
      if(reply.left&&reply.ok){notify();unregister();bound=null;latest=null;}
      else publish(reply);
      respond(reply);
@@ -112,6 +124,8 @@ export function createGateway(options:Options) {
     ?{roomRevision:previous.roomRevision,revision:previous.game.revision,matchId:previous.matchId}:{};
    void track((async()=>{
     try{
+     freshUntil=0;
+     const start=performance.now();
      const reply=await options.rpc(roomRpc(),{p_request:{...identity(),op:'view',...known}}) as RoomReply&{reuseGame?:boolean};
      if(closed||!bound||latest!==previous)return;
      if(queued){pending=true;return;}
@@ -120,15 +134,18 @@ export function createGateway(options:Options) {
       if(!snap||!previous?.game||snap.roomId!==previous.roomId||snap.matchId!==previous.matchId||
          snap.epoch!==previous.epoch||snap.memberId!==previous.memberId||snap.roomRevision!==previous.roomRevision)return;
       snap.game=previous.game;
+      observe(reply,start);
       if(JSON.stringify([snap.members,snap.spectators])===JSON.stringify([previous.members,previous.spectators]))return;
-     }
+     }else observe(reply,start);
      publish(reply);
     }catch{if(!closed)socket.emit('availability',{ok:false});}
     finally{busy=false;if(pending)refresh();}
    })());
   }
   const timer=setInterval(()=>{
-   refresh();
+   // A slow poll already covers this interval. Do not turn a missed timer
+   // into a catch-up read; actual peer invalidations still set pending.
+   if(!busy&&performance.now()>=freshUntil)refresh();
    if(!bound||closed||queued||Date.now()<nextChat)return;
    nextChat=Infinity;
    const history=chatAfter===undefined,reader=bound;

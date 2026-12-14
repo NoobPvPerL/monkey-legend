@@ -157,3 +157,4 @@ vite.config.ts.timestamp-*
 /server-dist/
 /config/workbuddy-public.json
 /.release-cache/
+/artifacts/render-staging/
