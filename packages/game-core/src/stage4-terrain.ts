@@ -1,3 +1,4 @@
+import {g4Uncapped} from './p4-g4-state';
 import {hEquipmentCards,hEquipmentSource} from './p3-h-equipment';
 import {hPendingBirth} from './p3-h-leap';
 import {fUncapped} from './p3-f';
@@ -9,10 +10,10 @@ import {gEnabled,gState} from './p3-g-state';
 import {roleEffectAllowed} from './character-effects';
 import {basicMoveCost,normalDrawCount,personalStartAp,foodHealing,locationCardAllowed,locationEffectAllowed,stopsWalking} from './locations';
 export const ignoreLocation=(s:GameState,a:number)=>gEnabled(s.version)?hEquipmentCards(s,a).some(c=>gState(s).gearTerrain[c]&&equipmentDefinition(s as GameState&ResourceState,c)==='basic-069'&&roleEffectAllowed({...hEquipmentSource(s as GameState&ResourceState,a,c),origin:'equipment'},s.players[a])):Boolean(s.stage4?.terrainIgnore[a]&&equipped(s as GameState&ResourceState,a,'basic-069'));
-export const terrainMoveCost=(s:GameState,a:number)=>hPendingBirth(s,a)||ignoreLocation(s,a)?1:basicMoveCost(s.version,s.players[a].cell);
+export const terrainMoveCost=(s:GameState,a:number)=>s.players[a].godState&&!s.players[a].godBirth||hPendingBirth(s,a)||ignoreLocation(s,a)?1:basicMoveCost(s.version,s.players[a].cell);
 export const terrainDraw=(s:GameState,a:number)=>ignoreLocation(s,a)?s.round===1?0:2:normalDrawCount(s.version,s.players[a].cell,s.round);
 export const terrainAp=(s:GameState,a:number)=>ignoreLocation(s,a)?s.players[a].character==='character-031'?Math.max(6,s.players[a].ap):s.players[a].ap:personalStartAp(s.version,s.players[a],s.round);
-export const terrainHealing=(s:GameState,a:number,amount:number)=>ignoreLocation(s,a)?s.players[a].character==='character-027'?0:fUncapped(s as GameState&import('./stage3-resources').ResourceState,a)?amount:Math.min(Math.max(0,s.players[a].maxHp-s.players[a].hp),amount):foodHealing(s.version,s.players[a],amount);
+export const terrainHealing=(s:GameState,a:number,amount:number)=>g4Uncapped(s,a)?ignoreLocation(s,a)?amount:foodHealing(s.version,s.players[a],amount,true):ignoreLocation(s,a)?s.players[a].character==='character-027'?0:fUncapped(s as GameState&import('./stage3-resources').ResourceState,a)?amount:Math.min(Math.max(0,s.players[a].maxHp-s.players[a].hp),amount):foodHealing(s.version,s.players[a],amount);
 export const terrainCard=(s:GameState,a:number,card:string)=>ignoreLocation(s,a)||locationCardAllowed(s.version,s.players[a].cell,card);
 export const terrainEffect=(s:GameState,a:number,card:string)=>ignoreLocation(s,a)||locationEffectAllowed(s.version,s.players[a].cell,card);
 export const terrainStops=(s:GameState,a:number,cell:string)=>!ignoreLocation(s,a)&&stopsWalking(s.version,cell);

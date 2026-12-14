@@ -1,0 +1,7 @@
+{
+  "started": "2026-10-24T08:15:34.830Z",
+  "ended": "2026-10-24T08:31:29.760Z",
+  "exitCode": 0,
+  "scope": "P4 snapshot runtime and all inherited suites; inherited artifact outputs restored, rerun evidence separately stored",
+  "restoredInheritedArtifacts": []
+}

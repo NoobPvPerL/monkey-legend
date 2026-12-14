@@ -12,9 +12,9 @@ export function personalStartAp(version:string,p:LocationPlayer,round:number):nu
  let ap=p.character==='character-031'&&p.ap<6?6:p.ap;
  if(isClassicVersion(version)&&round>1&&regionAt(version,p.cell)==='尚德荟')ap+=policy.campus.apBonus;return ap;
 }
-export function foodHealing(version:string,p:LocationPlayer,base:number):number {
+export function foodHealing(version:string,p:LocationPlayer,base:number,uncapped=false):number {
  if(p.hp<=0||p.character==='character-027')return 0;
- const cap=hasP3FRules(version)&&p.character==='character-019'?Infinity:Math.max(0,p.maxHp-p.hp);
+ const cap=uncapped||hasP3FRules(version)&&p.character==='character-019'?Infinity:Math.max(0,p.maxHp-p.hp);
  return Math.min(cap,base+(isClassicVersion(version)&&regionAt(version,p.cell)==='XDF'?policy.xdf.foodHealBonus:0));
 }
 export function locationCardAllowed(version:string,cell:string,card:string):boolean {

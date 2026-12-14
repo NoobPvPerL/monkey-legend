@@ -1,3 +1,4 @@
+import {GodLobby} from './P4Gods';
 import {useNavigationGuard} from './use-navigation-guard';
 import {lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
@@ -15,6 +16,7 @@ import {commandError,prepareGameCommand,prepareDraftCommand} from './interaction
 import './style.css';
 import './online.css';
 import './tabletop/entry.css';
+import './p4-gods.css';
 import CampusBoard from './tabletop/entryArt';
 import {CURRENT_RULE_VERSION} from '../../../packages/online/src/version';
 import {runtimeForVersion} from '../../../packages/game-data/src/index';
@@ -90,7 +92,7 @@ function App(){
   transport.connect();return()=>{dead=true;transport.removeAllListeners();transport.disconnect();if(socket.current===transport)socket.current=null;};
  },[attachment]);
  const send=(command:OnlineCommand)=>{if(pending.current||!connected||revoked)return;try{sessionStorage.setItem(pendingKey.current,JSON.stringify(command));pending.current=command;setBusy(true);flush();}catch{setError('无法保存待确认操作，请允许本站存储');}};
- const lobby=(op:'ready'|'mode'|'start'|'leave',extra:Record<string,unknown>={})=>{if(!room)return;send({op,requestId:crypto.randomUUID(),roomRevision:room.roomRevision,...extra} as OnlineCommand);};
+ const lobby=(op:'ready'|'mode'|'start'|'leave'|'configure-gods',extra:Record<string,unknown>={})=>{if(!room)return;send({op,requestId:crypto.randomUUID(),roomRevision:room.roomRevision,...extra} as OnlineCommand);};
  const game=(intent:Intent)=>{const latest=snapshot.current;if(!room||!latest)return;const prepared=prepareGameCommand(room,latest,intent,crypto.randomUUID(),latest.serverTime+performance.now()-acceptedAt.current);if(prepared.command)send(prepared.command);else setError(prepared.error??'请查看最新状态后重试');};
  const draft=(intent:DraftPickIntent)=>{const latest=snapshot.current;if(!room||!latest)return;const prepared=prepareDraftCommand(room,latest,intent,crypto.randomUUID(),latest.serverTime+performance.now()-acceptedAt.current);if(prepared.command)send(prepared.command);else setError(prepared.error??'请查看最新选角状态');};
  const enter=(op:'create'|'join'|'watch')=>{
@@ -144,6 +146,7 @@ function App(){
  </main>;
  const watching=room.role==='spectator';
  const host=!watching&&room.host===room.memberId,pre=room.status==='lobby'||room.status==='finished',disabled=busy||!connected||revoked;
+ const gods=<GodLobby room={room} disabled={disabled} configure={enabled=>lobby('configure-gods',{enabled})}/>;
  const readyCount=room.members.filter(m=>m?.ready&&m.online).length;
  const readiness=<span role="status" className="entry-ready">{readyCount} / 4 已准备</span>;
  const lobbyVisible=pre&&(!room.game||(!watching&&showLobby));
@@ -154,11 +157,13 @@ function App(){
   {room.role==='spectator'?room.game?<SpectatorBoard snapshot={room} animations={animations} onToggleAnimations={()=>setAnimations(!animations)} busy={disabled} onLeave={()=>send({op:'watch-leave',requestId:crypto.randomUUID()})}/>:room.status==='drafting'?null:<section className="room-lobby entry-watch"><h2>观战席 · <strong className="room-code">{room.code}</strong>{readiness}</h2>
    <p>等待玩家开局。你可以查看全部玩家手牌并参与聊天。</p>
    <LobbySeats room={room}/>
+   {gods}
    <div className="lobby-actions"><span>{room.mode==='team'?'双人同盟 · 随机2对2':'各自为战'}</span><button disabled={disabled} onClick={()=>send({op:'watch-leave',requestId:crypto.randomUUID()})}>离开观战</button></div></section>:room.game&&!(pre&&showLobby)&&<OnlineBoard snapshot={room} send={game} busy={disabled} onRematch={()=>setShowLobby(true)} animations={animations} onToggleAnimations={()=>setAnimations(!animations)}/>}
   {showSpectators&&<Dialog title="观战席" onClose={()=>setShowSpectators(false)}><p>观战者可查看全部玩家手牌；不占玩家座位，可参与聊天。</p>{room.spectators?.length?room.spectators.map(viewer=><p key={viewer.id}>{viewer.name} · {viewer.online?'在线':'离线暂留'}</p>):<p>暂无观众</p>}</Dialog>}
   {room.role!=='spectator'&&pre&&(!room.game||showLobby)&&<section className="room-lobby"><h2>{room.status==='finished'?'再来一局':'好友房'} <strong className="room-code">{room.code}</strong>{readiness}</h2>
    <p>四人在线并全部准备后，由房主开始。观战者可查看全部手牌。</p>
    <LobbySeats room={room}/>
+   {gods}
    <div className="lobby-actions"><label>游戏模式 <select value={room.mode} disabled={!host||disabled} onChange={e=>lobby('mode',{mode:e.target.value})}><option value="ffa">各自为战</option><option value="team">双人同盟 · 随机2对2</option></select></label><button className="primary" disabled={disabled} onClick={()=>lobby('ready',{ready:!room.members[room.seat]?.ready})}>{room.members[room.seat]?.ready?'取消准备':'准备'}</button>
     {host&&<button className="primary" disabled={disabled||room.members.some(m=>!m?.online||!m.ready)} onClick={()=>lobby('start')}>开始对局</button>}{room.game&&<button onClick={()=>setShowLobby(false)}>查看上局结算</button>}<button disabled={disabled} onClick={()=>lobby('leave')}>离开房间</button></div><small>成员或模式变化会清空准备。开局前断线保留座位2分钟；断线期间继续计时。</small></section>}
  </div>;

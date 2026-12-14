@@ -1,0 +1,3426 @@
+{
+  ".gitattributes": {
+    "bytes": 115,
+    "sha256": "4925621403d368c03668d98a3509b57ba57c73bc09925979aa0578c4e7d1461c"
+  },
+  ".gitignore": {
+    "bytes": 2647,
+    "sha256": "a56efe7a84a710a7396b53dc6a4aa85138a942df7cfefbe8c950b45f7b8ef0d8"
+  },
+  "README.md": {
+    "bytes": 5722,
+    "sha256": "0c37da08ce33bf5a2a43df217b6cf60c9bac05bdba11fcb201bbb2a40b8ff5a0"
+  },
+  "apps/client/index.html": {
+    "bytes": 318,
+    "sha256": "030409a187ca62ed5f243ed0a7bebe7cbb2536b5b53a52bdb6b370d2a536f99c"
+  },
+  "apps/client/src/ActionPanel.tsx": {
+    "bytes": 2019,
+    "sha256": "8ae7c9000f24a859d884150526198c4c8f5b7900721cb89fca449e8c42858a2d"
+  },
+  "apps/client/src/BatchGRules.tsx": {
+    "bytes": 2598,
+    "sha256": "05de0a6a78d090585d4d5daf50c02411bbabae018e596ad9b4a69dacdf324c0c"
+  },
+  "apps/client/src/BatchHRules.tsx": {
+    "bytes": 3263,
+    "sha256": "c039c26e08c4fd740ecd641570090662e08018274f35daf2dbd5e3c75da845d1"
+  },
+  "apps/client/src/BattleMap.tsx": {
+    "bytes": 733,
+    "sha256": "9a469aef7b3521414c52067a0f819e99cc151bea27357887e20dd5f106673510"
+  },
+  "apps/client/src/CardEffectSummary.tsx": {
+    "bytes": 1411,
+    "sha256": "2ee51935a3b940f77fb8f9867111e59247c5f1370a3c2489d56c814afb4d4e65"
+  },
+  "apps/client/src/CompactText.tsx": {
+    "bytes": 2739,
+    "sha256": "efc00fdca4ee8513d84b08e2dc1c08f1aa66270c4e10955bb3ec39a33fd45929"
+  },
+  "apps/client/src/Dialog.tsx": {
+    "bytes": 2355,
+    "sha256": "876b1aad03a4ff87bc930bb2650d6c9dcf98fc7e174f939fb93a57d9e71ab806"
+  },
+  "apps/client/src/DraftBoard.tsx": {
+    "bytes": 4559,
+    "sha256": "431f15ac97358430033ae1867cab31d33152bc7741c3f5f7ca3bf7382d03f3a4"
+  },
+  "apps/client/src/LocalTable.tsx": {
+    "bytes": 19943,
+    "sha256": "b1d9744b4a3c3517d062b1ed9fe36ff1c4460d636cc039cfad7818f4dc91274b"
+  },
+  "apps/client/src/MapMarkers.tsx": {
+    "bytes": 550,
+    "sha256": "ab251aaf167725170e0938f15d4794dab90e110cc508fe987f06e57414ecb7e9"
+  },
+  "apps/client/src/MatchEffects.tsx": {
+    "bytes": 2400,
+    "sha256": "92c4ad97b1d4ca3ee9f3e295dcbed92ea43b255f893a33799f0dd5be6f867855"
+  },
+  "apps/client/src/ObserverForecast.tsx": {
+    "bytes": 336,
+    "sha256": "f8d2a364d00b0a8921762f53675139f9ae49789036d33e7126308da8fcf81e93"
+  },
+  "apps/client/src/OnlineBoard.tsx": {
+    "bytes": 33684,
+    "sha256": "8d4a127675a5c06557bc90f8efd8d6fcb5b20de6ac87de601f444a655c259357"
+  },
+  "apps/client/src/P4Courses.tsx": {
+    "bytes": 6790,
+    "sha256": "3cb777bb20bd6985ae55adc44bff532ff11e3804ba5df3ac0b8fa6070b7b91d1"
+  },
+  "apps/client/src/RoomChat.tsx": {
+    "bytes": 6549,
+    "sha256": "1ae29d2eb54f2775f0358b9c6579fe6ade730fd9187431ef6036cb10d451e95a"
+  },
+  "apps/client/src/SettlementStats.tsx": {
+    "bytes": 1409,
+    "sha256": "78eadfbe67e8189aa80626c5f848038d2d2658ad60ddb9bf8a2af9969e954da7"
+  },
+  "apps/client/src/SpectatorBoard.tsx": {
+    "bytes": 10610,
+    "sha256": "9ab4055dbee9e1f6dc608cafcc43a41c2c9a000146ce4eab5c23d73dbe6b0c90"
+  },
+  "apps/client/src/Stage3Controls.tsx": {
+    "bytes": 32847,
+    "sha256": "531c30fedac7a9ae9fb7f5d0a05ec10178f4f60d36255808351f4769aab7c176"
+  },
+  "apps/client/src/Stage3Rules.tsx": {
+    "bytes": 9086,
+    "sha256": "388bb98204cb24bd056e1cecb6595536c82357bed3704d4840f09dd799b7f396"
+  },
+  "apps/client/src/Stage3Status.tsx": {
+    "bytes": 4902,
+    "sha256": "96c054ea3f62d9c86c915078102eacf63c1d94d8d4fbfc56610c2af5daae7552"
+  },
+  "apps/client/src/Stage4Controls.tsx": {
+    "bytes": 16541,
+    "sha256": "f5cc97e7c96730e339732e4d37db0a7701487beb749d682d2c9156cb8cdca2aa"
+  },
+  "apps/client/src/board-feedback.ts": {
+    "bytes": 3175,
+    "sha256": "2467bfc58b6a3d84bafae98112910e2a1870ab4953fa1ada0fc073e00a7d67d7"
+  },
+  "apps/client/src/board-form-state.ts": {
+    "bytes": 254,
+    "sha256": "a9987b41312619ee40c8d3b08834c53ded2df0a348f878945da1b52375458886"
+  },
+  "apps/client/src/c-role-status.ts": {
+    "bytes": 3148,
+    "sha256": "586e315aedba466e29e92d03e6fad1a88b01011b6898524a8e52604afd4e8864"
+  },
+  "apps/client/src/card-cost-label.ts": {
+    "bytes": 763,
+    "sha256": "e92c2bab296204efc228816d6368fda8b37a688a874eb04be3601391f92b0612"
+  },
+  "apps/client/src/card-effect-description.ts": {
+    "bytes": 1997,
+    "sha256": "d968a17831567625c908c700cfee769cc929746f7faf0f469ac750f6c4f38a77"
+  },
+  "apps/client/src/environment-view.ts": {
+    "bytes": 1977,
+    "sha256": "f84dacdc3ad78ad02c230d9f1893246b1627d590d3bfe2e1d645095c77a73b6d"
+  },
+  "apps/client/src/game-audio.ts": {
+    "bytes": 1565,
+    "sha256": "f4d9a0b4eb173948aafe56862dde8584ac103e43dde16357b5f7cd46ffb9c6ef"
+  },
+  "apps/client/src/interaction-guards.ts": {
+    "bytes": 7957,
+    "sha256": "a8315c6e2b98df2453dfc7ea0c3b005ffcb0c55dad7e8de88796e0bd00dc158d"
+  },
+  "apps/client/src/main.tsx": {
+    "bytes": 16085,
+    "sha256": "59f6fbab3802087d5249f7b91fa62119f9005069f24d36dfb520f73b854fb2e7"
+  },
+  "apps/client/src/online.css": {
+    "bytes": 48744,
+    "sha256": "88e49dfe35c8c4b679c1638cf89d943ad88d593e1f1e4b14944add2a92a67b3b"
+  },
+  "apps/client/src/stage4-guards.ts": {
+    "bytes": 5491,
+    "sha256": "9ae241af1d6038574ab3055177ba77e0a24c7e08510a8562893185a5788b3479"
+  },
+  "apps/client/src/style.css": {
+    "bytes": 15492,
+    "sha256": "ce39feb13402c200a91d9b2991c76bd8315ee165639690293d7eda3a3f2dd280"
+  },
+  "apps/client/src/use-hand-scroll.ts": {
+    "bytes": 2687,
+    "sha256": "b1ead1f6adaedf47bc823106bf7c586337736999a996849626397f69003d83ba"
+  },
+  "apps/client/src/use-navigation-guard.ts": {
+    "bytes": 1174,
+    "sha256": "a51bcebd2d9e4e28892878f553017d5bacc0240755b78d6bc428a9c3dd0faa22"
+  },
+  "apps/server/src/cloud.ts": {
+    "bytes": 1267,
+    "sha256": "c123929c5764c8598a0f39c00ad3339a3f32f7d1680b8ab7ecda43fd1e65f99e"
+  },
+  "apps/server/src/gateway.ts": {
+    "bytes": 8866,
+    "sha256": "9a0d8f72ca0476cf64ea653ed3a3d109bc020334c6d03df8a5ba45a77cacfaa9"
+  },
+  "apps/server/src/index.ts": {
+    "bytes": 800,
+    "sha256": "218bbe4b806e928640e84773de8fef21c2337431939ab4f69b5df274bd5a6b7e"
+  },
+  "assets/cards/地图/地图.jpg": {
+    "bytes": 456525,
+    "sha256": "38766ca6d91581954926d5f98facea0d52d3a26eb62927daacc687537f1554b3"
+  },
+  "assets/cards/地点牌/XDF.jpg": {
+    "bytes": 289837,
+    "sha256": "71413507f49132cb3ba8343275dcd16c42bc9c8b92386645f966e39753b19afd"
+  },
+  "assets/cards/地点牌/back.jpg": {
+    "bytes": 521218,
+    "sha256": "15bfe99050d992cba6afc06217534dc3c2e0c0559348ad775cd2d72b7bea15f6"
+  },
+  "assets/cards/地点牌/云上学府.jpg": {
+    "bytes": 222411,
+    "sha256": "ee401577da99e3245301a4e544b3b6e19b8bc673ebd291c03e831498372b4e86"
+  },
+  "assets/cards/地点牌/办公室.jpg": {
+    "bytes": 1463725,
+    "sha256": "1a97aae1eb0ff48ef8ac086989a0bc0103f29916a00c88949517c2da02bc9724"
+  },
+  "assets/cards/地点牌/尚德荟.jpg": {
+    "bytes": 1303805,
+    "sha256": "e499e9d5a1e0951f21399f5f2e717f8bf64c1a04f5c893b74b7f640fd6eb45e6"
+  },
+  "assets/cards/地点牌/山洞.jpg": {
+    "bytes": 1194576,
+    "sha256": "ff512d1a83d754af678da9ba733761cd06bdd71cb1bc2df47893f87efc281d0c"
+  },
+  "assets/cards/地点牌/帝汶岛.jpg": {
+    "bytes": 377882,
+    "sha256": "96c7690d93364309045313e8f643697a43041fc2d6650cf9908e6415117317ea"
+  },
+  "assets/cards/地点牌/操场.jpg": {
+    "bytes": 1675556,
+    "sha256": "2eb94f215b0872804b200e09be49b4e3895e750b45530b4b829373a5ede85f61"
+  },
+  "assets/cards/地点牌/教学楼.jpg": {
+    "bytes": 1469737,
+    "sha256": "78ea044aa5bf686f5b26b4d0318ebcb2b38b45b726e7196bfd732162cbf83ea5"
+  },
+  "assets/cards/地点牌/樱花大道.jpg": {
+    "bytes": 278046,
+    "sha256": "d4d44bc6462778ae807faae79c4456af87b77aa46c9ae8acfdaf140901e4399c"
+  },
+  "assets/cards/地点牌/淘安泽.jpg": {
+    "bytes": 1336640,
+    "sha256": "c909d12b4ab8aceb9fe5b8e2b4fa42eeca1f61d79ea3a72042edf001fa71985f"
+  },
+  "assets/cards/地点牌/秀松苑.jpg": {
+    "bytes": 333764,
+    "sha256": "0bed7453887007196e7e1d61fcfe789dc66a2692fd32c5afcb89abc6cc634932"
+  },
+  "assets/cards/地点牌/红素洋.jpg": {
+    "bytes": 374616,
+    "sha256": "8fc58945fff09716dc29ce0ed4c34bea42fc7cdedf460c68cc4a96a1ddbd95c1"
+  },
+  "assets/cards/地点牌/飞船.jpg": {
+    "bytes": 1450622,
+    "sha256": "820b022b2547bb06cf2d936515af63a8b5c914f60879238207f43b96f3de3480"
+  },
+  "assets/cards/地点牌/食堂.jpg": {
+    "bytes": 283708,
+    "sha256": "bd6a7b0ae0ff5f54047a358ea3cb8de75fd901df540f32942f2972deabfd0612"
+  },
+  "assets/cards/地点牌/高唐农场.jpg": {
+    "bytes": 477180,
+    "sha256": "16cc3f0aa89b0ff8d51202f8d583b5b3fe5334a54eb4d25d93ff407bb6788eb9"
+  },
+  "assets/cards/基础牌/back.jpg": {
+    "bytes": 750895,
+    "sha256": "c0ce4901764cc0aba4a72e595a410a4049a05dafab9006adeba9306481d96d88"
+  },
+  "assets/cards/基础牌/template.png": {
+    "bytes": 288404,
+    "sha256": "2a157d04e2190fc6c7d847488edce359df2bb3954aa9ecb168599ffb94439bdc"
+  },
+  "assets/cards/基础牌/坐骑-外星-临伟叶.png": {
+    "bytes": 402562,
+    "sha256": "c20548fffbd115cde5af2047006c16fce4e936f7954513c6b0fe6dd355a4fefd"
+  },
+  "assets/cards/基础牌/坐骑-外星-快速车.png": {
+    "bytes": 392268,
+    "sha256": "4768306837fddedd1dc18f595979351842e1ed608ce89b2593d39c2ad6005bda"
+  },
+  "assets/cards/基础牌/坐骑-帝汶-哈基米.png": {
+    "bytes": 408203,
+    "sha256": "ceff3edbdbd3774e0d584226a3b0504773fb1c14eb3abea3cd960e490676d077"
+  },
+  "assets/cards/基础牌/坐骑-帝汶-面包车.png": {
+    "bytes": 414792,
+    "sha256": "a23f1d258016f0df28d205123ebf0e821ee69fd72a79e56d503169d3071ce554"
+  },
+  "assets/cards/基础牌/坐骑-普通-关烁（本人）.png": {
+    "bytes": 416130,
+    "sha256": "0d8ce8a3d37d8b8e6dc7370547fb8a437414a11c9ee7f6b6be32e9c224974fdf"
+  },
+  "assets/cards/基础牌/坐骑-普通-勿一羊.png": {
+    "bytes": 392166,
+    "sha256": "257e13cab227651da6f3933fc5d0beca3816d99b54f1d741014fe0bf14a961f9"
+  },
+  "assets/cards/基础牌/坐骑-普通-唐车.png": {
+    "bytes": 403112,
+    "sha256": "d9d952344a0741e3caf3787761bc392f66c1972251780f551b1575711db1375d"
+  },
+  "assets/cards/基础牌/坐骑-普通-承汉骑.png": {
+    "bytes": 395509,
+    "sha256": "e116c72e1443038c83a327357e41fdcdd92a2357e3c072154a40b2d6f54c79fe"
+  },
+  "assets/cards/基础牌/坐骑-普通-无一骑.png": {
+    "bytes": 403234,
+    "sha256": "7d229eef33fa5426388e2aa9593726f049c72912716b09e0fccc7d0a97dd1fa3"
+  },
+  "assets/cards/基础牌/坐骑-普通-等一羊.png": {
+    "bytes": 424172,
+    "sha256": "1a231bb86594e62363614e9779975ed9a401a4c76ac4dfa77e3e782c3469fe2b"
+  },
+  "assets/cards/基础牌/坐骑-普通-粥盛羊.png": {
+    "bytes": 400159,
+    "sha256": "46171c3fc15546ea68ed92553d148a3a0b3caf3c8742ca0048a22fd82d9e8608"
+  },
+  "assets/cards/基础牌/坐骑-普通-高胜胜牌小白马.png": {
+    "bytes": 436066,
+    "sha256": "4100b45e42c90b60ea48f3a06324209bd7464241faa2d2224390756d34f38e5c"
+  },
+  "assets/cards/基础牌/坐骑-神秘-Bob.png": {
+    "bytes": 396028,
+    "sha256": "2d97c48131998e4ccc12c4803f95684b3b9ce1107019d94400db1627f4fdde3f"
+  },
+  "assets/cards/基础牌/坐骑-神秘-子腾.png": {
+    "bytes": 404645,
+    "sha256": "1164d289f0b57df4c9536c328b9606dacb80d9e6c297f8261178febc88adf4fa"
+  },
+  "assets/cards/基础牌/攻击-外星-猴子游戏.png": {
+    "bytes": 416849,
+    "sha256": "8e5d211bdb591d29a31c9b7f1a3d4051ecc3cdc604f56f51d774d20291b3a412"
+  },
+  "assets/cards/基础牌/攻击-外星-躲避球.png": {
+    "bytes": 412462,
+    "sha256": "9ca3eb27e4c4d9f24e1bfbab6e98e858b79e6eeab05d81be3617b328c5d4cb3e"
+  },
+  "assets/cards/基础牌/攻击-帝汶-吸血.png": {
+    "bytes": 411426,
+    "sha256": "fdb618d58a305803cdb63d75b32756bf65d64e1aa31225e469418031067df914"
+  },
+  "assets/cards/基础牌/攻击-搏击操-搏击操I.png": {
+    "bytes": 432792,
+    "sha256": "c1d731a342c4e0af337582c16d56dcf07d6a1fabb2fc58e56f17565985c2f0d7"
+  },
+  "assets/cards/基础牌/攻击-搏击操-搏击操II.png": {
+    "bytes": 434430,
+    "sha256": "6eba7e693f08de62f39b3a883268ce76275d2b3034ae721b134e11ab76610ec6"
+  },
+  "assets/cards/基础牌/攻击-搏击操-搏击操III.png": {
+    "bytes": 435264,
+    "sha256": "d41e24694cf22a82a533f790a6cd75d2158ee4f73f48aeb91106af53ead5f642"
+  },
+  "assets/cards/基础牌/攻击-普通-分尸.png": {
+    "bytes": 400020,
+    "sha256": "fe69d84014dc5a4791d22d78c7c6b9617c11a861b97afee0825d7846924fc4b6"
+  },
+  "assets/cards/基础牌/攻击-普通-头锤.png": {
+    "bytes": 411760,
+    "sha256": "7ba7d7c2e713123dad908ba231e11e5db1fdd9000e66e17fe36977e0a5ee7fb7"
+  },
+  "assets/cards/基础牌/武器（头）-普通-王烨超.png": {
+    "bytes": 387637,
+    "sha256": "79ac43cc2d31b737ab371eb8b6aeea3c5bb532eef09fb5cbf4f10a52b57117d1"
+  },
+  "assets/cards/基础牌/武器（头）-神秘-眼镜.png": {
+    "bytes": 406510,
+    "sha256": "52a73071dd90a628b63a33dfec6841d6a5217735171d02b614ffc60295710404"
+  },
+  "assets/cards/基础牌/武器（手）-外星-冰糖雪梨.png": {
+    "bytes": 423154,
+    "sha256": "15e502bd0a06ae9140a28e9d41b6321cd432637ef7653c30c54991ea617ca33e"
+  },
+  "assets/cards/基础牌/武器（手）-外星-爆浆冰淇淋面包.png": {
+    "bytes": 431224,
+    "sha256": "bb7d27612e7c58db80d34cbde02d31eee42bc5081da669734417666a45c210c0"
+  },
+  "assets/cards/基础牌/武器（手）-外星-花露水.png": {
+    "bytes": 394899,
+    "sha256": "119e02e654a7c11115594a67ff22fff7e8bd46f3a5879511b6d4ba15e661fd3d"
+  },
+  "assets/cards/基础牌/武器（手）-外星-高宇涛.png": {
+    "bytes": 409993,
+    "sha256": "bc9e31598191b87c43dc82982133ecac2daf3932e0d178ad73134de728c77916"
+  },
+  "assets/cards/基础牌/武器（手）-神秘-校医的扣分单.png": {
+    "bytes": 394472,
+    "sha256": "4b2d2e61e238e2aff2a0bb75171260cf311a7166bb90ed195332309b9364c370"
+  },
+  "assets/cards/基础牌/武器（手）-神秘-粉笔.png": {
+    "bytes": 443440,
+    "sha256": "031e40623c0d8f528786db7741aec15b143b67b256ca1055100534463460167a"
+  },
+  "assets/cards/基础牌/武器（腕）-外星-通哥.png": {
+    "bytes": 406971,
+    "sha256": "075b54e655dc22c23e4bc98089d55865898afe0fbfd5c790c6e9586e81acef7a"
+  },
+  "assets/cards/基础牌/武器（腕）-神秘-手表.png": {
+    "bytes": 393105,
+    "sha256": "ed7eb6633c4b6411d8a9b1888da070eec64b5eac43bfe542a17c65111dab8872"
+  },
+  "assets/cards/基础牌/武器（腕）-神秘-植物.png": {
+    "bytes": 412839,
+    "sha256": "3ee9a06da8723299dacc19a61e43dc8953232e994dae9e88424ec0d68b4e39ad"
+  },
+  "assets/cards/基础牌/武器（身）-帝汶-帝汶斗篷.png": {
+    "bytes": 423991,
+    "sha256": "bf5ce3fe145d167f760a1217b733ce2800476d260fd46438821e32d470282cda"
+  },
+  "assets/cards/基础牌/武器（身）-神秘-杭高校服.png": {
+    "bytes": 422169,
+    "sha256": "0db692299a651a251a3eff570b26ad32e69658a5d9a65a6940e41ee40ad274b3"
+  },
+  "assets/cards/基础牌/武器（身）-神秘-正装.png": {
+    "bytes": 428706,
+    "sha256": "2e7dd5880ed283334385dbfc5156faea4cb0296c0226e417fc738efa5dccaaf4"
+  },
+  "assets/cards/基础牌/锦囊-帝汝-咖啡.png": {
+    "bytes": 399582,
+    "sha256": "3f02590c4184f750e8ace62ecfd8d382f39fa7b71c1842f68005efab7891d072"
+  },
+  "assets/cards/基础牌/锦囊-帝汝-橡胶.png": {
+    "bytes": 391897,
+    "sha256": "8a84876cdbb3909df4228072c6ec6d4f42b37cc8cd664fafb535f693d9dad50d"
+  },
+  "assets/cards/基础牌/锦囊-建民-上厕所.png": {
+    "bytes": 396115,
+    "sha256": "4a4807ae250fd0950d5d52700a97000b5098558ae7d253c20c7653d68c69976a"
+  },
+  "assets/cards/基础牌/锦囊-建民-借我张纸.png": {
+    "bytes": 396103,
+    "sha256": "c0f60402ccdefc263e542ef583ed39312857458977dcfe9711fce4503f98416c"
+  },
+  "assets/cards/基础牌/锦囊-建民-占座.png": {
+    "bytes": 412899,
+    "sha256": "84a9bb30cae6bbc9c769c7f83fa1abf4682f6bd16e032e1b8d82583d7308e9a7"
+  },
+  "assets/cards/基础牌/锦囊-建民-卫汶找你.png": {
+    "bytes": 418183,
+    "sha256": "1746a2a86d936650632226bf0de2d4a4514ac58231ed659baa4270908ef1dfa2"
+  },
+  "assets/cards/基础牌/锦囊-建民-插队.png": {
+    "bytes": 406800,
+    "sha256": "8fa7a8091afa9b79b762b4ad87d05209866376c826cb6384968af426d68090dd"
+  },
+  "assets/cards/基础牌/锦囊-建民-断水断电.png": {
+    "bytes": 420827,
+    "sha256": "2912088e3190909e46d48ef07674fff61935f8148d1d8e7f9b528b024e4efbc9"
+  },
+  "assets/cards/基础牌/锦囊-建民-谣言.png": {
+    "bytes": 389066,
+    "sha256": "6aad95ce66213808d3b8aaf835996724b869885e1f504b3901810d3ff9b9ebb7"
+  },
+  "assets/cards/基础牌/锦囊-建民-转学手册.png": {
+    "bytes": 426669,
+    "sha256": "4e2e6a15d7f43f5f7c85047acd995d1d2e2973f590c6c94d263843d00fad969d"
+  },
+  "assets/cards/基础牌/锦囊-搏击操-来玩.png": {
+    "bytes": 396453,
+    "sha256": "3b7826d46ffb3e2620861faa166de93d3ea834c1d28367e0f9282192474ecf20"
+  },
+  "assets/cards/基础牌/锦囊-搏击操-樱花舞.png": {
+    "bytes": 406490,
+    "sha256": "f7e1c4ccc68a0cd4bd6dd2b20acd12fdde6016617e907ee6155be2fb3f4fd102"
+  },
+  "assets/cards/基础牌/锦囊-搏击操-给你加分.png": {
+    "bytes": 405753,
+    "sha256": "b788da1068568c63cdc04eb5dfe80e300ba47b45123081acb654be463fb6b8d3"
+  },
+  "assets/cards/基础牌/锦囊-搏击操-跑操.png": {
+    "bytes": 409964,
+    "sha256": "e1d4ff90ea01e5a0913808feb1462e2f82ae6b778b2faa9e1158606c08fd7241"
+  },
+  "assets/cards/基础牌/锦囊-普通-收集石头.png": {
+    "bytes": 393759,
+    "sha256": "9d21c5d6c498b62c75bfaa4ce66c477231523c486cd45c3222838513ece3f5a2"
+  },
+  "assets/cards/基础牌/锦囊-神秘-LMM.png": {
+    "bytes": 427564,
+    "sha256": "a178b3e09c983bdd973905efd2db54d3f4b57169ceb4ec3223d9e6cf2faefa78"
+  },
+  "assets/cards/基础牌/锦囊-神秘-上课铃.png": {
+    "bytes": 449359,
+    "sha256": "c47f82cb7947bd33a095e8545e279a33dcaa949a82834124ed3286870b2854c5"
+  },
+  "assets/cards/基础牌/锦囊-神秘-化汶.png": {
+    "bytes": 391005,
+    "sha256": "e1b53c151aa67cbcd8b3c7ee125edfa046455c7064094b7c0041b60e3993f89c"
+  },
+  "assets/cards/基础牌/锦囊-神秘-化猴.png": {
+    "bytes": 392178,
+    "sha256": "4ee4a1fd747e3b4f2acd8953c4a69c4ea0ae2da8b062343335488fcca6abb145"
+  },
+  "assets/cards/基础牌/锦囊-神秘-樟脑丸.png": {
+    "bytes": 395904,
+    "sha256": "02581348adfb79c32e2be21b91278e197047bb0f966264cc9e8cbacd6480d83b"
+  },
+  "assets/cards/基础牌/锦囊-神秘-汶泽.png": {
+    "bytes": 391813,
+    "sha256": "df4655cbd663dfc5f92f25720b33c2936c4086565e366eace90a91c211cd0a3d"
+  },
+  "assets/cards/基础牌/锦囊-神秘-王漠.png": {
+    "bytes": 427010,
+    "sha256": "33801ee1e47bcfc0e8c6a07e3358f9cc3a300ac495f6f4af113991df39ab44a5"
+  },
+  "assets/cards/基础牌/锦囊-神秘-移家.png": {
+    "bytes": 427236,
+    "sha256": "707bbd157f11e4e683906fd5dfe3002e9982459abaf188e1325f90d913dfaef5"
+  },
+  "assets/cards/基础牌/锦囊-神秘-第三只手.png": {
+    "bytes": 396004,
+    "sha256": "78d25288b6e5674ddcc55a493d118f50e8b4d8a8a268bdd8d8d8ad073a1df5f7"
+  },
+  "assets/cards/基础牌/锦囊-神秘-紫檀木.png": {
+    "bytes": 402635,
+    "sha256": "a50405300fad01adbc01694e978053e1d7f4fed82ef1766976c88c8e3fd7a57b"
+  },
+  "assets/cards/基础牌/锦囊-神秘-约谈.png": {
+    "bytes": 394052,
+    "sha256": "e32c364d7420de70ffb5389aac121fbb51ec8aedfb80dcc45e7c83909fa33009"
+  },
+  "assets/cards/基础牌/锦囊-神秘-高唐判官.png": {
+    "bytes": 418911,
+    "sha256": "d2c138614cfabcd63d578d5b0f619d8e86c2335f644aaabae36a72fc50c4b7b4"
+  },
+  "assets/cards/基础牌/防御-普通-肘击.png": {
+    "bytes": 424945,
+    "sha256": "36103e0460c54d988e9cfb07f8aed05945cde7a0c9a4dc341eb10e0645ab4a28"
+  },
+  "assets/cards/基础牌/防御-普通-防御姿态.png": {
+    "bytes": 412122,
+    "sha256": "914011c84dd1e8ea167ec199d2e142619f893ad6efffab108d4bbab15e478893"
+  },
+  "assets/cards/基础牌/食物-外星-农夫三拳.png": {
+    "bytes": 414703,
+    "sha256": "209eca6ae2f1f1193a3d7cb48508b5adda68235d95fcae007a2de8ed5810470e"
+  },
+  "assets/cards/基础牌/食物-外星-冰红茶.png": {
+    "bytes": 405116,
+    "sha256": "ebee6dcb21004e4cac667a7bf2afb09701d526e0bf07e8e849411abb883b915f"
+  },
+  "assets/cards/基础牌/食物-外星-外星人.png": {
+    "bytes": 378561,
+    "sha256": "ec1c103534e8baa55638724ed4f459cf339d1922cba475dec089ae2c92034d0e"
+  },
+  "assets/cards/基础牌/食物-外星-水果.png": {
+    "bytes": 381130,
+    "sha256": "d9a37be7c95fd20500de0be013b197042e22b9c42d1b4e63769662b3bce711b6"
+  },
+  "assets/cards/基础牌/食物-外星-油泼.png": {
+    "bytes": 393366,
+    "sha256": "62485bec802d08e3482d360ec384b6a7a51d0007d612ff97bb61256f5dea9bad"
+  },
+  "assets/cards/基础牌/食物-外星-盖浇.png": {
+    "bytes": 404807,
+    "sha256": "7078f975d885f1a6e58c806a0aeed74382ba06cfa6e48f61f6a6cc5664f7cb86"
+  },
+  "assets/cards/基础牌/食物-外星-营养快线.png": {
+    "bytes": 392280,
+    "sha256": "c5a9672ed1115b8e3791997532e20ad74cc572f2b5213c3b0844624e624e159f"
+  },
+  "assets/cards/基础牌/食物-外星-阿萨姆.png": {
+    "bytes": 395306,
+    "sha256": "04aa0ece5f85194eb93359551417461ec3c4378b542edb7792d4aecae9ef2a79"
+  },
+  "assets/cards/基础牌/食物-帝汶-奈雪.png": {
+    "bytes": 380037,
+    "sha256": "c74c73fe32f92fb488780fdda3f7a14379a7caa835fea1a9b357f5faf0902e6d"
+  },
+  "assets/cards/基础牌/食物-帝汶-芦荟水.png": {
+    "bytes": 401363,
+    "sha256": "8510641c6fb292a3e24e41d771352ad990bde6a32082665d310704a7b73027dc"
+  },
+  "assets/cards/基础牌/食物-帝汶-茜帝.png": {
+    "bytes": 399012,
+    "sha256": "10fb47147e8d15fe7c7889634748f8ccd38d27a1d401a02afc348c86e336b1f1"
+  },
+  "assets/cards/神牌/6-BA.png": {
+    "bytes": 339007,
+    "sha256": "81f1ebf75a17a9fc7f1616fdab2ed728bc387b238b40ba8925f940c96379e37a"
+  },
+  "assets/cards/神牌/Jerry.png": {
+    "bytes": 306785,
+    "sha256": "7b146e4cf7aa7d3054edb5689951ec374c0924c5a8113a0e06a08942df120273"
+  },
+  "assets/cards/神牌/May.png": {
+    "bytes": 281484,
+    "sha256": "5ef33889da12aea5a441e8450bbba3417e3af046e627e5727c547c6e049b47a6"
+  },
+  "assets/cards/神牌/Q博.png": {
+    "bytes": 330393,
+    "sha256": "4f4e364a97651ac10195fc5a8c61c57b6a237b43c5c3bdfdeb79fc0bb0348d9b"
+  },
+  "assets/cards/神牌/Strong哥.png": {
+    "bytes": 301723,
+    "sha256": "035616b2407cbbc5d92b86909d317fbab9608c25c0d7368a74708f4cfdf86b26"
+  },
+  "assets/cards/神牌/back.jpg": {
+    "bytes": 849610,
+    "sha256": "6eb09fd65800c302a29bba9b92292245d0f4b601a6b19bd492b327a27ce3f9d0"
+  },
+  "assets/cards/神牌/template.jpg": {
+    "bytes": 149496,
+    "sha256": "350cbfde4522c7290a5a369946fb6e236451813a87616ae6869e1275ada55035"
+  },
+  "assets/cards/神牌/乔纳森.png": {
+    "bytes": 315579,
+    "sha256": "3e906ab0fc940877232824ac9cb4a242eb79657cca174266f0a8794ea6ea466f"
+  },
+  "assets/cards/神牌/呆呆.png": {
+    "bytes": 321196,
+    "sha256": "30e1d8acdaf3e14451616c750acf44e01afc1a67fc49311ec13a4c0244f5a4f8"
+  },
+  "assets/cards/神牌/嚎.png": {
+    "bytes": 326339,
+    "sha256": "f47678fad8f8818c5dca3c127895952e8a992a37923da42fda4ec53e1a4e2cda"
+  },
+  "assets/cards/神牌/始祖奶龙.png": {
+    "bytes": 351818,
+    "sha256": "c1ac55f55f1464fba905f0c8316b68bed4259422f2a51ee11b8f39631d6f528a"
+  },
+  "assets/cards/神牌/忘栗冻.png": {
+    "bytes": 322168,
+    "sha256": "ffdcc72f81f8a8ef48bd12a50abccc1dfbfa2b1e67b3ba6f0fbaeecedbf02750"
+  },
+  "assets/cards/神牌/曦.png": {
+    "bytes": 341133,
+    "sha256": "26afff6b80fce6dbdbd0b937eb1d929c84ce2b1a4f3b4dfa50aba1b3fdb571e3"
+  },
+  "assets/cards/神牌/猴二.png": {
+    "bytes": 314652,
+    "sha256": "12ad745487a9c38f188c41d46202e10baf847d96c6f3f312ac910b00316f8a99"
+  },
+  "assets/cards/神牌/生活委员.png": {
+    "bytes": 380242,
+    "sha256": "c588488bc3baa03db6e3f6b0db1b9f8c7ac9727a751761f1be72ba44c5a6947a"
+  },
+  "assets/cards/神牌/真正的man.png": {
+    "bytes": 327869,
+    "sha256": "88abb5d4bee852739d8aad53933d3e97170811dc918066d4c4734e152437cf23"
+  },
+  "assets/cards/神牌/章鱼.png": {
+    "bytes": 334386,
+    "sha256": "284a0e46c5bde31d9130f78aad59cf470447c1645d28f96c7e354e0fa2e22f87"
+  },
+  "assets/cards/神牌/草帝汶.png": {
+    "bytes": 320346,
+    "sha256": "9b015d858db7b860b69e14edaef80231c12f3d6898942f01224dbcf4dd30593e"
+  },
+  "assets/cards/角色牌/6+6.png": {
+    "bytes": 157956,
+    "sha256": "21d949218e188a6b452394210c23daea15563cf4c5ac28338b1ea5a55d44bd1b"
+  },
+  "assets/cards/角色牌/JJ.png": {
+    "bytes": 173987,
+    "sha256": "706bde9a84f24425b59cddc944e3f6f517f2a720ec7def273398fd788e4423a5"
+  },
+  "assets/cards/角色牌/QB.png": {
+    "bytes": 166193,
+    "sha256": "e3088de441365464978cd73c15d3cedd9212e91eb0e7137d941eb7ec2eeb8622"
+  },
+  "assets/cards/角色牌/easy.png": {
+    "bytes": 142320,
+    "sha256": "170073e7dba176c4a30e8233746d5b68d014c3527d8c0b530dffae6c0940bb4f"
+  },
+  "assets/cards/角色牌/lemon.png": {
+    "bytes": 176043,
+    "sha256": "4407636c2c369f9ed949f13867b58e0eb9323b1eeb459bd3dcbb434930b6c559"
+  },
+  "assets/cards/角色牌/template.png": {
+    "bytes": 111239,
+    "sha256": "f8e6d61741206e582c11a33e9c02aeadb309eac8851d94aad844603fb1f4c621"
+  },
+  "assets/cards/角色牌/三幻神.png": {
+    "bytes": 161628,
+    "sha256": "07d59eeed80fcb3b65dc1d1c4318f4ad468f37e1125eac1dbea400aafbbb4761"
+  },
+  "assets/cards/角色牌/东帝汶.png": {
+    "bytes": 193169,
+    "sha256": "e36a002fad3a8dc24c22077015f826620c5e952514d7bd1965dc92e8b7fbcd6d"
+  },
+  "assets/cards/角色牌/中帝汶.png": {
+    "bytes": 178458,
+    "sha256": "ffd6f1a2e61207708384c57df3d4babff1c3bcf3f5af0a7229a1602a3a7fb31f"
+  },
+  "assets/cards/角色牌/中立阵营1.back.jpg": {
+    "bytes": 383302,
+    "sha256": "dc45f06e652d723f6ced21d2a3ef8c97dd69bd73cd892cd8289dc2a386300c88"
+  },
+  "assets/cards/角色牌/中立阵营2.back.jpg": {
+    "bytes": 356908,
+    "sha256": "ce59939020e3327f3f34c330c2b51e46c8f8747666adfcb7d1011357a1df9dd2"
+  },
+  "assets/cards/角色牌/中饭.png": {
+    "bytes": 137185,
+    "sha256": "d6665a39e8c4119ac831761cbb3c71f0564ecc9b56fc7f9764683d9630f61d09"
+  },
+  "assets/cards/角色牌/二幻神.png": {
+    "bytes": 193694,
+    "sha256": "997db7e5733828d16e2e2a7ce334115168d3f2bc02d9822f4aa9f8f22ecaab85"
+  },
+  "assets/cards/角色牌/人机.png": {
+    "bytes": 157773,
+    "sha256": "2fbf6a9f4b23e4ac16ebc2766fef795ffff9f0e93875ee439255edd61011b711"
+  },
+  "assets/cards/角色牌/假原始人.png": {
+    "bytes": 188964,
+    "sha256": "625b4183567ce9757834c1b0295e497254e05369673d45a0cd5593e0c88ed1f8"
+  },
+  "assets/cards/角色牌/北帝汶.png": {
+    "bytes": 161775,
+    "sha256": "226d694f79f2de846926f15bdc699a83574c523702d998d787563093b6198646"
+  },
+  "assets/cards/角色牌/南帝汶.png": {
+    "bytes": 156021,
+    "sha256": "dbe9f5aabac274bf26551d7b0afd61e02007d8ad52b5fc17392c871091533ba3"
+  },
+  "assets/cards/角色牌/卤蛋.png": {
+    "bytes": 134335,
+    "sha256": "e3d448f68e15689aef943e06abd88f3f037a436bd2dfbf3546aa34435fe1d742"
+  },
+  "assets/cards/角色牌/原始人.png": {
+    "bytes": 176111,
+    "sha256": "ca0df71615b612ad9b806bec52a2e02b86f34001b93471e9abd868bf64b3c9fb"
+  },
+  "assets/cards/角色牌/土豆.png": {
+    "bytes": 137595,
+    "sha256": "c6c52ebd4bd3306503dadfea6d517052c32e30a976e69eca79158df79bc1e885"
+  },
+  "assets/cards/角色牌/壬人心.png": {
+    "bytes": 255773,
+    "sha256": "c7c3c05480910f120953497383420448b9f02e2e703117548982a1aa8813795c"
+  },
+  "assets/cards/角色牌/大帝汶.png": {
+    "bytes": 151063,
+    "sha256": "5f16bfc2a2ef067e0fa3261099146cdb1eb8bcaa7cbad755e9e742cd9e289ee0"
+  },
+  "assets/cards/角色牌/大幻神.png": {
+    "bytes": 183405,
+    "sha256": "6a2e73874fdf455fbd2de25724638702a1c425b7c443a1ae6fb15c8fe0e07584"
+  },
+  "assets/cards/角色牌/奶龙大帝.png": {
+    "bytes": 203159,
+    "sha256": "03cddbbfbcfb7d29d7388aac432f56d9583ed0feea90417a4e9276c68745224c"
+  },
+  "assets/cards/角色牌/小原始人.png": {
+    "bytes": 132515,
+    "sha256": "efcf7307d76eeb80a0d89e06825c00fbc8b56e1220af09f24b86f388c8c528e7"
+  },
+  "assets/cards/角色牌/小帝汶.png": {
+    "bytes": 172737,
+    "sha256": "4c6a94e6166169d19323a8e720ab16457b75254dd8ca247957d346f60ba99113"
+  },
+  "assets/cards/角色牌/帝汶家族.back.jpg": {
+    "bytes": 317396,
+    "sha256": "9728f9e7beb3418b691d7a1abe0e1f5db08adf9d4341c1a3d90e726673647560"
+  },
+  "assets/cards/角色牌/应豪.png": {
+    "bytes": 191578,
+    "sha256": "9e5919031f2f844ea221712b7e44064e0d50c60293529fb1ce16d1bacb725701"
+  },
+  "assets/cards/角色牌/忘尘雪.png": {
+    "bytes": 155238,
+    "sha256": "dcb63a11e7ecd6dc1c8aa91776c9cfa1e20c86903cd3621fb47b800f2a18e248"
+  },
+  "assets/cards/角色牌/晓虫.png": {
+    "bytes": 184517,
+    "sha256": "02b85e80470e10982cbed8e16325a6f4feaa5576cb42fb072c90f3fa5ad779df"
+  },
+  "assets/cards/角色牌/朱伟岩.png": {
+    "bytes": 154092,
+    "sha256": "08e569802be028440ea1e2becfb82457b6648614f1517c601830159e384a0f49"
+  },
+  "assets/cards/角色牌/朱重四.png": {
+    "bytes": 175220,
+    "sha256": "bf37d21ca3d7d400043e28f2b45a7aa81f102b11d4a8e4fe4d28583fd69bcae8"
+  },
+  "assets/cards/角色牌/朱鹏岩.png": {
+    "bytes": 174306,
+    "sha256": "6b6fde32fff78f62442dcff9b1f33dd8680e5f5d9091d619b40956c1438e4d8a"
+  },
+  "assets/cards/角色牌/机械猴子.back.jpg": {
+    "bytes": 411161,
+    "sha256": "b0fac3d9ef46471ee95b7e69724691102b3fb95f59bd12f024c0ec0fc702c86a"
+  },
+  "assets/cards/角色牌/梅梅涛.png": {
+    "bytes": 149283,
+    "sha256": "42d7d0be771a7b16a034690e7f9247491b0fcf32a5c8dabaa1721637eb8f6686"
+  },
+  "assets/cards/角色牌/水母.png": {
+    "bytes": 205913,
+    "sha256": "3c74af222285c76783772366f22a360ea257cc0f2fb581a4f8de6e9b1e63fc7d"
+  },
+  "assets/cards/角色牌/汪羊.png": {
+    "bytes": 187445,
+    "sha256": "55e2f4fe9c05bc7e25f6463f48e9437179c1f477307d744d3549003d7bccce58"
+  },
+  "assets/cards/角色牌/波波鲨鱼.png": {
+    "bytes": 186207,
+    "sha256": "a4eca0fb4752433daecc3bc05fba73105b7b37a8df055b002b7c87da97d7cd85"
+  },
+  "assets/cards/角色牌/涨佳选.png": {
+    "bytes": 162631,
+    "sha256": "1109ab26bd541022d4d283116e556e9e99a882b4db96702f789f14c655790f6c"
+  },
+  "assets/cards/角色牌/牢大.png": {
+    "bytes": 172297,
+    "sha256": "9f6cbeef6d2fffb39637a863cd8e578c25c3f4c582c3990d7ecda30f88287230"
+  },
+  "assets/cards/角色牌/猴一.png": {
+    "bytes": 172765,
+    "sha256": "9fec56bfa2378e1364098f1cf1510fd87644d633dce75acf609ed25c0ae6e625"
+  },
+  "assets/cards/角色牌/猴三.png": {
+    "bytes": 179014,
+    "sha256": "c37968192981b611e2636865df3b7bd0497ac4195704e85b8d277c138ddebd0b"
+  },
+  "assets/cards/角色牌/猴五.png": {
+    "bytes": 162294,
+    "sha256": "a333c968bd04fa297ba2f23782a9fa6196f3490c8c64f31327299a53c0df8993"
+  },
+  "assets/cards/角色牌/猴八.png": {
+    "bytes": 130694,
+    "sha256": "e8694bf77021afd74875953c10f074d504bde5fd199e7043056b0a13e71101ef"
+  },
+  "assets/cards/角色牌/猴六.png": {
+    "bytes": 143667,
+    "sha256": "cbfbad12485ff45f466003d29ca411a099bff7bac71f32435fb7719819a6616e"
+  },
+  "assets/cards/角色牌/猴十八.png": {
+    "bytes": 153731,
+    "sha256": "433fa11b0dc7bb8b4672c4f8808cf82b28984a03b797904b8cea20b02ebf8f13"
+  },
+  "assets/cards/角色牌/猴十六.png": {
+    "bytes": 186198,
+    "sha256": "7cdc6d0a2a191620e788ce9180bede80bdbcb4504d6f9325aadfc6a8e240c4a8"
+  },
+  "assets/cards/角色牌/猴四.png": {
+    "bytes": 174550,
+    "sha256": "cd45be3b94df7bc03f6eafd5aa038d7aedec25313964b06d5ea829559628898a"
+  },
+  "assets/cards/角色牌/痞帅.png": {
+    "bytes": 184123,
+    "sha256": "be30b0eb3ccef2209581865bb43fce3925a0c1517f3567c6d30b8a1a579e9268"
+  },
+  "assets/cards/角色牌/美丽学子.png": {
+    "bytes": 173565,
+    "sha256": "ef4e6ff82ed5b40c5e5801a7690738383ff6f3538f1bf6d1a0155fbe3038d8c2"
+  },
+  "assets/cards/角色牌/羽毛人.png": {
+    "bytes": 163996,
+    "sha256": "2b2237c068d650550cb86d551600a44b0cf47d34b5f7e1e10195122b444b8959"
+  },
+  "assets/cards/角色牌/西帝汶.png": {
+    "bytes": 177698,
+    "sha256": "13b3415072be63afd57eaf2beef02337f09462338a444c9d11d7bce5f6268629"
+  },
+  "assets/cards/角色牌/观察者.png": {
+    "bytes": 171848,
+    "sha256": "5f29291613aff9419aee099b51d0691d30c304f568fc9aa2a048aff7be7c59ca"
+  },
+  "assets/cards/角色牌/谢bro.png": {
+    "bytes": 171810,
+    "sha256": "74056e4de237ea3b8d234e8016f029d7b02a3d25608ff983b0874ec5e9973916"
+  },
+  "assets/cards/角色牌/跑者.png": {
+    "bytes": 169492,
+    "sha256": "b79b114ca4cbfae414a4e34b29d0a082b09a8c140642ba33b3d17a413272e8e2"
+  },
+  "assets/cards/角色牌/马懿.png": {
+    "bytes": 153778,
+    "sha256": "0812eb48551c96512bf9316d648e854878b9b1287e751bc3918884f2b955ce71"
+  },
+  "assets/cards/角色牌/魔方小子.png": {
+    "bytes": 205096,
+    "sha256": "faf59750f393dbc2b70a4f463183b88249def6f77dbd983b3971f130a2126416"
+  },
+  "assets/cards/角色牌/黄虫.png": {
+    "bytes": 161827,
+    "sha256": "82c71dc8a4eb40a50f20f67e8fc1ea17d0bbeb57e5348d2540257c9c7c637397"
+  },
+  "assets/cards/选修课/军训.back.jpg": {
+    "bytes": 79447,
+    "sha256": "35753af1dca6ccf2ce0508a8d9af86d8c867dc543d2227cb9ff66afcefcf1bc4"
+  },
+  "assets/cards/选修课/军训.jpg": {
+    "bytes": 109854,
+    "sha256": "c18c6e640c6f96101810de52ce15283674259c1d2ac32e47bfc547c18aaabc3b"
+  },
+  "assets/cards/选修课/十佳学子.back.jpg": {
+    "bytes": 252850,
+    "sha256": "8a6a311730fb75b80aa393e65b9e648384e855d33afe5679917a07b4ea37fc48"
+  },
+  "assets/cards/选修课/十佳学子.jpg": {
+    "bytes": 99277,
+    "sha256": "22075a421d00359e229835505fe0d478da908ab0501eb005d2cb9cb671ebef0e"
+  },
+  "assets/cards/选修课/大逼兜.back.jpg": {
+    "bytes": 109993,
+    "sha256": "6b6ab1a5ba0cad07c4e740c0a0cd1cc107c8f812eff354d3d959546cf8071287"
+  },
+  "assets/cards/选修课/大逼兜.jpg": {
+    "bytes": 111246,
+    "sha256": "16218ec9d27bb6fcc30b9b9428e90e1df0dac7f1781e96326882d5ad439b2fdb"
+  },
+  "assets/cards/选修课/树兰医学.back.jpg": {
+    "bytes": 68481,
+    "sha256": "c0d3d6a2dbf6a7215f5a48141e378a10b65e9a5c1af4417afe53a942edc6034d"
+  },
+  "assets/cards/选修课/树兰医学.jpg": {
+    "bytes": 96986,
+    "sha256": "a73fae5f27d4b4b671ee8f3bc24430f675513e7cf2a13ead28fbc9aa54533093"
+  },
+  "assets/cards/选修课/洗澡.back.jpg": {
+    "bytes": 162328,
+    "sha256": "050cd7c9a633df1e97ecd0126d80034411af34dfcbbbc823a255139c83b08402"
+  },
+  "assets/cards/选修课/洗澡.jpg": {
+    "bytes": 111233,
+    "sha256": "8c2dade20f63b9b819384462f2f28119d0c802adc2f7d0a74545b3e27d175f6b"
+  },
+  "assets/cards/选修课/红温.back.jpg": {
+    "bytes": 101586,
+    "sha256": "b38aaf6b26ad6cebfe347dd4716b5ca0bd8c6eae16df110103b9f0a6187667c8"
+  },
+  "assets/cards/选修课/红温.jpg": {
+    "bytes": 92860,
+    "sha256": "aa05a1cb1a7dcee466f94e1296e502a5ae6c5fc205a3338637049030cb98c3e4"
+  },
+  "assets/cards/选修课/跑饭.back.jpg": {
+    "bytes": 210101,
+    "sha256": "43eec7849bd3635112fda1d3561d8d26f0a9277166d69377df68c3bc5334d3ee"
+  },
+  "assets/cards/选修课/跑饭.jpg": {
+    "bytes": 102177,
+    "sha256": "be87be53a7598d7a58d64a7c6f6030a12ef6b86f3c173f2efc6ee9c90561bb8c"
+  },
+  "assets/cards/选修课/通校.back.jpg": {
+    "bytes": 236633,
+    "sha256": "4544897b2925cf0206a6ac62b2ce82a606971abdb848022090256eafdedd7800"
+  },
+  "assets/cards/选修课/通校.jpg": {
+    "bytes": 103832,
+    "sha256": "dc14709669e5b2a0aad116db6c7431861331095c84bc8ba40bb68af6588789d6"
+  },
+  "database/README.md": {
+    "bytes": 16841,
+    "sha256": "676498953dcc1a28062afe80b860166bf97bce7ee75c49ea9d359d28a6f69517"
+  },
+  "database/engine/classic-patch.sql": {
+    "bytes": 6041,
+    "sha256": "103f2adf482f2251e0235496393cb50a6f992060bdbfadfc7ea6131d30f701c0"
+  },
+  "database/engine/classic.sql": {
+    "bytes": 10198,
+    "sha256": "aa7f183e01aba73033be5ad48f1d9d5e9c05965bc37f82a3140378f167b94494"
+  },
+  "database/engine/draft.sql": {
+    "bytes": 11015,
+    "sha256": "66764425e56776bbf07c35f90fd0334fac36d3b87e8471e03f2d04b67d76e134"
+  },
+  "database/engine/exercise-helpers.sql": {
+    "bytes": 1775,
+    "sha256": "3b1a2522eb94600c8750fe46e7d1c4cfc2151c8b5dd82ee706df04dbd177f1c8"
+  },
+  "database/engine/p3-c.sql": {
+    "bytes": 6696,
+    "sha256": "6261b2ad386fca4dc30a2db4563340a6351bfad7a13d8c993975beab52054f62"
+  },
+  "database/engine/p3-characters.sql": {
+    "bytes": 4139,
+    "sha256": "edde5c11ca3abd0d845267947b7f8141dd7a195631784788d0fdbb3f51c31ac6"
+  },
+  "database/engine/p3-d.sql": {
+    "bytes": 12495,
+    "sha256": "d15d72259c361dc99376a026c0478482bf617df809784759fb4f761bbe5c420a"
+  },
+  "database/engine/p3-dadiwen.sql": {
+    "bytes": 2326,
+    "sha256": "af68c172094e8fd29879e013e06754de2bbc6cf49824c98d869214697cef958f"
+  },
+  "database/engine/p3-e.sql": {
+    "bytes": 17791,
+    "sha256": "df2caea449e99ae7a3f713c4ab4f671476f08f0365666168a81407a7b7f96687"
+  },
+  "database/engine/p3-f.sql": {
+    "bytes": 30288,
+    "sha256": "314a12dd184ed2877752fd955e36461789ead41ce0a50b56a9ab22d119d55f5e"
+  },
+  "database/engine/p3-g-cards.sql": {
+    "bytes": 8034,
+    "sha256": "9853b03da9adc89560de4c049faddb0dbc5496913862c9fddc345a749d74dc11"
+  },
+  "database/engine/p3-g-equipment.sql": {
+    "bytes": 15832,
+    "sha256": "61648ce7ab5cf063081f358b18d8c66284fc5cd6a0657bc43fd8a6169c65d3fa"
+  },
+  "database/engine/p3-g-food.sql": {
+    "bytes": 7565,
+    "sha256": "9458aaca302be547bab267ad7d6077a5cd61071fb23b12547b582c842a835579"
+  },
+  "database/engine/p3-g-haki.sql": {
+    "bytes": 1486,
+    "sha256": "cc6a013d6d7e063f225ecdd28b95bb508d4a6eb28a405a10c67bbc6c59619232"
+  },
+  "database/engine/p3-g-movement.sql": {
+    "bytes": 8706,
+    "sha256": "1b0b2046e0122cbcd8c30087b7742c43eba59e43f860d705703f8a5e3557f7e7"
+  },
+  "database/engine/p3-g.sql": {
+    "bytes": 41730,
+    "sha256": "723d67cb7eaa45b00192c7508713947cdc3302f2ebeb9b2bc9b9e3cdd7198d7a"
+  },
+  "database/engine/p3-h-active.sql": {
+    "bytes": 2158,
+    "sha256": "11af0ee573032b0f10d2ad530b4d1b7bbe8cc963f6da11343a0c92aa44ee9809"
+  },
+  "database/engine/p3-h-circle.sql": {
+    "bytes": 7304,
+    "sha256": "f1b5388a2b7d9b2abb144486d1152ab681b1c07a08e6bed5e5bd27e107dee333"
+  },
+  "database/engine/p3-h-equipment.sql": {
+    "bytes": 7628,
+    "sha256": "189b7a52c5a675609d91acdbe986c904097544048038607a4c68b657c9afe79d"
+  },
+  "database/engine/p3-h-leap.sql": {
+    "bytes": 9153,
+    "sha256": "fd3d21763d0c5c87c445e1b15621e9772c52349931308757ca1f59394589d604"
+  },
+  "database/engine/p3-h-links.sql": {
+    "bytes": 12263,
+    "sha256": "5306e08e12f67ef15ef40897d514a59a9954d6794881f6788d797961c512dd05"
+  },
+  "database/engine/p3-h-ren.sql": {
+    "bytes": 19403,
+    "sha256": "246e7010165219b37c6c7ce94f3d252aa39739114262000da026501b3aca8caa"
+  },
+  "database/engine/p3-h-small.sql": {
+    "bytes": 4804,
+    "sha256": "8404516fdcac77f72cfdc1bf51a785ee912d77cfbcf9c32de2fb38c297bc912c"
+  },
+  "database/engine/p3-h.sql": {
+    "bytes": 12352,
+    "sha256": "0af025c05bba9f11af8d6db9fb7d751be1e1638ddcbd77d9a4eaefc6239cc54f"
+  },
+  "database/engine/p3-potato.sql": {
+    "bytes": 480,
+    "sha256": "ff2e5e668bc16815e5bd5c18b55348f5d45b6c1fc2ab2a927c6244d32aa98980"
+  },
+  "database/engine/p3-yinghao.sql": {
+    "bytes": 433,
+    "sha256": "f5419785ddbcee3170b74c3ae1cdb1febfd42ef0e281cda2ff692f9625424b63"
+  },
+  "database/engine/p4-a.sql": {
+    "bytes": 11645,
+    "sha256": "8d7b06ad9224dcd583422e6418768abee483a13c864b7302bdc6a092fd5fa0de"
+  },
+  "database/engine/p4-b.sql": {
+    "bytes": 7195,
+    "sha256": "bb81e272d7fab2488fb9f8cafeeb67c6e5f64d96edac4b21f0ce1fb3a07246e9"
+  },
+  "database/engine/p4-c.sql": {
+    "bytes": 22616,
+    "sha256": "a386917302ee1478f4714de30ac863e114acaa591e610fa2da6a284a2d8c5e44"
+  },
+  "database/engine/playtest-helpers.sql": {
+    "bytes": 5105,
+    "sha256": "e61350fb51c37d84ce77f0b9107682db329d331bdb4589c14a87b456ffb7592f"
+  },
+  "database/engine/stage3-card-stack.sql": {
+    "bytes": 4305,
+    "sha256": "2c36c54b161e23e93d560cfc1b3118b4de0a5d468493831feb270ee16de8e86f"
+  },
+  "database/engine/stage3-engine.sql": {
+    "bytes": 69946,
+    "sha256": "bcd266c128721a83316fca0d35cae2fe3876e7235493afb21c38b07120912a9d"
+  },
+  "database/engine/stage3-generated.sql": {
+    "bytes": 213302,
+    "sha256": "eb9976f741b5471a297b0845299b032d6c323d49561ee29eebfc78f024b7f96f"
+  },
+  "database/engine/stage3-resources.sql": {
+    "bytes": 17389,
+    "sha256": "46bd6a6bf1ad0edca7c8a8058621e5a6ce4045cd2b5ae25d102ab20bb28006e5"
+  },
+  "database/engine/stage3-roles.sql": {
+    "bytes": 11528,
+    "sha256": "1fa5ba55499cbc83fd059e40a158d0317813b0c77a96df918ea676978ecf54ed"
+  },
+  "database/engine/stage3-rooms-generated.sql": {
+    "bytes": 33097,
+    "sha256": "a8b0e9f7a61884ace56a74c33292115aec3e03e8b14463a60d64de759478963f"
+  },
+  "database/engine/stage3-rooms.sql": {
+    "bytes": 2552,
+    "sha256": "fd4a10593eefaf6ffcda0e5c031f2ad14d0803a4f40c033c88f6ed018aed1c10"
+  },
+  "database/engine/stage4-actions.sql": {
+    "bytes": 3890,
+    "sha256": "3b7606c65c2dede241597bb68be74dfbdfe7c6569a8d4f44a97533b6347bebc7"
+  },
+  "database/engine/stage4-board.sql": {
+    "bytes": 8316,
+    "sha256": "b502eb521503d088196b05ab9c77d6a59dbc056b957b084f2abbbce14682cb4d"
+  },
+  "database/engine/stage4-combat.sql": {
+    "bytes": 15689,
+    "sha256": "bd454bf97cd3914e2cfe4920cb6574de01cfff93f9ea20cb262232239f87490e"
+  },
+  "database/engine/stage4-costs.sql": {
+    "bytes": 4873,
+    "sha256": "09d0c60de395b22243ee434fb7d475e698f11fbb86896e1b464cd58624c24017"
+  },
+  "database/engine/stage4-counter.sql": {
+    "bytes": 11508,
+    "sha256": "4629e1b8bbde472fa0417ba83c34312958b148835b36d0319c88a9b0e7167e22"
+  },
+  "database/engine/stage4-engine.sql": {
+    "bytes": 23739,
+    "sha256": "4bde84461339b080377b783c45822da2bdd414f4350af586fc8b29cd3a592222"
+  },
+  "database/engine/stage4-equipment.sql": {
+    "bytes": 15984,
+    "sha256": "3f3622b24b8cf0015f45984f577bad0b5a1d530fcbec5452260f5f8ca8b42184"
+  },
+  "database/engine/stage4-generated.sql": {
+    "bytes": 373929,
+    "sha256": "2169ffadaa9c4da5fa235fc8e8b4f78e87ee5c8feeb6fffc3e3e7b0f9f763cbb"
+  },
+  "database/engine/stage4-interrupt.sql": {
+    "bytes": 6776,
+    "sha256": "3b3a00f28a19d55b9e98d4b2be1a778f57ee2118367b5624878e14bf520b2e27"
+  },
+  "database/engine/stage4-map-engine.sql": {
+    "bytes": 18154,
+    "sha256": "4ba0c3d5f9ed8453c4a6dc49484746442fc4722d6cad60f32cc49aa4331a12bb"
+  },
+  "database/engine/stage4-movement.sql": {
+    "bytes": 8573,
+    "sha256": "66ef1d8fd2098c9c976d4a56f22081eae9a12bdd2b012775f41a9c689cf8cd8b"
+  },
+  "database/engine/stage4-rooms-generated.sql": {
+    "bytes": 20023,
+    "sha256": "6ae249ac90295fa9bbea029b5d5c5e176da26b3896f0d3fd6e7af24cc813fc58"
+  },
+  "database/engine/stage4-terrain.sql": {
+    "bytes": 3035,
+    "sha256": "35c1bb9b682f4bd3d0cc61239fedd4c7c0d70695e33f87d978b122329b34d1d7"
+  },
+  "database/engine/stage4-view.sql": {
+    "bytes": 8240,
+    "sha256": "8ee6d12807d979e9b20ae175bf5fac363226dba5523c87d2e9ad33d4da3b01fe"
+  },
+  "database/migrations/000_schema.sql": {
+    "bytes": 2251,
+    "sha256": "764b5f4a791e446cfc57131b2081b86bdd9a99dcf2ad5e8d97006b68a7d5517e"
+  },
+  "database/migrations/001_data.sql": {
+    "bytes": 9268,
+    "sha256": "3807f7a364b526b7cc398ec9e711cadeeee725869e0935d9846654dba3139af1"
+  },
+  "database/migrations/002_engine.sql": {
+    "bytes": 54559,
+    "sha256": "ee889ff2e82bc717f5f3372d895b01927e09c7b6b42d2a4afd2085b28c846a87"
+  },
+  "database/migrations/003_rooms.sql": {
+    "bytes": 18528,
+    "sha256": "2a478f372e7c9f5fe639d77cfd7b1655e5454c2fdc7cf9483ecfbae8776fbef3"
+  },
+  "database/migrations/004_permissions.sql": {
+    "bytes": 1484,
+    "sha256": "314893cfcb9a0c2a96fbff4b24aeb1368aa15ccbcd61ae2ebde955cd1a0eeced"
+  },
+  "database/migrations/005_deferred_movement.sql": {
+    "bytes": 19265,
+    "sha256": "98ca01333d3cd2a616fa96fa14070763ac7059db1f706083658a2bf0420a6d77"
+  },
+  "database/migrations/006_social.sql": {
+    "bytes": 30572,
+    "sha256": "2558fff2bd05d664f85a956128bc0e32590c2bd29b8e516c6d5dd1d9dba838e6"
+  },
+  "database/migrations/007_feedback_rules.sql": {
+    "bytes": 15527,
+    "sha256": "1573c4fb698a4f5fa09cfe147ba3688219342d0d163098174b59d6830030c5ae"
+  },
+  "database/migrations/008_feedback_diagnostics.sql": {
+    "bytes": 6390,
+    "sha256": "f1535f8adbdd06badaa33c67b0adbfa71c7b284a704fdca18cc5e8f3ce7ff69a"
+  },
+  "database/migrations/009_unlimited_attacks.sql": {
+    "bytes": 22718,
+    "sha256": "9aee1392ded8743df865aa0bbe18669184f4971b2f14a75bc343e81cf3fb59da"
+  },
+  "database/migrations/010_versioned_catalog.sql": {
+    "bytes": 149437,
+    "sha256": "59fba1a3a58d36c9e9682b90abf32c44f43c9ec5004f6c9498ee9e0acb9c1a21"
+  },
+  "database/migrations/011_classic_locations.sql": {
+    "bytes": 72051,
+    "sha256": "64f7b4efccaf3ea37fd0732faf1848fdc7d372f3f301f345c114135208290ae7"
+  },
+  "database/migrations/012_classic_rules.sql": {
+    "bytes": 129717,
+    "sha256": "70f9968f124342340d88f03ccde9b7aab71ff853716b4594f856469a038dbea0"
+  },
+  "database/migrations/013_draft_foundation.sql": {
+    "bytes": 11403,
+    "sha256": "27fe642f255159e4e0548c194d47e08b1a1e15d9ac438b5e16f8970c3a0e82f0"
+  },
+  "database/migrations/014_classic_feedback_patch.sql": {
+    "bytes": 124195,
+    "sha256": "11e692548ecd618031236ce75e836e82e6f431e8b41814c9365d842ee1419b6f"
+  },
+  "database/migrations/015_stage3_resources.sql": {
+    "bytes": 46435,
+    "sha256": "dd64ee9bfd5e970803ae24f7a0c9465dc1bc944d4a0bed8424807c443b067011"
+  },
+  "database/migrations/016_stage3_release.sql": {
+    "bytes": 249227,
+    "sha256": "acfeedf9e7b4860647aff3eb20c28afec5e36c1652c34df11280e44b710a9403"
+  },
+  "database/migrations/017_stage4_foundation.sql": {
+    "bytes": 100849,
+    "sha256": "39b24f79e0315435073ceb60a3e560834ddb40b9b72202780ec2ea4095e1709b"
+  },
+  "database/migrations/018_stage4_release.sql": {
+    "bytes": 397394,
+    "sha256": "095003f979080ba3c308c694318934545baba927e318960ac099e7fb68ddc7fb"
+  },
+  "database/migrations/019_p2_playtest_feedback.sql": {
+    "bytes": 306271,
+    "sha256": "fa82f62863c17458ca74b99b145e0bf8619c81099448b51776c1bd01e401bb12"
+  },
+  "database/migrations/020_p2_exercise_rules.sql": {
+    "bytes": 330165,
+    "sha256": "cfe00fc19d6a695561712f412c1ad8b89764d3851afa540fb7dd249692925c6f"
+  },
+  "database/migrations/021_p2_card_feedback.sql": {
+    "bytes": 306986,
+    "sha256": "24d9f1f5faee7899c24df9cc37f7b95df223de4dfed8f1899482b76aa278ed5f"
+  },
+  "database/migrations/022_p3_yinghao_rules.sql": {
+    "bytes": 310432,
+    "sha256": "8a622795db5da60467bbcb00138a6223559f94a4dec0a328619f3b4f8a715f93"
+  },
+  "database/migrations/023_p3_characters.sql": {
+    "bytes": 328855,
+    "sha256": "220a52601750b96c5588deef5b5a0771255546474a87decab68cf3b85060d4b5"
+  },
+  "database/migrations/024_p3_potato_teleport.sql": {
+    "bytes": 337663,
+    "sha256": "48da41b3b5954fc6569a593fab4b20f1593cb3eea6889298ad2d9afd757d4733"
+  },
+  "database/migrations/025_p3_batch_c.sql": {
+    "bytes": 360111,
+    "sha256": "389cea0e525cc93c668c41e9877d759a235ee13b80cba6807656c16f2aa277e2"
+  },
+  "database/migrations/026_p3_batch_d.sql": {
+    "bytes": 383160,
+    "sha256": "8e4ee95cf3568917eaafefcdd72517601984f9da107fb46a8319ef26c71e1eb2"
+  },
+  "database/migrations/027_p3_batch_e.sql": {
+    "bytes": 396836,
+    "sha256": "144d9ae9f076669daec7703f1ebbd006c77f84d41e4c0542589fc33c9da9efaf"
+  },
+  "database/migrations/028_p3_batch_f.sql": {
+    "bytes": 436718,
+    "sha256": "955d2ab51b5ad93a37ff9a4fa1ced2368696f5c7002031427c084670890321a0"
+  },
+  "database/migrations/029_p3_batch_g.sql": {
+    "bytes": 605867,
+    "sha256": "f5179b99332e27585cd1db7dd7f1d12c640656e828b24710949eca1abef2b473"
+  },
+  "database/migrations/030_p3_batch_h.sql": {
+    "bytes": 736611,
+    "sha256": "53eb97826cc0186df6879c2c14aabb5033200558d7fa0e17a87d40f0d036ddf3"
+  },
+  "database/migrations/031_p3_dadiwen.sql": {
+    "bytes": 598667,
+    "sha256": "575cc861d9df413df3677158d29d1769d7210c9962b0d20c889a9249b906f73e"
+  },
+  "database/migrations/032_p4_courses_a.sql": {
+    "bytes": 1157618,
+    "sha256": "de3f247eb821f7e9e5f71b7f89770674d69d61ef49249333e98cff4a1375ac6a"
+  },
+  "database/migrations/033_p4_courses_b.sql": {
+    "bytes": 1258983,
+    "sha256": "289693bec3e02b6c8fcb06b45bd2c040d63d6f159341a6dcac61faf8b2866c52"
+  },
+  "database/migrations/034_p4_courses_c.sql": {
+    "bytes": 1287027,
+    "sha256": "445faffae5a4ff8af74a18a81fd4b6f56f3743b99c0d710a225b20ad71d2caae"
+  },
+  "database/verify-p3-dadiwen.sql": {
+    "bytes": 5380,
+    "sha256": "4fba2a6eb8e882eab561934ea6ebc9b7208317cb2f1bda513238df789d30bcef"
+  },
+  "database/verify-p4-a.sql": {
+    "bytes": 1538,
+    "sha256": "e379d095302c95cf7e8c25b633482f58c967a9b17084235cc83a997de4232d04"
+  },
+  "database/verify-p4-b.sql": {
+    "bytes": 1537,
+    "sha256": "faa9b0b927e14cc869cbe888ebb5d0dd015bd3dd6aca672ec97dffc4b08f9caf"
+  },
+  "database/verify-p4-c.sql": {
+    "bytes": 1537,
+    "sha256": "d4f85c1657d6c304bcbd5cc9e94adb8fced5ea4673bb00a61b9a3a7332078b50"
+  },
+  "database/verify.sql": {
+    "bytes": 4429,
+    "sha256": "5f29e2136e871f9a2f512f03a42327c65ad5544c108493ca4dd95bb1033c33c1"
+  },
+  "docs/AGENTS.md": {
+    "bytes": 349,
+    "sha256": "2f92f8fe74d6ca5a8e3bd546fc1a7e82038a74195ff5b7d4f4d7363202a24a42"
+  },
+  "docs/assets-manifest.json": {
+    "bytes": 115185,
+    "sha256": "a5ec9a204dccc317421f279b2236f7a047c4d1e0d1171af25f10ab19c3f448a2"
+  },
+  "docs/cards/README.md": {
+    "bytes": 7375,
+    "sha256": "e9b02df9bb874f590c64797aae03163cf1e808c3cd608170b947e793f2e7f27c"
+  },
+  "docs/cards/基础牌.md": {
+    "bytes": 83445,
+    "sha256": "71b5d2c3da8d96b5d4ad1556c91520146cd33b52cdc66616f3ad43e52960f1f4"
+  },
+  "docs/cards/神牌.md": {
+    "bytes": 23301,
+    "sha256": "88427e5a0612f9cdb509d45fae6015baa05faf0e79b8ca716efc41a840ef82dc"
+  },
+  "docs/cards/角色牌.md": {
+    "bytes": 68023,
+    "sha256": "5bfa60eb6e538791139cdb88249c79609435c7df2aa9d6f0a9381a17690aff4b"
+  },
+  "docs/cards/选修课牌.md": {
+    "bytes": 14200,
+    "sha256": "fc95b6e8a4465ca91b021674b1ae8b2bccb067ab1ef0f978bcc643705ebaad36"
+  },
+  "docs/development-log.md": {
+    "bytes": 45575,
+    "sha256": "adabb2eed8ae5e2c4d35c4690f4022481b487c9394bfaa0de690fa9727599d6b"
+  },
+  "docs/map-spec.md": {
+    "bytes": 4299,
+    "sha256": "54a72e30a2af7e420de636236bcb8c684860782b7ec8e3f27bb5582413872fb5"
+  },
+  "docs/maps/classic-regions.csv": {
+    "bytes": 319,
+    "sha256": "0e2390fb5bee52c721f0f66f09cdbdf1b0acfa094cd441d487118c96e0cf9a3c"
+  },
+  "docs/mvp-scope.md": {
+    "bytes": 2990,
+    "sha256": "60875e8f1bc781fa131554ee7c106b1178a9480584b6f303d7f13e641969ada7"
+  },
+  "docs/p0-acceptance-cases.md": {
+    "bytes": 10939,
+    "sha256": "07cd947dd5a2f31fc16e928a6fdf22e5d296f3f755943fb533247a43bbc7f593"
+  },
+  "docs/p1-feedback.md": {
+    "bytes": 2441,
+    "sha256": "43756028e2350e8527734ed918c02615119b1ac866fb9f9214202a2310be5a3e"
+  },
+  "docs/p1-handoff.md": {
+    "bytes": 3372,
+    "sha256": "b079531fce1b6e4aded221378a1a2cf5e4e4468375bf8fa498a8db37ea75362e"
+  },
+  "docs/p1-implementation.md": {
+    "bytes": 4778,
+    "sha256": "4bb92c626dff47a58506bad35aa6d998255fe05e15e6b9ecc6e586808cd6a74c"
+  },
+  "docs/p1-release.md": {
+    "bytes": 4693,
+    "sha256": "9b8b59ca102a7dd3b386e3abae3e821bda1e9009376de302b10c5b6b80e78d06"
+  },
+  "docs/p1-validation.md": {
+    "bytes": 8882,
+    "sha256": "5c53a52e22f56950a86c0281dcacc144b31b8248952d381895f7f4912bf832a4"
+  },
+  "docs/p2-card-feedback-delivery.md": {
+    "bytes": 3963,
+    "sha256": "8cda4ccfea8cafc59bd69b7508de09649e583703919b9f373f075e54a932ccb3"
+  },
+  "docs/p2-card-feedback-validation.md": {
+    "bytes": 10101,
+    "sha256": "b92559409e12560600201c90c2124c5c8152db6dee728e30477d777bca4fe28e"
+  },
+  "docs/p2-card-feedback-workbuddy.md": {
+    "bytes": 4577,
+    "sha256": "a0c2a9a0d0eaa27cceda99bd7769cdc90b27d5d8f19593c27ca978e33bdafa89"
+  },
+  "docs/p2-closeout.md": {
+    "bytes": 6534,
+    "sha256": "165586ed2eac5723ecab2f3e159c9590e5ec9cdb27d49cc81fef7da2525b064e"
+  },
+  "docs/p2-exercise-delivery.md": {
+    "bytes": 3681,
+    "sha256": "4e4ecb241d02fcdeb5388a1d777a78357468fa4311cc4f3248c054e637c87122"
+  },
+  "docs/p2-exercise-validation.md": {
+    "bytes": 4713,
+    "sha256": "403a3803e2d587b8cf2e1dd1f5f32917c42ad44bda3c32c566b0eae855da6a04"
+  },
+  "docs/p2-exercise-workbuddy.md": {
+    "bytes": 5287,
+    "sha256": "e1ca499ac66eab90192f77780a05e882f380533cafd37dfa25ff752d9fa7f8af"
+  },
+  "docs/p2-feedback-patch-validation.md": {
+    "bytes": 4975,
+    "sha256": "09106aef1e055325d1d835002ce1f0e6b17b65cc5d9c1259a6c7ff40c160ffce"
+  },
+  "docs/p2-feedback-summary.md": {
+    "bytes": 11672,
+    "sha256": "a57757309b6696271d6805fed9d5ef2cd9e21f5471a743e0b225a138bbe9bdc3"
+  },
+  "docs/p2-feedback.md": {
+    "bytes": 3197,
+    "sha256": "bbc646f2a4e0450420dec6f524b1bf09a0d24d9dae023d1228b00d1790ee2405"
+  },
+  "docs/p2-hand-feedback-validation.md": {
+    "bytes": 7865,
+    "sha256": "f8ced8665e567b66827bebdc7b35d21a0d594914a604c03172a99a9333f6e240"
+  },
+  "docs/p2-hand-feedback-workbuddy.md": {
+    "bytes": 6115,
+    "sha256": "290fd6b96ff28e6cd157009a07cc34fe8b2bb32e91cca8a1fe84b7bf36aa769b"
+  },
+  "docs/p2-implementation.md": {
+    "bytes": 5763,
+    "sha256": "2b983de80f3bacb2da775bdef0b0d5753f1aec2037b74e8aec2edd69af0cd6b6"
+  },
+  "docs/p2-interaction-design.md": {
+    "bytes": 10902,
+    "sha256": "e2bd082df03f861cc3771aebb5e641e9d930dd600354b11bcf426d7451a26c9a"
+  },
+  "docs/p2-interactions-validation.md": {
+    "bytes": 8117,
+    "sha256": "e4823cc905951f8ba15d7937f82a9c34586a0c462eebefa1b92f81df9050f321"
+  },
+  "docs/p2-interactions-workbuddy.md": {
+    "bytes": 3378,
+    "sha256": "58596446a7a96941a27775cbb9f1f66cda05d34250e9bbbb864f0c8e776ceb2b"
+  },
+  "docs/p2-issue13-followup.md": {
+    "bytes": 7307,
+    "sha256": "84e8719fc0feeadef0184d4c52e7da108e4909d80bc34962a4b1f153041db886"
+  },
+  "docs/p2-mobile-single-screen-validation.md": {
+    "bytes": 3935,
+    "sha256": "ba781fad912c64797498ff318a683704a6af3880ff691918494ebaf7bb4ffb13"
+  },
+  "docs/p2-playtest-validation.md": {
+    "bytes": 6529,
+    "sha256": "29735f46d2290a89997344a36380eb56a552bc060004e65416de2bdfac9a7e8f"
+  },
+  "docs/p2-playtest-workbuddy.md": {
+    "bytes": 4343,
+    "sha256": "ff8f126ef9681fc30b2c21583657a238abdb5e76805d24c51ab27c1ef66c85d6"
+  },
+  "docs/p2-release.md": {
+    "bytes": 3720,
+    "sha256": "90829bc5653e115a687c61d97380968cc74f8dbd5fd0980af9386fcd7865e274"
+  },
+  "docs/p2-stage1-validation.md": {
+    "bytes": 6525,
+    "sha256": "e3450ba8c0decb0fd8c3bb498bd024ab968262ada3dc45ac41a2d0046a754dcd"
+  },
+  "docs/p2-stage2-locations-validation.md": {
+    "bytes": 7917,
+    "sha256": "fdb1e3d6b3bdd98c1fc47c95b76935aaae9ce2f23aea488db7c35accb07b84e6"
+  },
+  "docs/p2-stage2-validation.md": {
+    "bytes": 6389,
+    "sha256": "e07b351086798066c55ed90acbcc80e2986c77fc082780d1d408df9f634339d6"
+  },
+  "docs/p2-stage3-decisions.md": {
+    "bytes": 12068,
+    "sha256": "59dabb4b87ddffc9878a216cb491ed9ddaaeaa3bf2eb9985fa6bdd0b4155aaf5"
+  },
+  "docs/p2-stage3-skill-proposal.md": {
+    "bytes": 26673,
+    "sha256": "14e301894a7d36b396a40259a80fa926a12d099528fa1c3bd5ccf8f112022324"
+  },
+  "docs/p2-stage3-validation.md": {
+    "bytes": 9020,
+    "sha256": "9b3af444f0492eaa9f46ee960fe3a3cec5c31226cb49d9e18b73f8b22a6eb213"
+  },
+  "docs/p2-stage3-workbuddy.md": {
+    "bytes": 4261,
+    "sha256": "ba0def66d1c22e6281d04b112bb62ceaf5c7b83d117b998a03a3207a9d573cec"
+  },
+  "docs/p2-stage4-autonomous-decisions.md": {
+    "bytes": 12616,
+    "sha256": "7ba15841d4b0d3edbe224c722a067e1ba67822326ec714d7020d18557031d90e"
+  },
+  "docs/p2-stage4-decisions.md": {
+    "bytes": 16436,
+    "sha256": "d83de74d139ec83666d6848380246cd408ae40ef52c5f7a26feb7dec299046d7"
+  },
+  "docs/p2-stage4-p2-audit.md": {
+    "bytes": 5550,
+    "sha256": "d1e9358ed39db2ca04a4d1a640e5d16a4c16005e3a7da54069a681fe6c445617"
+  },
+  "docs/p2-stage4-validation.md": {
+    "bytes": 9939,
+    "sha256": "a88f025c96b3cd72e4859f9385e83579c5260f0e612ac96bb3f8155718023bb5"
+  },
+  "docs/p2-stage4-workbuddy.md": {
+    "bytes": 5674,
+    "sha256": "595c11b2cf4030ba62060afb53cc840ff842c1d6847f4dad9c7b33003b7b16de"
+  },
+  "docs/p2-third-batch-content-matrix.md": {
+    "bytes": 23759,
+    "sha256": "d37349c6a1fc5696deceae9641c13b57d9a041cdfee6ee023833f4907cc47fc7"
+  },
+  "docs/p2-third-batch-development-plan.md": {
+    "bytes": 21941,
+    "sha256": "02e92341e0605080d7c77b2272852f2eb353ee1ee5a8ff9d8e7993ebd88ba906"
+  },
+  "docs/p2-third-batch-questions.md": {
+    "bytes": 8329,
+    "sha256": "e835a2de04bacb251bc9c12f999a423e9c603bd81cf088fcbc993e0209c07584"
+  },
+  "docs/p2-third-batch-validation.md": {
+    "bytes": 5981,
+    "sha256": "afdd4423c91eac320e576fe48c257c52565a56793ca09e7dab93efa60022572f"
+  },
+  "docs/p2-third-batch-workbuddy.md": {
+    "bytes": 5064,
+    "sha256": "52e63b08a829c00bf7c8aab0c754fe5a4c3fc0a417dac38a0db5b13479d5f558"
+  },
+  "docs/p2-usability-validation.md": {
+    "bytes": 5905,
+    "sha256": "eaa9877cc03426fe7c8831ec6a9d6429ac7d4b3ebf9a2ba154cd6b1b67f65b5f"
+  },
+  "docs/p2-validation.md": {
+    "bytes": 6666,
+    "sha256": "2de5f5bad3a0e529454dc32ffeaaaae5de3de73d6b09bff1bc9b7d1a6cd9b9a7"
+  },
+  "docs/p2-visible-skills-validation.md": {
+    "bytes": 5129,
+    "sha256": "35a5b70fad8815e0695653499a83dc408050d63202b01492d71166c2ccdd9535"
+  },
+  "docs/p2-workbuddy-deploy.md": {
+    "bytes": 5730,
+    "sha256": "99ea3fc01fc106e93e35b7b031118704771d9691b23f957a4ebdf0c61fe30481"
+  },
+  "docs/p2.2-source-handoff.md": {
+    "bytes": 3490,
+    "sha256": "bd894b9348903cbcafb75dbf4047da0d833e52fbccbd45a1c112cd1b1e988a92"
+  },
+  "docs/p3-approval.md": {
+    "bytes": 2930,
+    "sha256": "60596ec17ae46599828963eab87a86610c12716974bbba8ba096a76b449988b3"
+  },
+  "docs/p3-backlog.md": {
+    "bytes": 6340,
+    "sha256": "91232fd12fa2d05cb8103d61bc596d283d13ae1a6c01e81096394c05f870a49a"
+  },
+  "docs/p3-batch-ab-decisions.md": {
+    "bytes": 1842,
+    "sha256": "0070ce6b3881631cf30f9e645b039456f09dcbe05818745f3e5413ee731a25cc"
+  },
+  "docs/p3-batch-ab-validation.md": {
+    "bytes": 5781,
+    "sha256": "18a42cab30c4f0c46cfc96e335e9379d6fab60b860932732c8ec9c55723ba1c9"
+  },
+  "docs/p3-batch-ab-workbuddy.md": {
+    "bytes": 1658,
+    "sha256": "cd06ec8d66543414876da9ddbe44f80e5134c0b88024c632516ae1302f22b551"
+  },
+  "docs/p3-batch-c-decisions.md": {
+    "bytes": 1723,
+    "sha256": "7eae078173acac5ba1b1578ff0ea2ef8b31a14a57f9a4a46dccb0ff716e8cf7f"
+  },
+  "docs/p3-batch-c-validation.md": {
+    "bytes": 6257,
+    "sha256": "570cea2fd7e250874973806aec45e0232dda52b5f4eaf2ae995d689569a26862"
+  },
+  "docs/p3-batch-d-decisions.md": {
+    "bytes": 3642,
+    "sha256": "f6cb1db76dd55ea03923104d7684c12a2035896a4506f55a053d696af93c4085"
+  },
+  "docs/p3-batch-d-validation.md": {
+    "bytes": 5207,
+    "sha256": "9c52bd903be4f82998054d4b48e662b5e851292e6767ef836d91f0932805fa2f"
+  },
+  "docs/p3-batch-e-decisions.md": {
+    "bytes": 3520,
+    "sha256": "4953575c9436ae30d3f95669fb2451ec286beea4656d278ccd697599c086abb0"
+  },
+  "docs/p3-batch-e-validation.md": {
+    "bytes": 4252,
+    "sha256": "9e4aced6a8d0b17321c2bb687daa40f98f3288a51c255f6e4b4885b1cd9001f3"
+  },
+  "docs/p3-batch-f-decisions.md": {
+    "bytes": 6851,
+    "sha256": "ff10997542e4ef793aad74e7e7074807937548f971f9e7b485cedf62d40656a0"
+  },
+  "docs/p3-batch-f-plan.md": {
+    "bytes": 6560,
+    "sha256": "aaefc4a49e419035e2534fd59dfa11eab545bf7b0b935a7f4f3fb4caa2881ba5"
+  },
+  "docs/p3-batch-f-validation.md": {
+    "bytes": 4804,
+    "sha256": "c4bf78aadedee5acad1534e23fa4a4ef596403fc93694e07301fb1fd0a38c210"
+  },
+  "docs/p3-batch-g-plan.md": {
+    "bytes": 24071,
+    "sha256": "f8e2555ff4567097d2adc732df14f88b52698ec50f557892b29bb39ffc8aa6a2"
+  },
+  "docs/p3-batch-g-validation.md": {
+    "bytes": 30391,
+    "sha256": "a8a3f2f06e3bcf6092cf1956193b08902a7408262bd7bb9f3d71e98b7c44a58a"
+  },
+  "docs/p3-batch-h-provisional-plan.md": {
+    "bytes": 10461,
+    "sha256": "2c9fa18425e338fc6720fd62a333e2963269613a4b584b75bae9669ab37d4c13"
+  },
+  "docs/p3-batch-h-review.md": {
+    "bytes": 4223,
+    "sha256": "4d654736d23febf14a696bb79e0470ff45b64eab0f1d2863419a50ec2bc08bc3"
+  },
+  "docs/p3-batch-h-validation.md": {
+    "bytes": 33698,
+    "sha256": "184511892622f1a45b08f9befc18500fba25eef7f0555b77215c78558a9328f8"
+  },
+  "docs/p3-cdef-browser-validation.md": {
+    "bytes": 11408,
+    "sha256": "62be65eb152e3b1dd2f6eb1dc7f1406692d96cbb0be7917c78f7061d130e0b77"
+  },
+  "docs/p3-character-gap.md": {
+    "bytes": 22073,
+    "sha256": "b12386439dc13c41f6855841466e1fc1edd4d86074e65c1f9a147511cb626685"
+  },
+  "docs/p3-dadiwen-decisions.md": {
+    "bytes": 3221,
+    "sha256": "96d0c9af00fef756ab22c8263cba91155037e3f1d563efeb94dea95b8e8c7eee"
+  },
+  "docs/p3-dadiwen-validation.md": {
+    "bytes": 4373,
+    "sha256": "104d918f7c69b26d5b941be1742b0e162fe5f280962237e5cbe353d0300cc3c6"
+  },
+  "docs/p3-dadiwen-workbuddy.md": {
+    "bytes": 1657,
+    "sha256": "d10df07366f6186e123ed5dbb9b311753c8ab34e3887a29e78ae5db3126b9c01"
+  },
+  "docs/p3-delivery-preflight.md": {
+    "bytes": 6629,
+    "sha256": "ed61c718d38390ce9b6098f1473ade173f0349038c31c463dabb22f4d942a16d"
+  },
+  "docs/p3-delivery.md": {
+    "bytes": 4388,
+    "sha256": "9d05410eeb5753c1f0e65ef2b77edaa8f3317cd3522ec2bed178a7f20ee95953"
+  },
+  "docs/p3-h-011-integration-matrix.md": {
+    "bytes": 7268,
+    "sha256": "31e9fb7154f9e506a20a2447c9ee865c86d402277794d2e0b6432a5b4795a9e5"
+  },
+  "docs/p3-h-030-integration-matrix.md": {
+    "bytes": 6973,
+    "sha256": "bd7966858a93d4b1c07abd1817d34cecc1b04c5c3722199a354111d927a53d74"
+  },
+  "docs/p3-h-034-integration-matrix.md": {
+    "bytes": 5821,
+    "sha256": "34b2827b0adb7d90c9759492e3d972973766a138ff89fb91f907d50204fff85c"
+  },
+  "docs/p3-h-035-integration-matrix.md": {
+    "bytes": 3355,
+    "sha256": "24a54135f3cc2f0c2d05cc8170fe076c9344f5cea67f64f03657aa1cad362fed"
+  },
+  "docs/p3-h-041-integration-matrix.md": {
+    "bytes": 3535,
+    "sha256": "1fe68e7af803b4b3bb888bd143a0802eae8b2830b693efb0a602a521f956f569"
+  },
+  "docs/p3-h-050-integration-matrix.md": {
+    "bytes": 5379,
+    "sha256": "0704cbe464a4216f539364ae4e321af02f38473a6eea1336c3633ba86d4d0a9a"
+  },
+  "docs/p3-h-activation-candidate.md": {
+    "bytes": 3150,
+    "sha256": "bff8b4163435b4387d06acfb8452e330bba57e736c0209e65f43ffa471e776eb"
+  },
+  "docs/p3-h-activation-validation.md": {
+    "bytes": 10616,
+    "sha256": "50ca1770708f544013a4b88b16105cd740c6c57561fb2e6500a626af74413eae"
+  },
+  "docs/p3-h-compatibility.md": {
+    "bytes": 2724,
+    "sha256": "d70f9fb3583a5c11c9336ad282328617fbd5cffd5f97c5b2b9370fe068a8224c"
+  },
+  "docs/p3-handoff.md": {
+    "bytes": 14026,
+    "sha256": "edd428eadf6ce115eb6112be014aa2a931b73a3ae0e6bc06383504203ce9f0bb"
+  },
+  "docs/p3-overnight-assumptions.md": {
+    "bytes": 12769,
+    "sha256": "a982f50481a87396647c132d80e6f5816972655064eac56371d86608bce775f1"
+  },
+  "docs/p3-release-readiness.md": {
+    "bytes": 5939,
+    "sha256": "80fab5e799d9241d52734e26b5adb58a74faed76c3bf4772c639b14324668a85"
+  },
+  "docs/p3-workbuddy.md": {
+    "bytes": 5358,
+    "sha256": "15fbc7565ba8557ec9c66e4b15c988fddb299637d1f40186cff5be8a8d56904e"
+  },
+  "docs/p4-a-decisions.md": {
+    "bytes": 4387,
+    "sha256": "391a3e4b1bcacb8f36db123f1ae857407947edc270f53fb91c8f998644c9c0d2"
+  },
+  "docs/p4-a-validation.md": {
+    "bytes": 8610,
+    "sha256": "7fa4e0e94f17656feecb22a7236b3c29aa6cdeb76aded7c9b36d9e879c12084d"
+  },
+  "docs/p4-b-decisions.md": {
+    "bytes": 2369,
+    "sha256": "9c4e19b3eb55450373356731f9385f8eea7fba8d571324be4f4187c4f7616121"
+  },
+  "docs/p4-b-validation.md": {
+    "bytes": 4123,
+    "sha256": "776938f98fe60da703e07c1bb581b45886573bfe5df84470ed2891fe12ea2a33"
+  },
+  "docs/p4-c-decisions.md": {
+    "bytes": 1918,
+    "sha256": "ff6ac9de9b0a45e7cf755763e679e8b61a98a7df77e4672c15fe77cd4edddbd1"
+  },
+  "docs/p4-c-validation.md": {
+    "bytes": 5954,
+    "sha256": "6d8f05d25109c947e183aa0dbb20b04b7a4e2175b002fcfa1077739213ff86f9"
+  },
+  "docs/p4-d-decisions.md": {
+    "bytes": 2314,
+    "sha256": "491f110552b58a110b34b138b9ecc6d893e40f62e70775ffcf59be45573c17d5"
+  },
+  "docs/p4-d-implementation-mapping.md": {
+    "bytes": 2739,
+    "sha256": "7aa0c84b8c92709d4ca99144361dc5102d43a5bbb4d1f7962efb141c2f34b0dd"
+  },
+  "docs/p4-delivery.md": {
+    "bytes": 994,
+    "sha256": "a51d8becc4e6800951906b849c4ba40f5538b24c9c2d1ef512591fb914245ab7"
+  },
+  "docs/p4-development.md": {
+    "bytes": 2009,
+    "sha256": "2a085171b6419ed23258fb63112e72f6d259e1d3d72a364d96ebf97c44247db2"
+  },
+  "docs/p4-g0-proposal.md": {
+    "bytes": 3081,
+    "sha256": "07e6fde5e7ed2ab36ee0c6bcd9e3c953ecf816f978e2c5f6fdc5fd4b77c0875f"
+  },
+  "docs/p4-g1-proposal.md": {
+    "bytes": 6585,
+    "sha256": "45255c1fd30f37acf6508b24b43e93d3cdb8328ee43e9b4a05ecbcb73123be82"
+  },
+  "docs/p4-inventory.md": {
+    "bytes": 23179,
+    "sha256": "42c0f457a31c2fbc0fd5e78c383def516ad080cc2e4c6572554c1444c36d1e4d"
+  },
+  "docs/p4-plan.md": {
+    "bytes": 10888,
+    "sha256": "d825a4c8e67da98178b4e81bcfe07a036c2b26bd527d5421f955f91280988b20"
+  },
+  "docs/plan-p2-history.md": {
+    "bytes": 20159,
+    "sha256": "8697c73cc00baa1fa2b3e6f2eb54104ec180738fccafb1bb0223d62ece9f141e"
+  },
+  "docs/plan.md": {
+    "bytes": 8725,
+    "sha256": "b038372dbc81508efe9287d815573119077b0907bab3c69a76efc899e8ccba93"
+  },
+  "docs/releases/v0.1.0-p1.1.md": {
+    "bytes": 2613,
+    "sha256": "e255ec660d337031fb0e0df60021e481509bb885e6470956687454ca61edde9b"
+  },
+  "docs/rule-decisions.md": {
+    "bytes": 14507,
+    "sha256": "0c688812ff6a96214a108766bccc8ceef1446ce58cebf8ce2b174e099d59b606"
+  },
+  "docs/rule.md": {
+    "bytes": 11300,
+    "sha256": "7c4390b51492d9275788ca92213d4d0063f32621a6745e39479e9a745e6df91c"
+  },
+  "docs/rules-spec.md": {
+    "bytes": 3725,
+    "sha256": "63ba4f1f8bd2b061b9101d18790ed54e392fe9daebb9315b05b2906fd8c133d2"
+  },
+  "docs/web-rules-v0.1.10.md": {
+    "bytes": 3297,
+    "sha256": "6e8362a3f9b2182a6d7b3a52344d46875f27ac93b1bf0af03856d663baa744f3"
+  },
+  "docs/web-rules-v0.1.11.md": {
+    "bytes": 982,
+    "sha256": "6c4f1e119e88768993a9bc4dc107cd8142b8474b8e4c8eee2a851b9af0c81805"
+  },
+  "docs/web-rules-v0.1.12.md": {
+    "bytes": 1809,
+    "sha256": "1806925d90ba1963bcf9a9d216122b9aa46ed8602322283ad25a13e5601228ff"
+  },
+  "docs/web-rules-v0.1.13.md": {
+    "bytes": 1560,
+    "sha256": "0f2148944ce3b39ecbe09367ddd75182de3a36c180d9bd1260e60a7a8d051477"
+  },
+  "docs/web-rules-v0.1.14.md": {
+    "bytes": 4011,
+    "sha256": "d509a1c0fc348efcd2cb4842d2d620511dd9ee7eee0d22fe8b7152b6f5d2c196"
+  },
+  "docs/web-rules-v0.1.15.md": {
+    "bytes": 4467,
+    "sha256": "0e70970d357be110ce76f2cab8455044c07ddc4750c20be51f6fde20fb7c9231"
+  },
+  "docs/web-rules-v0.1.16.md": {
+    "bytes": 3535,
+    "sha256": "faed016273c74de37898c896f78f21cd758ef0a00e04187a5bea21b6899cc1d1"
+  },
+  "docs/web-rules-v0.1.17.md": {
+    "bytes": 2867,
+    "sha256": "f002d98cb4972c13ded00b82cbf9344fee983ec698dffe6a4c52b6f235e1dc09"
+  },
+  "docs/web-rules-v0.1.18.md": {
+    "bytes": 3021,
+    "sha256": "b601525bf9c7231e18bbd9ed46a1d05d2b2573cbf64285250f2d0d7924d32880"
+  },
+  "docs/web-rules-v0.1.19.md": {
+    "bytes": 3662,
+    "sha256": "6505ef4d66780333a45aa80a061acd65aef111b405f299f5bf949fd3ef5f2529"
+  },
+  "docs/web-rules-v0.1.2.md": {
+    "bytes": 3513,
+    "sha256": "dbf7a33237010f7bbe352d7495bf646946c43f3cbeeba15abbc12446f810a5ef"
+  },
+  "docs/web-rules-v0.1.20.md": {
+    "bytes": 1470,
+    "sha256": "ea76400268dd2b3c25a553dcb7d5c1241ac510da0247720b14eaa45b307b481e"
+  },
+  "docs/web-rules-v0.1.21.md": {
+    "bytes": 4281,
+    "sha256": "abdbf93c2ed4ab9af2d76d2704096c3f89f3788fa32e08e3abcd7b28d837d305"
+  },
+  "docs/web-rules-v0.1.22.md": {
+    "bytes": 3249,
+    "sha256": "8d15615c09d63c2d7e19f949c06f95ae1b09a05b3d7c565bcabcfa5ca29b619a"
+  },
+  "docs/web-rules-v0.1.23.md": {
+    "bytes": 3761,
+    "sha256": "ad76e67ed89af8a97192a92b615d2c6b645cf2576e3965bd86c3e89b741c3f54"
+  },
+  "docs/web-rules-v0.1.3.md": {
+    "bytes": 1992,
+    "sha256": "acbfc10f55a775c47884953a9167950db2aedfd35a4dd1e1975f88d950e17937"
+  },
+  "docs/web-rules-v0.1.4.md": {
+    "bytes": 5641,
+    "sha256": "5de18d5d8ec0b63002024fd1367050865db4f056b8a1c1dbddb2c54653f1979e"
+  },
+  "docs/web-rules-v0.1.5.md": {
+    "bytes": 4392,
+    "sha256": "7ae7d5021c6cde6c055dac82233d6e2134010ce856343f82fa5e1d22b0faa145"
+  },
+  "docs/web-rules-v0.1.6.md": {
+    "bytes": 7706,
+    "sha256": "77570bf986ffc0e9217e993a37928ccc957d2efa1467ff28c22af87f0d58a4bc"
+  },
+  "docs/web-rules-v0.1.7.md": {
+    "bytes": 6045,
+    "sha256": "d7ada5160ec3754b437699d77b50ee60e37b7538c90c5c4ec9ed7d0e0f355b0f"
+  },
+  "docs/web-rules-v0.1.8.md": {
+    "bytes": 3556,
+    "sha256": "cf408edfb1a0bae3a7458fcabd5600dc9b70005120880922dd5347190bb2ef2e"
+  },
+  "docs/web-rules-v0.1.9.md": {
+    "bytes": 1898,
+    "sha256": "14a876d9ba5a8d607ba97bdb33d4407290dce47f72a030a25c3636fedec09c0b"
+  },
+  "docs/web-rules-v0.1.md": {
+    "bytes": 19005,
+    "sha256": "5a5eabf2d96103b39caf22aa9a6e0c9992c4db46bc0b84b2d96978744262f31a"
+  },
+  "docs/网页游戏开发方案.md": {
+    "bytes": 6054,
+    "sha256": "58f4b18e7cf521f5d20771275abd51390f4f74a555cd3f7275f2b61204899aaf"
+  },
+  "package-lock.json": {
+    "bytes": 70426,
+    "sha256": "9554ad4cc10fc3d5305872029b5cfb6fee9e0b6d4fd95a419b3fbcc5fab03b14"
+  },
+  "package.json": {
+    "bytes": 4367,
+    "sha256": "318a5cf73465ff449ada876811b9ff2b62820d2e8fca9f2e43b80916a8a8b177"
+  },
+  "packages/game-core/src/character-effects.ts": {
+    "bytes": 1692,
+    "sha256": "d04e2998baf866a87200b4a3d04e1bda8e25530e574cff7d36f6edc20907047a"
+  },
+  "packages/game-core/src/classic.ts": {
+    "bytes": 7268,
+    "sha256": "203d8c7fc621a026a8b002b08d63cb3bd2e5a3b666fc4cd4fd28de06a41bf48b"
+  },
+  "packages/game-core/src/draft.ts": {
+    "bytes": 15274,
+    "sha256": "e92a3093b236863b2fd0ebaf6cea7d680c2d9d2dcc5e17f5d8f3009076c857a7"
+  },
+  "packages/game-core/src/exercise.ts": {
+    "bytes": 1373,
+    "sha256": "7d4c9afd04523aa73f17520cb204b2dec09f40302af82350431f74a12b0dcf54"
+  },
+  "packages/game-core/src/index.ts": {
+    "bytes": 73411,
+    "sha256": "531af3db92b8659474c13a87f3762a8479b8043f17877f950cf86c7ea366be48"
+  },
+  "packages/game-core/src/locations.ts": {
+    "bytes": 4121,
+    "sha256": "9d527d73c654a5a270a3994c1df7d2be7dd9aa376e68a37e99fbd5dff8c74c18"
+  },
+  "packages/game-core/src/p3-c.ts": {
+    "bytes": 2452,
+    "sha256": "5057506e6f37a73a4f19b0a02d412b805ed0e24688b9a76a0b120b848e834562"
+  },
+  "packages/game-core/src/p3-characters.ts": {
+    "bytes": 2404,
+    "sha256": "1e4ff5954738509eff6e28d41a33dbe846883ac5cf40c7dfe6c0385449131e94"
+  },
+  "packages/game-core/src/p3-d.ts": {
+    "bytes": 5565,
+    "sha256": "c43efbdcc0b88d97bda31b5fbbc5403cd357b2c703c52eb043717b7b482d9407"
+  },
+  "packages/game-core/src/p3-dadiwen.ts": {
+    "bytes": 1537,
+    "sha256": "21919de523bf4a5022138689819091abeeded4b13f08bd93bff529babf460b2b"
+  },
+  "packages/game-core/src/p3-e.ts": {
+    "bytes": 12420,
+    "sha256": "6ee7825b7ad8edc16d589eb345eda0c798be4953ed37d9d0c472d962cb6fc8d2"
+  },
+  "packages/game-core/src/p3-f.ts": {
+    "bytes": 19733,
+    "sha256": "44c02f25d9930206314c8e8546f5d295c5fbee061c092080c3f894908060bf72"
+  },
+  "packages/game-core/src/p3-g-card-rules.ts": {
+    "bytes": 4976,
+    "sha256": "39d8fa6c98fdd5580b6f80b0c80361bddbb0d1c901b87437aa80814889aba4a4"
+  },
+  "packages/game-core/src/p3-g-cards.ts": {
+    "bytes": 3014,
+    "sha256": "e138e8d82da927327c130a125e460e4c948ba97e228cbb9b0d5a73f15c156741"
+  },
+  "packages/game-core/src/p3-g-cube.ts": {
+    "bytes": 3128,
+    "sha256": "f2a5e4dfa359333bb4e8c0916a90667896036dc25be687e506dc119c32f82e67"
+  },
+  "packages/game-core/src/p3-g-dice.ts": {
+    "bytes": 13205,
+    "sha256": "a55ee65a4696706c4083c378d5576415f48a0bb0091bb207b8f689ea1e6c13be"
+  },
+  "packages/game-core/src/p3-g-equipment.ts": {
+    "bytes": 3487,
+    "sha256": "3abf9608ec5cf4598854337db0c3b5444e06d89118142f20a7bac5d98c29605d"
+  },
+  "packages/game-core/src/p3-g-food.ts": {
+    "bytes": 5405,
+    "sha256": "6d5de2dc7ff695a3c668736e0b726ee807422b75f391d549649d1a90cd748c0e"
+  },
+  "packages/game-core/src/p3-g-haki.ts": {
+    "bytes": 3394,
+    "sha256": "bf9b134edc30a96896b0ae6f304996ec59bd0538aa3566212c02015df4413ce4"
+  },
+  "packages/game-core/src/p3-g-observer.ts": {
+    "bytes": 2618,
+    "sha256": "b9b458cb23d01b20948eca17689976714c51d9b8eeb6462aa84679c73ff27e50"
+  },
+  "packages/game-core/src/p3-g-skills.ts": {
+    "bytes": 1986,
+    "sha256": "d29af123f8d410361aec67e44ff83ee9309a9416ba703465b15b5785b42cdadd"
+  },
+  "packages/game-core/src/p3-g-state.ts": {
+    "bytes": 1317,
+    "sha256": "306e07906ef2a46e0300fe8cf5acdd1fb38c01afb073214f3b08f2368a911ad2"
+  },
+  "packages/game-core/src/p3-h-active.ts": {
+    "bytes": 1577,
+    "sha256": "a1d1f10fa924a5ff9e347be19c89835cab2fa0706183af95a1379c93c628bedf"
+  },
+  "packages/game-core/src/p3-h-circle.ts": {
+    "bytes": 4467,
+    "sha256": "2f3abbde9d5a614b33f603d948003714110c6bf63f7ea51d30863d2c0201524e"
+  },
+  "packages/game-core/src/p3-h-dice.ts": {
+    "bytes": 912,
+    "sha256": "4f7fdf78ec1b30fcc2568b7efaff108208af1940f19fba45071d3062d5ffbb18"
+  },
+  "packages/game-core/src/p3-h-equipment.ts": {
+    "bytes": 4691,
+    "sha256": "d32ad88ef881dbae5ea0a27e1468517eb642073701b84d7136be757d814e2af2"
+  },
+  "packages/game-core/src/p3-h-leap.ts": {
+    "bytes": 5430,
+    "sha256": "c97a83f8150e9d304a42e42e8b2d585103e6fe75e961a8b6eb1eea45965e2621"
+  },
+  "packages/game-core/src/p3-h-links.ts": {
+    "bytes": 6976,
+    "sha256": "ac0cb1ae23c51a6bad6ae6dd5b69bf73bc4e64bb67ef0c81920f9481e7f18bc5"
+  },
+  "packages/game-core/src/p3-h-movement.ts": {
+    "bytes": 2876,
+    "sha256": "b8534bfece21ac06b3085a1ab6a8ea7bedd78c41bdb346516a3219a00abb6754"
+  },
+  "packages/game-core/src/p3-h-occupancy.ts": {
+    "bytes": 408,
+    "sha256": "6be4ac2204771a765fd70cc52ee5c09d502574d99d43a6366a00daa1af997e82"
+  },
+  "packages/game-core/src/p3-h-ren.ts": {
+    "bytes": 11009,
+    "sha256": "8734a9656670a7e28e681acc7885f51e1ce67de80dfa225603361df4aee539f4"
+  },
+  "packages/game-core/src/p3-h-small.ts": {
+    "bytes": 2586,
+    "sha256": "d33cc7bee63e39d750650696641c09bcf06373fffcf9d7b9853f816736a7da62"
+  },
+  "packages/game-core/src/p3-h-state.ts": {
+    "bytes": 2300,
+    "sha256": "7e8b51d18126c74bdab9c3f79ae1187d99365b971d429bf525394e171d052b58"
+  },
+  "packages/game-core/src/p3-h-turns.ts": {
+    "bytes": 2957,
+    "sha256": "9851884b5d51f972bfc17b3e88f633aefae97a10154b9b02643dcdf22c7a999f"
+  },
+  "packages/game-core/src/p4-b.ts": {
+    "bytes": 3921,
+    "sha256": "faa497769c80f5cbabe9e8a04ef4e705951866d807b33e4c8069d70b4d000d73"
+  },
+  "packages/game-core/src/p4-c.ts": {
+    "bytes": 11140,
+    "sha256": "a792441392f0d08eb01671dccf343c4488e77bd9a445ac66551309fa9142c158"
+  },
+  "packages/game-core/src/p4-courses.ts": {
+    "bytes": 3819,
+    "sha256": "b3732b54eda58aef2c9216abfa3d47a09ff020c894d6dc1e528af73e6b764cac"
+  },
+  "packages/game-core/src/p4-d.ts": {
+    "bytes": 5489,
+    "sha256": "aa46f01eaa005316f1b18e391ff31bfa605fb194d5729161e9264fb301faa9dd"
+  },
+  "packages/game-core/src/p4-policy.ts": {
+    "bytes": 5922,
+    "sha256": "8b72d68a22e62cfbe18769dc8c913a41fbe6403797530e327549d89d0018f73a"
+  },
+  "packages/game-core/src/playtest.ts": {
+    "bytes": 3947,
+    "sha256": "eff61c78df4bf7854b34e593183655576ce9e78f61102d36de263903cd4d0d57"
+  },
+  "packages/game-core/src/random.ts": {
+    "bytes": 945,
+    "sha256": "9f2d3bf4fef76e1d2fb6d4f453a32ddd0ea7429f8e127021426b691e015fa478"
+  },
+  "packages/game-core/src/replay.ts": {
+    "bytes": 2701,
+    "sha256": "d66e05109694effc8ad83fc04cbdd651d97fbceb88673d1029fe93bed61944ec"
+  },
+  "packages/game-core/src/spawn.ts": {
+    "bytes": 462,
+    "sha256": "3d833e97393712144dd8e3d82d1a793720e14a9ea65d759b0071fba3bae080fd"
+  },
+  "packages/game-core/src/stage3-card-stack.ts": {
+    "bytes": 4732,
+    "sha256": "687431624b8ec14d4b5d7b8839d6e56cc7d084944ac2686aebe10e10771dfc5a"
+  },
+  "packages/game-core/src/stage3-engine.ts": {
+    "bytes": 36964,
+    "sha256": "ad518ba4a4112ad824d88a06d6f6c479e8f72c49ba1a4368c927943274386fb2"
+  },
+  "packages/game-core/src/stage3-resources.ts": {
+    "bytes": 17142,
+    "sha256": "6f19ab5cf717839adbd7d10e940c3c1139481be1b81cd3e6d788614520f1e280"
+  },
+  "packages/game-core/src/stage3-roles.ts": {
+    "bytes": 9195,
+    "sha256": "685820d832575d66e4e0a6ef533dd363d8990a9c1666178bbffa49674c7a0823"
+  },
+  "packages/game-core/src/stage4-actions.ts": {
+    "bytes": 3498,
+    "sha256": "b9419f3bb4d24c925c6a5a61e6d069093f11ed2eb4a3a4dfe60d1f617839d4eb"
+  },
+  "packages/game-core/src/stage4-board.ts": {
+    "bytes": 5887,
+    "sha256": "9be7c6a2fb9701906ca5dea18873f291ac8eab06d9d9348682891b696f04c40c"
+  },
+  "packages/game-core/src/stage4-combat.ts": {
+    "bytes": 11758,
+    "sha256": "f634a360961c2d03b552eb36077c109610d7029feae4b59cd94d7fba7d74a27d"
+  },
+  "packages/game-core/src/stage4-costs.ts": {
+    "bytes": 2733,
+    "sha256": "34cb513af6491644a077c36c1f4531915c5fc74281a27b889f5c852dd819fd58"
+  },
+  "packages/game-core/src/stage4-counter.ts": {
+    "bytes": 6217,
+    "sha256": "dc3028660692e6f94958c265c57bfad06a8078339d31a69e92b30431a2834565"
+  },
+  "packages/game-core/src/stage4-engine.ts": {
+    "bytes": 18328,
+    "sha256": "6039d4521e8765f40fe2b4835cc1f37daecb568a5490f7500f1a7b46347d3baa"
+  },
+  "packages/game-core/src/stage4-equipment.ts": {
+    "bytes": 15057,
+    "sha256": "c791220a1108a9452ae6c4a21bb581e060bd227650624f9b10db8a44b619ad04"
+  },
+  "packages/game-core/src/stage4-factions.ts": {
+    "bytes": 662,
+    "sha256": "598650f6b5e676c3eff0968498131782f4e59c0b5f43dd9be55f4dd19a57cba2"
+  },
+  "packages/game-core/src/stage4-interrupt.ts": {
+    "bytes": 4678,
+    "sha256": "81ac4fe93a8e1a68b2f76c874cc52a6ae4a6687bed7479e452ba9131adbc09aa"
+  },
+  "packages/game-core/src/stage4-map-engine.ts": {
+    "bytes": 13876,
+    "sha256": "e86d018a7fb40f24e693c2af3c07f564b5c558697c5ed4db9efb68b8229e1440"
+  },
+  "packages/game-core/src/stage4-movement.ts": {
+    "bytes": 5860,
+    "sha256": "70f7ba3e81fee31e466f2e07ceafebbab33ed181491ee0f5a0be8d84096fac1f"
+  },
+  "packages/game-core/src/stage4-state.ts": {
+    "bytes": 2126,
+    "sha256": "e9ced1d518f1cc0a3db48063a2791a20bc06025423cc59c04e972f097d2571be"
+  },
+  "packages/game-core/src/stage4-terrain.ts": {
+    "bytes": 2298,
+    "sha256": "705533e8c0ae473db915161169c5d4fb5a8ce4f37f204541c765cdf95e862132"
+  },
+  "packages/game-core/src/stage4-view.ts": {
+    "bytes": 6305,
+    "sha256": "75b382888df025b5c59f0a2af9d556d6cf28853d8b0b84b7a22870a1b62e5374"
+  },
+  "packages/game-core/src/types.ts": {
+    "bytes": 5933,
+    "sha256": "3112c7d41e3e2ff12907f351014a88d460d193a7e6bd7e8bca9d0c40a7ac97cf"
+  },
+  "packages/game-data/src/baselines/stage1-catalogs.json": {
+    "bytes": 107071,
+    "sha256": "dc2b702cfb16538f9e02eecbd40a9bbf2f4a6f7df7f51758ff75ae9e1262e4b2"
+  },
+  "packages/game-data/src/baselines/stage2-locations.json": {
+    "bytes": 66520,
+    "sha256": "690cc055f18953543a3589b3d9b38469fb2e03f3aa4f3af5b288fc4c615c440c"
+  },
+  "packages/game-data/src/character-affiliation.ts": {
+    "bytes": 1827,
+    "sha256": "fa79feefb551d44c06b56d53431e348a26778cf752a2ffd676b41ff51d55a314"
+  },
+  "packages/game-data/src/classic-map.ts": {
+    "bytes": 2096,
+    "sha256": "70ea90bd52a475234093fc52e0488f0888d68d02b14c43605e8b373092c84bb5"
+  },
+  "packages/game-data/src/classic-policy.ts": {
+    "bytes": 821,
+    "sha256": "476066e9be46a7ceec6930aaf4f14f78064332066c298ec342f5594851fd5711"
+  },
+  "packages/game-data/src/index.ts": {
+    "bytes": 482,
+    "sha256": "1c60a886d10ad81f6d967d88408844f16f2ac940d042f48129082a2d672820ed"
+  },
+  "packages/game-data/src/legacy.ts": {
+    "bytes": 7661,
+    "sha256": "e58ed741af26f6188cf51ecdb9b41ecf5407dc9b38a600877cc84f2a10ba6fb1"
+  },
+  "packages/game-data/src/p3-c-characters.ts": {
+    "bytes": 1061,
+    "sha256": "ee011d8c58a65d11b3ff80f7498308b422c4b217e6b0780ddc24ce6177cde2bd"
+  },
+  "packages/game-data/src/p3-c-source.json": {
+    "bytes": 1198,
+    "sha256": "e8850e96d00d0a35aa37b8088c9b07b3b72a99399499d6c381f8fe150f42baf0"
+  },
+  "packages/game-data/src/p3-character-source.json": {
+    "bytes": 968,
+    "sha256": "fdfb0cd9e1d52093a955ab928c49909e5a6b3d4c1f5b97686898bd6b0583a0e2"
+  },
+  "packages/game-data/src/p3-characters.ts": {
+    "bytes": 868,
+    "sha256": "a5c1211ebe7dbb72e253f53858bb111cbab733b1c129aaa4111f7773aa147fbe"
+  },
+  "packages/game-data/src/p3-d-characters.ts": {
+    "bytes": 1462,
+    "sha256": "3665a1d8664894b9e352ce62563755dea89ed1636f60038b62bf492f60813dce"
+  },
+  "packages/game-data/src/p3-d-source.json": {
+    "bytes": 1907,
+    "sha256": "3ff4e55f5c3084f70e54d1fabd53621294fa8889de18e0d205288adb68c4745d"
+  },
+  "packages/game-data/src/p3-dadiwen-characters.ts": {
+    "bytes": 713,
+    "sha256": "d72903d4b04cc8713afa8bc3e67ae04befe03f56ca5a125bd3ab623fe60c7826"
+  },
+  "packages/game-data/src/p3-dadiwen-source.json": {
+    "bytes": 569,
+    "sha256": "a7e0c90935c491a7cdf450895e14a530ab4039ed1c701d45bfe699c9d64f9721"
+  },
+  "packages/game-data/src/p3-e-characters.ts": {
+    "bytes": 1906,
+    "sha256": "6cfcb1d493074107568be3f2fc10a9181fa7d7be3facd4e17f5247ebb96a9c34"
+  },
+  "packages/game-data/src/p3-e-source.json": {
+    "bytes": 2187,
+    "sha256": "783bff6dfa8a035ba720d800c73cf0016c425ca1fb81ef62add3a7f4616d1806"
+  },
+  "packages/game-data/src/p3-f-characters.ts": {
+    "bytes": 3770,
+    "sha256": "e8bc69201b02f62426c1d35aed16b39cfb1ea588e4b4b4ca2d73cfef050a535f"
+  },
+  "packages/game-data/src/p3-f-source.json": {
+    "bytes": 4922,
+    "sha256": "a3bc0f69a4600681fdbecd4d31aeda212fd76757db984341799f2da1684830f7"
+  },
+  "packages/game-data/src/p3-g-characters.ts": {
+    "bytes": 3674,
+    "sha256": "07e53f7d72092827c1eaae2ef6d461671be9bbdee415bc7478a088bb365241e0"
+  },
+  "packages/game-data/src/p3-g-source.json": {
+    "bytes": 4662,
+    "sha256": "e9f78bf6c453d8bc747ff5b376647798639111ffcc0050f875b62d63e09ae429"
+  },
+  "packages/game-data/src/p3-h-characters.ts": {
+    "bytes": 3919,
+    "sha256": "0b4476afa64c420461753b84e5bb32356b57b53050c19e6145242b12307b8414"
+  },
+  "packages/game-data/src/p3-h-source.json": {
+    "bytes": 5939,
+    "sha256": "74981d5984aa6b45b43f9624f065be147ab585f26f034cb330cea2e2eb042ea6"
+  },
+  "packages/game-data/src/p4-courses.ts": {
+    "bytes": 5058,
+    "sha256": "4bd814a2cabd9c50a48ad666f1c6a1a4db7141418178ab38a94a382abe34cd18"
+  },
+  "packages/game-data/src/source-catalog.json": {
+    "bytes": 48087,
+    "sha256": "1097187d6ffb69ef6c25e59bc692c4d67d750f5c34e99b1e214828bd2546e04d"
+  },
+  "packages/game-data/src/stage3.ts": {
+    "bytes": 8614,
+    "sha256": "9380a8550406eceeb00cc9170584f53254fea53015e594e0824e84fb8a32f47b"
+  },
+  "packages/game-data/src/stage4-progress.ts": {
+    "bytes": 1496,
+    "sha256": "0693e0830718a36dfba8f9345a76cfbcab0b807e7cf3f0d8ab6a86ff6fe9e726"
+  },
+  "packages/game-data/src/stage4.ts": {
+    "bytes": 8242,
+    "sha256": "3d7b3a24e79137b0d771d60d9376b4a4e04b9984b3c5136fea0d24a5bbef7eca"
+  },
+  "packages/game-data/src/versions.ts": {
+    "bytes": 21571,
+    "sha256": "8c9c7b3271086dbf3b4764ab6713a0c4c4760736291af032c9f81b1f718fc629"
+  },
+  "packages/online/src/draft-protocol.ts": {
+    "bytes": 582,
+    "sha256": "a6ffc87e492c110fa5cf97ccac1dd00fd9925e51ba778d4491794215913390a0"
+  },
+  "packages/online/src/protocol.ts": {
+    "bytes": 6485,
+    "sha256": "a3fda3324b6c100f6acfdda86d837b187538c29eb5323dabe7de53d13ec144c3"
+  },
+  "packages/online/src/version.ts": {
+    "bytes": 5257,
+    "sha256": "8e65130efaf0ef5bff4f42f13d74183e391ed298a5d6a1a6e96ae94a4f798583"
+  },
+  "start-local.cmd": {
+    "bytes": 484,
+    "sha256": "aa4788b2ea4f1fecbd9445f2c302e3f1cbfde8a452efa7de508044c463a66a39"
+  },
+  "tests/browser/p3-cdef-review.tsx": {
+    "bytes": 6033,
+    "sha256": "b5e13b9c85baa9e821d1cb64c81e60bfd410b014b1ab1c08632a8870ca97604d"
+  },
+  "tests/browser/p3-dadiwen-review.tsx": {
+    "bytes": 3585,
+    "sha256": "c92d80d06ab44c5abd4c2220ffb4776a01044c1078fde051c3c14d95cb87dd8e"
+  },
+  "tests/browser/p3-h-activation-review.tsx": {
+    "bytes": 3744,
+    "sha256": "d9143af2efb9c96f67b25a7ae710cb9efb0dc36f2051f5a0ed22f84d2e87372e"
+  },
+  "tests/browser/p4-a-review.tsx": {
+    "bytes": 1898,
+    "sha256": "9159a1970085650abab9e649caef7e543b5b9889565f29bd80be421692fd5aa7"
+  },
+  "tests/browser/p4-b-review.tsx": {
+    "bytes": 2004,
+    "sha256": "b34a0a2b297fca802ee14bd49ed371df3727101612fdbacc37b6b4e5de52c67a"
+  },
+  "tests/browser/p4-c-review.tsx": {
+    "bytes": 2187,
+    "sha256": "bf8f2cb421e1747e5475686f6c62bb0754678d1d4a0b02e94ea5110eba380f3a"
+  },
+  "tests/data.test.ts": {
+    "bytes": 1917,
+    "sha256": "7c817a5ecc6b125b2057591de94205728960eadc893b834dae40f5a8fc66689a"
+  },
+  "tests/fixtures/ui-lemon.json": {
+    "bytes": 2312,
+    "sha256": "6a6b4e9d2a1c4888d2c3a2117860060277146d2332136e9f778a4016b511bfe7"
+  },
+  "tests/fixtures/ui-response.json": {
+    "bytes": 1920,
+    "sha256": "adffa735b78c6fd26bdadfdcf81606b539b0f0d9dd09252c3b5641d7771ff01d"
+  },
+  "tests/fixtures/ui-runner.json": {
+    "bytes": 2340,
+    "sha256": "eb54a7fb81d0ef99de2e6c98609663cfb5f1d5293799ffecf99956e6e6c82302"
+  },
+  "tests/fixtures/ui-scholar.json": {
+    "bytes": 1920,
+    "sha256": "e5fae8d869c6ae6306f037460eaa0e403dd7d3a5d20550d2cb4270009c9b842f"
+  },
+  "tests/fixtures/ui-teleport.json": {
+    "bytes": 2128,
+    "sha256": "5b7a132f92a4f18c366bfaeafff445d257bfd49f53ade5f2818097b80a33ecbf"
+  },
+  "tests/input-view.test.ts": {
+    "bytes": 3182,
+    "sha256": "9c2f75dbc392490f3915258600e1665cd074971ea0cf4719bf2f3782c604ae4c"
+  },
+  "tests/local-server.test.ts": {
+    "bytes": 3156,
+    "sha256": "2f1929c612faec0ee6156d6f51da7d286dbe602ebc107f9d1f8b441805237a67"
+  },
+  "tests/p2/board-feedback.test.ts": {
+    "bytes": 3407,
+    "sha256": "9b22b0a2cc35119b299d7e2b86bd290fe9fc79bb64fcc93ce228513d749841c0"
+  },
+  "tests/p2/card-feedback-full-game.test.ts": {
+    "bytes": 5746,
+    "sha256": "0629f56bcfc324b7940aaa00653dbf831317ab8e2fd02b14108cfff451986a7a"
+  },
+  "tests/p2/card-feedback-ui.test.ts": {
+    "bytes": 4176,
+    "sha256": "e8e0d54303c63836b16430e6629f348191cc7bc8b6ca45fd4f3d759db3e41f42"
+  },
+  "tests/p2/card-feedback-upgrade.test.ts": {
+    "bytes": 11710,
+    "sha256": "11b191a639acd25910dea9767a7ed5144bfa890eabf01349995d6350ae8ee9db"
+  },
+  "tests/p2/card-feedback.test.ts": {
+    "bytes": 9512,
+    "sha256": "ba81ed5a756d1b378c3da0d7ceae5de8375777b9033dc1eb1202def59217e45b"
+  },
+  "tests/p2/character-effect-boundary.test.ts": {
+    "bytes": 4053,
+    "sha256": "ec9c6694ce7aa7b992fdd21b92ec61b0965d55bbb75c7acdf6d3ef16dad45d37"
+  },
+  "tests/p2/classic-feedback-patch.test.ts": {
+    "bytes": 9774,
+    "sha256": "de8956d4a83462906aa5b41de69282d1677eb00bad0e6fc936ea15d9ab079c60"
+  },
+  "tests/p2/classic-feedback-upgrade.test.ts": {
+    "bytes": 5805,
+    "sha256": "b37ebab4b7597a08d094c0cfa3ddd17f961c2fa59a0b3cf0adb37f09b85f6519"
+  },
+  "tests/p2/classic-layout.test.ts": {
+    "bytes": 2874,
+    "sha256": "89f11b93a16cd6ced60670bffca4a18c8ed5c99f76cf368bc8fbf5d9a21923ce"
+  },
+  "tests/p2/classic-locations-upgrade.test.ts": {
+    "bytes": 4160,
+    "sha256": "ddb38d08e18c1809f3040794560a68d32cea94b34b1149200e2a5327f31359df"
+  },
+  "tests/p2/classic-locations.test.ts": {
+    "bytes": 6952,
+    "sha256": "13413a4e9cb29f18a7e6624407161369d4b305a957c780dbe72998cfd9a3c74c"
+  },
+  "tests/p2/classic-rules-upgrade.test.ts": {
+    "bytes": 6756,
+    "sha256": "bb66621b98c5e918bc2ac0883c061c44b514018bfc9b3e3b0ef5fcd513e4b887"
+  },
+  "tests/p2/classic-rules.test.ts": {
+    "bytes": 14257,
+    "sha256": "25f9685a25bc89b8afdbaac9d14a8a24e964dd19c1da35a507f44fa250a939b7"
+  },
+  "tests/p2/database.ts": {
+    "bytes": 1505,
+    "sha256": "defb6b6abf57ca69453538e9ec66243e7f465945ed9b7210595b74bbb38a2fbb"
+  },
+  "tests/p2/deferred-movement.test.ts": {
+    "bytes": 3267,
+    "sha256": "01cd19eccabb85b8ec873669d7fc3bd43789aac3d7ac73ff18aed6487df7168a"
+  },
+  "tests/p2/draft-ui.test.ts": {
+    "bytes": 2919,
+    "sha256": "ea86cd67ffa1d1abb783066f507bf2732586a389b5ff04b75aea7a4ff567ff29"
+  },
+  "tests/p2/draft-upgrade.test.ts": {
+    "bytes": 2669,
+    "sha256": "b5f9eed7d6823b5c1606009e12bfc0a28f7cabcfdc94ed741f5f0fac288f501d"
+  },
+  "tests/p2/draft.test.ts": {
+    "bytes": 8583,
+    "sha256": "6e705046fe83009d55585adc7f1e702ef00fb32f3f78d400bb4b9510841e3731"
+  },
+  "tests/p2/environment-view.test.ts": {
+    "bytes": 3338,
+    "sha256": "677af5dafe3f178301ae08c8fe168038cd2f16fea6d91b1373b344315435809b"
+  },
+  "tests/p2/exercise-feedback.test.ts": {
+    "bytes": 8747,
+    "sha256": "1f0233b930986f24ea9f0e2ba503bb25acc17c64ac831d6e36a6c98aa353ba9e"
+  },
+  "tests/p2/exercise-full-game.test.ts": {
+    "bytes": 5744,
+    "sha256": "66740003eb234ba740433427379d96897a44a0ef72665e3b6f0bea8c380e869e"
+  },
+  "tests/p2/exercise-upgrade.test.ts": {
+    "bytes": 9352,
+    "sha256": "a56b7b9e7c4216be4174c0f7096ce5a9fdc066e587934e8767216468e52e3739"
+  },
+  "tests/p2/feedback-rules.test.ts": {
+    "bytes": 7935,
+    "sha256": "52c710f03142cb48bac79d436908687f179c83464aa2c6f893a67c18c25a6f07"
+  },
+  "tests/p2/fixtures/verify-revision24.sql": {
+    "bytes": 3679,
+    "sha256": "4d5dc405a0c25ebd630800b0ec319e3bafc88faccaa8ec7498ecbc99cf5999e9"
+  },
+  "tests/p2/fixtures/verify-revision25.sql": {
+    "bytes": 3769,
+    "sha256": "56dda666fafb2665eb35974c09363fa28fbcbf1a781c5c31c026677b94846198"
+  },
+  "tests/p2/fixtures/verify-revision26.sql": {
+    "bytes": 3859,
+    "sha256": "bc023c425012356305296374c672972a5c4d6f8b52f92857d2b59d0e2c5151c6"
+  },
+  "tests/p2/fixtures/verify-revision27.sql": {
+    "bytes": 3949,
+    "sha256": "06883200addf71e0cd95417e56fe48ef2ad1e9d512023d4c413ca88e4c6a7cb0"
+  },
+  "tests/p2/fixtures/verify-revision28.sql": {
+    "bytes": 4039,
+    "sha256": "4ddbf9c3253032506239fc42ee4ee2a94aac03492a6291a068fbbe402188de23"
+  },
+  "tests/p2/fixtures/verify-revision29.sql": {
+    "bytes": 4129,
+    "sha256": "0c2417c9a48ce3f2874f6560f600f2dfafeca5c45fec9139ac07cd3cee9fc6e6"
+  },
+  "tests/p2/game-audio.test.ts": {
+    "bytes": 3338,
+    "sha256": "fb8b0cb963fd1800395efb3505f2c5f23966dcca18dab1367cc254ca884865bb"
+  },
+  "tests/p2/gateway.test.ts": {
+    "bytes": 10020,
+    "sha256": "384dc1f671c7259a797655277b8c5e72263cbcdf4f16925acb308fb92206b154"
+  },
+  "tests/p2/hand-feedback-ui.test.ts": {
+    "bytes": 4542,
+    "sha256": "3e1d715a4d37e127aeb53c4946c28113e574766242422f69e7ea93bb897ff76b"
+  },
+  "tests/p2/install.test.ts": {
+    "bytes": 2781,
+    "sha256": "b0ffc375e9ace76c1a25d057279e27663f7ab6ad271e6a8812e96b002cccaa22"
+  },
+  "tests/p2/interaction-guards.test.ts": {
+    "bytes": 4801,
+    "sha256": "6d00cc9f93809b819d99393d65956f9118ef65295c8bb76ca66035242e360b1c"
+  },
+  "tests/p2/interaction-upgrade.test.ts": {
+    "bytes": 3011,
+    "sha256": "345ea7e333cfd768d763156e80593b3d8ef0e095b93592fee44cde8e4327927b"
+  },
+  "tests/p2/mobile-skill-controls.test.ts": {
+    "bytes": 3699,
+    "sha256": "bc88024428d077f525befd47f98c17a350428fdaa177bdd4c069eb701188a5dd"
+  },
+  "tests/p2/p3-c-full-game.test.ts": {
+    "bytes": 6042,
+    "sha256": "49f0da4aec8c64ef89b07a34ed5c1a8e622e9aa8bb05878a0907e12a7fb67f4a"
+  },
+  "tests/p2/p3-c-ui.test.ts": {
+    "bytes": 3222,
+    "sha256": "1d64e8826f7cc44e177f9990632133e81d5828d03feaf6443a6da0d4b54c1e76"
+  },
+  "tests/p2/p3-c-upgrade.test.ts": {
+    "bytes": 6490,
+    "sha256": "7aeec1958d046c70405001deccdf962240fa97179b4fda259c0a40e003941e64"
+  },
+  "tests/p2/p3-c.test.ts": {
+    "bytes": 10540,
+    "sha256": "10c6b8642b9c15c2c99f422ad414489b03e6e8e1a4c82ca4bff30ff608cc2f21"
+  },
+  "tests/p2/p3-characters.test.ts": {
+    "bytes": 5671,
+    "sha256": "19921cb397c5749626dd0182470a32d2cae3214ef8381aac8a8a9d522362a1df"
+  },
+  "tests/p2/p3-d-draft.test.ts": {
+    "bytes": 5414,
+    "sha256": "5d4b16c1a33da77857bd640cedbe5ec146bf1f8887ee92f6a2ac20f3ec1bd90b"
+  },
+  "tests/p2/p3-d-full-game.test.ts": {
+    "bytes": 6394,
+    "sha256": "068b5e36848b9034855c676634eb12af60b3529b6defc962178c1c495e0f06a9"
+  },
+  "tests/p2/p3-d-ui.test.ts": {
+    "bytes": 4212,
+    "sha256": "f85a88f914add808a44cd6cac73b65ffe4789be1c351ee2357c6452db3a8ef29"
+  },
+  "tests/p2/p3-d-upgrade.test.ts": {
+    "bytes": 6464,
+    "sha256": "47af79c4cd071b2c924793450544bdaa483d3993cd28720b765c7d64e8995536"
+  },
+  "tests/p2/p3-d.test.ts": {
+    "bytes": 14077,
+    "sha256": "d333fdb979da29920cac0b097a5299bfd27ce894de8368d433c9af503c133b61"
+  },
+  "tests/p2/p3-dadiwen-fixture.ts": {
+    "bytes": 718,
+    "sha256": "5504a0e11cb0673e4922879c4243fc7e5647e2c7eb2695fddbdc1cb02f6bcc48"
+  },
+  "tests/p2/p3-dadiwen-full-game.test.ts": {
+    "bytes": 107,
+    "sha256": "06a4d45e058d2de8a8bd75992bb06cc15cc59cf769d76a1cdbad1f3a12d97d56"
+  },
+  "tests/p2/p3-dadiwen-upgrade.test.ts": {
+    "bytes": 6286,
+    "sha256": "c324b7c26abb977edb9c6fa08f659a0e520a72c984362ca46180746331e0e101"
+  },
+  "tests/p2/p3-dadiwen.test.ts": {
+    "bytes": 12155,
+    "sha256": "070e8811de3b50a1fb3b33403805da4c043141cafd9bc981b470702ee18ff15c"
+  },
+  "tests/p2/p3-delivery-tools.test.ts": {
+    "bytes": 3863,
+    "sha256": "e8dcf57abace3bf3f510c8b6568e1f4484f8c2081dd3a6b248b16c2651e5c300"
+  },
+  "tests/p2/p3-e-core.test.ts": {
+    "bytes": 4871,
+    "sha256": "ad8a13866edc2108f74b601c2d5a0fd841606e88538be6cbe93e68e4dc68e4ed"
+  },
+  "tests/p2/p3-e-full-game.test.ts": {
+    "bytes": 6704,
+    "sha256": "f20db80d6f3f98e97a242fa24102279447f68f6d28f0a2e5b6ca44e3f5569ada"
+  },
+  "tests/p2/p3-e-sql.test.ts": {
+    "bytes": 4969,
+    "sha256": "e3b3c64370a196040d4d1b31c9f9530ea843aa9e734635df94fd88f0ab936a1e"
+  },
+  "tests/p2/p3-e-ui.test.ts": {
+    "bytes": 3389,
+    "sha256": "b1fecb5d119eeb7bb1b93e9cdca288e04d728f72042a2ff69a47105ad77e0b76"
+  },
+  "tests/p2/p3-e-upgrade.test.ts": {
+    "bytes": 6204,
+    "sha256": "90bc9129e1c4c68b224d5edec279b6266d775ef913782dba57e05cdd1079f4a3"
+  },
+  "tests/p2/p3-e.test.ts": {
+    "bytes": 12522,
+    "sha256": "fff34b763ac63f97951b654e9796aaf08d9800e5e6bec0dfd5baa3efb7b8541a"
+  },
+  "tests/p2/p3-f-core.test.ts": {
+    "bytes": 6150,
+    "sha256": "ff683d895078d6e27b2bec3039a8df780851c49cc6c7625dde6741df94193b60"
+  },
+  "tests/p2/p3-f-full-game.test.ts": {
+    "bytes": 7448,
+    "sha256": "2983ef614e0f6be02b43f72de656e9e5d2f02837a78a4a7f8ad028496754d69b"
+  },
+  "tests/p2/p3-f-health.test.ts": {
+    "bytes": 2468,
+    "sha256": "eb4fbf3fb8c0d11b32f1732607a77a74c0cb4352d77936ee70b0ca7562d3c921"
+  },
+  "tests/p2/p3-f-sql.test.ts": {
+    "bytes": 6301,
+    "sha256": "1b2b173e2e7af10b6fb75e49c03461e90733e4d620f9fab50f79908f7797f5ec"
+  },
+  "tests/p2/p3-f-ui.test.ts": {
+    "bytes": 3554,
+    "sha256": "7b2450728a77bcee68c34c9570eb337dd2e93d75844b927a8e7442824409cb2c"
+  },
+  "tests/p2/p3-f-upgrade.test.ts": {
+    "bytes": 5509,
+    "sha256": "01da6b2d7f25d99d95b0e396eb294101da456aa1fe5fdbdbd6e343aad98d632d"
+  },
+  "tests/p2/p3-f.test.ts": {
+    "bytes": 9859,
+    "sha256": "5efead1808a891375da763cdac76a154ec0c2c73c5c849329e76c7f335e51392"
+  },
+  "tests/p2/p3-fixture.ts": {
+    "bytes": 2386,
+    "sha256": "3aa67c48547c1b318bcdc34ecf2716ff0ca5439ca0951d7231ea607a29e98a74"
+  },
+  "tests/p2/p3-full-game.test.ts": {
+    "bytes": 5856,
+    "sha256": "84cb63065c02463e29210b9c6618de7fdd89df6f40e50f594fcc32452cef41a4"
+  },
+  "tests/p2/p3-g-card-rules.test.ts": {
+    "bytes": 10588,
+    "sha256": "0ad1a3ed39b756373bc4d622e38c0b341c11982fb597d7fac2a16b8b6549ddb8"
+  },
+  "tests/p2/p3-g-card-sql.test.ts": {
+    "bytes": 13051,
+    "sha256": "29578f7a978b5fbaa65baec3e8d82bd4903aa8c29044021b5a10605316104d7a"
+  },
+  "tests/p2/p3-g-card-ui.test.ts": {
+    "bytes": 6484,
+    "sha256": "1fb5f278f4051847f028d507bcf9f8424716d195c44f86c50a6ee1b3f5bf59c0"
+  },
+  "tests/p2/p3-g-cube.test.ts": {
+    "bytes": 11969,
+    "sha256": "b715e1ab432472060276e7cc4565963d4f55934ed12e31936ff6fb86d732a8e1"
+  },
+  "tests/p2/p3-g-dice-fixture.ts": {
+    "bytes": 2516,
+    "sha256": "9dd970522da08dfb2e21ee2fdd53c388323b782be9494f7e5bc1bd9c9a97d81c"
+  },
+  "tests/p2/p3-g-dice-owners.test.ts": {
+    "bytes": 9029,
+    "sha256": "cfed7231f081362cd0db24b73e49d61599d88f2e3623e3b09fd712c00943a61b"
+  },
+  "tests/p2/p3-g-dice-sql.test.ts": {
+    "bytes": 10480,
+    "sha256": "2b6d07e72bf4e9616f4c96e63cf3b3bd7a6e8fb3fcc60742dcfab61155d497cb"
+  },
+  "tests/p2/p3-g-dice.test.ts": {
+    "bytes": 9916,
+    "sha256": "8a28b4953924fdc94aa1af3cdda723c922bc1b444b2341e44d6c31f231d51495"
+  },
+  "tests/p2/p3-g-equipment-ui.test.ts": {
+    "bytes": 4505,
+    "sha256": "fa34b6b566b960559c2828989a779002b7a1e1d834539f99a7da6729cfa57cc4"
+  },
+  "tests/p2/p3-g-equipment.test.ts": {
+    "bytes": 13172,
+    "sha256": "40f5bc2c6328493d18634a04740232e11c545f16e1b20bca7e6d8f5484c98b4c"
+  },
+  "tests/p2/p3-g-fixture.ts": {
+    "bytes": 1559,
+    "sha256": "89f2976c026d2ccad5d748305b8b3e8b26250d6b4a0a93836559abd522fb1305"
+  },
+  "tests/p2/p3-g-food-sql.test.ts": {
+    "bytes": 13933,
+    "sha256": "c6492661458b32629a1cc2c616ed98a13dc48a118f8119a3c5ca06ddd448a195"
+  },
+  "tests/p2/p3-g-food.test.ts": {
+    "bytes": 11389,
+    "sha256": "c665111113fe3db4d55dddc4343713405c4ffbaa19c35017f39f017ec99e082d"
+  },
+  "tests/p2/p3-g-full-game.test.ts": {
+    "bytes": 8904,
+    "sha256": "b4a869acbf6c63f14bc7f90cdf8253b9b44243b96b7be973d919655d793be226"
+  },
+  "tests/p2/p3-g-haki.test.ts": {
+    "bytes": 9890,
+    "sha256": "73ba986c2f2f74bf16550d1e448bb12e3e7086bae358fa00403fde7d6bd9d655"
+  },
+  "tests/p2/p3-g-ledger-sql.test.ts": {
+    "bytes": 5461,
+    "sha256": "edceb2a6c1816c20e0c1d3a55615028fe1e7841b29d7c1c6921fb6fcaefc303a"
+  },
+  "tests/p2/p3-g-movement-sql.test.ts": {
+    "bytes": 10333,
+    "sha256": "de6b534d493fa32fd7db06a39af6040ce370edc405ec580f87bf5910954ebc8d"
+  },
+  "tests/p2/p3-g-observer-sql.test.ts": {
+    "bytes": 8858,
+    "sha256": "66ee3b7ce479a369f7e244cd18ffba2c201d07cded5fb13cae0be2e08c466994"
+  },
+  "tests/p2/p3-g-observer-ui.test.ts": {
+    "bytes": 2419,
+    "sha256": "71a4fa91f1173f233f426e3788edd54701515c516c5cb2f260311d197321bc18"
+  },
+  "tests/p2/p3-g-observer.test.ts": {
+    "bytes": 9088,
+    "sha256": "647b623d673dd185524fc4e9e02a2593a93d845281c50a4e36b7423f16e972db"
+  },
+  "tests/p2/p3-g-prime.test.ts": {
+    "bytes": 7492,
+    "sha256": "678adc23a4751e5a1afea6dccb574c9a757166cee8e75261c3b9499db663337c"
+  },
+  "tests/p2/p3-g-runtime.test.ts": {
+    "bytes": 39442,
+    "sha256": "d60905bac5621dd2fdd3660215d7e76b7e47a660a5632bbd65830e804dd41bb7"
+  },
+  "tests/p2/p3-g-skills.test.ts": {
+    "bytes": 3713,
+    "sha256": "5c450aecfa38e6e588cf9f485417eda0304cd0a053782ceffad7e18a4b11b7fc"
+  },
+  "tests/p2/p3-g-upgrade.test.ts": {
+    "bytes": 7339,
+    "sha256": "1ef448574873ef82df42ef8029e2e5b5c2dd79b4b6728b1a770f9ff1c31c5525"
+  },
+  "tests/p2/p3-h-011.test.ts": {
+    "bytes": 16687,
+    "sha256": "f67f9f743926ccef8fb0844af81a8f471039939932411f0203c131dd4a5ab95d"
+  },
+  "tests/p2/p3-h-030.test.ts": {
+    "bytes": 16293,
+    "sha256": "582742b2b2b1bc2db9f1e34e26b484919be84f21586d6b812d271d1c0cb21487"
+  },
+  "tests/p2/p3-h-034.test.ts": {
+    "bytes": 13943,
+    "sha256": "053c6ca8c94c1c9c0804e5d9c342e6314f412b09ad16f412e8218973b65b35ba"
+  },
+  "tests/p2/p3-h-035.test.ts": {
+    "bytes": 15311,
+    "sha256": "a22b95afae36924081e9557c8d88fa437869150f4045a5e3792b7ceb88f6dff4"
+  },
+  "tests/p2/p3-h-041.test.ts": {
+    "bytes": 15421,
+    "sha256": "2d25eee828254493c21cbe7546ce7adf9dfa29283d60c017f1cc1d8f87727fa7"
+  },
+  "tests/p2/p3-h-050-foundation.test.ts": {
+    "bytes": 7967,
+    "sha256": "3819a443d0fd731ccb4c7995ad588cf101c9021c1c2e6949f2f425f5c82ba6d5"
+  },
+  "tests/p2/p3-h-050.test.ts": {
+    "bytes": 28600,
+    "sha256": "1490a7878b9ace75226509b0703baacadd34f9ab1af1d5c53c2b2c1b88999e24"
+  },
+  "tests/p2/p3-h-activated-full-game.test.ts": {
+    "bytes": 102,
+    "sha256": "f56f6546272f9b8a8a530c01fe61d2fb964836183ba9cce021366ee58bbcdbeb"
+  },
+  "tests/p2/p3-h-active-policy.test.ts": {
+    "bytes": 2828,
+    "sha256": "2f39e02532dc12e22c61c20bfe569fbf77175c3b08af4c6fd2d8fab18f8c0bc4"
+  },
+  "tests/p2/p3-h-compatibility.test.ts": {
+    "bytes": 6066,
+    "sha256": "feaa3465854eddecc0943210e4671e2d8f4ec41dfeab70150703ce37746080ca"
+  },
+  "tests/p2/p3-h-fixture.ts": {
+    "bytes": 1272,
+    "sha256": "0e1e896f75ed923962a53aefd0aec5b1bee83d1ed2137e3af19b5d69198be8c6"
+  },
+  "tests/p2/p3-h-full-game-runner.ts": {
+    "bytes": 13070,
+    "sha256": "951849d6e43fb948ba18d9eceeeee0d8c58494f53514a87263058e2fb5c42d61"
+  },
+  "tests/p2/p3-h-full-game.test.ts": {
+    "bytes": 98,
+    "sha256": "4dd3a17da56dea2b5b2e38b0553647d036a6fd2c67aac7dcd9cdbf7f481cc34c"
+  },
+  "tests/p2/p3-h-install-plan.test.ts": {
+    "bytes": 7435,
+    "sha256": "a34eea65b4fbc6ec09150e1d58713faa6271851d6a868afa186f6233cb2d4cc1"
+  },
+  "tests/p2/p3-h-links-foundation.test.ts": {
+    "bytes": 8105,
+    "sha256": "5e59ca01583bebd25b8e5ff09ac871289cd812166e57272026d505cc5beae01c"
+  },
+  "tests/p2/p3-h-ren-foundation.test.ts": {
+    "bytes": 9449,
+    "sha256": "6f40e10634ff20e939b6e064f8ed7ce851e83038af5b7e084d3a8d17f3f5946c"
+  },
+  "tests/p2/p3-h-runtime.test.ts": {
+    "bytes": 19197,
+    "sha256": "66fde6ca2c9c83a689028ee3ff6af2a56ff49531822fa7e5e873c8d9234a71cf"
+  },
+  "tests/p2/p3-h-ui.test.ts": {
+    "bytes": 14049,
+    "sha256": "d1838c418356af87569328379adda907c2f4d7e121a8a0732f6afdc658b3245b"
+  },
+  "tests/p2/p3-h-upgrade.test.ts": {
+    "bytes": 14315,
+    "sha256": "5604b1ff720080f2a688a108e26c60f3258fa7c191c9eeced40a2a60f48bad6b"
+  },
+  "tests/p2/p3-potato.test.ts": {
+    "bytes": 5327,
+    "sha256": "dab83c7fe410c054720194cd0cfb19666ca0b61fa01277fe4368e3dd757f53a3"
+  },
+  "tests/p2/p3-upgrade.test.ts": {
+    "bytes": 6762,
+    "sha256": "5963e0841081b40fedce3efd244408daac01c2222c24c4438cedb5e8a9b03c28"
+  },
+  "tests/p2/p3-yinghao-ui.test.ts": {
+    "bytes": 2724,
+    "sha256": "49869b3a1874ab7406535eb92a4d50427c033e7aa721ebbcbe5ceab3ccdf7805"
+  },
+  "tests/p2/p3-yinghao.test.ts": {
+    "bytes": 3156,
+    "sha256": "8f8cbedc4fad821f3259eff2afa5d345706cc5ab9c407a1c39823f7e9759b34a"
+  },
+  "tests/p2/persistence-child.mjs": {
+    "bytes": 3397,
+    "sha256": "315f9ed5ae00d5e6884dedbbd85147dee57d73520f615de110470af82db067a5"
+  },
+  "tests/p2/persistence.test.ts": {
+    "bytes": 1657,
+    "sha256": "53c34c6aade52d84ea120a855bb21058a64c0029c8396909610c57d9bc106994"
+  },
+  "tests/p2/playtest-feedback.test.ts": {
+    "bytes": 12072,
+    "sha256": "32144b82c809e9e4338c501ab1cd573744003035bd5230eb99582a34ae6b7c73"
+  },
+  "tests/p2/playtest-full-game.test.ts": {
+    "bytes": 5744,
+    "sha256": "45bc80cc28d380ede7bd637f7d7c55b4290c2b47a563ca02c538feb205957479"
+  },
+  "tests/p2/playtest-ui.test.ts": {
+    "bytes": 2719,
+    "sha256": "e3ef10758c1ddcc650d72fbf89d5f2267733a9c8346f592811c0c8db6ea0bea0"
+  },
+  "tests/p2/playtest-upgrade.test.ts": {
+    "bytes": 9312,
+    "sha256": "16c3d810e148b0932d09083c2e88dcc064c34318ea9efce313c41e089ed11c44"
+  },
+  "tests/p2/rooms.test.ts": {
+    "bytes": 8487,
+    "sha256": "4b0f4bf3550b42bb8dc7f55cf7d3dce77351292e00c7e395772a1e43bda617c7"
+  },
+  "tests/p2/rule-parity.test.ts": {
+    "bytes": 1969,
+    "sha256": "a25cff5bb7667a3c061ca1d6776bb47f5daa4b9056e9e847d0edf272f1ff6f1d"
+  },
+  "tests/p2/social-gateway.test.ts": {
+    "bytes": 6026,
+    "sha256": "c55faae18340b13341ab244677204fd1d9a9774d451dab3a32df23920d10191a"
+  },
+  "tests/p2/social.test.ts": {
+    "bytes": 9867,
+    "sha256": "fa91712d83be35c3a4ef9de78eb7b0e41d913229f7ae7966137edbdb5d23a92b"
+  },
+  "tests/p2/stage3-card-stack.test.ts": {
+    "bytes": 4935,
+    "sha256": "70c5a4ef4d0e2070529770623da4c1684cf0e4b131b242e2183f65952109139b"
+  },
+  "tests/p2/stage3-engine-upgrade.test.ts": {
+    "bytes": 846,
+    "sha256": "a6844eeebd6fbf5fbe80a3321e73c6ed58153f04c081d1c6dbc397be5e89b384"
+  },
+  "tests/p2/stage3-gameplay.test.ts": {
+    "bytes": 18515,
+    "sha256": "3ea7224da951fa9a6b917ecac3762102ed1108178aa56fe76757ee4730bd2fa9"
+  },
+  "tests/p2/stage3-release-upgrade.test.ts": {
+    "bytes": 5680,
+    "sha256": "194244a0e7cf1aebdbcafd785d8bbc7fd572e361c3af629df38debaef639e9fe"
+  },
+  "tests/p2/stage3-resources.test.ts": {
+    "bytes": 13856,
+    "sha256": "dbdf8e90400583850cd5f3b14a30851ac3a898128c0e28bc69253d6df592cd5c"
+  },
+  "tests/p2/stage3-roles.test.ts": {
+    "bytes": 7426,
+    "sha256": "4879138fa8f08439182add7c5e39181bb64dc32827a217a847d4b57a63473eab"
+  },
+  "tests/p2/stage3-rooms.test.ts": {
+    "bytes": 7406,
+    "sha256": "f6899054b955997f267bd8cad3e4abee4b37360c9b7d728f5500a8199996b268"
+  },
+  "tests/p2/stage3-ui.test.ts": {
+    "bytes": 7344,
+    "sha256": "00eaa2a28b01a5260379d98056185d7af8da88c8b5772ffe4ccc066ca50a5698"
+  },
+  "tests/p2/stage4-actions.test.ts": {
+    "bytes": 7724,
+    "sha256": "4ba85af7684070bc422e810244632a617408fd53cb9c9f092b0a7afbfb0fb0dc"
+  },
+  "tests/p2/stage4-basic.test.ts": {
+    "bytes": 10365,
+    "sha256": "27f8bbcad1bc6709db7e7a745d075187d5638ad1c9547960f1487792a5d29f8d"
+  },
+  "tests/p2/stage4-board.test.ts": {
+    "bytes": 5363,
+    "sha256": "805733507b5aa8e38d873f7d7d6e73a19646cddf2cd04cce0665d59ff30c67ac"
+  },
+  "tests/p2/stage4-combat.test.ts": {
+    "bytes": 11302,
+    "sha256": "1f80e93a3adef4bc02942bc1c3fba491b1055096099bf9866098034ee867f95e"
+  },
+  "tests/p2/stage4-counter.test.ts": {
+    "bytes": 7798,
+    "sha256": "3abfc77c16e8218d1254860e5e25f1fc1d30400b55f2e97a06be008787c833ec"
+  },
+  "tests/p2/stage4-equipment.test.ts": {
+    "bytes": 12858,
+    "sha256": "de9901b0b3ca2df8c399def7630d636e0bdab4ca36935697101c5d48f2091d31"
+  },
+  "tests/p2/stage4-factions.test.ts": {
+    "bytes": 5771,
+    "sha256": "da82036c1d3c965735c7bdec2105909c7788ae58090f60914312e9978cd59bed"
+  },
+  "tests/p2/stage4-foundation.test.ts": {
+    "bytes": 11721,
+    "sha256": "7e6f4561c3fa9b46fd36b607075af39b6db94a1794bc993c86272f3db7ada6ba"
+  },
+  "tests/p2/stage4-full-game.test.ts": {
+    "bytes": 5651,
+    "sha256": "3280b6335c44256d19c103f28fc294cf0df985ef6154703398ec9b636fa8d1ff"
+  },
+  "tests/p2/stage4-interrupt.test.ts": {
+    "bytes": 11373,
+    "sha256": "777052a0d3cb9aea00fc3104270f5c4f83fb1645306fbf7c75260e274b470e76"
+  },
+  "tests/p2/stage4-map.test.ts": {
+    "bytes": 11092,
+    "sha256": "cb6fabc8cb5ac10e277b96910139b8477e8ce028774acb957f9f05065a24ff44"
+  },
+  "tests/p2/stage4-movement.test.ts": {
+    "bytes": 8001,
+    "sha256": "79a816a0ece35bd5447afbde9c426f2934d9ee39689967cb80e2a6a66695e0ad"
+  },
+  "tests/p2/stage4-release-upgrade.test.ts": {
+    "bytes": 9212,
+    "sha256": "96b7a2f997fb2a2811f57f66c3f2fb8f9dc51bb4d7ea7153fee52e61c2e585cd"
+  },
+  "tests/p2/stage4-terrain.test.ts": {
+    "bytes": 8380,
+    "sha256": "cb6b5d48d1a967312344d74ede5a68f3c169d6d016c3574b26492147a5b6493b"
+  },
+  "tests/p2/stage4-ui.test.ts": {
+    "bytes": 9510,
+    "sha256": "9e737d78b0feaa7f27e97552747e440c51b97cac316b8569492ee9c3f554407f"
+  },
+  "tests/p2/stage4-view.test.ts": {
+    "bytes": 6228,
+    "sha256": "40eaa378800aa8959534d03704782df6002072262db1a6a7b5b955c9266f80ad"
+  },
+  "tests/p2/stale-choice.test.ts": {
+    "bytes": 3103,
+    "sha256": "33e0568700234184084aca66de229701c72709b725831ba9f7c93ef1bddd03d8"
+  },
+  "tests/p2/third-batch-upgrade.test.ts": {
+    "bytes": 3220,
+    "sha256": "1473fd0b160d8f0880f0c098dc36bc734414c365aa7640fb7e9ef9034f943b49"
+  },
+  "tests/p2/unlimited-attacks.test.ts": {
+    "bytes": 4096,
+    "sha256": "7d8b6182a2fbc4a1ce007a728957f862c469e517c7597065821b7395e43b9313"
+  },
+  "tests/p2/unlimited-upgrade.test.ts": {
+    "bytes": 2844,
+    "sha256": "9f5edc36510cad2163b9d1d91f8eb5b20557cf053668e4e3fd6ee96de73489bc"
+  },
+  "tests/p2/versioned-data.test.ts": {
+    "bytes": 7779,
+    "sha256": "f19dcd94e195ff018ca9c0e540068fac845c3a9a198d458399f6adbaa99eb7f1"
+  },
+  "tests/p2/versioned-upgrade.test.ts": {
+    "bytes": 5719,
+    "sha256": "9b96dfc4f3d66082bd937b47f1c001c25b8e3a077b48f4c34a7d683413c5e9c6"
+  },
+  "tests/p4/audit.test.ts": {
+    "bytes": 4081,
+    "sha256": "ee45af3d7f8c6b84c9a1050d457142100ca45b924772c40444a86d32be310c6a"
+  },
+  "tests/p4/courses-b.test.ts": {
+    "bytes": 21517,
+    "sha256": "eaf3a27532a570b8254196b057be4dddbe4d440c3da045371a81440971446a6f"
+  },
+  "tests/p4/courses-c.test.ts": {
+    "bytes": 14412,
+    "sha256": "91fcab660d52f6094f0b2f03ea4eb23eab2b0fceac6a42c22f53aea08f762c44"
+  },
+  "tests/p4/courses-d.test.ts": {
+    "bytes": 7124,
+    "sha256": "61888795c4cd4082894a9e56dc51d181890bdf17e80aae2646f2587b34d3f4af"
+  },
+  "tests/p4/courses.test.ts": {
+    "bytes": 13589,
+    "sha256": "e42a0503782f2eebe1aa17fc15b64683a355eedd6da73b343f43163515672d33"
+  },
+  "tests/p4/delivery-inputs.test.ts": {
+    "bytes": 8222,
+    "sha256": "664c4618581cd1b39f66d193f85102e788985a50f5dac0656028723d0d3bc72f"
+  },
+  "tests/p4/full-game-b.test.ts": {
+    "bytes": 13511,
+    "sha256": "73527693e16c08c65290087f2ff982cdc048ca125686460631c65530f99e1662"
+  },
+  "tests/p4/full-game-c.test.ts": {
+    "bytes": 13985,
+    "sha256": "a1229129f05c8ade4f933e678b60210e8deea5752acd78730c13d5ef9aa7fb17"
+  },
+  "tests/p4/full-game.test.ts": {
+    "bytes": 13241,
+    "sha256": "a2b87a273e7dfd0e8b089450a7dcf5aef9d26b73c464e8e1f852a829aa738c1c"
+  },
+  "tests/p4/rpc-upgrade-b.test.ts": {
+    "bytes": 9362,
+    "sha256": "e1035d8bc4633eb6fd79bb265d7280e097bb3240e1bdc9d406c2711b768396c1"
+  },
+  "tests/p4/rpc-upgrade-c.test.ts": {
+    "bytes": 10762,
+    "sha256": "47bdbb76f3d4797b3986cd1c30c5c6c1eec69e989d422bd4c93cd76c0f209201"
+  },
+  "tests/p4/rpc-upgrade.test.ts": {
+    "bytes": 8453,
+    "sha256": "a81454b46024f5d53ab07a1c218796ebbd415bb7ca3dda928755cb38eab5d28e"
+  },
+  "tests/robustness.test.ts": {
+    "bytes": 3205,
+    "sha256": "d646984ff7d100b9a78c7f351b628f10eb94d1e2307a4e2ec09360c6d32af36d"
+  },
+  "tests/rules.test.ts": {
+    "bytes": 24282,
+    "sha256": "1f21935a731a54bb4f4aeb6ed6d4c1ae7f0408d519b7d69697c349e6e4f5ee33"
+  },
+  "tests/tools/test_p3_delivery.py": {
+    "bytes": 4902,
+    "sha256": "4d994ad094d404f75cd2f505be09b8a7e6fb9e6a8856d8b2fd32e8befde27dc5"
+  },
+  "tests/ui-fixtures.test.ts": {
+    "bytes": 3489,
+    "sha256": "3ece218eca6540e0448dcc0896ec12fe26565ecbe2fd69d878078c135e5dfaf4"
+  },
+  "tools/audit-p4-isolation.mjs": {
+    "bytes": 4686,
+    "sha256": "a6c61ff9be4c1250ee1df287a3f80ca556d236af5f3bba756a9a2bd2b5d11956"
+  },
+  "tools/build-server.mjs": {
+    "bytes": 217,
+    "sha256": "04b037e0ac4b7471e39d251064a2df30cc1f97b10d184c510fd774bfabdc3653"
+  },
+  "tools/database-package-plan.d.mts": {
+    "bytes": 356,
+    "sha256": "e92d64279082fc870351b936da3c1f0624a5df8db1672f6db3d431bfbdea6fd9"
+  },
+  "tools/database-package-plan.mjs": {
+    "bytes": 2787,
+    "sha256": "07b776301fbace8864494e699bfb6ddb7055dddc045d3580f7efda29c815a3c9"
+  },
+  "tools/finalize-card-feedback-delivery.py": {
+    "bytes": 3630,
+    "sha256": "71ba1cf94d10a55071ec18acb1f1265920ccdfa53c088ba474949e8cdda48ab3"
+  },
+  "tools/generate-card-feedback-patch.mjs": {
+    "bytes": 6782,
+    "sha256": "b3c23d3ee0170c20cc382b957fa8b41ad5deee03cae5bd09016de680a7afb137"
+  },
+  "tools/generate-classic-engine.mjs": {
+    "bytes": 13718,
+    "sha256": "d82bf240de710e1e1f0b39bb58f1b83c72c4bd37d010b95e24a1acd7ed8b2f6a"
+  },
+  "tools/generate-classic-patch.mjs": {
+    "bytes": 7579,
+    "sha256": "925c90512abecd0d86990a3600bd20e7f56615685ba87a07bd0944320b5577fe"
+  },
+  "tools/generate-content-catalog.mjs": {
+    "bytes": 2329,
+    "sha256": "7d6dc13caeac8a14e5e807b7d8f16e36d5bd8ee525c4c937d489d00b51a92dea"
+  },
+  "tools/generate-db-data.mjs": {
+    "bytes": 1006,
+    "sha256": "cd8096224031e1edd48df6e887d1549eb4e490ac907ff83f69e385cae04ee550"
+  },
+  "tools/generate-draft-engine.mjs": {
+    "bytes": 999,
+    "sha256": "9392637bdb0a1d2b966d4d21543b840f07bd8f20bbf5c8286c53d841ea9da6a6"
+  },
+  "tools/generate-exercise-patch.mjs": {
+    "bytes": 5766,
+    "sha256": "40a8198430e4da172f10f2fb94fb2a2146ba96160bb66c1d6b244ce7af2fddaf"
+  },
+  "tools/generate-p3-c-patch.mjs": {
+    "bytes": 6256,
+    "sha256": "c4cd7235cc8f72d24e17826b79dffba7607b98e6af197df219da2200c6f94aa6"
+  },
+  "tools/generate-p3-character-patch.mjs": {
+    "bytes": 3112,
+    "sha256": "a5956470766c751ebbcd88fff52e9a8d8cb493d46eefe455b0742766f269582e"
+  },
+  "tools/generate-p3-d-patch.mjs": {
+    "bytes": 9488,
+    "sha256": "2d260c87ff383f8cd9f2be52911d787853a8426cc5d6803b9a9820bea71fbc5e"
+  },
+  "tools/generate-p3-dadiwen-patch.mjs": {
+    "bytes": 7245,
+    "sha256": "c4d8eb089921913f92cc89398e861893f16dc886b087b941eaf926ef3f0282c5"
+  },
+  "tools/generate-p3-e-patch.mjs": {
+    "bytes": 11321,
+    "sha256": "42b5b5558f287edb2e40efa7ff048641ee8192725b2d3a65216fd88ee07c59c9"
+  },
+  "tools/generate-p3-f-patch.mjs": {
+    "bytes": 15035,
+    "sha256": "3dd6a251872f04a32c08cd67366bf3fde83ee17561c109025a1207c1593c6605"
+  },
+  "tools/generate-p3-g-patch.mjs": {
+    "bytes": 3760,
+    "sha256": "6adc049a503fe4f9cae792b93c59a813946946edb9590240b49ee34a20bff768"
+  },
+  "tools/generate-p3-h-patch.mjs": {
+    "bytes": 4558,
+    "sha256": "df77a2dbe93846a248c64a062252a1d0340bdc9156c5d8b8ca3b03c965720596"
+  },
+  "tools/generate-p3-potato-patch.mjs": {
+    "bytes": 755,
+    "sha256": "cd87a20ab4e7f12e539f1484d2d93a4565c8c159f92e42c22b63776c66f0770a"
+  },
+  "tools/generate-p3-yinghao-patch.mjs": {
+    "bytes": 653,
+    "sha256": "caaf08cbc48486dfd2f952cfa32ce85e437b375bded4819019ea08bf2e09249d"
+  },
+  "tools/generate-p4-a.mjs": {
+    "bytes": 17406,
+    "sha256": "bcbaf03d69c24bfc9a7ccf4e0cadba9c1234820cd208d39f791f8c66c22cad35"
+  },
+  "tools/generate-p4-b.mjs": {
+    "bytes": 8376,
+    "sha256": "b61a6b453c1bea603165bfe00c987180aa6ecc5ed0fa2deb3cadbb18c131cafa"
+  },
+  "tools/generate-p4-c.mjs": {
+    "bytes": 12437,
+    "sha256": "2e05b63bbc9ff9aca22aee5f0ad0e8990d5b230fd25e8fd56cfb2e27a2ad00cf"
+  },
+  "tools/generate-playtest-patch.mjs": {
+    "bytes": 11611,
+    "sha256": "5867a3789a709a7a1f2fe39e953f735c5e644146c250fc50d3a91ad95d7839fc"
+  },
+  "tools/generate-stage2-data.mjs": {
+    "bytes": 11450,
+    "sha256": "811bcaa1e01f6ed030a98d1a94ac19d140399d59b3706c6ca8a9ef44f6eed408"
+  },
+  "tools/generate-stage3-engine.mjs": {
+    "bytes": 7475,
+    "sha256": "30b073edc08e86dd15ce7646ffa3a76ba71819f1617e16b743089aa70bf504bb"
+  },
+  "tools/generate-stage3-release.mjs": {
+    "bytes": 3702,
+    "sha256": "eeb78d4a20682c031b2257fcc3027cf7c4fa2f56fa78a85326b013bbc9bf9955"
+  },
+  "tools/generate-stage3-resources.mjs": {
+    "bytes": 1741,
+    "sha256": "d33e82e03711342b7a5347006a7154be86162158e25fea029fa675e0109ba3c7"
+  },
+  "tools/generate-stage3-rooms.mjs": {
+    "bytes": 5932,
+    "sha256": "e0fceed95a5f436097076a0abf66f91fd36b3ad5ba6634b6e2d47ed6174f9593"
+  },
+  "tools/generate-stage4-engine.mjs": {
+    "bytes": 11519,
+    "sha256": "9580536c2db3e078dcdab35d415e8e01e199da64d9d20e943fb4e3ed64514940"
+  },
+  "tools/generate-stage4-foundation.mjs": {
+    "bytes": 1837,
+    "sha256": "213d76bd9a0a97df1885b9361c345bdd1a18acebe70779bb13e7aab0c933ffbc"
+  },
+  "tools/generate-stage4-release.mjs": {
+    "bytes": 4092,
+    "sha256": "62af520ae9a68c5ab47a9b2ce6472f7a1cb00a31f213d99fc6697fb4ec23da49"
+  },
+  "tools/generate-stage4-rooms.mjs": {
+    "bytes": 2078,
+    "sha256": "2ebab5f711f2c0a356b6bc23787e4c099349da147e7b195a95f456d1af53ae14"
+  },
+  "tools/generate-versioned-data.mjs": {
+    "bytes": 8722,
+    "sha256": "3bed1796c7a041ad8503ed13bb24c1b11485a9811fe154f609ae7d06beec8652"
+  },
+  "tools/local-server.mjs": {
+    "bytes": 2548,
+    "sha256": "df28559af4adfc1ce4c7f892e69e8b4c5a9bf3bb9f29523d3cbb0a10897fcbe9"
+  },
+  "tools/p3-delivery-profile.json": {
+    "bytes": 197,
+    "sha256": "b089eb6a2b8eeb72ba81f1ea306ba20c2105ed74cc30a408cea8d337ee1069ee"
+  },
+  "tools/p3-g-dice-patch.mjs": {
+    "bytes": 2887,
+    "sha256": "dd489165bd580c5cc43f47d069bbaeebb4ad022537eb3ce167d18c422adc5adb"
+  },
+  "tools/p3-g-equipment-patch.mjs": {
+    "bytes": 14007,
+    "sha256": "7c5ab01dcabc4248c325b2b0e5616830a4e4d91ba264da5f3d60499cf5c5e512"
+  },
+  "tools/p3-g-food-patch.mjs": {
+    "bytes": 903,
+    "sha256": "dff2b5b4a7e14c3c062a3dfea0b0d8ea50f4e7379c0d244ef67fda6636d79f08"
+  },
+  "tools/p3-g-movement-patch.mjs": {
+    "bytes": 1061,
+    "sha256": "14590c60884fbd0c56dc1966684b0ba2c30d54d1b7ce7883aba10d2ddc8aae1e"
+  },
+  "tools/p3-g-observer-patch.mjs": {
+    "bytes": 1220,
+    "sha256": "896c91a66a250ad24480dbb5e9740f78bfedb17393ec4b9f20bc3bca6607b894"
+  },
+  "tools/p3-g-runtime-patch.mjs": {
+    "bytes": 20981,
+    "sha256": "907981dd79cb4d0ecd2f424032e3a2c0b5bd0f3abf7f5d71f74eff15d6db38eb"
+  },
+  "tools/p3-h-active-patch.mjs": {
+    "bytes": 5514,
+    "sha256": "078b4ffe24e0c669f4d171cac2d62c965287cfc5d4d7d0b5aa841c5c2f5d70cd"
+  },
+  "tools/p3-h-circle-patch.mjs": {
+    "bytes": 4769,
+    "sha256": "70496b4e7c93b8b2975524a2c91d86b413ef169e047c413a2cc5d5ebd0f657dd"
+  },
+  "tools/p3-h-draft-patch.mjs": {
+    "bytes": 636,
+    "sha256": "edaf40229a2ca76188bcaee6d4fda17eb955c7335e7c326f6471802498c22716"
+  },
+  "tools/p3-h-equipment-patch.mjs": {
+    "bytes": 5997,
+    "sha256": "56e5f7eed25483422fed0f8ddc8d7432ee74c28621d90a79df9efe5b711edea1"
+  },
+  "tools/p3-h-leap-patch.mjs": {
+    "bytes": 3338,
+    "sha256": "8d9c6ad20b52e7ede6621990c7ce37cf5034f7929bfd9f97fa0a5f4c0e507744"
+  },
+  "tools/p3-h-links-patch.mjs": {
+    "bytes": 2842,
+    "sha256": "3c8e3483f92133ac39969ae57d96274a261f3d2d8f87f9b0ab312a65542e8bfb"
+  },
+  "tools/p3-h-ren-patch.mjs": {
+    "bytes": 1874,
+    "sha256": "3b412a00862fda723100fb5b5bea552033ed092fc4cbc0a565f3b37454f2134c"
+  },
+  "tools/p3-h-runtime-patch.d.mts": {
+    "bytes": 95,
+    "sha256": "cbdb21045862b399312fb3696895350ddd6567a8760d5da1ba21b8f9450afd04"
+  },
+  "tools/p3-h-runtime-patch.mjs": {
+    "bytes": 14703,
+    "sha256": "9009120d0437409ba0cdf2b54e283c7484c03a38057271016a969092870e1716"
+  },
+  "tools/p3-h-small-patch.mjs": {
+    "bytes": 3929,
+    "sha256": "1c788a5151cc3c5484decda7269fb5b36e52aaeac4b823122855b5b0f867a794"
+  },
+  "tools/p3-package-inputs.d.mts": {
+    "bytes": 380,
+    "sha256": "8ccd008cc94b79eb8e85561f534282e8ea2555c56f87c04a934b968f09c33982"
+  },
+  "tools/p3-package-inputs.mjs": {
+    "bytes": 2319,
+    "sha256": "8e9ae6443c8dd6d6aae19bf51be4dfff4d114203f1c4bacb7bd8a4d9dc3ecbb2"
+  },
+  "tools/p3-patch.mjs": {
+    "bytes": 6866,
+    "sha256": "80369d3418efa8b07a66608f9752d9472720476e863e7df32a8fb84c06f0ddd6"
+  },
+  "tools/p4-database-package-plan.d.mts": {
+    "bytes": 456,
+    "sha256": "bc8e77ad71b15cce9d2c45ebf5d4d757d543e8da825232510ea13eafb1640922"
+  },
+  "tools/p4-database-package-plan.mjs": {
+    "bytes": 2851,
+    "sha256": "6c7e97e066ea77a35fe471c14a80f2ec95c343e62089c60364239b8be185ffd7"
+  },
+  "tools/p4-delivery-inputs.d.mts": {
+    "bytes": 1255,
+    "sha256": "52635a79d84aa641ba0b97759dd607d04df966faee89b05d7c64296ba74d2880"
+  },
+  "tools/p4-delivery-inputs.mjs": {
+    "bytes": 5681,
+    "sha256": "7d6f31289f3884fe254b7c2a8bbf7ea5c831845550fdb9c23a36976057e4ce77"
+  },
+  "tools/package-card-feedback-delivery.py": {
+    "bytes": 3659,
+    "sha256": "15ef4893fa2c66d2353a66509a4ac156259c630841cafaecfdc51d17086728ef"
+  },
+  "tools/package-database.mjs": {
+    "bytes": 2377,
+    "sha256": "90300e6615cc11d003d19863f9daa0f822f05f9b92c4070752634d831fe5d683"
+  },
+  "tools/package-exercise-delivery.py": {
+    "bytes": 3598,
+    "sha256": "7e42b63cee9c581d431332b1d028facd0040bc5806d68dad4894bf04c4f28990"
+  },
+  "tools/package-hand-feedback-delivery.py": {
+    "bytes": 3629,
+    "sha256": "30d2df90d7a24c88a1ba0b6d7e3aed661d5a4888487cd1effc7c7cbf143b54bc"
+  },
+  "tools/package-online.mjs": {
+    "bytes": 3349,
+    "sha256": "c7c0a50ec610f48d1ff6e858a820810f049ba5866a6d98c6fe87706bd336a03d"
+  },
+  "tools/package-p3-delivery.py": {
+    "bytes": 9559,
+    "sha256": "53116d23ecf2bf97cd4b24c624347163bbaafd663211c4b5a4f661a3fdbedbfb"
+  },
+  "tools/package-playtest-delivery.py": {
+    "bytes": 3355,
+    "sha256": "6df00c893bf60fdb6f6c2bd43f67cacd8056e66535a3e272268a6e8387d61799"
+  },
+  "tools/package-release.ps1": {
+    "bytes": 5415,
+    "sha256": "99fc871103a4e0afc43558821cb1373323403103925edf3e07859ba3308b8b72"
+  },
+  "tools/package-stage3-delivery.py": {
+    "bytes": 2994,
+    "sha256": "21158fc0bda8cf48a9702e278c6056ade7073a9179c4f29c26b1f75546712626"
+  },
+  "tools/package-stage4-delivery.py": {
+    "bytes": 3278,
+    "sha256": "3928d29a318a9e7e53663053f79c90bda138c275305d54233fbf7f49802f6dc4"
+  },
+  "tools/preflight-p4-delivery.mjs": {
+    "bytes": 2928,
+    "sha256": "77816081233cf0dca7156ae000460cf974727b3ea1c0083cf4e2d9e7d85299ac"
+  },
+  "tools/prepare-assets.mjs": {
+    "bytes": 1310,
+    "sha256": "779c18fb02ac4a0f3e4096b110ccd873c16d7676a33e575994eb5bc8685c61da"
+  },
+  "tools/review-p3-cdef.mjs": {
+    "bytes": 1016,
+    "sha256": "2c8e95fe2649202f56071aaf8b4b7d3b6ad468d6d247397e6fefd5ad586108b1"
+  },
+  "tools/review-p3-dadiwen.mjs": {
+    "bytes": 1037,
+    "sha256": "c6e1740227e647926ebc6e52ae66e218962a6fbdbd19e84768cb3fec4087cd88"
+  },
+  "tools/review-p3-h-activation.mjs": {
+    "bytes": 1021,
+    "sha256": "486bc973cd176185077235ef0163dcf3fdae0fdf650992535edfd36f163227d5"
+  },
+  "tools/review-p4-a.mjs": {
+    "bytes": 6948,
+    "sha256": "b99e4277282f522458ad0a57634cc356399aecde74e97e34ffed654728c388c7"
+  },
+  "tools/review-p4-b.mjs": {
+    "bytes": 7027,
+    "sha256": "fe6b4067eb516f9cb1c1838f68ee4279f3423040f7b41b0cbee230d033350319"
+  },
+  "tools/review-p4-c.mjs": {
+    "bytes": 9237,
+    "sha256": "b4865ddb532c0e72e9fd4594cea315b449dd17e5ec4a88dd3efaae8d1ea654db"
+  },
+  "tools/stage4-board-hooks.mjs": {
+    "bytes": 11742,
+    "sha256": "475ae91cc9572b68476488619d770fbe4733fdf8a2bd5ead774db9b4c9762cc9"
+  },
+  "tools/stage4-terrain-hooks.mjs": {
+    "bytes": 2102,
+    "sha256": "c095c27b72c621838bcc184523d256eddd4fb947dbe5992fbf17f28073d0d402"
+  },
+  "tools/start-local.mjs": {
+    "bytes": 2431,
+    "sha256": "383ab37319fe3d41091c706c3a1a899a9743da245313af081c5a148276321876"
+  },
+  "tools/upload-p3-release.py": {
+    "bytes": 10374,
+    "sha256": "2eff9c1c5536f0fe6de9120e374ef598d1a8763dbe2b0fed0339058109b270f7"
+  },
+  "tools/verify-card-feedback-package.mjs": {
+    "bytes": 5300,
+    "sha256": "99b5f996f4f63260f31f809fb10352d1c5d21cb720124ce5e1a24fb3f0dc1fb0"
+  },
+  "tools/verify-card-feedback-runtime.mjs": {
+    "bytes": 2987,
+    "sha256": "5fcb2c88bf27e1a2838f987482b7350641b210e366c7c531961be92b491b4c24"
+  },
+  "tools/verify-classic-map.mjs": {
+    "bytes": 1129,
+    "sha256": "2769204f82965993cd8f6d4e82d8e7913fd77267e5631d18bae549620d595d43"
+  },
+  "tools/verify-cloud-database.mjs": {
+    "bytes": 7893,
+    "sha256": "560db93c7f1a41918e334d1a67c939a14c30a8a29884d59fc14ee516d5e4b3c3"
+  },
+  "tools/verify-cloud-gateway.mjs": {
+    "bytes": 6907,
+    "sha256": "9d18c31ad7807ed76384445ff26c0da93ca637008081c055898438e6c5eda121"
+  },
+  "tools/verify-data.mjs": {
+    "bytes": 596,
+    "sha256": "d324f8f1ed3c76f0705549b210f4d8434e2eea94c22bede356f3dec011bcd6f8"
+  },
+  "tools/verify-exercise-package.mjs": {
+    "bytes": 5310,
+    "sha256": "b60d9e96e1f4eada5d8f46ff6319aa1ffc705bd588e5ed9e150d28e3d1a255f2"
+  },
+  "tools/verify-exercise-runtime.mjs": {
+    "bytes": 2982,
+    "sha256": "cba62dfdd6fcca711b6fd48693688ddf2ea4ebf7fa5799d416cde699bcf76ff0"
+  },
+  "tools/verify-p3-cdef-browser-sql.mjs": {
+    "bytes": 1969,
+    "sha256": "a643832ded5a9c116b8c0a8218a1d51e5a03247761f6cf930009f947152b4a63"
+  },
+  "tools/verify-p3-cdef-browser.mjs": {
+    "bytes": 10764,
+    "sha256": "95832d6cbd0adc3c22ef447615aa829730bc2edcf050c1486d59c14ccb918928"
+  },
+  "tools/verify-p3-dadiwen-browser-sql.mjs": {
+    "bytes": 1732,
+    "sha256": "4a16ef0f9dee042b135f19e087b6ffb6085a47bd939974d201e2c754847a4d8d"
+  },
+  "tools/verify-p3-dadiwen-browser.mjs": {
+    "bytes": 3997,
+    "sha256": "9476e5a9c7b6add24ab17763ec035ddbb7d738ea51dd9ae0f5e5d077a25d51e6"
+  },
+  "tools/verify-p3-h-activation-audit.mjs": {
+    "bytes": 8064,
+    "sha256": "b8772dd71a9837bf598193d6fd8ff41562c2b413833884a39b67b3fc2720c387"
+  },
+  "tools/verify-p3-h-activation-browser-sql.mjs": {
+    "bytes": 2450,
+    "sha256": "a61f2b0fb39f86fde2731149cbb1f4ab4f67c5974e3101dc5fe22faf27d8f209"
+  },
+  "tools/verify-p3-h-activation-browser.mjs": {
+    "bytes": 4108,
+    "sha256": "6020aadf62f207063c6f6789821faf5a275108ce6e150a8abe50cf43874adc0a"
+  },
+  "tools/verify-p3-package.mjs": {
+    "bytes": 11803,
+    "sha256": "de924ec1e9fdd9dd0913602c05ffe1face0c9e22fdcd7bbde793965b89dda7ff"
+  },
+  "tools/verify-p4-a-browser.mjs": {
+    "bytes": 4875,
+    "sha256": "774fffca5317d51e96ee41983b3ec2520d760df6d75a0821b25b20bb7d4707c9"
+  },
+  "tools/verify-p4-b-browser.mjs": {
+    "bytes": 4833,
+    "sha256": "0e43bc242154ec60b4a2c3edfbcda1092463c7db6fc5e374d773d5ec0b27efac"
+  },
+  "tools/verify-p4-c-browser.mjs": {
+    "bytes": 5970,
+    "sha256": "49a41f91cfa5ae0bcf03aba7f2358fd4c16a522fbd46202f7c47ca17fc66cc91"
+  },
+  "tools/verify-p4-c-observers.mjs": {
+    "bytes": 3701,
+    "sha256": "7ca12a4a0852f71e2a8b69bbbb184538615ee915556e3e879bbbe807dcc1346d"
+  },
+  "tools/verify-p4-c-ui.mjs": {
+    "bytes": 109,
+    "sha256": "c975bc33c64c352b77bd07e16ba1062e4e301532f06bc9b50586ce77602f8458"
+  },
+  "tools/verify-p4-regression.mjs": {
+    "bytes": 3426,
+    "sha256": "28235959d42cb5c9e8aa0fc4106d44ff0beb7c6448b89412d34629596db48b00"
+  },
+  "tools/verify-playtest-package.mjs": {
+    "bytes": 4733,
+    "sha256": "87f331270d4e5c6d2c607ef1e3901131abb1d6e0be091ddc04472a6c213209c0"
+  },
+  "tools/verify-playtest-runtime.mjs": {
+    "bytes": 2939,
+    "sha256": "2b74a24f96b2b8457e1638a9619bdb7902549509fda05c4abca54276a987670d"
+  },
+  "tools/verify-release.mjs": {
+    "bytes": 5179,
+    "sha256": "e755cc9f5fc537680ff0618ea3a5baf1341e017e008693483232c6dba8f9e35a"
+  },
+  "tools/verify-stage4-package.mjs": {
+    "bytes": 4723,
+    "sha256": "4e8f36c1cbdda6d6ecd2a3bc403bd17013661de23f9a7b81d3638fdde438e391"
+  },
+  "tsconfig.json": {
+    "bytes": 355,
+    "sha256": "ec73d5976a708efad7d56f3741193c6fe41576cb965950d8254f589696a0ed2e"
+  },
+  "vite.config.ts": {
+    "bytes": 228,
+    "sha256": "d012f831903a4115bc778c4e10c3d6b448920f95a73efbb9954a5857cf0e4b50"
+  },
+  "vitest.config.ts": {
+    "bytes": 252,
+    "sha256": "e6de8874a5640c7a8a738f127504f0a47ee6943b0514e75a773afcf06955c91e"
+  }
+}

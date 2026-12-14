@@ -20,7 +20,7 @@ export function gPrimeQuote<T extends {cost:number;effect:EquipmentSource;gPrime
 export interface GLogicalCard {copy:1|2;targets:number[];replacements?:string[];firstSucceeded?:boolean}
 export function gLogical(s:ResourceState,a:number,targets:number[],copy:1|2=1):GLogicalCard|undefined{return gPrime(s,a)&&(copy===2||hActiveAllowed(s,a))?{copy,targets:[...targets]}:undefined;}
 export function gSecondPending(s:GameState,first:PendingCard,begin:(targets:number[],copy:2)=>PendingCard,legal:(target:number)=>boolean):PendingCard {
- const second=begin(first.g!.targets.filter(legal),2);
+ const second=begin(first.g!.targets.filter(legal),2);if(first.g2)second.g2={source:first.g2.source,checked:false,...(first.g2.responseTarget===undefined?{}:{responseTarget:first.g2.responseTarget})};if(first.p4d)second.p4d={...first.p4d};if(first.p4c)second.p4c={root:first.p4c.root,scanned:false};
  if(first.g!.replacements)second.g!.replacements=[...first.g!.replacements];
  if(first.definition==='basic-017'&&!first.countered)second.g!.firstSucceeded=true;
  second.effect=structuredClone(first.effect);second.converted=first.converted;second.pushDirection=first.pushDirection;

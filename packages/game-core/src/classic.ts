@@ -1,3 +1,9 @@
+import {g3Flooded} from './p4-g3-state';
+import {g2EffectiveShield} from './p4-g2-state';
+import {p4DEnvironmentAmount} from './p4-d';
+import {hasP4BRules,hasP4CRules} from '../../game-data/src/p4-courses';
+import {p4BAmount} from './p4-b';
+import {p4EnvironmentAmount} from './p4-policy';
 import {hBlocks,hSmall} from './p3-h-occupancy';
 import {gHaki} from './p3-g-haki';
 import {boardEntryAllowed} from './stage4-board';
@@ -9,7 +15,7 @@ import type {GameState} from './types';
 import {integer} from './random';
 import {gReserveForecast,gBombs} from './p3-g-observer';
 export const isClassic=(s:Pick<GameState,'version'>)=>isClassicVersion(s.version);
-export const water=(s:Pick<GameState,'version'|'stage4'>,cell:string,a?:number)=>boardWater(s,cell,a);
+export const water=(s:Pick<GameState,'version'|'stage4'|'p4'>,cell:string,a?:number)=>boardWater(s,cell,a);
 export const native=(s:GameState,a:number)=>characterTraitsForVersion(s.version,s.players[a].character).waterNative;
 export function initialClassic(version:string=CLASSIC_RULE_VERSION):NonNullable<GameState['classic']>{return {poison:[],bombs:[],exposure:Array.from({length:4},()=>({region:null,streak:0})),shipUsed:[],farmClosed:false,...(hasClassicPatch(version)?{bombRound:0,caveEnds:[0,0,0,0]}:{})};}
 export function enterAllowed(s:GameState,cell:string){return Boolean(mapForVersion(s.version).map[cell])&&!(s.classic?.farmClosed&&mapForVersion(s.version).map[cell].region==='高唐农场');}
@@ -45,25 +51,27 @@ export function refreshClassicRound(s:GameState){
  const c=s.classic!,map=mapForVersion(s.version);
  c.poison.push(...pick(s,poisonRegions(s.version).filter(r=>!c.poison.includes(r)),2));
  c.farmClosed=s.round>=5;if(!hasClassicPatch(s.version))c.bombs=[];
- s.safe=map.cells.filter(cell=>!c.poison.includes(cell.region)).map(cell=>cell.id);s.bomb=null;s.forecast=null;
+ s.safe=s.p4?.g1?.allPoison?[]:map.cells.filter(cell=>!c.poison.includes(cell.region)).map(cell=>cell.id);s.bomb=null;s.forecast=null;
  gReserveForecast(s,()=>pick(s,bombingRegions(s),2,true));
 }
+export function classicPrepareEnvironment(s:GameState){const c=s.classic!;c.bombs=gBombs(s)??pick(s,bombingRegions(s),2,true);if(hasClassicPatch(s.version))c.bombRound=s.round;}
 export function classicEnvironmentHits(s:GameState){
  const c=s.classic!,map=mapForVersion(s.version);
- c.bombs=gBombs(s)??pick(s,bombingRegions(s),2,true);if(hasClassicPatch(s.version))c.bombRound=s.round;
+ if(hasP4CRules(s.version)&&s.p4!.c!.environmentPrepared)s.p4!.c!.environmentPrepared=false;else classicPrepareEnvironment(s);
  return s.players.filter(p=>onBoard(s,p.seat)).map(p=>{
-  const region=map.map[p.cell].region,old=c.exposure[p.seat],danger=c.poison.includes(region)||c.bombs.includes(region);
+  const region=map.map[p.cell].region,old=c.exposure[p.seat],danger=s.p4?.g1?.allPoison||c.poison.includes(region)||c.bombs.includes(region);
   const streak=danger?(old.region===region?old.streak+1:1):0;
-  const amount=danger?2**Math.min(30,streak-1):0;
-  const loss=Math.min(p.hp,Math.max(0,amount-p.shield));
+  const amount=p4DEnvironmentAmount(s,p.seat,p4EnvironmentAmount(s,p.seat,danger?2**Math.min(30,streak-1):0)),hit={target:p.seat,amount,source:null,category:'environment' as const};
+  const settledAmount=hasP4BRules(s.version)?p4BAmount(s,hit,false):amount;
+  const loss=Math.min(p.hp,Math.max(0,settledAmount-g2EffectiveShield(s,p.seat)));
   c.exposure[p.seat]=loss>0?{region,streak}:{region:null,streak:0};
-  return {target:p.seat,amount,source:null,category:'environment' as const};
+  return hit;
  });
 }
 // The native leap follows one straight water segment. A blocked far bank offers
 // its orthogonal empty land neighbours; it never turns inside the water.
 export function nativeLandings(s:GameState,a:number):string[]{
- if(!isClassic(s)||!native(s,a))return [];
+ if(!isClassic(s)||!native(s,a)||g3Flooded(s))return [];
  const map=mapForVersion(s.version),origin=map.map[s.players[a].cell];if(water(s,origin.id,a))return [];
  const empty=(cell:string)=>boardEmptyEntry(s,a,cell,[a]);
  const found=new Set<string>();
@@ -77,7 +85,7 @@ export function nativeLandings(s:GameState,a:number):string[]{
 }
 export function stepCost(s:GameState,a:number,cell:string):number|null{
  if(!enterAllowed(s,cell))return null;
- if(hasPlaytestRules(s.version)&&native(s,a)&&water(s,cell,a))return null;
+ if(hasPlaytestRules(s.version)&&native(s,a)&&!g3Flooded(s)&&water(s,cell,a))return null;
  if(nativeLandings(s,a).includes(cell))return 1;
- return distanceForVersion(s.version,s.players[a].cell,cell)===1?(water(s,cell,a)&&!ignoreLocation(s,a)?2:1):null;
+ return distanceForVersion(s.version,s.players[a].cell,cell)===1?(water(s,cell,a)&&(!ignoreLocation(s,a)||g3Flooded(s))?2:1):null;
 }

@@ -1,0 +1,132 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {build} from 'esbuild';
+import assert from 'node:assert/strict';
+import {patchG2,requiredG2} from './p4-g2-patches.mjs';
+
+const version='web-v0.1.27', file='database/migrations/038_p4_g2.sql';
+const sql=async p=>(await readFile(p,'utf8')).replaceAll('\r\n','\n');
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const before=await sql('database/migrations/037_p4_g1.sql');
+assert.equal(hash(before),'4481e2f526a63f650a3e1efbe955b3b0f651c2078acad1c5bbe9dea95d1d5414','Expected frozen G1 authority');
+const helper=await sql('database/engine/p4-g2.sql');
+const functions=new Map();
+for(const m of before.matchAll(/create or replace function ((?:ml_p4g1|ml_private|public)\.\w+)\([\s\S]*?\$\$;/gi)){
+ const key=m[0].slice(0,m[0].search(/\breturns\b/i)).replace(/\s+/g,' ').trim();
+ functions.set(key,{name:m[1],raw:m[0]});
+}
+const latest=name=>{
+ const matches=[...functions.values()].filter(f=>f.name===name);
+ assert.equal(matches.length,1,'Unambiguous '+name);
+ return matches[0].raw;
+};
+const replace=(s,from,to)=>{
+ assert.equal(s.split(from).length,2,'Missing or ambiguous SQL anchor: '+String(from).slice(0,120));
+ return s.replace(from,()=>to);
+};
+const bundle=await build({entryPoints:['packages/game-data/src/index.ts'],bundle:true,write:false,format:'esm',platform:'node'});
+const d=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
+const old=JSON.parse(before.match(/values\('ruleset:web-v0\.1\.26','((?:[^']|'')*)'::jsonb\)/)[1].replaceAll("''","'"));
+const runtime=d.runtimeForVersion(version),gods=d.godCatalogForVersion(version),enabledGodIds=d.enabledGodIdsForVersion(version);
+const enable=['god-003','god-006','god-009','god-010','god-005','god-007','god-013','god-014'];
+assert.equal(version,d.P4_G2_RULE_VERSION);
+assert.equal(runtime.characterIds.length,61);
+assert.deepEqual(runtime.characterIds.slice(0,57),old.runtimeData.characterIds);
+assert.deepEqual([...runtime.characterIds.slice(57)].sort(),enable.slice(4).sort());
+assert.deepEqual(runtime.allCards,old.runtimeData.allCards);
+assert.equal(hash(JSON.stringify(runtime.cards)),hash(JSON.stringify(old.runtimeData.cards)));
+assert.deepEqual(runtime.cardTags,old.runtimeData.cardTags);
+assert.deepEqual([...enabledGodIds].sort(),enable.slice().sort());
+assert.equal(Object.keys(gods).length,16);
+for(const [id,g] of Object.entries(gods)){
+ assert.equal(g.id,id);assert.equal(g.enabled,enable.includes(id));assert.equal(g.hp,g.maxHp);
+ assert.equal(g.faction,'中立');assert.equal(runtime.characterIds.includes(id),g.enabled);
+ if(enable.slice(4).includes(id))assert.equal(g.hp,3);
+}
+const profile={...old,manifest:d.ruleManifest(version),mapDefinition:d.mapForVersion(version),environment:d.environmentForVersion(version),
+ sourceCatalog:d.sourceCatalogForVersion(version),runtimeData:runtime,locationPolicy:d.classicLocationPolicy(version),
+ characterTraits:Object.fromEntries(runtime.characterIds.map(id=>[id,d.characterTraitsForVersion(version,id)])),
+ p4:{...old.p4,batch:'G2',courses:d.P4_D_COURSES,gods,enabledGodIds}};
+const encoded=JSON.stringify(profile).replaceAll("'","''");
+let out=`-- G2 v27 / revision 38. A new explicit god-room match uses v27.
+-- Saved v25/v26 games/drafts and all migration bytes 000–037 remain unchanged.
+DO $$DECLARE current_health jsonb:=public.ml_health();verified_037 jsonb:=current_health;BEGIN
+ IF current_health->>'engineRevision'='38' and to_regprocedure('ml_private.p4g2_v26_health()') is not null THEN
+  EXECUTE 'select ml_private.p4g2_v26_health()' INTO verified_037;
+ END IF;
+ IF NOT coalesce(verified_037 @> '{"ok":true,"p4G1Ready":true,"engineRevision":37}'::jsonb,false)
+  OR coalesce((current_health->>'engineRevision')::int,0) not in (37,38)
+ THEN RAISE EXCEPTION 'Apply complete 037 before 038'; END IF;
+ END$$;
+DO $$BEGIN IF EXISTS(select 1 from ml_private.catalog where key='ruleset:${version}' and value<>'${encoded}'::jsonb)
+ THEN RAISE EXCEPTION 'P4 G2 catalog conflict; never overwrite saved rules'; END IF; END$$;
+create schema if not exists ml_p4g2;
+revoke all on schema ml_p4g2 from public,anon,authenticated;
+select set_config('check_function_bodies','off',true);
+insert into ml_private.catalog(key,value) values('ruleset:${version}','${encoded}'::jsonb) on conflict(key) do nothing;
+`;
+
+const g1roles="'god-003','god-006','god-009','god-010'";
+const allroles=enable.map(id=>"'"+id+"'").join(',');
+for(const f of functions.values()){
+ if(!f.name.startsWith('ml_p4g1.'))continue;
+ const name=f.name.split('.')[1];
+ if(['g1_configured','g1_require_catalog'].includes(name))continue;
+ const body=f.raw.replaceAll("'web-v0.1.26'","'web-v0.1.27'").replaceAll('ml_p4g1.','ml_p4g2.')
+  .replaceAll(g1roles,allroles);
+ out+=patchG2(name,body,replace)+'\n';
+}
+assert(!/\bml_p4(?:[abcd]|g[01])\./.test(out),'All G2 graph references must be isolated');
+out+=helper+'\n';
+
+function route(name,condition,args){
+ const raw=latest('ml_private.'+name),alias='p4g2_pre_'+name;
+ out+=replace(raw,'function ml_private.'+name+'(','function ml_private.'+alias+'(')+'\n';
+ const head=raw.slice(0,raw.indexOf(' as $$')).replace(/language (?:sql|plpgsql)/,'language plpgsql');
+ const call=/returns void/.test(head)?'perform':'return';
+ if(name==='watch_view'){
+  out+=head+` as $$begin return case when ${condition} then ml_p4g2.watch_view(r,w,at)||jsonb_build_object('godsEnabled',ml_p4g1.g1_configured(r.id)) else ml_private.${alias}(r,w,at) end;end$$;\n`;
+  return;
+ }
+ out+=head+` as $$begin if ${condition} then ${call} ml_p4g2.${name}(${args});else ${call} ml_private.${alias}(${args});end if;end$$;\n`;
+}
+const game="s->>'version'='web-v0.1.27'",draft="r.draft->>'catalogVersion'='web-v0.1.27'",either="r.game->>'version'='web-v0.1.27' or "+draft;
+for(const row of [
+ ['dispatch',"previous->>'version'='web-v0.1.27'",'previous,cmd,at'],
+ ['create_game',"setup->>'ruleVersion'='web-v0.1.27'",'setup,at'],
+ ['dispatch_draft',"previous->>'catalogVersion'='web-v0.1.27'",'previous,cmd,at'],
+ ['draft_view',"s->>'catalogVersion'='web-v0.1.27'",'s,viewer'],
+ ['public_view',game,'s,viewer'],['watch_view',either,'r,w,at'],
+ ['stage3_complete_draft',draft,'r,at'],['refresh_room',either,'r,at'],
+ ['p3g_enabled',game,'s'],['validate',game,'s']
+])route(...row);
+let room=latest('ml_private.room_v1')
+ .replaceAll('ml_p4g1.g1_require_catalog()','ml_p4g2.g2_require_catalog()')
+ .replaceAll('ml_p4g1.stage4_create_draft(','ml_p4g2.stage4_create_draft(')
+ .replaceAll("='web-v0.1.26' then"," in ('web-v0.1.26','web-v0.1.27') then");
+room=replace(room,"'web-v0.1.25','web-v0.1.26')","'web-v0.1.25','web-v0.1.26','web-v0.1.27')");
+out+=patchG2('room_v1',room,replace)+'\n';
+out+=latest('public.ml_health').replace('function public.ml_health(','function ml_private.p4g2_v26_health(')+'\n';
+const required=['g0_initial()','g1_imagine(jsonb,jsonb,double precision)','g1_valid(jsonb)',
+ 'stage4_create_draft(text,jsonb,double precision)','dispatch(jsonb,jsonb,double precision)',
+ 'stage3_complete_draft(ml_private.rooms,bigint)','p4c_rescue_begin(jsonb,integer,jsonb,double precision)',...requiredG2];
+const checks=required.map(sig=>"to_regprocedure('ml_p4g2."+sig+"') is not null").join('\n and ');
+out+=`create or replace function public.ml_health() returns jsonb language sql security definer set search_path=pg_catalog,ml_private as $$
+ with h as (select ml_private.p4g2_v26_health() v),
+ c as (select (select value from ml_private.catalog where key='ruleset:${version}') profile),
+ g as (select count(*) total,count(*) filter(where value->'enabled'='true'::jsonb) enabled,
+      bool_and(value ? 'enabled' and (value->>'enabled')::boolean=(key in (${allroles}))) exact
+      from c,jsonb_each(case when jsonb_typeof(profile#>'{p4,gods}')='object' then profile#>'{p4,gods}' else '{}'::jsonb end)),
+ r as (select coalesce((v->>'ok')::boolean and (v->>'p4G1Ready')::boolean
+ and total=16 and exact and enabled=8 and profile='${encoded}'::jsonb
+ and ml_p4g2.g2_authority_complete() and ${checks},false) ready from h,c,g)
+ select v||jsonb_build_object('ok',ready,'ruleVersion','${version}','classicRuleVersion','${version}',
+  'engineRevision',38,'p4G2Ready',ready,'courseDefinitions',8,'godDefinitions',enabled,
+  'godCatalogDefinitions',total,'p4CatalogSha256','${hash(JSON.stringify(profile))}') from h,r,g$$;
+revoke all on all functions in schema ml_p4g2 from public,anon,authenticated;
+revoke all on all functions in schema ml_private from public,anon,authenticated;
+`;
+out=out.replace(/[\t ]+$/gm,'');
+if(process.argv.includes('--check'))assert.equal(hash(await sql(file)),hash(out),file+' differs from generator');
+else await writeFile(file,out);
+console.log('038 G2 candidate SHA-256: '+hash(out));

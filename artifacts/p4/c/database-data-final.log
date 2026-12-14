@@ -1,0 +1,4 @@
+
+> monkey-legend@0.4.2-p4.3 verify:db-data
+> node tools/generate-db-data.mjs --check
+

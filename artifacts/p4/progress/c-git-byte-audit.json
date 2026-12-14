@@ -1,0 +1,89 @@
+{
+  "missingFromGit": [
+    "artifacts/p4/b/build-final.log",
+    "artifacts/p4/b/catalog-final.log",
+    "artifacts/p4/b/regression/regression.log"
+  ],
+  "differentBlobBytes": [
+    {
+      "path": "artifacts/p4/a/game-summary.json",
+      "indexBytes": 814,
+      "workingBytes": 837,
+      "sameAfterLf": true
+    },
+    {
+      "path": "artifacts/p4/b/document-links.json",
+      "indexBytes": 300,
+      "workingBytes": 313,
+      "sameAfterLf": true
+    },
+    {
+      "path": "artifacts/p4/b/verification-summary.json",
+      "indexBytes": 1456,
+      "workingBytes": 1523,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/000_schema.sql",
+      "indexBytes": 2212,
+      "workingBytes": 2251,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/001_data.sql",
+      "indexBytes": 9261,
+      "workingBytes": 9268,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/002_engine.sql",
+      "indexBytes": 54141,
+      "workingBytes": 54559,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/003_rooms.sql",
+      "indexBytes": 18352,
+      "workingBytes": 18528,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/004_permissions.sql",
+      "indexBytes": 1462,
+      "workingBytes": 1484,
+      "sameAfterLf": true
+    }
+  ],
+  "migrationDifferences": [
+    {
+      "path": "database/migrations/000_schema.sql",
+      "indexBytes": 2212,
+      "workingBytes": 2251,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/001_data.sql",
+      "indexBytes": 9261,
+      "workingBytes": 9268,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/002_engine.sql",
+      "indexBytes": 54141,
+      "workingBytes": 54559,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/003_rooms.sql",
+      "indexBytes": 18352,
+      "workingBytes": 18528,
+      "sameAfterLf": true
+    },
+    {
+      "path": "database/migrations/004_permissions.sql",
+      "indexBytes": 1462,
+      "workingBytes": 1484,
+      "sameAfterLf": true
+    }
+  ]
+}

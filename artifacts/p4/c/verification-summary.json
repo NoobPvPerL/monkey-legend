@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-24",
+  "scope": "P4 C isolated local completion; not real devices, human acceptance, production or P3 closeout",
+  "version": "0.4.2-p4.3",
+  "ruleVersion": "web-v0.1.23",
+  "schemaVersion": 2,
+  "engineRevision": 34,
+  "ordinaryCharacters": 53,
+  "godDefinitions": 0,
+  "courseDefinitions": 6,
+  "basicDefinitions": 76,
+  "basicEntities": 191,
+  "focusedTests": 33,
+  "fullRegression": {
+    "files": 156,
+    "passed": 1679,
+    "failed": 0
+  },
+  "completeGames": 12,
+  "comparedGameCommands": 1639,
+  "ui": {
+    "flows": 36,
+    "screenshots": 80,
+    "actualUIRpcOperations": 28,
+    "gameUIFullStateComparisons": 20,
+    "viewportEmulation": true,
+    "realMobileDevices": false,
+    "pendingStateLabelsReviewed": true,
+    "spectatorsRetainP2AllHands": true
+  },
+  "guardsAfterUILabels": 5,
+  "historyEvidenceKept": true,
+  "originalWorktreeWritten": false,
+  "mergedMain": false,
+  "productionAccess": false,
+  "workbuddyBuilt": false,
+  "uploaded": false,
+  "remainingP4": [
+    "D",
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ]
+}

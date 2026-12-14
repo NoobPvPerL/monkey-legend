@@ -1,0 +1,67 @@
+{
+  "scope": "P4 B local implementation verification, not phase acceptance or production deployment",
+  "fullRegression": {
+    "firstPassed": 1645,
+    "firstFailed": 1,
+    "firstTotal": 1646,
+    "failure": "Gateway readiness test fixture still represented v21/A2courses; productB readiness and realRPC tests passed",
+    "correctedFixtureRerunPassed": 4,
+    "correctedFixtureRerunFailed": 0,
+    "unresolvedFailures": 0
+  },
+  "targetedFirst": {
+    "passed": 68,
+    "failed": 0,
+    "extraBCombinationAndReadOnlyTestsPassedInFullRun": 4
+  },
+  "fullGames": {
+    "games": 12,
+    "commands": 1822,
+    "ffa": 6,
+    "team": 6,
+    "rageUses": 33,
+    "militaryUses": 31,
+    "executeUses": 15,
+    "entitiesPerState": 191
+  },
+  "browserFinal": {
+    "flows": 20,
+    "screenshots": 56,
+    "rpcOperations": 20,
+    "gameRPCFullStateComparisons": 12,
+    "errors": [],
+    "viewports": [
+      [
+        1200,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        740
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "realDevice": false
+  },
+  "checks": {
+    "typecheck": true,
+    "build": true,
+    "catalogGenerators": true,
+    "dataAndImageHashes": true,
+    "databaseData": true,
+    "diffWhitespace": true
+  },
+  "originalSourceFiles": 1762,
+  "originalDifferences": [],
+  "aFrozenFilesUnchanged": 171,
+  "productionAccess": false,
+  "githubUploaded": false,
+  "fullP4PackageBuilt": false
+}

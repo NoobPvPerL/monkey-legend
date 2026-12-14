@@ -1,3 +1,5 @@
+import {g2ActiveJobs,g2RecipientAllowed} from './p4-g2-recipient';
+import {g2Protected,type G2Source} from './p4-g2-state';
 import {hSmall} from './p3-h-occupancy';
 import {hasP3DRules} from '../../game-data/src/index';
 import {roleEffectAllowed} from './character-effects';
@@ -37,15 +39,16 @@ export function dInjuryTasks(s:GameState,hits:{target:number;source:number|null;
 export function dTask(s:GameState,t:Task,now:number,p:Stage3Ports){
  if(!hasP3DRules(s.version))return false;const a=t.actor??s.active;
  if(t.action==='encourage'){if(onBoard(s,a))p.select(s,'encourage',a,now,{data:t.data});return true;}
- if(t.action==='encourage-discard'){const source=(t.data as {source:number}).source;if(onBoard(s,source)&&s.players[source].hand.length&&roleEffectAllowed({origin:'role-active',actor:a,roleModifiers:[]},s.players[source]))p.select(s,'encourage-discard',source,now,{source:a,count:Math.min(2,s.players[source].hand.length),cards:[...s.players[source].hand]});return true;}
+ if(t.action==='g2-clan-grant'){const src=(t.data as {src:G2Source}).src,target=t.target!;if(clanTargets(s,a,true).includes(target)&&g2RecipientAllowed(s,target,src))gainAp(s as GameState&ResourceState,target,2);return true;}
+ if(t.action==='encourage-discard'){const {source,src}=t.data as {source:number;src?:G2Source};if((!src||g2RecipientAllowed(s,source,src))&&!g2Protected(s,source,a,'role-active')&&onBoard(s,source)&&s.players[source].hand.length&&roleEffectAllowed({origin:'role-active',actor:a,roleModifiers:[]},s.players[source]))p.select(s,'encourage-discard',source,now,{source:a,count:Math.min(2,s.players[source].hand.length),cards:[...s.players[source].hand]});return true;}
  if(t.action==='nailong-shake'){
-  if(onBoard(s,a)){const roll=p.die(s,'摇',a),direction=({1:'left',2:'right',3:'up',4:'down'} as const)[roll as 1|2|3|4];if(direction){const to=nextInDirection(s.players[a].cell,direction);if(to&&boardEmptyEntry(s as GameState&ResourceState,a,to,[a])&&canEnterWithMount(s as GameState&ResourceState,a,to))s.queue.unshift(...p.relocate(s,a,to,false));}}return true;
+  if(onBoard(s,a)){const roll=p.die(s,'摇',a,'judgment'),direction=({1:'left',2:'right',3:'up',4:'down'} as const)[roll as 1|2|3|4];if(direction){const to=nextInDirection(s.players[a].cell,direction);if(to&&boardEmptyEntry(s as GameState&ResourceState,a,to,[a])&&canEnterWithMount(s as GameState&ResourceState,a,to))s.queue.unshift(...p.relocate(s,a,to,false,true,true,{actor:a,kind:'move'}));}}return true;
  }return false;
 }
 export function dChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,p:Stage3Ports,timeout:boolean){
  const c=s.choice!,a=c.actor;
  if(c.kind==='encourage'){
-  if(!timeout&&cmd.accept&&onBoard(s,a)){if(p.die(s,'鼓励队友',a)%2)p.draw(s,a,2);else{const source=(c.data as {source:number|null}).source;if(source!==null)s.queue.unshift(task('encourage-discard',{actor:a,data:{source}}));}}return;
+  if(!timeout&&cmd.accept&&onBoard(s,a)){if(p.die(s,'鼓励队友',a,'judgment')%2)p.draw(s,a,2);else{const source=(c.data as {source:number|null}).source;if(source!==null){const targets=onBoard(s,source)&&s.players[source].hand.length&&roleEffectAllowed({origin:'role-active',actor:a,roleModifiers:[]},s.players[source])?[source]:[];s.queue.unshift(...g2ActiveJobs(s,a,'encourage',targets,[task('encourage-discard',{actor:a,data:{source}})]));}}}return;
  }
  const cards=timeout?[...s.players[a].hand].sort().slice(0,c.count):cmd.cards??[];
  need(cards.length===c.count&&new Set(cards).size===cards.length&&cards.every(card=>c.cards?.includes(card)&&s.players[a].hand.includes(card)),'鼓励队友弃牌不合法');
@@ -54,5 +57,5 @@ export function dChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:num
 export function dClan(s:GameState,a:number){
  need(hasP3DRules(s.version)&&s.players[a].character==='character-053'&&onBoard(s,a)&&!s.stage3!.d!.clanUsed[a]&&s.players[a].hand.length>0,'鸡犬升天当前不可发动');
  s.stage3!.d!.clanUsed[a]=true;const cards=[...s.players[a].hand];s.players[a].hand=[];discardCards(s,cards);
- for(const t of clanTargets(s,a,true))gainAp(s as GameState&ResourceState,t,2);emit(s,`S${a+1} 鸡犬升天：弃置全部${cards.length}张手牌，存活队友含自己各获得2AP`);
+ const targets=clanTargets(s,a,true);if(s.p4?.g2)s.queue.push(...g2ActiveJobs(s,a,'clan',targets,targets.map(target=>task('g2-clan-grant',{actor:a,target}))));else for(const t of targets)gainAp(s as GameState&ResourceState,t,2);emit(s,`S${a+1} 鸡犬升天：弃置全部${cards.length}张手牌，存活队友含自己各获得2AP`);
 }

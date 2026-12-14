@@ -20,7 +20,7 @@ export async function localPostgres(bin:string){
  const command=(name:string)=>resolve(bin,process.platform==='win32'?name+'.exe':name);
  const stop=async()=>{
   if(pool)await pool.end();
-  if(started)await run(command('pg_ctl'),['-D',data,'-m','fast','-w','stop']);
+  if(started)await run(command('pg_ctl'),['-D',data,'-m','smart','-w','stop']);
   await rm(temp,{recursive:true,force:true});
  };
  let pool:LocalPool|undefined,started=false;

@@ -1,3 +1,4 @@
+import {g4ActionTurn} from './p4-g4-state';
 import {gEnabled,gState} from './p3-g-state';
 import {runtimeForVersion} from '../../game-data/src/index';
 import type {GameState,Task,Command} from './types';
@@ -27,12 +28,12 @@ export function gEndTasks(s:GameState):Task[]{
 }
 export function gObserverTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean {
  if(!gEnabled(s.version)||t.action!=='g-invisible')return false;const a=t.actor!,g=gState(s);
- if(onBoard(s,a)&&s.players[a].character==='character-012'&&g.invisEndTurn[a]!==s.stage3!.turn){g.invisEndTurn[a]=s.stage3!.turn;p.select(s,'g-invisible',a,now);}return true;
+ if(onBoard(s,a)&&s.players[a].character==='character-012'&&g.invisEndTurn[a]!==g4ActionTurn(s)){g.invisEndTurn[a]=g4ActionTurn(s);p.select(s,'g-invisible',a,now);}return true;
 }
 export function gObserverChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,p:Stage3Ports,timeout:boolean):boolean {
  if(!gEnabled(s.version)||s.choice?.kind!=='g-invisible')return false;const a=s.choice.actor;
  if(!timeout&&cmd.accept&&onBoard(s,a)&&s.players[a].character==='character-012'){
-  const roll=p.die(s,'隐身',a);if(roll>=4)gState(s).invisible[a]=true;
+  const roll=p.die(s,'隐身',a,'judgment');if(roll>=4)gState(s).invisible[a]=true;
   p.emit(s,'skill',`S${a+1} 隐身${roll>=4?'成功，至自己下次个人开始':'判定未生效'}`);
  }return true;
 }

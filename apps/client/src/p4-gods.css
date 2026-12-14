@@ -1,0 +1,131 @@
+/* G1 stays within the existing felt table, cream stock and gold trim. */
+.room-lobby .g1-lobby {
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;
+ padding:12px 16px;margin:16px 0;color:#f9f2d8;background:#10353185;
+ border:1px solid #d6d6af55;border-radius:12px;box-shadow:inset 0 1px 4px #0b201d44;
+}
+.g1-lobby .g1-seal {
+ display:grid;place-items:center;width:32px;height:42px;border-radius:5px;
+ background:#fff7dd;color:#326151;border:2px solid #d2bd86;
+ box-shadow:-4px 3px #8c9971,0 4px 5px #09191444;transform:rotate(6deg);
+ font:700 21px/1 KaiTi,STKaiti,serif;
+}
+.g1-lobby[data-enabled=true] {border-color:#dcb56f;background:#244e40}
+.g1-lobby p {margin:3px 0 0;color:#e4ebda;font-size:13px;line-height:1.55}
+.g1-lobby button[role=switch] {
+ display:flex;gap:7px;align-items:center;justify-content:center;
+ font-size:14px;min-height:44px;padding:6px 10px;color:#fff5d8;border:1px solid #ccc6a78a;background:#163c35;
+}
+.g1-lobby button i {width:34px;height:20px;display:block;border-radius:20px;background:#75928c;padding:3px}
+.g1-lobby button i:before {content:'';display:block;width:14px;height:14px;border-radius:50%;background:#fff9e3;box-shadow:0 1px 2px #1117}
+.g1-lobby button[aria-checked=true] i {background:#f6c96a}
+.g1-lobby button[aria-checked=true] i:before {transform:translateX(14px);background:#1f4439}
+.g1-lobby small {color:#f6d992}
+.g1-role {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.g1-role b {border-radius:4px;padding:2px 6px;background:#f6d079;color:#48331a;font-size:12px}
+.g1-rules img {display:block;width:min(320px,100%);height:auto;margin:8px auto}
+.g1-rules summary {cursor:pointer;padding:8px 0}
+.g1-imagine p {margin-top:0}
+.g1-imagine fieldset {margin:0 0 12px;padding:0;border:0;min-width:0}
+.g1-imagine legend {font-weight:700;font-size:14px;padding:0 0 6px}
+.g1-imagine .g1-picker {display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+.g1-imagine .g1-picker button {
+ display:flex;align-items:center;gap:6px;padding:6px 8px;min-width:0;white-space:normal;
+ min-height:44px;font-size:14px;line-height:1.4;background:#fff7df;border:2px solid #d6c49d;
+ color:#302e27;border-radius:8px;box-shadow:0 2px 0 #122a2570;
+}
+.g1-imagine .g1-picker small {font-weight:700;color:#546657}
+.g1-imagine .g1-picker button[aria-pressed=true] {background:#f8d678;border-color:#af7024}
+.g1-imagine .g1-picker button[aria-pressed=true] small:before {content:'✓';margin-right:2px}
+.g1-imagine footer {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #b39e7570}
+.g1-imagine footer button {min-height:44px}
+@media(max-width:440px){
+ .room-lobby .g1-lobby {grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px}
+ .g1-lobby .g1-seal {display:none}
+ .g1-lobby button[role=switch] {padding:5px}
+ .g1-imagine .g1-picker {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g1-imagine footer button {flex:1 0 100%}
+}
+.g1-bans {margin:0;font-size:12px;line-height:1.45;font-weight:600;color:#ffd68b}
+/* A four-card opening hand and primary action fit without scrolling in landscape. */
+@media(min-width:720px) and (max-height:440px){
+ .g1-imagine>header {padding-block:6px}
+ .g1-imagine .online-dialog-body {padding:8px 16px;line-height:1.55}
+ .g1-imagine p,.g1-imagine fieldset {margin-bottom:8px}
+ .g1-imagine footer {padding-top:8px}
+}
+
+/* Scoped to new v27 status or controls. No changes to an earlier table. */
+.g2-shield {white-space:nowrap}
+.g2-shield-details {font-variant-numeric:tabular-nums}
+.g2-status {display:flex;position:absolute;inset-block-end:3px;inset-inline-end:4px;gap:2px}
+.g2-status b {font:600 10px/1.3 sans-serif;padding:0 2px;border-radius:3px;background:#4c3923;color:#ffe1a0;border:1px solid #d3ab5670}
+.g2-status-detail {display:grid;gap:4px}
+.g2-status-detail span {border-inline-start:2px solid #d7a65e;padding-inline-start:7px}
+.g2-path,.g2-choices {width:100%;min-width:0}
+.g2-path select {width:100%;margin-top:6px}
+.g2-choices fieldset {border:0;margin:0;padding:0;min-width:0}
+.g2-choices .g1-picker {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr));gap:4px}
+.g2-choices .g1-picker button {min-height:32px}
+.g2-choices button[aria-pressed=true] {background:#f8d678;color:#302e27}
+@media(max-width:420px),(max-height:500px){
+ .g2-status {inset-block-start:1px;inset-block-end:auto;inset-inline-end:2px}
+ .g2-status b {font-size:8px;line-height:10px;padding:0 1px}
+ .compact-player:has(.g2-status)>div {padding-right:31px}
+}
+
+/* G3 map layers and controls stay scoped to v28 projections. */
+.g3-map-tag {color:#bdf3ee;background:#173b3c;border:1px solid #659b9670;border-radius:3px;padding:0 4px}
+.g3-dice-picker,.g3-compact-pick {display:flex;flex:1 0 100%;min-width:0;flex-wrap:wrap;gap:4px}
+.g3-compact-pick {max-height:124px;overflow:auto;overscroll-behavior:contain}
+.g3-compact-pick button[aria-pressed=true] {background:#f8d678;color:#302e27}
+.g3-mount-suspended {color:#ffe097}
+.g3-flag {display:flex;align-items:center;gap:5px;font-size:inherit;line-height:1.5}
+.g3-flag input {width:14px;min-width:14px;margin:0;accent-color:#d3b873}
+@media(max-width:999px){.g3-compact-pick {max-height:80px}}
+.online-board[data-g3-surge=true] .compact-map {
+ box-shadow:0 0 0 1px #a87aaf70,inset 0 0 18px #a87aaf35;
+}
+
+/* Fourth-wave chips and board pieces remain decorative; the gridcell owns interaction. */
+.g4-status{display:flex;flex-wrap:wrap;gap:.2rem;margin:.14rem 0;font-size:.68rem;color:#3e3123}
+.g4-status span,.g4-suspended{border:1px solid #bc9453;border-radius:.35rem;background:#fff0cb;color:#49341e;padding:.04rem .26rem}
+.g4-suspended{display:inline-block;width:fit-content;font-size:.7rem}
+.g4-board-token{z-index:1;position:absolute;right:.14rem;bottom:.14rem;display:grid;place-items:center;width:1rem;height:1rem;border-radius:.24rem;border:1px solid #315451;box-shadow:0 1px 1px #132d36ad;background:#e8f3dc;color:#183936;font-size:.62rem;font-weight:800;line-height:1;pointer-events:none}
+.g4-choice{display:flex;flex-wrap:wrap;align-items:center;gap:.38rem;width:100%;min-width:0}
+.g4-choice>span{flex-basis:100%;font-size:.83rem;overflow-wrap:anywhere}
+.g4-picker{display:flex;flex-wrap:wrap;gap:.35rem;min-width:0;align-items:center}
+.g4-picker button{min-height:38px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.g4-picker [aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px;background:#ffe3a1;color:#263836}
+.g4-dialog fieldset{min-width:0}
+@media(max-width:460px),(max-height:480px){.g4-status{font-size:.60rem;line-height:1.12;gap:.12rem}.g4-board-token{width:.76rem;height:.76rem;font-size:.50rem;right:.06rem;bottom:.06rem}}
+/* Fit the new state chips inside the existing 54px short-landscape roster. */
+@media(min-width:600px) and (max-width:999px) and (max-height:540px){
+ .stage3-board .compact-player:has(.g4-status){position:relative}
+ .stage3-board .compact-player>.g4-status{position:absolute;top:13px;right:2px;left:40%;justify-content:flex-end;align-items:center;margin:0;height:auto;min-height:10px;font-size:8px;line-height:9px;gap:1px}
+ .stage3-board .compact-player>.g4-status span{padding:0 2px;white-space:nowrap}
+}
+.match-status .g4-suspended{color:#49341e}
+@media(max-width:999px){
+ .stage3-board>.match-status>div:has(>.g4-suspended){display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:4px}
+ .stage3-board>.match-status>div:has(>.g4-suspended)>strong{grid-column:1/-1;line-height:12px}
+ .stage3-board>.match-status>div:has(>.g4-suspended)>span{margin:0}
+ .stage3-board>.match-status>div>.g4-suspended{font-size:8px;line-height:9px;padding:0 3px}
+}
+/* Reserve explicit state-chip space on portrait boards without changing older views. */
+@media(max-width:599px) and (min-height:701px){
+ .online-board.stage3-board:has(>.compact-roster .g4-status):not(.map-dialog-board):not(.spectator-board){grid-template-rows:32px 20px 92px minmax(0,1fr) auto}
+ .stage3-board .compact-player>.g4-status{min-height:0;height:auto;line-height:10px}
+}
+
+/* The C tabletop roster grows with its contents, unlike the fixed-height legacy HUD. */
+#c-battle .compact-player .p4-course-badge{color:#385846;font-weight:700;line-height:1.25}
+#c-battle .match-status .g4-suspended{color:#49341e;white-space:nowrap;font-size:.75rem}
+#c-battle .compact-player:has(.g2-status)>div{padding-right:0}
+#c-battle .compact-player>:is(.g2-status,.g4-status){position:static;flex-wrap:wrap;height:auto;max-width:100%;justify-content:start}
+@media(max-width:680px){
+ #c-battle .compact-player p:has(.p4-course-badge)>span{grid-column:auto}
+ #c-battle .compact-player p:has(.p4-course-badge)>:is(.p4-course-badge,[aria-label]){grid-column:1/-1;text-align:center}
+ #c-battle .compact-player>:is(.g2-status,.g4-status){justify-content:center}
+ #c-battle .match-status .g4-suspended{font-size:10px;padding:0 3px}
+}

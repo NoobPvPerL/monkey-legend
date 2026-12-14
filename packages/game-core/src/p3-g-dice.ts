@@ -1,3 +1,5 @@
+import {hasP4G3Rules} from '../../game-data/src/p4-gods';
+import {g3JerryAt,type G3RollClass} from './p4-g3-state';
 import {hActiveAllowed} from './p3-h-active';
 import {hEnabled,hState} from './p3-h-state';
 import {hCanReroll,hRerollKey,hSixActor} from './p3-h-dice';
@@ -10,7 +12,7 @@ import type {GameState,Command,DispatchResult,Event as GameEvent,RandomTraceEntr
 import type {Stage3Ports} from './stage3-engine';
 
 export interface GDieStep {
- index:number;owner:number|null;reason:string;raw:number;final:number;h?:HDieStep;
+ index:number;owner:number|null;reason:string;raw:number;final:number;h?:HDieStep;jerry?:number;rollClass?:'judgment';
  programmer:number|null;programmed:boolean;reroll:number|null;
  events:GameEvent[];choiceSerial:number;remaining:number;at:number;
  intents?:{command:Command;at:number}[];
@@ -18,7 +20,7 @@ export interface GDieStep {
 export interface GReplayDriver {kind:'command'|'initial';base:GameState;command?:Command;at:number}
 export interface GDiePending {
  driver:GReplayDriver;steps:GDieStep[];random:RandomTraceEntry[];
- waiting:{index:number;owner:number|null;reason:string;raw:number;value:number;programmer:number|null;programmed:boolean;reroll:number|null;eventStart:number;h?:HDieStep;intents?:{command:Command;at:number}[]};
+ waiting:{index:number;owner:number|null;reason:string;raw:number;value:number;programmer:number|null;programmed:boolean;reroll:number|null;eventStart:number;h?:HDieStep;jerry?:number;rollClass?:'judgment';intents?:{command:Command;at:number}[]};
 }
 interface GReplayCursor {index:number;steps:GDieStep[];now:number;continued:boolean;logicalAt:number}
 type State=GameState&{_gReplay?:GReplayCursor};
@@ -26,7 +28,7 @@ type Execute=(s:GameState,cmd:Command,at:number)=>DispatchResult;
 type Initial=(s:GameState,at:number)=>GameState;
 const need=(v:unknown,m:string):void=>{if(!v)throw Error(m);};
 export class GDiePause extends Error {
- constructor(readonly state:GameState,readonly index:number,readonly owner:number|null,readonly reason:string,readonly raw:number,readonly programmer:number|null){super('G骰子等待权威选择');}
+ constructor(readonly state:GameState,readonly index:number,readonly owner:number|null,readonly reason:string,readonly raw:number,readonly programmer:number|null,readonly jerry:number|null=null){super('G骰子等待权威选择');}
 }
 export function gNow(s:GameState,at:number){const r=(s as State)._gReplay,value=r?.continued?Math.max(r.now,at):at;if(r)r.logicalAt=value;return value;}
 function programmer(s:GameState,owner:number|null):number|null {
@@ -36,7 +38,7 @@ function rawDie(s:GameState){const n=s.random.dice.length?s.random.dice.shift()!
 /** Called after the original die is consumed and logged. Private transcripts
  * replay committed random draws, including secure PostgreSQL entropy, while the
  * command checkpoint resumes. No result or baseline is accepted from a client. */
-export function gDie(s:GameState,reason:string,owner:number|null,raw:number,ports?:Stage3Ports):number {
+export function gDie(s:GameState,reason:string,owner:number|null,raw:number,ports?:Stage3Ports,rollClass:G3RollClass='other'):number {
  if(!gEnabled(s.version))return raw;const r=(s as State)._gReplay;need(r,'G骰子缺少续接上下文');
  const index=r!.index++,old=r!.steps.find(v=>v.index===index);
  if(old){
@@ -47,6 +49,7 @@ export function gDie(s:GameState,reason:string,owner:number|null,raw:number,port
   for(const event of old.events)s.events.push({...structuredClone(event),seq:++s.eventSerial});
   s.choiceSerial=old.choiceSerial;s.clock={remaining:old.remaining,since:null};r!.continued=true;r!.now=old.at;r!.logicalAt=old.at;return old.final;
  }
+ const jerry=g3JerryAt(s,owner,rollClass);if(jerry!==null)throw new GDiePause(structuredClone(s),index,owner,reason,raw,null,jerry);
  const p=programmer(s,owner),math=owner!==null&&hActiveAllowed(s,owner)&&onBoard(s,owner)&&String(s.players[owner].character)==='character-042';
  if(p!==null||math||hCanReroll(s,owner)||hSixActor(s,owner,raw)!==null)throw new GDiePause(structuredClone(s),index,owner,reason,raw,p);return raw;
 }
@@ -56,7 +59,11 @@ function attach(driver:GReplayDriver,steps:GDieStep[],random:RandomTraceEntry[],
 function clear(s:GameState){delete(s as State)._gReplay;delete s.random._gTrace;delete gState(s).dice;return s;}
 function capture(error:GDiePause,driver:GReplayDriver,steps:GDieStep[],now:number,p:Stage3Ports):GameState {
  const s=error.state,random=structuredClone(s.random._gTrace?.entries??[]);now=(s as State)._gReplay?.logicalAt??now;delete(s as State)._gReplay;delete s.random._gTrace;
- gState(s).dice={driver:structuredClone(driver),steps:structuredClone(steps),random,waiting:{index:error.index,owner:error.owner,reason:error.reason,raw:error.raw,value:error.raw,programmer:error.programmer,programmed:false,reroll:null,eventStart:s.events.length,...(hEnabled(s.version)?{h:{root:error.owner===null?'none':hRerollKey(s,error.owner),rolled:false,reroll:null,sixActor:null,draw:false}}:{})}};
+ gState(s).dice={driver:structuredClone(driver),steps:structuredClone(steps),random,waiting:{index:error.index,owner:error.owner,reason:error.reason,raw:error.raw,value:error.raw,programmer:error.programmer,programmed:false,reroll:null,eventStart:s.events.length,...(error.jerry===null?{}:{jerry:error.jerry,rollClass:'judgment' as const}),...(hEnabled(s.version)?{h:{root:error.owner===null?'none':hRerollKey(s,error.owner),rolled:false,reroll:null,sixActor:null,draw:false}}:{})}};
+ if(error.jerry!==null){
+  const options=Object.fromEntries(['1','2','3','4','5','6'].map(n=>[n,[] as string[]]));
+  p.select(s,'g3-jerry',error.jerry,now,{data:{owner:error.owner,reason:error.reason},options});return s;
+ }
  const kind=error.programmer!==null?'g-program':hCanReroll(s,error.owner)?'h-reroll':error.owner!==null&&hActiveAllowed(s,error.owner)&&s.players[error.owner].character==='character-042'?'g-math':'h-six',actor=kind==='h-six'?hSixActor(s,error.owner,error.raw)!:error.programmer??error.owner!;
  if(kind==='h-six')gState(s).dice!.waiting.h!.sixActor=actor;
  p.select(s,kind,actor,now,{data:{owner:error.owner,reason:error.reason,value:error.raw}});return s;
@@ -73,6 +80,7 @@ export function gDispatch(previous:GameState,cmd:Command,now:number,core:Execute
  const first=gDispatchStep(previous,cmd,now,core,initial,p);if(!first.ok||cmd.type!=='tick'||first.state===previous)return first;
  if(first.state.revision===previous.revision&&!first.state.seen.includes(cmd.id))return {state:previous,ok:true};
  let s=first.state;for(let i=0;s.phase!=='over';i++){
+  if(hasP4G3Rules(s.version)&&s.choice?.kind==='g3-barrage-continue'&&s.choice.id!==previous.choice?.id)break;
   const deadline=s.choice?.deadline??(s.clock.since===null?Infinity:s.clock.since+s.clock.remaining);if(deadline>now)break;
   if(i>=999)return {state:previous,ok:false,error:'G超时流程未收敛'};
   // Internal catch-up steps consume no extra client request ID or revision.
@@ -94,7 +102,20 @@ function gDispatchStep(previous:GameState,cmd:Command,now:number,core:Execute,in
   const timeout=cmd.type==='tick',at=timeout?c.deadline:now;
   if(!timeout){const chosen=cmd as Extract<Command,{type:'choose'}>;need(now<c.deadline,'命令已超时，请先处理时钟事件');need(chosen.choice===c.id,'选择窗口已过期');need(cmd.actor===c.actor,'请交给待选择的座位操作');need(chosen.accept===undefined||typeof chosen.accept==='boolean','发动选项必须为布尔值');}
   const s=structuredClone(previous),pending=gState(s).dice!,w=pending.waiting;
-  if(c.kind==='g-program'){
+  if(c.kind==='g3-jerry'){
+   need(w.jerry===c.actor&&w.rollClass==='judgment'&&g3JerryAt(s,w.owner,'judgment')===c.actor,'灾厄洪流权威骰来源无效');
+   const choice=cmd as Extract<Command,{type:'choose'}>;
+   if(!timeout)need(Object.keys(choice).every(k=>['id','revision','actor','type','choice','option'].includes(k))&&
+    (choice.option===undefined||typeof choice.option==='string'&&/^[1-6]$/.test(choice.option)),'灾厄洪流点数须1—6');
+   if(!timeout&&choice.option!==undefined){w.value=Number(choice.option);p.emit(s,'dice',`${w.reason}：d6 = ${w.value}`,w.value);}
+   else {
+    if(timeout)p.emit(s,'timeout',`S${c.actor+1} 灾厄洪流选择超时`);
+    p.emit(s,'dice',`${w.reason}：d6 = ${w.raw}`,w.raw);w.programmer=programmer(s,w.owner);
+    const kind=w.programmer!==null?'g-program':hCanReroll(s,w.owner)?'h-reroll':
+     w.owner!==null&&hActiveAllowed(s,w.owner)&&onBoard(s,w.owner)&&s.players[w.owner].character==='character-042'?'g-math':null;
+    if(kind){p.select(s,kind,w.programmer??w.owner!,at,{data:{owner:w.owner,reason:w.reason,value:w.value}});s.seen.push(cmd.id);s.revision++;s.time=now;return {state:s,ok:true};}
+   }
+  }else if(c.kind==='g-program'){
    if(!timeout&&(cmd as Extract<Command,{type:'choose'}>).accept){
     need(w.programmer===c.actor&&hActiveAllowed(s,c.actor)&&onBoard(s,c.actor)&&!gState(s).programUsed[c.actor],'编程次数或来源无效');gState(s).programUsed[c.actor]=true;w.programmed=true;
     s.random._gTrace={index:pending.random.length,entries:structuredClone(pending.random)};w.value=rawDie(s);w.reroll=w.value;pending.random=structuredClone(s.random._gTrace.entries);delete s.random._gTrace;p.emit(s,'dice',`编程：d6 = ${w.value}`,w.value);
@@ -118,7 +139,7 @@ function gDispatchStep(previous:GameState,cmd:Command,now:number,core:Execute,in
    if(timeout)p.emit(s,'timeout',`S${c.actor+1} 数学天才选择超时`);
   }
   if(c.kind!=='h-six'&&hSixActor(s,w.owner,w.value)!==null){const actor=hSixActor(s,w.owner,w.value)!;w.h!.sixActor=actor;p.select(s,'h-six',actor,at,{data:{owner:w.owner,reason:w.reason,value:w.value}});s.seen.push(cmd.id);s.revision++;s.time=now;return {state:s,ok:true};}
-  const step:GDieStep={index:w.index,owner:w.owner,reason:w.reason,raw:w.raw,final:w.value,...(w.h?{h:structuredClone(w.h)}:{}),programmer:w.programmer,programmed:w.programmed,reroll:w.reroll,events:structuredClone(s.events.slice(w.eventStart)),choiceSerial:s.choiceSerial,remaining:s.clock.remaining,at,...(w.intents?{intents:structuredClone(w.intents)}:{})};
+  const step:GDieStep={index:w.index,owner:w.owner,reason:w.reason,raw:w.raw,final:w.value,...(w.jerry===undefined?{}:{jerry:w.jerry,rollClass:'judgment' as const}),...(w.h?{h:structuredClone(w.h)}:{}),programmer:w.programmer,programmed:w.programmed,reroll:w.reroll,events:structuredClone(s.events.slice(w.eventStart)),choiceSerial:s.choiceSerial,remaining:s.clock.remaining,at,...(w.intents?{intents:structuredClone(w.intents)}:{})};
   const result=execute(pending.driver,[...pending.steps,step],pending.random,at,core,initial,p);if(!result.ok)return {state:previous,ok:false,error:result.error};
   result.state.seen=[...previous.seen,cmd.id];result.state.revision=previous.revision+1;result.state.time=now;return result;
  }catch(error){return {state:previous,ok:false,error:error instanceof Error?error.message:String(error)};}

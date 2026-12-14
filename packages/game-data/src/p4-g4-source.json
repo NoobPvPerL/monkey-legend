@@ -1,0 +1,48 @@
+{
+  "characters": {
+    "god-004": {
+      "id": "god-004",
+      "name": "Q博",
+      "source": "docs/cards/神牌.md#god-004",
+      "text": "- 锁定技 I don’t want to be African：你失去生命时可以进行觉醒，最大生命值无限，血量恢复为1点，对你造成致命伤害的人带上“易伤”效果（只可以使用两次）。\n- 神的陨落 绝对蒙的：你每次失去生命时可以弃掉所有的手牌，再摸取五张牌，行动点回满，直接到你的回合。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g4-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-008": {
+      "id": "god-008",
+      "name": "嚎",
+      "source": "docs/cards/神牌.md#god-008",
+      "text": "- 锁定技 开机：你受到伤害/造成伤害时，摸1张卡牌，回复1点行动点，howl+1；使用食物时，howl+1。\n- 主动技 howl：震开所有人（可选择），并让一个人的所有技能无效一回合（可以叠加），并且累积三次howl可以恢复1点血量。\n- 神的陨落 振奋人心：你第一次血量归零时，howl+3。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g4-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-011": {
+      "id": "god-011",
+      "name": "生活委员",
+      "source": "docs/cards/神牌.md#god-011",
+      "text": "- 锁定技 移动导弹：你每回合都可以发射一个导弹，每人每回合每个导弹都可以由你动一次，导弹碰到任何人都会进行爆炸，对该区域所有敌人造成1点伤害，自己再回1点血量，并且再发射一枚导弹。\n- 锁定技 短路：你在水中受到的伤害+1，并且导弹改为瞬爆鱼雷，对距离水域一格的陆地/所有水域上的所有敌人造成1点伤害。\n- 神的陨落 闲逛：你剩下的所有移动导弹自动爆炸。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g4-decisions.md。",
+      "printedHp": "2",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-016": {
+      "id": "god-016",
+      "name": "真正的man",
+      "source": "docs/cards/神牌.md#god-016",
+      "text": "- 主动技 1秒连肘24次：每回合限一次，消耗所有行动点和卡牌（都至少为1）肘击相同/相邻区域的人，将其撞飞，并造成一点伤害，自己回复一点血量，撞到新的目标可以刷新。【多余的血量转化为护盾】\n- 神的陨落 牢：你第一次血量归零时可以发动一次连肘。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g4-decisions.md。",
+      "printedHp": "2",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    }
+  }
+}

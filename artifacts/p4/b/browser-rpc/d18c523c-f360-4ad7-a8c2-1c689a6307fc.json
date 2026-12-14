@@ -1,0 +1,11 @@
+{
+  "scope": "Actual isolated public RPC, arranged local midgame; no production or real device",
+  "scenario": "spectator",
+  "logs": [
+    {
+      "type": "watch-leave",
+      "ok": true,
+      "at": 1792812371421
+    }
+  ]
+}

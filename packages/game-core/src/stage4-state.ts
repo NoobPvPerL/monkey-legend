@@ -3,7 +3,7 @@ import {initialStage4Costs} from './stage4-costs';
 import type {EquipmentSource} from './stage3-resources';
 export interface RegionEffect {owner:number;effect:EquipmentSource}
 export interface RegionBlock extends RegionEffect {region:string;until:number;exempt:number[]}
-export interface InterruptIntent {actor:number;card:string;effect:EquipmentSource;team:string}
+export interface InterruptIntent {g3Cost?:number;actor:number;card:string;effect:EquipmentSource;team:string}
 export interface Stage4State {
  costs:Stage4Costs;
  tea:boolean[];dodge:boolean[];exerciseFree:boolean[];exerciseGuard:boolean[];

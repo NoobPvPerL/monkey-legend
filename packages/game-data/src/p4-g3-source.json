@@ -1,0 +1,48 @@
+{
+  "characters": {
+    "god-001": {
+      "id": "god-001",
+      "name": "6-BA",
+      "source": "docs/cards/神牌.md#god-001",
+      "text": "- 主动技 比较强势的技能：你每次出牌时都可以进行判定：1.强制生效（无视任何效果真伤）；2.此行动不需要消耗行动点；3.移动一格；4.视做打出两张一样的卡牌；5.你再摸一张牌；6.最大生命值+1，现有生命值+1。\n- 神的陨落 自暴自弃：你死后拥有X张牌，则所有对手都要弃X张牌，少多少扣多少血量。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g3-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-002": {
+      "id": "god-002",
+      "name": "Jerry",
+      "source": "docs/cards/神牌.md#god-002",
+      "text": "- 锁定技 灾厄洪流：你横纵列格子上的敌人的判定由你指定。\n- 主动技 霉运：弃一张手牌，对所有处在灾厄洪流上的敌人造成1点真伤。\n- 神的陨落 不玩了：将全场变为灾厄洪流区域（没有任何效果）。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g3-decisions.md。",
+      "printedHp": "4",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-012": {
+      "id": "god-012",
+      "name": "始祖奶龙",
+      "source": "docs/cards/神牌.md#god-012",
+      "text": "- 锁定技 躲避球的王者：你的任意一张牌可以当作躲避球打出（不需要消耗任何行动点），并且你每回合第一张躲避球可以强制生效【最高等级】。\n- 锁定技 一起摇摆：你可以让场上所有人（可以选择）和自己一起移动。\n- 神的陨落 \\*\\*：你死亡后，所有剩余的行动点和卡牌都当作躲避球，不限距离地打出。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g3-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-015": {
+      "id": "god-015",
+      "name": "章鱼",
+      "source": "docs/cards/神牌.md#god-015",
+      "text": "- 主动技 八爪：每回合一次，在别人移动/传送时改为等距离你控制的移动。\n- 锁定技 海上霸主：水域中你不可以受到负面效果的影响（不包括扣血），且在其中移动不需要消耗行动点。\n- 神的陨落 风暴：你死亡后，对所有在水域中的对方角色造成2点真伤，并且把全图变成水域。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g3-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    }
+  }
+}

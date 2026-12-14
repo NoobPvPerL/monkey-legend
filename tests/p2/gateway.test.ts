@@ -4,7 +4,7 @@ import type {Socket} from 'socket.io-client';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import {database} from './database';
-import {STAGE3_DATABASE_REQUIREMENT} from '../../packages/online/src/version';
+import {STAGE3_DATABASE_REQUIREMENT,CURRENT_RULE_VERSION,REQUIRED_ENGINE_REVISION} from '../../packages/online/src/version';
 import {createGateway} from '../../apps/server/src/gateway';
 import {attachSchema,commandSchema} from '../../packages/online/src/protocol';
 import type {Reply,RoomReply,Rpc,Snapshot} from '../../packages/online/src/protocol';
@@ -42,13 +42,20 @@ it('P2-N02 one-port static/health/readiness; no source/config leakage and wrong 
  const bad=io(url,{autoConnect:false,transports:['polling'],reconnection:false,extraHeaders:{Origin:'https://wrong.example'}});sockets.push(bad);const failure=socketEvent(bad,'connect_error');bad.connect();await failure;expect(bad.connected).toBe(false);bad.disconnect();
 });
 it('readiness returns 503 for schema 2 without the required rule patch revision',async()=>{
- let health:Record<string,unknown>={ok:true,schemaVersion:2,ruleVersion:'web-v0.1.20'};
+ let health:Record<string,unknown>={ok:true,schemaVersion:2,ruleVersion:CURRENT_RULE_VERSION};
  const probe=createGateway({rpc:async()=>health,origin:'https://test.example',maintenanceMs:60000});
  probe.http.listen(0,'127.0.0.1');await once(probe.http,'listening');const base=`http://127.0.0.1:${(probe.http.address() as {port:number}).port}`;
  try{
   expect((await fetch(base+'/ready')).status).toBe(503);
-  health={...health,engineRevision:31,dadiwenReady:true,batchHReady:true,batchGReady:true,batchDReady:true,batchEReady:true,batchFReady:true,batchCReady:true,yinghaoRulesReady:true,p3CharactersReady:true,potatoRulesReady:true,characterDefinitions:53,stage4Ready:true,cardDefinitions:76,cardInstances:191,draftReady:true,characterSkillsReady:true,stage3Ready:true,classicPatchReady:true,feedbackRulesReady:true,versionedDataReady:true,locationDataReady:true,locationRulesReady:true,waterRulesReady:true,environmentRulesReady:true,classicPlayable:true};expect((await fetch(base+'/ready')).status).toBe(200);
-  health={...health,feedbackRulesReady:false};expect((await fetch(base+'/ready')).status).toBe(503);
+  health={...health,engineRevision:REQUIRED_ENGINE_REVISION,p4AReady:true,p4BReady:true,p4CReady:true,p4DReady:true,p4G0Ready:true,p4G1Ready:true,p4G2Ready:true,p4G3Ready:true,p4G4Ready:true,courseDefinitions:8,godDefinitions:16,godCatalogDefinitions:16,dadiwenReady:true,batchHReady:true,batchGReady:true,batchDReady:true,batchEReady:true,batchFReady:true,batchCReady:true,yinghaoRulesReady:true,p3CharactersReady:true,potatoRulesReady:true,characterDefinitions:53,stage4Ready:true,cardDefinitions:76,cardInstances:191,draftReady:true,characterSkillsReady:true,stage3Ready:true,classicPatchReady:true,feedbackRulesReady:true,versionedDataReady:true,locationDataReady:true,locationRulesReady:true,waterRulesReady:true,environmentRulesReady:true,classicPlayable:true};expect((await fetch(base+'/ready')).status).toBe(200);
+  expect(await fetch(base+'/health').then(r=>r.json())).toEqual({ok:true,version:'0.4.8-p4.9',ruleVersion:'web-v0.1.29',requiredEngineRevision:40});
+  const readyG4=health;
+  for(const invalid of [{p4G4Ready:false},{p4G4Ready:undefined},{godDefinitions:12},{engineRevision:39},{ruleVersion:'web-v0.1.28'},{p4G3Ready:false},{godDefinitions:8},{p4G2Ready:false},{godDefinitions:4},{schemaVersion:1},{engineRevision:36},{ruleVersion:'web-v0.1.25'},{p4G1Ready:false},{p4G1Ready:undefined},{godDefinitions:0},{engineRevision:35},{ruleVersion:'web-v0.1.24'},{p4G0Ready:false},{p4G0Ready:undefined},{godCatalogDefinitions:0},{godCatalogDefinitions:15},{engineRevision:34},{ruleVersion:'web-v0.1.23'},{p4DReady:false},{p4DReady:undefined},{courseDefinitions:6},{godDefinitions:1},{characterDefinitions:52},{cardDefinitions:75},{cardInstances:190}]){
+   health={...readyG4,...invalid};
+   expect((await fetch(base+'/ready')).status,JSON.stringify(invalid)).toBe(503);
+  }
+  health=readyG4;
+  health={...health,p4CReady:false};expect((await fetch(base+'/ready')).status).toBe(503);health={...health,p4CReady:true,p4BReady:false};expect((await fetch(base+'/ready')).status).toBe(503);health={...health,p4BReady:true,feedbackRulesReady:false};expect((await fetch(base+'/ready')).status).toBe(503);
  }finally{await probe.close();}
 });
 it('P2-N03 four polling-only clients, lost committed response retry, private snapshots and duplicate game intent',async()=>{

@@ -1,0 +1,16 @@
+{
+  "scope": "Actual isolated public RPC, arranged local midgame; no production or real device",
+  "scenario": "draft",
+  "logs": [
+    {
+      "intent": {
+        "type": "draft-pick",
+        "offer": 5,
+        "character": "course-001"
+      },
+      "ok": true,
+      "at": 1792771801706,
+      "rpc": "public.ml_room/draft-pick"
+    }
+  ]
+}

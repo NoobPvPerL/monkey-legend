@@ -1,0 +1,32 @@
+{
+  "scope": "P4 C v23/034 isolated normal factory; full TS/SQL state per command; no production deployment",
+  "mode": "ffa",
+  "seed": 42,
+  "characters": [
+    "character-001",
+    "character-015",
+    "character-039",
+    "character-021"
+  ],
+  "commands": 94,
+  "rounds": 8,
+  "entities": 191,
+  "allCommandsCompared": true,
+  "winners": [
+    1
+  ],
+  "events": 241,
+  "choiceResolutionsAndSkills": {
+    "skill:freeze": 4,
+    "course-run": 1,
+    "discard": 9,
+    "h-attract": 4,
+    "skill:quote-cost": 9,
+    "course:medicine": 4,
+    "g-food": 2,
+    "h-six": 1,
+    "h-reroll": 5,
+    "card-counter": 1,
+    "board-tax": 1
+  }
+}

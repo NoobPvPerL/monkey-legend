@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-24T03:25:08.643Z",
+  "scope": "Actual isolated public.ml_room; arranged midgame; full TS/SQL state comparison per accepted game command",
+  "ok": true,
+  "comparisons": 3,
+  "serverCost": true,
+  "privateTimers": true,
+  "forgedInputsRejected": true,
+  "duplicateAndStaleChecked": true,
+  "productionAccess": false
+}
