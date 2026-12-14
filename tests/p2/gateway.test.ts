@@ -47,7 +47,14 @@ it('readiness returns 503 for schema 2 without the required rule patch revision'
  probe.http.listen(0,'127.0.0.1');await once(probe.http,'listening');const base=`http://127.0.0.1:${(probe.http.address() as {port:number}).port}`;
  try{
   expect((await fetch(base+'/ready')).status).toBe(503);
-  health={...health,engineRevision:REQUIRED_ENGINE_REVISION,p4AReady:true,p4BReady:true,p4CReady:true,courseDefinitions:6,godDefinitions:0,dadiwenReady:true,batchHReady:true,batchGReady:true,batchDReady:true,batchEReady:true,batchFReady:true,batchCReady:true,yinghaoRulesReady:true,p3CharactersReady:true,potatoRulesReady:true,characterDefinitions:53,stage4Ready:true,cardDefinitions:76,cardInstances:191,draftReady:true,characterSkillsReady:true,stage3Ready:true,classicPatchReady:true,feedbackRulesReady:true,versionedDataReady:true,locationDataReady:true,locationRulesReady:true,waterRulesReady:true,environmentRulesReady:true,classicPlayable:true};expect((await fetch(base+'/ready')).status).toBe(200);
+  health={...health,engineRevision:REQUIRED_ENGINE_REVISION,p4AReady:true,p4BReady:true,p4CReady:true,p4DReady:true,courseDefinitions:8,godDefinitions:0,dadiwenReady:true,batchHReady:true,batchGReady:true,batchDReady:true,batchEReady:true,batchFReady:true,batchCReady:true,yinghaoRulesReady:true,p3CharactersReady:true,potatoRulesReady:true,characterDefinitions:53,stage4Ready:true,cardDefinitions:76,cardInstances:191,draftReady:true,characterSkillsReady:true,stage3Ready:true,classicPatchReady:true,feedbackRulesReady:true,versionedDataReady:true,locationDataReady:true,locationRulesReady:true,waterRulesReady:true,environmentRulesReady:true,classicPlayable:true};expect((await fetch(base+'/ready')).status).toBe(200);
+  expect(await fetch(base+'/health').then(r=>r.json())).toEqual({ok:true,version:'0.4.3-p4.4',ruleVersion:'web-v0.1.24',requiredEngineRevision:35});
+  const readyD=health;
+  for(const invalid of [{schemaVersion:1},{engineRevision:34},{ruleVersion:'web-v0.1.23'},{p4DReady:false},{p4DReady:undefined},{courseDefinitions:6},{godDefinitions:1},{characterDefinitions:52},{cardDefinitions:75},{cardInstances:190}]){
+   health={...readyD,...invalid};
+   expect((await fetch(base+'/ready')).status,JSON.stringify(invalid)).toBe(503);
+  }
+  health=readyD;
   health={...health,p4CReady:false};expect((await fetch(base+'/ready')).status).toBe(503);health={...health,p4CReady:true,p4BReady:false};expect((await fetch(base+'/ready')).status).toBe(503);health={...health,p4BReady:true,feedbackRulesReady:false};expect((await fetch(base+'/ready')).status).toBe(503);
  }finally{await probe.close();}
 });

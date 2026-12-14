@@ -2,7 +2,7 @@ import {afterAll,expect,it} from 'vitest';
 import {database} from '../p2/database';
 import {fixture,equip,give} from '../p2/p3-fixture';
 import {p4Initialize} from '../../packages/game-core/src/p4-policy';
-import {dispatch,validateState,type Command} from '../../packages/game-core/src/index';
+import {createGame,dispatch,validateState,type Command} from '../../packages/game-core/src/index';
 import {commandSchema} from '../../packages/online/src/protocol';
 
 const db=await database(undefined,35);
@@ -170,3 +170,36 @@ for(const [index,[mode,course]] of scenarios.entries()){
   expect(normal.game.p4).not.toHaveProperty('d');
  });
 }
+
+it('D public ml_watch does not inherit seat 0 private course-leave destination on join or reconnect',async()=>{
+ await clock(1000);
+ const {people,call,view,roomId,matchId,code}=await start(6);
+ const state=createGame({mode:'ffa',ruleVersion:'web-v0.1.24',seed:42,seats:[0,1,2,3],first:1,
+  characters:['character-048','character-022','character-025','character-031'],courses:['course-007',null,null,null]},1000);
+ for(const player of state.players){
+  player.cell=['r4c8','r4c6','r1c2','r3c5'][player.seat];
+  player.ap=6;
+  state.deck.push(...player.hand.splice(1));
+ }
+ state.choice=null;state.queue=[];state.phase='action';state.clock={remaining:60000,since:1000};
+ validateState(state);
+ await db.query('update ml_private.rooms set game=$2::jsonb where id=$1',[roomId,JSON.stringify(state)]);
+ await clock(1001);
+ snapshot(await call(1,'game',{roomId,matchId,requestId:'leave-push',revision:state.revision,
+  intent:{type:'skill',kind:'dog',target:0,direction:'left'}}));
+ const open=await q('select game v from ml_private.rooms where id=$1',roomId);
+ const visible={id:open.choice.id,kind:'course-leave',actor:0,source:1,deadline:31001};
+ expect((await view(0)).game.choice).toEqual({...visible,data:{cell:'r4c7'}});
+ for(const seat of [1,2,3])expect((await view(seat)).game.choice).toEqual(visible);
+ const joined=snapshot(await rpc('ml_watch',{...people[4],op:'join',requestId:'leave-watch',code}));
+ const watcher={...people[4],roomId,epoch:joined.epoch};
+ const offline=snapshot(await rpc('ml_watch',{...watcher,op:'offline'}));
+ const resumed=snapshot(await rpc('ml_watch',{...watcher,op:'resume'}));
+ expect(resumed.epoch).toBeGreaterThan(joined.epoch);
+ for(const observation of [joined,offline,resumed]){
+  expect(observation.game.choice).toEqual(visible);
+  expect(observation.game.p4).not.toHaveProperty('d');
+  for(let i=0;i<4;i++)expect(observation.game.players[i].hand).toEqual(open.players[i].hand);
+ }
+ expect(await q('select game v from ml_private.rooms where id=$1',roomId)).toEqual(open);
+});

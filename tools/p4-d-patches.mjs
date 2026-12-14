@@ -10,8 +10,9 @@ function patchBath(name,s){
   s=replace(s,"ml_p4d.stage3_counter_card(s,a,cmd->>'accept'='true' and not timeout,at,amount)",
    "ml_p4d.stage3_counter_card(s,a,coalesce(cmd->>'accept'='true',false) and not timeout,at,amount::int)");
  }
+ // Seat 0 may be asked to leave the academy. Do not project its private destination to spectators.
  if(name==='watch_view'){
-  s=replace(s,"elsif g->'choice'<>'null'::jsonb then",`elsif g#>>'{choice,kind}' in ('board-tax','forced-card') then
+  s=replace(s,"elsif g->'choice'<>'null'::jsonb then",`elsif g#>>'{choice,kind}' in ('board-tax','forced-card','course-leave') then
    g:=jsonb_set(g,'{choice}',jsonb_build_object('id',g#>'{choice,id}','kind',g#>'{choice,kind}','actor',g#>'{choice,actor}','deadline',g#>'{choice,deadline}','source',g#>'{choice,source}'));
   elsif g->'choice'<>'null'::jsonb then`);
  }
