@@ -1,3 +1,4 @@
+import {stage4Actions} from '../../packages/game-core/src/stage4-view';
 import {isDeepStrictEqual} from 'node:util';
 import {afterAll,expect,it} from 'vitest';
 import {database} from '../p2/database';
@@ -83,3 +84,103 @@ for(const scenario of ['wrong actor','stale choice','skip','timeout'] as const){
   expect(s.players[0].ap).toBe(18);
  });
 }
+
+const swapCard='basic-016#01',academy='r4c8',farm='r1c1';
+function restore(s:GameState):GameState{
+ const copy=JSON.parse(JSON.stringify(s));validateState(copy);return copy;
+}
+for(const entrant of [0,1])for(const allowed of [false,true]){
+ it(`D SQL exchange checks entrant ${entrant} commute=${allowed} in preview, play and repeat`,async()=>{
+  const s=fixture([0,1,2,3].map(a=>allowed&&a===entrant?'course-007':null));
+  s.players[entrant].cell='r4c6';s.players[1-entrant].cell=academy;
+  give(s,0,swapCard);
+  const args=[JSON.stringify(s)],actions=(await q('select ml_private.public_view($1::jsonb,0) v',args)).actions.stage4;
+  expect(actions.cards[swapCard].targets).toEqual(stage4Actions(s,0).cards[swapCard].targets);
+  expect(actions.cards[swapCard].targets.includes(1)).toBe(allowed);
+  const repeat={actor:0,definition:'basic-016',responseTo:null};
+  expect(await q('select ml_p4d.p3g_repeat_legal($1::jsonb,$2::jsonb,1) v',[...args,JSON.stringify(repeat)])).toBe(allowed);
+  const before=restore(s),end=await go(s,{type:'play',card:swapCard,targets:[1]},allowed);
+  if(!allowed){expect(end).toEqual(before);return;}
+  expect(end.players.slice(0,2).map(p=>p.cell)).toEqual([before.players[1].cell,before.players[0].cell]);
+  expect(end.players[0].ap).toBe(before.players[0].ap-1);
+  expect(end.discard.filter(c=>c===swapCard)).toHaveLength(1);
+  expect(end.choice).toBeNull();
+ });
+}
+for(const result of ['accept','reject','timeout','stale'] as const){
+ it(`D SQL exchange reload ${result}: both land or neither, never spend twice`,async()=>{
+  const s=fixture(['course-007','course-007',null,null]);give(s,0,swapCard);
+  const cells=s.players.map(p=>p.cell),pending=restore(await go(s,{type:'play',card:swapCard,targets:[1]}));
+  expect(pending.choice).toMatchObject({kind:'course-leave',actor:1});
+  expect(pending.players.map(p=>p.cell)).toEqual(cells);
+  // Simulate a saved continuation whose entrant is no longer eligible.
+  if(result==='stale'){pending.p4!.courses[0]=null;validateState(pending);}
+  const {id,deadline}=pending.choice!;
+  const end=result==='timeout'?await go(pending,{type:'tick'},true,deadline)
+   :await go(pending,{type:'choose',choice:id,accept:result!=='reject'});
+  expect(end.players.map(p=>p.cell)).toEqual(result==='accept'?[cells[1],cells[0],cells[2],cells[3]]:cells);
+  expect(end.players[0].ap).toBe(s.players[0].ap-1);
+  expect(end.discard.filter(c=>c===swapCard)).toHaveLength(1);
+  expect(end.choice).toBeNull();expect(end.queue).toEqual([]);expect(end.phase).toBe('action');
+ });
+}
+async function plantWindow(eligible:boolean,victim='character-048',cell='r4c7',closed=false){
+ const s=fixture([eligible?null:'course-007',eligible?'course-007':null,null,null],['character-022',victim,'character-025','character-031']);
+ s.players[1].cell=cell;s.players[1].maxHp=s.players[1].hp=10;s.classic!.farmClosed=closed;
+ equip(s,0,'basic-061#01');give(s,0,'basic-007#01');
+ return restore(await go(s,{type:'play',card:'basic-007#01',targets:[1]}));
+}
+for(const eligible of [true,false]){
+ it(`D SQL plant checks the victim, not the owner, at offer and reload: eligible=${eligible}`,async()=>{
+  const s=await plantWindow(eligible),choose={type:'choose',choice:s.choice!.id,cell:academy};
+  expect(s.choice).toMatchObject({kind:'gear-plant',actor:0,source:1,cells:eligible?[farm,academy]:[farm]});
+  if(!eligible){
+   await go(s,choose,false);
+   const stale=restore(s);stale.choice!.cells=[farm,academy];await go(restore(stale),choose,false);
+  }
+  const cell=eligible?academy:farm,end=await go(s,{...choose,cell});
+  expect(end.players[1]).toMatchObject({cell,hp:8});expect(end.choice).toBeNull();
+ });
+}
+it('D SQL plant with no eligible cell skips the window',async()=>{
+ const s=await plantWindow(false,'character-048','r4c7',true);
+ expect(s.players[1].cell).toBe('r4c7');expect(s.phase).toBe('action');expect(s.choice).toBeNull();
+});
+it('D SQL plant teleport propagates its kind through west carry',async()=>{
+ const s=await plantWindow(false,'character-040');
+ const carry=restore(await go(s,{type:'choose',choice:s.choice!.id,cell:farm}));
+ expect(carry.choice).toMatchObject({kind:'west-carry',actor:1,data:{kind:'teleport'}});
+ const end=await go(carry,{type:'choose',choice:carry.choice!.id});
+ expect(end.choice).toBeNull();expect(end.players[1].cell).toBe(farm);
+});
+for(const accept of [true,false]){
+ it(`D SQL plant consent=${accept} keeps the forced teleport and its original source after reload`,async()=>{
+  const s=await plantWindow(true,'character-048',academy);
+  const pending=restore(await go(s,{type:'choose',choice:s.choice!.id,cell:farm}));
+  expect(pending.choice).toMatchObject({kind:'course-leave',actor:1});
+  expect(pending.p4!.d!.pendingConsent?.resume[0]).toMatchObject({action:'e-relocate',actor:1,data:{source:0,kind:'teleport',cell:farm,voluntary:false}});
+  const end=await go(pending,{type:'choose',choice:pending.choice!.id,accept});
+  expect(end.players[1].cell).toBe(accept?farm:academy);
+  expect(end.choice).toBeNull();expect(end.p4!.d!.pendingConsent).toBeNull();
+ });
+}
+
+it('D SQL migration leaves saved v23 exchange and plant academy entry unchanged',async()=>{
+ const old=()=>{
+  const s=base('web-v0.1.23',['character-022','character-048','character-025','character-031']);
+  p4Initialize(s,[null,null,null,null]);
+  s.players[0].cell='r4c6';s.players[1].cell=academy;
+  return s;
+ };
+ const swap=old();give(swap,0,swapCard);
+ const swapView=await q('select ml_private.public_view($1::jsonb,0) v',[JSON.stringify(swap)]);
+ expect(swapView.actions.stage4.cards[swapCard].targets).toContain(1);
+ const swapped=await go(swap,{type:'play',card:swapCard,targets:[1]});
+ expect(swapped.players[0].cell).toBe(academy);expect(swapped.players[1].cell).toBe('r4c6');
+ const plant=old();plant.players[1].cell='r4c7';plant.classic!.farmClosed=true;
+ equip(plant,0,'basic-061#01');give(plant,0,'basic-007#01');
+ const open=restore(await go(plant,{type:'play',card:'basic-007#01',targets:[1]}));
+ expect(open.choice).toMatchObject({kind:'gear-plant',cells:[academy]});
+ const end=await go(open,{type:'choose',choice:open.choice!.id,cell:academy});
+ expect(end.players[1].cell).toBe(academy);expect(end.p4).not.toHaveProperty('d');
+});

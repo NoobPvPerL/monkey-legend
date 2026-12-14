@@ -26,6 +26,17 @@ export function patchP4D(name,raw){let s=raw;
  if(name==='p3g_dispatch_core')s=replace(s,'ml_p4d.stage3_relocate(s,a,cell,true)','ml_p4d.stage3_relocate(s,a,cell,true,true,\'teleport\')');
  if(name==='stage4_map_task')s=replace(s,"where ml_p4d.stage4_board_empty(s,target,candidate->>'id'", "where ml_p4d.p4d_teleport_allowed(s,target,candidate->>'id') and ml_p4d.stage4_board_empty(s,target,candidate->>'id'");
  if(name==='stage4_map_choose')s=replace(s,"ml_p4d.stage3_relocate(s,(choice->>'source')::int,cell,false)","ml_p4d.p3e_relocate(s,(choice->>'source')::int,cell,false,true,true,a,ml_p4d.p3e_root(s),'teleport')");
+ // The victim, not the gear owner, must qualify. Recheck even for saved choices.
+ if(name==='stage4_combat_task')s=replace(s,"where v->>'region' in ('云上学府','高唐农场') and ml_p4d.stage4_board_empty", "where v->>'region' in ('云上学府','高唐农场') and ml_p4d.p4d_teleport_allowed(s,target,v->>'id') and ml_p4d.stage4_board_empty");
+ if(name==='stage4_combat_choose'){
+  s=replace(s,"c->'cells' ? (cmd->>'cell') and ml_p4d.stage4_board_empty(s,target", "c->'cells' ? (cmd->>'cell') and ml_p4d.p4d_teleport_allowed(s,target,cmd->>'cell') and ml_p4d.stage4_board_empty(s,target");
+  s=replace(s,"ml_p4d.stage3_relocate(s,target,cmd->>'cell',false)", "ml_p4d.p3e_relocate(s,target,cmd->>'cell',false,true,true,a,ml_p4d.p3e_root(s),'teleport')");
+ }
+ // Filter both swap destinations at preview, before spending and before a second copy.
+ // e-swap below repeats these guards on resume and checks both resolved destinations.
+ if(name==='stage3_actions')s=replace(s,"(q->>'seat')::int<>a and not ml_p4d.stage3_mount_blocked(s,a) and ml_p4d.stage3_empty_entry", "(q->>'seat')::int<>a and ml_p4d.p4d_teleport_allowed(s,a,q->>'cell') and ml_p4d.p4d_teleport_allowed(s,(q->>'seat')::int,p->>'cell') and not ml_p4d.stage3_mount_blocked(s,a) and ml_p4d.stage3_empty_entry");
+ if(name==='stage3_play_before_stage4')s=replace(s,"ml_p4d.p3g_card_target_allowed(s,a,(targets->>0)::int,'basic-016') and jsonb_array_length(targets)=1", "ml_p4d.p3g_card_target_allowed(s,a,(targets->>0)::int,'basic-016') and jsonb_array_length(targets)=1 and ml_p4d.p4d_teleport_allowed(s,a,s#>>array['players',targets->>0,'cell']) and ml_p4d.p4d_teleport_allowed(s,(targets->>0)::int,p->>'cell')");
+ if(name==='p3g_repeat_legal')s=replace(s,"if definition='basic-016' then return target<>a", "if definition='basic-016' then return target<>a and ml_p4d.p4d_teleport_allowed(s,a,s#>>array['players',target::text,'cell']) and ml_p4d.p4d_teleport_allowed(s,target,s#>>array['players',a::text,'cell'])");
  if(name==='p3e_task'){
   s=replace(s,"if action='e-swap' then if not", "if action='e-swap' then if not ml_p4d.p4d_teleport_allowed(s,a,s#>>array['players',target::text,'cell']) or not ml_p4d.p4d_teleport_allowed(s,target,s#>>array['players',a::text,'cell']) then return s;end if;if not");
   s=replace(s,'if first_cell is null or second_cell is null or first_cell=second_cell',"if first_cell is null or second_cell is null or not ml_p4d.p4d_teleport_allowed(s,a,first_cell) or not ml_p4d.p4d_teleport_allowed(s,target,second_cell) or first_cell=second_cell");

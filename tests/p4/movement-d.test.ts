@@ -2,6 +2,7 @@ import {expect,it} from 'vitest';
 import {fixture as base,give,equip} from '../p2/p3-fixture';
 import {p4Initialize} from '../../packages/game-core/src/p4-policy';
 import {dispatch,validateState,publicView} from '../../packages/game-core/src/index';
+import {stage4Actions} from '../../packages/game-core/src/stage4-view';
 import {mapForVersion} from '../../packages/game-data/src/index';
 import type {GameState,Command} from '../../packages/game-core/src/types';
 let serial=0;
@@ -55,3 +56,94 @@ for(const [kind,hasCourse] of [['teleport',false],['teleport',true],['move',fals
   expect(end.phase).toBe('action');
  });
 }
+
+const plant='basic-061#01',hit='basic-007#01',swap='basic-016#01',farm='r1c1',academy='r4c8';
+function plantHit(commute:boolean,cell='r4c7',target='character-048',closed=false,version:GameState['version']='web-v0.1.24'){
+ const s=base(version,['character-022',target,'character-025','character-031']);
+ p4Initialize(s,[null,commute?'course-007':null,null,null]);
+ s.players.forEach((p,i)=>{p.cell=['r4c6',cell,'r1c2','r3c5'][i];p.maxHp=p.hp=10;});
+ s.classic!.farmClosed=closed;
+ equip(s,0,plant);give(s,0,hit);
+ const open=go(s,{type:'play',card:hit,targets:[1]});
+ expect(open.players[1].hp).toBe(8);
+ return open;
+}
+function reload(s:GameState):GameState{
+ const copy=JSON.parse(JSON.stringify(s));validateState(copy);return copy;
+}
+for(const commute of [false,true])it(`D plant checks the victim's commute=${commute} on offer and landing, with no extra payment`,()=>{
+ const open=plantHit(commute);
+ expect(open.choice).toMatchObject({kind:'gear-plant',actor:0,source:1,cells:commute?[farm,academy]:[farm]});
+ const s=reload(open),choose={type:'choose',choice:s.choice!.id,cell:academy};
+ if(!commute){
+  go(s,choose,false);
+  // A saved pre-fix D window can still advertise the academy. Recheck on submission.
+  const old=reload(open);old.choice!.cells=[farm,academy];go(reload(old),choose,false);
+ }
+ const cell=commute?academy:farm,end=go(s,{...choose,cell});
+ expect(end.players[1].cell).toBe(cell);
+ expect(end.players.map(p=>[p.ap,p.hp,p.hand])).toEqual(open.players.map(p=>[p.ap,p.hp,p.hand]));
+ expect(end.stage3!.equipment).toEqual(open.stage3!.equipment);
+ expect(end.stage3!.basicUsed).toEqual(open.stage3!.basicUsed);
+ expect(end.discard.filter(card=>card===hit)).toHaveLength(1);
+ expect(end.choice).toBeNull();expect(end.phase).toBe('action');
+});
+it('D plant with a closed farm and no eligible academy skips the window; C keeps its old academy entry',()=>{
+ const d=plantHit(false,'r4c7','character-048',true);
+ expect(d.choice).toBeNull();expect(d.phase).toBe('action');expect(d.players[1].cell).toBe('r4c7');
+ const c=plantHit(false,'r4c7','character-048',true,'web-v0.1.23');
+ expect(c.choice).toMatchObject({kind:'gear-plant',cells:[academy]});
+ expect(go(c,{type:'choose',choice:c.choice!.id,cell:academy}).players[1].cell).toBe(academy);
+});
+it('D plant is a teleport for a forcibly moved west leader and the optional passenger',()=>{
+ const open=plantHit(false,'r4c7','character-040');
+ const carry=go(open,{type:'choose',choice:open.choice!.id,cell:farm});
+ expect(carry.players[1].cell).toBe(farm);
+ expect(carry.choice).toMatchObject({kind:'west-carry',actor:1,targets:[0],data:{kind:'teleport'}});
+ const end=go(reload(carry),{type:'choose',choice:carry.choice!.id});
+ expect(end.choice).toBeNull();expect(end.phase).toBe('action');
+});
+it('C plant keeps the original west carry snapshot format without a movement kind',()=>{
+ const open=plantHit(false,'r4c7','character-040',false,'web-v0.1.23');
+ expect(open.choice?.cells).toEqual([farm,academy]);
+ const carry=go(reload(open),{type:'choose',choice:open.choice!.id,cell:farm});
+ expect(carry.choice).toMatchObject({kind:'west-carry',actor:1,targets:[0],data:[{actor:0,origin:'r4c6'}]});
+});
+for(const accept of [true,false])it(`D plant leaving the academy resumes the forced teleport after consent=${accept}`,()=>{
+ const open=plantHit(true,academy);
+ const pending=go(open,{type:'choose',choice:open.choice!.id,cell:farm});
+ expect(pending.choice).toMatchObject({kind:'course-leave',actor:1});
+ expect(pending.p4!.d!.pendingConsent?.resume[0]).toMatchObject({action:'e-relocate',actor:1,data:{cell:farm,source:0,voluntary:false,kind:'teleport'}});
+ const end=go(reload(pending),{type:'choose',choice:pending.choice!.id,accept});
+ expect(end.players[1].cell).toBe(accept?farm:academy);
+ expect(end.players[1].hp).toBe(8);
+ expect(end.p4!.d!.pendingConsent).toBeNull();
+ expect(end.choice).toBeNull();expect(end.phase).toBe('action');
+});
+for(const entrant of [0,1])for(const allowed of [false,true])it(`D exchange checks entrant ${entrant} commute=${allowed} before spending, then swaps both or neither`,()=>{
+ const s=fixture();
+ p4Initialize(s,[0,1,2,3].map(a=>allowed&&a===entrant?'course-007':null));
+ s.players[entrant].cell='r4c6';s.players[1-entrant].cell=academy;
+ give(s,0,swap);
+ expect(stage4Actions(s,0).cards[swap].targets.includes(1)).toBe(allowed);
+ const before=reload(s),end=go(s,{type:'play',card:swap,targets:[1]},allowed);
+ if(!allowed){expect(end).toEqual(before);return;}
+ expect(end.players.slice(0,2).map(p=>p.cell)).toEqual([before.players[1].cell,before.players[0].cell]);
+ expect(end.players[0].ap).toBe(before.players[0].ap-1);
+ expect(end.players[1].ap).toBe(before.players[1].ap);
+ expect(end.discard.filter(c=>c===swap)).toHaveLength(1);
+ expect(end.choice).toBeNull();expect(end.phase).toBe('action');
+});
+for(const accept of [true,false])it(`D exchange with two commuters after reload, consent=${accept}: no partial swap or double charge`,()=>{
+ const s=fixture();
+ p4Initialize(s,['course-007','course-007',null,null]);give(s,0,swap);
+ const pending=go(s,{type:'play',card:swap,targets:[1]});
+ expect(pending.choice).toMatchObject({kind:'course-leave',actor:1});
+ expect(pending.players.slice(0,2).map(p=>p.cell)).toEqual(['r4c6',academy]);
+ expect(pending.players[0].ap).toBe(s.players[0].ap-1);
+ const end=go(reload(pending),{type:'choose',choice:pending.choice!.id,accept});
+ expect(end.players.slice(0,2).map(p=>p.cell)).toEqual(accept?[academy,'r4c6']:['r4c6',academy]);
+ expect(end.players.map(p=>p.ap)).toEqual(pending.players.map(p=>p.ap));
+ expect(end.discard.filter(c=>c===swap)).toHaveLength(1);
+ expect(end.choice).toBeNull();expect(end.phase).toBe('action');
+});

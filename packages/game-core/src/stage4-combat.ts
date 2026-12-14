@@ -1,10 +1,10 @@
-import {p4DDamageAllowed,p4DCardLossCleared,p4DCardHits} from './p4-d';
+import {p4DDamageAllowed,p4DCardLossCleared,p4DCardHits,p4DTeleportAllowed} from './p4-d';
 import {p4BAmount,p4BRageAllowed,p4BWeakened} from './p4-b';
 import {hEquipmentCards,hEquipmentSource,hEquipmentOwner,hEquipmentForget} from './p3-h-equipment';
 import {gCubeBoost} from './p3-g-cube';
 import {fModifiers} from './p3-f';
 import {gEnabled} from './p3-g-state';
-import {hasP3DRules} from '../../game-data/src/index';
+import {hasP3DRules,hasP4DRules} from '../../game-data/src/index';
 import {dBallAllowed} from './p3-d';
 import {dPay} from './p3-d';
 import {featherActive} from './p3-c';
@@ -82,12 +82,15 @@ export function stage4AfterDamage(s:GameState,hits:(CombatHit&{loss:number})[],e
  }
  return jobs;
 }
+function plantLandingAllowed(s:GameState,target:number,cell:string){
+ return p4DTeleportAllowed(s,target,cell)&&boardEmptyEntry(st(s),target,cell,[target]);
+}
 export function stage4CombatTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean {
  const a=t.actor??s.active,target=t.target!;
  if(['gear-reflect','gear-chalk','gear-plant'].includes(t.action??'')){
   if(!onBoard(s,a)||!onBoard(s,target)||!hEquipmentCards(s,a).includes(t.card!)||!permitted(s,a,target,t.card!))return true;
   if(t.action==='gear-chalk'&&s.players[a].ap<1)return true;
-  const cells=t.action==='gear-plant'?mapForVersion(s.version).cells.filter(c=>['云上学府','高唐农场'].includes(c.region)&&boardEmptyEntry(st(s),target,c.id,[target])).map(c=>c.id):undefined;
+  const cells=t.action==='gear-plant'?mapForVersion(s.version).cells.filter(c=>['云上学府','高唐农场'].includes(c.region)&&plantLandingAllowed(s,target,c.id)).map(c=>c.id):undefined;
   if(t.action!=='gear-plant'||cells!.length)p.select(s,t.action as 'gear-reflect'|'gear-chalk'|'gear-plant',a,now,{source:target,data:{card:t.card},...(cells?{cells}:{})});return true;
  }
  if(t.action==='gear-cloak'){
@@ -114,7 +117,11 @@ export function stage4CombatChoose(s:GameState,cmd:Extract<Command,{type:'choose
  const card=(c.data as {card:string}).card;
  if(!hEquipmentCards(s,a).includes(card)||!onBoard(s,target)||!permitted(s,a,target,card))return;
  if(c.kind==='gear-plant'){
-  if(cmd.cell){need(c.cells?.includes(cmd.cell)&&boardEmptyEntry(st(s),target,cmd.cell,[target]),'植物落点不合法');s.queue.unshift(...p.relocate(s,target,cmd.cell,false));}return;
+  if(cmd.cell){
+   need(c.cells?.includes(cmd.cell)&&plantLandingAllowed(s,target,cmd.cell),'植物落点不合法');
+   const jobs=hasP4DRules(s.version)?p.relocate(s,target,cmd.cell,false,true,true,{actor:a,kind:'teleport'}):p.relocate(s,target,cmd.cell,false);
+   s.queue.unshift(...jobs);
+  }return;
  }
  if(!cmd.accept)return;
  if(c.kind==='gear-reflect'){
