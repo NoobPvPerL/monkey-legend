@@ -1,0 +1,178 @@
+import {readFile,writeFile,readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+
+const root='database/performance/v31';
+const check=process.argv.includes('--check'),partial=process.argv.includes('--dev-partial');
+if(check&&partial)throw Error('Partial SQL is not release-verifiable. Supply all four fragments.');
+const read=async file=>(await readFile(file,'utf8')).replaceAll('\r\n','\n').trim();
+const release=JSON.parse(await read('tools/p3-delivery-profile.json'));
+if(release.engineRevision!==31 || release.ruleVersion!=='web-v0.1.20' || release.schemaVersion!==2)
+ throw Error('Performance overlay requires revision 31 / web-v0.1.20; review before releasing another engine.');
+const online=await read('packages/online/src/version.ts');
+if(JSON.parse(await read('package.json')).version!==release.version ||
+   online.match(/export const APPLICATION_VERSION\s*=\s*'([^']+)'/)?.[1]!==release.version ||
+   online.match(/export const CURRENT_RULE_VERSION\s*=\s*'([^']+)'/)?.[1]!==release.ruleVersion ||
+   Number(online.match(/export const REQUIRED_ENGINE_REVISION\s*=\s*(\d+)/)?.[1])!==release.engineRevision)
+ throw Error('Application and v31 delivery profile differ. Review performance coverage.');
+// Freeze composed sources rather than only 031: some overlaid routines still
+// come from 010/024/029. Line endings may differ on Windows checkouts.
+const inputs=createHash('sha256');
+for(const file of (await readdir('database/migrations')).filter(f=>/^\d{3}_.*\.sql$/.test(f)&&Number(f.slice(0,3))<=31).sort())
+ inputs.update(file+'\0').update((await readFile('database/migrations/'+file,'utf8')).replaceAll('\r\n','\n')).update('\0');
+if(inputs.digest('hex')!=='0fd4b490c9d64647212a65a8340d15724594cbfa9f0ea6ec0c8798b1ba86c351')
+ throw Error('Frozen 000–031 sources changed. Review the v31 overlay before release.');
+const migration=await read('database/migrations/031_p3_dadiwen.sql');
+const health=migration.match(/create or replace function public\.ml_health\(\)[\s\S]*?\$\$;/i)?.[0];
+if(!health?.includes('with readiness as (')||!health.includes("'engineRevision',31")) throw Error('Unexpected health definition');
+const files=await readdir(root+'/fragments');
+const fragments=['cache','targets','projector','room'].filter(name=>files.includes(name+'.sql'));
+if(!fragments.includes('cache')||files.some(file=>file.endsWith('.sql')&&!fragments.includes(file.slice(0,-4))))throw Error('Unknown or missing performance fragment');
+const sections=await Promise.all(fragments.map(name=>read(root+'/fragments/'+name+'.sql')));
+if(!partial){
+ const required={
+  cache:['lat31_load','lat31_changed','version_catalog','runtime_data','rule_card'],
+  targets:['region_at','distance_for_version','p3_potato_cells'],
+  projector:['public_view','public_view_before_stage4','lat31_stage3_from_targets','lat31_stage4_from_base'],
+  room:['room_v1'],
+ };
+ for(const [lane,names] of Object.entries(required)){
+  const fragment=sections[fragments.indexOf(lane)];
+  if(!fragment)throw Error('Required v31 fragment missing: '+lane+'.sql');
+  const signatures=[...fragment.matchAll(/^\s*create\s+or\s+replace\s+function\s+ml_private\.(\w+)\s*\(/gim)].map(m=>m[1]);
+  for(const name of names)if(!signatures.includes(name))throw Error('Missing '+lane+' optimization: '+name);
+ }
+ const projector=sections[fragments.indexOf('projector')], room=sections[fragments.indexOf('room')];
+ if(/ml_private\.stage[34]_actions\s*\(/i.test(projector) ||
+   [3,4].some(n=>(projector.match(new RegExp('ml_private\\.lat31_stage'+n+'_from_\\w+\\s*\\(','gi'))??[]).length!==2))
+  throw Error('Review repeated or missing projector action calculations');
+ if(!room.includes("'web-v0.1.20'")||!room.includes("'reuseGame'"))
+  throw Error('Missing v20 idle-room reuse path');
+}
+sections.push(health.replace('with readiness as (','with readiness as materialized ('));
+const sql=sections.join('\n\n');
+const defs=[],old=[],added=[];
+for(const m of sql.matchAll(/^\s*create\s+or\s+replace\s+function\s+((?:ml_private|public)\.\w+)\s*\(([^)]*)\)\s*returns\b/gim)){
+ const name=m[1], args=m[2].trim();
+ const types=args?args.split(',').map(arg=>{
+  const [,type]=arg.trim().match(/^\w+\s+([\w.]+(?:\s+precision)?(?:\[\])?)(?:\s+default\s+.*)?$/i)??[];
+  if(!type)throw Error('Cannot infer signature: '+m[0]);return type;
+ }):[];
+ const signature=name+'('+types.join(',')+')';
+ if(name.startsWith('public.')&&!['public.ml_health()','public.ml_watch(jsonb)'].includes(signature))
+  throw Error('Unexpected public override: '+signature);
+ if(defs.includes(signature))throw Error('Duplicate patch signature '+signature);
+ defs.push(signature);(name.startsWith('ml_private.lat31_')?added:old).push(signature);
+}
+if(!old.includes('public.ml_health()')||defs.length!==(sql.match(/\bcreate\s+(?:or\s+replace\s+)?function\b/gi)??[]).length)throw Error('Unsupported SQL definition');
+const list=arr=>'array['+arr.map(sig=>"'"+sig+"'").join(',\n ')+']::text[]';
+const header='-- Generated by tools/generate-performance-v31.mjs; edit fragments, not this file.\n';
+const stamp=createHash('sha256').update(sql).digest('hex');
+const guard=`do $guard$
+declare h jsonb:=public.ml_health(); begin
+ if h->>'engineRevision' is distinct from '31' or h->>'schemaVersion' is distinct from '2'
+   or h->>'ruleVersion' is distinct from 'web-v0.1.20' or h->>'dadiwenReady' is distinct from 'true'
+   or h->>'characterDefinitions' is distinct from '53' or h->>'cardInstances' is distinct from '191'
+   or h->>'cardDefinitions' is distinct from '76' then
+  raise exception 'Requires complete P3.10 / revision 31 / web-v0.1.20'; end if;
+ if to_regclass('ml_private.rooms') is null or to_regprocedure('public.ml_room(jsonb)') is null
+    or to_regprocedure('public.ml_watch(jsonb)') is null then raise exception 'Missing room schema'; end if;
+ if exists(select 1 from pg_roles r where r.rolname in ('anon','authenticated') and has_schema_privilege(r.oid,'ml_private','USAGE')) then
+  raise exception 'Unexpected private schema privileges'; end if;
+end $guard$;`;
+const start=`${header}begin;
+set local search_path=pg_catalog;
+lock table ml_private.catalog in share row exclusive mode;
+${guard}`;
+const provenance=`if (select count(*) from ml_private.lat31_original) <> ${defs.length}
+ or exists(select 1 from ml_private.lat31_original b where b.signature<>all(${list(defs)}) or b.build<>'${stamp}'
+  or b.installed is null or b.installed is distinct from md5(pg_get_functiondef(to_regprocedure(b.signature)))
+  or b.original_md5 is distinct from md5(b.original)) then
+ raise exception 'Overlay signature drift: inspect before replacing or rolling back v31'; end if;`;
+const verify=`${guard}
+do $verify$
+declare v text; profile jsonb; begin
+ ${provenance}
+ if (select count(*) from pg_trigger t where tgrelid='ml_private.catalog'::regclass
+  and t.tgname in ('lat31_refresh','lat31_truncate') and t.tgfoid='ml_private.lat31_changed()'::regprocedure
+  and t.tgenabled in ('O','A'))<>2 then raise exception 'Cache refresh triggers missing or disabled'; end if;
+ if exists (select 1 from pg_roles r where r.rolname in ('anon','authenticated') and (
+  has_table_privilege(r.oid,'ml_private.lat31_original','SELECT, INSERT, UPDATE, DELETE, TRUNCATE')
+  or has_table_privilege(r.oid,'ml_private.lat31_cache','SELECT, INSERT, UPDATE, DELETE, TRUNCATE')
+  or exists(select 1 from ml_private.lat31_original b where b.signature like 'ml_private.%'
+    and has_function_privilege(r.oid,to_regprocedure(b.signature),'EXECUTE')))) then raise exception 'Unexpected private overlay privileges'; end if;
+ foreach v in array array['web-v0.1.19','web-v0.1.20'] loop
+  select value into profile from ml_private.catalog where key='ruleset:'||v;
+  if profile is null or (profile#>>'{manifest,status}' in ('playable','development')) is not true
+    or jsonb_typeof(profile->'runtimeData') is distinct from 'object'
+    or (select data from ml_private.lat31_cache where version=v and bucket='profile' and item='') is distinct from profile
+    or (select jsonb_object_agg(item,data) from ml_private.lat31_cache where version=v and bucket='runtime') is distinct from profile->'runtimeData'
+    or (select jsonb_object_agg(item,data) from ml_private.lat31_cache where version=v and bucket='card') is distinct from profile#>'{runtimeData,cards}'
+    or (select jsonb_object_agg(item,data) from ml_private.lat31_cache where version=v and bucket='map') is distinct from profile#>'{mapDefinition,map}'
+    or (select jsonb_object_agg(item,data) from ml_private.lat31_cache where version=v and bucket='part') is distinct from
+       (select jsonb_object_agg(key,value) from jsonb_each(profile) where key in ('locationPolicy','mapDefinition','characterTraits','environment','manifest','p3'))
+   then raise exception 'Incomplete or stale latency cache: %',v; end if;
+ end loop;
+end $verify$;`;
+const apply=`${start}
+do $install$
+declare sig text; ddl text; begin
+ if to_regclass('ml_private.lat31_original') is not null then
+  ${provenance}
+ else
+  if to_regclass('ml_private.lat31_cache') is not null or exists(
+   select 1 from pg_trigger where tgrelid='ml_private.catalog'::regclass and tgname in ('lat31_refresh','lat31_truncate'))
+    then raise exception 'Unexpected v31 artifacts'; end if;
+  create table ml_private.lat31_original(signature text primary key,original text,original_md5 text,installed text,build text not null);
+  create table ml_private.lat31_cache(version text not null,bucket text not null,item text not null,data jsonb not null,primary key(version,bucket,item));
+  alter table ml_private.lat31_cache alter column data set storage external;
+  revoke all on ml_private.lat31_cache,ml_private.lat31_original from public,anon,authenticated;
+  alter table ml_private.lat31_cache enable row level security;
+  alter table ml_private.lat31_original enable row level security;
+  foreach sig in array ${list(old)} loop
+   ddl:=pg_get_functiondef(to_regprocedure(sig));
+   if ddl is null then raise exception 'Missing original function %',sig; end if;
+   insert into ml_private.lat31_original values(sig,ddl,md5(ddl),null,'${stamp}');
+  end loop;
+  foreach sig in array ${list(added)} loop
+   if to_regprocedure(sig) is not null then raise exception 'Unexpected existing helper %',sig; end if;
+   insert into ml_private.lat31_original values(sig,null,null,null,'${stamp}');
+  end loop;
+ end if;
+end $install$;
+
+${sql}
+
+${added.map(sig=>'revoke all on function '+sig+' from public,anon,authenticated;').join('\n')}
+drop trigger if exists lat31_refresh on ml_private.catalog;
+drop trigger if exists lat31_truncate on ml_private.catalog;
+create trigger lat31_refresh after insert or update or delete on ml_private.catalog
+ for each row execute function ml_private.lat31_changed();
+create trigger lat31_truncate after truncate on ml_private.catalog
+ for each statement execute function ml_private.lat31_changed();
+select ml_private.lat31_load(substr(key,9),value) from ml_private.catalog
+ where key in ('ruleset:web-v0.1.19','ruleset:web-v0.1.20');
+update ml_private.lat31_original set installed=md5(pg_get_functiondef(to_regprocedure(signature)));
+${verify}
+commit;`;
+const rollback=`${start}
+do $restore$
+declare saved record; begin
+ ${provenance}
+ for saved in select * from ml_private.lat31_original where original is not null order by signature loop
+  execute saved.original;
+  if pg_get_functiondef(to_regprocedure(saved.signature)) is distinct from saved.original then
+    raise exception 'Could not restore original %',saved.signature; end if;
+ end loop;
+end $restore$;
+drop trigger lat31_refresh on ml_private.catalog;
+drop trigger lat31_truncate on ml_private.catalog;
+${[...added].reverse().map(sig=>'drop function '+sig+';').join('\n')}
+drop table ml_private.lat31_cache,ml_private.lat31_original;
+${guard}
+commit;`;
+for(const [name,body] of Object.entries({apply,rollback,verify:header+'begin read only;\nset local search_path=pg_catalog;\n'+verify+'\nselect public.ml_health();\ncommit;'})){
+ const path=root+'/'+name+'.sql', out=body.trimEnd()+'\n';
+ if(check){if((await readFile(path,'utf8')).replaceAll('\r\n','\n')!==out)throw Error(path+' differs from generator');}
+ else await writeFile(path,out);
+}
+console.log('Performance v31: '+fragments.join(', ')+'; '+old.length+' replacements and '+added.length+' private helpers.');
