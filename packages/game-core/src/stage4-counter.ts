@@ -1,3 +1,4 @@
+import {hasP4DRules} from '../../game-data/src/p4-courses';
 import {p4DCardHits,p4DCardRecipientAllowed} from './p4-d';
 import {gFoodPortions} from './p3-g-food';
 import {gEnabled} from './p3-g-state';
@@ -71,7 +72,10 @@ export function stage4CounterTask(s:GameState,t:Task,now:number,p:Stage3Ports):b
 export function stage4CounterChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now:number,p:Stage3Ports,timeout:boolean):void {
  const st=state(s),choice=s.choice!,a=choice.actor;
  if(choice.kind==='forced-card'){
-  const pending=stack.currentCard(st);if(!p4DCardRecipientAllowed(s,pending,a))return;
+  const pending=stack.currentCard(st);
+  if(hasP4DRules(s.version))need((choice.data as {serial?:number}|undefined)?.serial===pending.serial&&choice.source===pending.actor&&
+   pending.targets.includes(a)&&['basic-011','basic-012','basic-014'].includes(pending.definition),'交牌来源已过期');
+  if(!p4DCardRecipientAllowed(s,pending,a))return;
   if(cmd.card){need(choice.cards?.includes(cmd.card)&&st.players[a].hand.includes(cmd.card),'必须交出符合要求的手牌');st.players[a].hand=st.players[a].hand.filter(c=>c!==cmd.card);discardCards(s,[cmd.card]);p.emit(s,'deliver',`S${a+1} 交出1张牌（不发动牌效）`);}
   else s.queue.unshift(...p.damage(s,p4DCardHits(s,pending,[{target:a,amount:1,source:choice.source!,category:'attack',directHp:true}])));return;
  }

@@ -1,4 +1,4 @@
-import {p4DCardRecipientAllowed} from './p4-d';
+import {p4DCardRecipientAllowed,p4DCardLossCleared,p4DLossToken,p4DLegacyLossRoot} from './p4-d';
 import {p4DGroup} from './p4-d';
 import {p4DTeleportAllowed} from './p4-d';
 import {hEquipmentCards,hEquipmentSource,hEquipmentForget,hEquipmentInstallTasks} from './p3-h-equipment';
@@ -89,7 +89,10 @@ export function transferEquipmentTasks(s:GameState,a:number,source:number,card:s
 export function stage4EquipmentTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean {
  const st=state(s),a=t.actor??s.active;
  if(t.action==='g-paired-transfer'){
-  const data=t.data as {source:number;gear:GearSnapshot;replacement?:string;replaced?:boolean},g=data.gear;
+  const data=t.data as {source:number;gear:GearSnapshot;replacement?:string;replaced?:boolean;cardSerial?:number},g=data.gear;
+  // The original wearer still owns this piece until detach, even after a replacement.
+  const root=data.cardSerial??p4DLegacyLossRoot(s,'basic-024',a,data.source,g.card);
+  if(root!==undefined&&p4DCardLossCleared(s,data.source,root))return true;
   if(!onBoard(s,a)||!st.stage3.equipment[data.source].includes(g.card))return true;
   const options=resources.equipmentReplacements(st,a,g.card),waterBlocked=['basic-063','basic-064'].includes(g.definition)&&boardWater(st,s.players[a].cell,a);
   if(!options.allowed||waterBlocked||options.required&&(!data.replacement||data.replaced||!options.cards.includes(data.replacement))){p.emit(s,'transfer','成对装备件无法合法安装，留在原装备区');return true;}
@@ -143,7 +146,7 @@ export function stage4EquipmentTask(s:GameState,t:Task,now:number,p:Stage3Ports)
   if(target!==undefined){
    if(c.stage4!.take==='hand'){for(let i=0;i<2&&s.players[target].hand.length;i++){const hand=s.players[target].hand;s.players[c.actor].hand.push(hand.splice(integer(s.random,hand.length),1)[0]);}p.emit(s,'transfer',`S${c.actor+1} 转学手册随机拿取手牌`);}
    else if(st.stage3.equipment[target].includes(c.stage4!.item!)){
-    const g=gearSnapshot(s,target,c.stage4!.item!);if(gPiecePhysical(st,g.card)){jobs.push(task('g-paired-transfer',{actor:c.actor,data:{source:target,gear:g,...(c.replacement?{replacement:c.replacement}:{})}}));}else{detach(st,target,g,false);
+    const g=gearSnapshot(s,target,c.stage4!.item!);if(gPiecePhysical(st,g.card)){jobs.push(task('g-paired-transfer',{actor:c.actor,data:{source:target,gear:g,...p4DLossToken(s,c),...(c.replacement?{replacement:c.replacement}:{})}}));}else{detach(st,target,g,false);
     jobs.push(lossTask(target,g),task('gear-transfer-install',{actor:c.actor,data:{gear:g,...(c.replacement?{replacement:c.replacement}:{})}}));
     p.emit(s,'transfer',`S${c.actor+1} 转学手册拿取公开装备`);}
    }

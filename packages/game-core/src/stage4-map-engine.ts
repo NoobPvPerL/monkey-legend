@@ -1,4 +1,4 @@
-import {p4DTeleportAllowed,p4DCardRecipientAllowed,p4DCardHits} from './p4-d';
+import {p4DTeleportAllowed,p4DCardRecipientAllowed,p4DCardHits,p4DCardLossCleared,p4DLossToken,p4DLegacyLossRoot} from './p4-d';
 import {fArrival} from './p3-f';
 import {gEnabled} from './p3-g-state';
 import {eEnabled,eRoot,eGate} from './p3-e';
@@ -41,7 +41,7 @@ export function stage4MapEffect(s:GameState,now:number,p:Stage3Ports):boolean {
  if(c.definition==='basic-020')for(const target of targets){st.stage4.toiletUntil[target]=st.stage3.starts[target]+1;st.stage4.toiletEffects[target]=structuredClone(c.effect);}
  if(c.definition==='basic-026'){
   st.stage4.lmmUntil[a]=st.stage3.starts[a]+1;st.stage4.lmmEffects[a]=structuredClone(c.effect);st.stage4.lmmSerial[a]=c.serial;
-  jobs.push(...s.order.filter(t=>targets.includes(t)).map(actor=>task('board-pay',{actor,source:a,data:{mode:'lmm'}})));
+  jobs.push(...s.order.filter(t=>targets.includes(t)).map(actor=>task('board-pay',{actor,source:a,data:{mode:'lmm',...p4DLossToken(s,c)}})));
  }
  if(c.definition==='basic-034')for(const target of targets){if(eEnabled(s.version)){jobs.push(task('e-off-map',{actor:a,target,data:{root:eRoot(s)}}));continue;}st.stage4.offMap[target]=true;s.classic!.exposure[target]={region:null,streak:0};s.classic!.caveEnds![target]=0;p.emit(s,'off-map',`S${target+1} 移出地图，等待下个个人开始返回`);}
  if(c.definition==='basic-023'){
@@ -71,7 +71,12 @@ export function stage4MapEffect(s:GameState,now:number,p:Stage3Ports):boolean {
  }
  p.emit(s,'effect',c.definition+'地图效果结算');s.queue.unshift(...jobs,task('cleanup',{serial:c.serial}));return true;
 }
-function pay(s:State,a:number,owner:number,mode:'desert'|'lmm'|'tribute',card:string|null,ap:boolean,p:Stage3Ports):Task[]{
+type Tax={mode:'desert'|'lmm'|'tribute';cardSerial?:number};
+function taxRoot(s:State,a:number,owner:number,data:Tax){
+ if(data.mode==='desert')return; // Arrival creates a new terrain event, not a pending card payment.
+ return data.cardSerial??p4DLegacyLossRoot(s,data.mode==='lmm'?'basic-026':'basic-031',owner,a);
+}
+function pay(s:State,a:number,owner:number,mode:Tax['mode'],card:string|null,ap:boolean,p:Stage3Ports,cardSerial?:number):Task[]{
  const actor=s.players[a],to=s.players[owner];let missing=false;
  if(mode==='tribute'||mode==='desert'&&ap){
   const amount=Math.min(1,actor.ap);actor.ap-=amount;if(mode==='desert'&&ap)dPaid(s,a,actor.ap+amount,amount);if(amount&&to.hp>0)resources.gainAp(s,owner,amount);missing=amount<1;
@@ -81,7 +86,7 @@ function pay(s:State,a:number,owner:number,mode:'desert'|'lmm'|'tribute',card:st
   else missing=true;
  }
  p.emit(s,'tax',`S${a+1} ${mode==='desert'?'沙漠税':mode==='lmm'?'LMM交牌':'上课铃上交'}${missing?'，资源不足受1伤':''}`);
- return missing?p.damage(s,[{target:a,amount:1,source:owner,category:'attack',directHp:true}]):[];
+ return missing?p.damage(s,[{target:a,amount:1,source:owner,category:'attack',directHp:true,...(cardSerial===undefined?{}:{cardSerial})}]):[];
 }
 export function stage4MapTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean {
  if(!t.action?.startsWith('board-'))return false;
@@ -96,9 +101,12 @@ export function stage4MapTask(s:GameState,t:Task,now:number,p:Stage3Ports):boole
   else s.queue.unshift(...pay(st,a,desert.owner,'desert',null,false,p));return true;
  }
  if(t.action==='board-pay'){
-  if(!onBoard(st,a))return true;const mode=(t.data as {mode:'lmm'|'tribute'}).mode;
-  if(s.players[a].hand.length)p.select(s,'board-tax',a,now,{cards:[...s.players[a].hand],source:t.source,data:{mode}});
-  else s.queue.unshift(...pay(st,a,t.source!,mode,null,false,p));return true;
+  if(!onBoard(st,a))return true;
+  const data=t.data as Tax,root=taxRoot(st,a,t.source!,data);
+  if(root!==undefined&&p4DCardLossCleared(s,a,root))return true;
+  if(s.players[a].hand.length)p.select(s,'board-tax',a,now,{cards:[...s.players[a].hand],source:t.source,
+   data:{mode:data.mode,...(root===undefined?{}:{cardSerial:root})}});
+  else s.queue.unshift(...pay(st,a,t.source!,data.mode,null,false,p,root));return true;
  }
  if(!c||t.serial!==undefined&&c.serial!==t.serial)return true;
  if(t.action==='board-force'){
@@ -121,7 +129,7 @@ export function stage4MapTask(s:GameState,t:Task,now:number,p:Stage3Ports):boole
   if(c.definition==='basic-013'){
    const max=Math.max(-1,...targets.map(t=>forcedRegionDistance(st,t,'操场')));
    s.queue.unshift(...p.damage(s,p4DCardHits(s,c,targets.filter(t=>forcedRegionDistance(st,t,'操场')===max).map(target=>({target,amount:1,source:c.actor,category:'attack' as const,directHp:true})))));
-  }else s.queue.unshift(...s.order.filter(t=>targets.includes(t)&&s.players[t].team!==s.players[c.actor].team&&mapForVersion(s.version).map[s.players[t].cell].region==='教学楼').map(actor=>task('board-pay',{actor,source:c.actor,data:{mode:'tribute'}})));
+  }else s.queue.unshift(...s.order.filter(t=>targets.includes(t)&&s.players[t].team!==s.players[c.actor].team&&mapForVersion(s.version).map[s.players[t].cell].region==='教学楼').map(actor=>task('board-pay',{actor,source:c.actor,data:{mode:'tribute',...p4DLossToken(s,c)}})));
   return true;
  }
  if(t.action==='board-teleport'){
@@ -148,11 +156,12 @@ export function stage4MapChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>
   queuePath(st,a,choice.options![option!],(choice.data as {serial:number}).serial);return;
  }
  if(choice.kind==='board-tax'){
-  const mode=(choice.data as {mode:'desert'|'lmm'|'tribute'}).mode;
+  const data=choice.data as Tax,mode=data.mode,root=taxRoot(st,a,choice.source!,data);
+  if(root!==undefined&&p4DCardLossCleared(s,a,root))return;
   const ap=mode==='desert'&&(cmd.action==='ap'||timeout&&s.players[a].ap>0),card=cmd.card??(timeout?[...s.players[a].hand].sort()[0]??null:null);
   if(mode==='desert'){need(ap?s.players[a].ap>0:Boolean(card&&choice.cards?.includes(card)),'请选择1AP或一张手牌');}
   else need(card!==null&&choice.cards?.includes(card),'请选择一张上交牌');
-  s.queue.unshift(...pay(st,a,choice.source!,mode,card,ap,p));return;
+  s.queue.unshift(...pay(st,a,choice.source!,mode,card,ap,p,root));return;
  }
  if(choice.kind==='board-guess'){
   const c=stack.currentCard(st);let die=c.stage4!.guessDie!;

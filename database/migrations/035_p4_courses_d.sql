@@ -115,9 +115,14 @@ set search_path=pg_catalog,ml_private as $$ declare c jsonb:=s->'choice';a integ
  elsif c->>'kind'='gear-loss' then s:=ml_p4d.stage4_gear_loss_choose(s,cmd,at,timeout);
  elsif c->>'kind' in ('board-path','board-cell','board-guess','board-tax','board-return','native-shore') then s:=ml_p4d.stage4_map_choose(s,cmd,at,timeout);
  elsif c->>'kind'='forced-card' then
+  parent:=s#>'{cardStack,stack,-1}';
+  perform ml_p4d.need(coalesce(parent->'serial'=c#>'{data,serial}' and parent->'actor'=c->'source'
+   and parent->'targets' @> jsonb_build_array(a) and parent->>'definition' in ('basic-011','basic-012','basic-014'),false),'交牌来源已过期');
+  if ml_p4d.p4d_recipient(s,parent,a) then
   if card is not null and card<>'' then
    perform ml_p4d.need(c->'cards' ? card and s#>array['players',a::text,'hand'] ? card,'必须交出符合要求的手牌');s:=jsonb_set(s,array['players',a::text,'hand'],(s#>array['players',a::text,'hand'])-card);s:=ml_p4d.exercise_discard(s,jsonb_build_array(card));s:=ml_p4d.emit(s,'deliver','S'||(a+1)||' 交出1张牌（不发动牌效）');
-  else s:=ml_p4d.damage(s,jsonb_build_array(jsonb_build_object('target',a,'amount',1,'source',c->'source','category','attack','directHp',true)));s:=ml_p4d.stage3_prepend(s,s->'_triggers');s:=s-'_triggers';end if;
+  else s:=ml_p4d.damage(s,ml_p4d.p4d_card_hits(s,parent,jsonb_build_array(jsonb_build_object('target',a,'amount',1,'source',c->'source','category','attack','directHp',true))));s:=ml_p4d.stage3_prepend(s,s->'_triggers');s:=s-'_triggers';end if;
+ end if;
  elsif card is not null and card<>'' and not timeout then
   parent:=s#>'{cardStack,stack,-1}';perform ml_p4d.need(ml_p4d.stage4_counter_cards(s,a,parent) ? card,'此牌不能反制当前效果');d:=ml_p4d.stage4_content()#>array['cards',split_part(card,'#',1)];q:=s#>array['stage4','costs','locks',card];
   if d#>>'{cost,kind}' in ('die','tiers') then perform ml_p4d.need(q->'turn'=s#>'{stage3,turn}','请先锁定响应牌费用');end if;
@@ -400,6 +405,8 @@ set search_path=pg_catalog,ml_private as $$ declare v jsonb:=ml_p4d.room_view(r,
   g:=g||jsonb_build_object('players',players,'actions',jsonb_build_object('targets','{}'::jsonb,'steps','[]'::jsonb));
   if g#>>'{choice,kind}'='west-carry' then
    g:=jsonb_set(g,'{choice}',jsonb_build_object('id',g#>'{choice,id}','kind',g#>'{choice,kind}','actor',g#>'{choice,actor}','deadline',g#>'{choice,deadline}'));
+  elsif g#>>'{choice,kind}' in ('board-tax','forced-card') then
+   g:=jsonb_set(g,'{choice}',jsonb_build_object('id',g#>'{choice,id}','kind',g#>'{choice,kind}','actor',g#>'{choice,actor}','deadline',g#>'{choice,deadline}','source',g#>'{choice,source}'));
   elsif g->'choice'<>'null'::jsonb then g:=jsonb_set(g,'{choice}',(g->'choice')-'cards'-'cells'-'count'); end if;
   v:=jsonb_set(v,'{game}',g);
  end if;
@@ -1744,7 +1751,7 @@ create or replace function ml_p4d.choose_before_stage4(s jsonb,cmd jsonb,at doub
  when 'encourage','encourage-discard' then s:=ml_p4d.p3d_choose(s,cmd,at,timeout);
  when 'primitive-food' then if cmd->>'accept'='true' and not timeout and ml_p4d.stage4_on_board(s,a) then s:=ml_p4d.p3g_owned_die(s,'你要不要吃',a);amount:=(s->>'_roll')::int;s:=s-'_roll';if amount>=5 then s:=ml_p4d.heal(s,a,1,false);end if;end if;
  when 'easy' then
- amount:=1;if cmd->>'accept'='true' and not timeout and at<(c->>'deadline')::double precision then s:=ml_p4d.p3g_owned_die(s,'easy 太简单了',a);amount:=(s->>'_roll')::int;s:=s-'_roll';end if;s:=ml_p4d.stage3_counter_card(s,a,cmd->>'accept'='true' and not timeout,at,amount);result:=s->'_counterResult';s:=s-'_counterResult';s:=ml_p4d.emit(s,'skill',case when result->>'attempted'='true' then 'S'||(a+1)||' 反制支付1AP，'||case when result->>'cancelled'='true' then '整牌失效' else '判定失败' end else 'S'||(a+1)||' 结束反制' end);if result->>'done'<>'true' then return s;end if;
+ amount:=1;if cmd->>'accept'='true' and not timeout and at<(c->>'deadline')::double precision then s:=ml_p4d.p3g_owned_die(s,'easy 太简单了',a);amount:=(s->>'_roll')::int;s:=s-'_roll';end if;s:=ml_p4d.stage3_counter_card(s,a,coalesce(cmd->>'accept'='true',false) and not timeout,at,amount::int);result:=s->'_counterResult';s:=s-'_counterResult';s:=ml_p4d.emit(s,'skill',case when result->>'attempted'='true' then 'S'||(a+1)||' 反制支付1AP，'||case when result->>'cancelled'='true' then '整牌失效' else '判定失败' end else 'S'||(a+1)||' 结束反制' end);if result->>'done'<>'true' then return s;end if;
  when 'response' then if card is not null and card<>'' then perform ml_p4d.need(c->'cards' ? card,'响应牌不可用');pending:=s#>'{cardStack,stack,-1}';perform ml_p4d.need(ml_p4d.stage3_responses(s,a,pending) ? card,'响应牌已失效');quoted:=case when ml_p4d.exercise_response(s,pending->>'definition',card) then jsonb_build_object('cost',0,'effect',jsonb_build_object('origin','card','actor',a,'faction',s#>array['players',a::text,'faction'],'roleModifiers','[]'::jsonb)) else ml_p4d.stage3_card_cost(s,a,card) end;quoted:=ml_p4d.p3g_prime_quote(s,a,quoted);s:=ml_p4d.p3d_pay(s,a,(quoted->>'cost')::int);s:=jsonb_set(s,array['players',a::text,'hand'],(s#>array['players',a::text,'hand'])-card);s:=jsonb_set(s,'{resolving}',(s->'resolving')||jsonb_build_array(card));s:=ml_p4d.stage3_begin_card(s,a,card,split_part(card,'#',1),'[]',quoted->'effect',at,(pending->>'serial')::int);pending:=s#>'{cardStack,stack,-1}';s:=ml_p4d.stage3_prepend(s,jsonb_build_array(ml_p4d.stage3_task('counter',jsonb_build_object('serial',pending->'serial')),ml_p4d.stage3_task('continue',jsonb_build_object('serial',pending->'serial'))));s:=ml_p4d.emit(s,'response','S'||(a+1)||' 使用'||(ml_p4d.rule_card(s,card)->>'name')||'，支付'||(quoted->>'cost')||'AP');end if;
  when 'xiao-overflow' then
  if timeout then select coalesce(jsonb_agg(x order by x),'[]') into cards from (select x from ml_p4d.arr(s#>array['players',a::text,'hand']) x order by x limit (c->>'count')::int) q;else cards:=coalesce(cmd->'cards','[]');end if;s:=ml_p4d.stage3_transfer_overflow(s,a,(c->>'source')::int,cards);s:=ml_p4d.emit(s,'transfer','S'||(a+1)||' 超限'||jsonb_array_length(cards)||'张交给S'||((c->>'source')::int+1));
@@ -1958,7 +1965,7 @@ set search_path=pg_catalog,ml_private as $$ declare c jsonb:=s#>'{cardStack,stac
    s:=ml_p4d.emit(s,'counter','S'||((c->>'actor')::int+1)||' '||(ml_p4d.stage4_content()#>>array['cards',c->>'definition','name'])||'抵消'||(ml_p4d.stage4_content()#>>array['cards',parent->>'definition','name']));
   end if;
  elsif action='stage4-deliver' then
-  a:=(t->>'actor')::int;if ml_p4d.stage3_alive(s,a) then
+  a:=(t->>'actor')::int;if ml_p4d.stage4_on_board(s,a) and ml_p4d.p4d_recipient(s,c,a) then
    select coalesce(jsonb_agg(card order by ord),'[]') into cards from jsonb_array_elements(s#>array['players',a::text,'hand']) with ordinality q(card,ord)
    where case when c->>'definition'='basic-011' then ml_p4d.stage4_content()#>>array['cards',split_part(card#>>'{}','#',1),'type']='attack'
    else ml_p4d.stage4_content()#>array['cards',split_part(card#>>'{}','#',1),'tags'] ? case when c->>'definition'='basic-012' then '外星' else '普通' end end;
@@ -2260,7 +2267,7 @@ set search_path=pg_catalog,ml_private as $$ declare tasks jsonb;snapshots jsonb;
  if jsonb_array_length(snapshots)>0 then tasks:=tasks||jsonb_build_array(ml_p4d.stage3_task('board-force-carry',jsonb_build_object('actor',a,'serial',serial,'data',snapshots)));end if;
  return ml_p4d.stage3_prepend(s,tasks);
 end $$;
-create or replace function ml_p4d.stage4_pay(s jsonb,a integer,owner integer,mode text,card text,pay_ap boolean) returns jsonb language plpgsql volatile
+create or replace function ml_p4d.stage4_pay(s jsonb,a integer,owner integer,mode text,card text,pay_ap boolean,pay_root integer default null) returns jsonb language plpgsql volatile
 set search_path=pg_catalog,ml_private as $$ declare missing boolean:=false;amount numeric;begin
  if mode='tribute' or mode='desert' and pay_ap then
   amount:=least(1,(s#>>array['players',a::text,'ap'])::int);s:=jsonb_set(s,array['players',a::text,'ap'],to_jsonb((s#>>array['players',a::text,'ap'])::int-amount));
@@ -2273,17 +2280,19 @@ set search_path=pg_catalog,ml_private as $$ declare missing boolean:=false;amoun
   else missing:=true;end if;
  end if;
  s:=ml_p4d.emit(s,'tax','S'||(a+1)||' '||case when mode='desert' then '沙漠税' when mode='lmm' then 'LMM交牌' else '上课铃上交' end||case when missing then '，资源不足受1伤' else '' end);
- if missing then s:=ml_p4d.damage(s,jsonb_build_array(jsonb_build_object('target',a,'amount',1,'source',owner,'category','attack','directHp',true)));s:=ml_p4d.stage3_prepend(s,s->'_triggers');s:=s-'_triggers';end if;return s;
+ if missing then s:=ml_p4d.damage(s,jsonb_build_array(jsonb_build_object('target',a,'amount',1,'source',owner,'category','attack','directHp',true)||case when pay_root is null then '{}'::jsonb else jsonb_build_object('cardSerial',pay_root) end));s:=ml_p4d.stage3_prepend(s,s->'_triggers');s:=s-'_triggers';end if;return s;
 end $$;
 create or replace function ml_p4d.stage4_map_task(s jsonb,t jsonb,at double precision) returns jsonb language plpgsql volatile
-set search_path=pg_catalog,ml_private as $$ declare c jsonb:=s#>'{cardStack,stack,-1}';action text:=t->>'action';a integer:=coalesce((t->>'actor')::int,(s->>'active')::int);target integer;definition text:=c->>'definition';targets jsonb;tasks jsonb:='[]';cards jsonb;cells jsonb;paths jsonb;options jsonb;desert jsonb;region text;cell text;roll integer;max_distance integer;e_gate jsonb;effect jsonb;idx text;begin
+set search_path=pg_catalog,ml_private as $$ declare c jsonb:=s#>'{cardStack,stack,-1}';action text:=t->>'action';a integer:=coalesce((t->>'actor')::int,(s->>'active')::int);target integer;definition text:=c->>'definition';targets jsonb;tasks jsonb:='[]';cards jsonb;cells jsonb;paths jsonb;options jsonb;desert jsonb;region text;cell text;roll integer;max_distance integer;e_gate jsonb;effect jsonb;idx text;pay_root integer;begin
  if action='board-shore' then select coalesce(jsonb_agg(v order by ord),'[]') into cells from jsonb_array_elements(t#>'{data,cells}') with ordinality q(v,ord) where ml_p4d.stage4_board_empty(s,a,v#>>'{}',jsonb_build_array(a));perform ml_p4d.need(jsonb_array_length(cells)>0,'上岸预留格失效');return ml_p4d.select_choice(s,'native-shore',a,at,jsonb_build_object('cells',cells))||jsonb_build_object('_boardHandled',true);end if;
  if action='board-desert' then desert:=ml_p4d.stage4_desert(s,a);if desert is not null then
   if jsonb_array_length(s#>array['players',a::text,'hand'])>0 or (s#>>array['players',a::text,'ap'])::int>0 then s:=ml_p4d.select_choice(s,'board-tax',a,at,jsonb_build_object('cards',s#>array['players',a::text,'hand'],'source',desert->'owner','data',jsonb_build_object('mode','desert')));
   else s:=ml_p4d.stage4_pay(s,a,(desert->>'owner')::int,'desert',null,false);end if;end if;return s||jsonb_build_object('_boardHandled',true);
- elsif action='board-pay' then if ml_p4d.stage4_on_board(s,a) then
-  if jsonb_array_length(s#>array['players',a::text,'hand'])>0 then s:=ml_p4d.select_choice(s,'board-tax',a,at,jsonb_build_object('cards',s#>array['players',a::text,'hand'],'source',t->'source','data',jsonb_build_object('mode',t#>'{data,mode}')));
-  else s:=ml_p4d.stage4_pay(s,a,(t->>'source')::int,t#>>'{data,mode}',null,false);end if;end if;return s||jsonb_build_object('_boardHandled',true);
+ elsif action='board-pay' then
+  pay_root:=ml_p4d.p4d_payment_root(s,t);
+  if ml_p4d.stage4_on_board(s,a) and not ml_p4d.p4d_loss_cleared(s,a,pay_root) then
+  if jsonb_array_length(s#>array['players',a::text,'hand'])>0 then s:=ml_p4d.select_choice(s,'board-tax',a,at,jsonb_build_object('cards',s#>array['players',a::text,'hand'],'source',t->'source','data',jsonb_strip_nulls(jsonb_build_object('mode',t#>'{data,mode}','cardSerial',pay_root))));
+  else s:=ml_p4d.stage4_pay(s,a,(t->>'source')::int,t#>>'{data,mode}',null,false,pay_root);end if;end if;return s||jsonb_build_object('_boardHandled',true);
  end if;
  if action like 'board-%' then
   if c is null or t ? 'serial' and t->'serial'<>c->'serial' then return s||jsonb_build_object('_boardHandled',true);end if;
@@ -2306,7 +2315,7 @@ set search_path=pg_catalog,ml_private as $$ declare c jsonb:=s#>'{cardStack,stac
     select coalesce(jsonb_agg(jsonb_build_object('target',v,'amount',1,'source',c->'actor','category','attack','directHp',true)),'[]') into tasks from ml_p4d.arr(targets) v where v<>c->'actor' and ml_p4d.stage4_region_distance(s,(v#>>'{}')::int,'操场')=max_distance;
     s:=ml_p4d.damage(s,ml_p4d.p4d_card_hits(s,s#>'{cardStack,stack,-1}',tasks));s:=ml_p4d.stage3_prepend(s,s->'_triggers');s:=s-'_triggers';
    else
-    select coalesce(jsonb_agg(ml_p4d.stage3_task('board-pay',jsonb_build_object('actor',v,'source',c->'actor','data',jsonb_build_object('mode','tribute'))) order by ord),'[]') into tasks
+    select coalesce(jsonb_agg(ml_p4d.stage3_task('board-pay',jsonb_build_object('actor',v,'source',c->'actor','data',jsonb_build_object('mode','tribute','cardSerial',coalesce(c#>'{p4d,root}',c->'serial')))) order by ord),'[]') into tasks
     from jsonb_array_elements(s->'order') with ordinality q(v,ord) where targets @> jsonb_build_array(v) and v<>c->'actor' and s#>array['players',v#>>'{}','team']<>s#>array['players',c->>'actor','team'] and ml_p4d.game_data(s,'map')#>>array[s#>>array['players',v#>>'{}','cell'],'region']='教学楼';s:=ml_p4d.stage3_prepend(s,tasks);
    end if;
   elsif action='board-teleport' then
@@ -2320,7 +2329,7 @@ set search_path=pg_catalog,ml_private as $$ declare c jsonb:=s#>'{cardStack,stac
  if definition='basic-020' then for target in select (v#>>'{}')::int from ml_p4d.arr(targets) v loop s:=jsonb_set(s,array['stage4','toiletUntil',target::text],to_jsonb((s#>>array['stage3','starts',target::text])::int+1));s:=jsonb_set(s,array['stage4','toiletEffects',target::text],c->'effect');end loop;end if;
  if definition='basic-026' then
   s:=jsonb_set(s,array['stage4','lmmUntil',a::text],to_jsonb((s#>>array['stage3','starts',a::text])::int+1));s:=jsonb_set(s,array['stage4','lmmEffects',a::text],c->'effect');s:=jsonb_set(s,array['stage4','lmmSerial',a::text],c->'serial');
-  select coalesce(jsonb_agg(ml_p4d.stage3_task('board-pay',jsonb_build_object('actor',v,'source',a,'data',jsonb_build_object('mode','lmm'))) order by ord),'[]') into tasks from jsonb_array_elements(s->'order') with ordinality q(v,ord) where targets @> jsonb_build_array(v);
+  select coalesce(jsonb_agg(ml_p4d.stage3_task('board-pay',jsonb_build_object('actor',v,'source',a,'data',jsonb_build_object('mode','lmm','cardSerial',coalesce(c#>'{p4d,root}',c->'serial')))) order by ord),'[]') into tasks from jsonb_array_elements(s->'order') with ordinality q(v,ord) where targets @> jsonb_build_array(v);
  end if;
  if definition='basic-034' then for target in select (v#>>'{}')::int from ml_p4d.arr(targets) v loop
   if ml_p4d.p3e_enabled(s) then tasks:=tasks||jsonb_build_array(ml_p4d.stage3_task('e-off-map',jsonb_build_object('actor',a,'target',target,'data',jsonb_build_object('root',ml_p4d.p3e_root(s)))));continue;end if;s:=jsonb_set(s,array['stage4','offMap',target::text],'true');s:=jsonb_set(s,array['classic','exposure',target::text],jsonb_build_object('region',null,'streak',0));s:=jsonb_set(s,array['classic','caveEnds',target::text],'0');s:=ml_p4d.emit(s,'off-map','S'||(target+1)||' 移出地图，等待下个个人开始返回');end loop;end if;
@@ -2347,17 +2356,19 @@ set search_path=pg_catalog,ml_private as $$ declare c jsonb:=s#>'{cardStack,stac
  s:=ml_p4d.emit(s,'effect',definition||'地图效果结算');s:=ml_p4d.stage3_prepend(s,tasks||jsonb_build_array(ml_p4d.stage3_task('cleanup',jsonb_build_object('serial',c->'serial'))));return s||jsonb_build_object('_boardHandled',true);
 end $$;
 create or replace function ml_p4d.stage4_map_targets(s jsonb,c jsonb) returns jsonb language sql stable
-set search_path=pg_catalog,ml_private as $$ select coalesce(jsonb_agg(v order by ord),'[]') from jsonb_array_elements(c->'targets') with ordinality q(v,ord) where ml_p4d.stage4_on_board(s,(v#>>'{}')::int) and not(c->'cancelled' @> jsonb_build_array(v)) and ml_p4d.stage3_card_allowed(s,(v#>>'{}')::int,c->>'definition',c->'effect') and not(coalesce(c#>'{stage4,officeExempt}','[]') @> jsonb_build_array(v)) $$;
+set search_path=pg_catalog,ml_private as $$ select coalesce(jsonb_agg(v order by ord),'[]') from jsonb_array_elements(c->'targets') with ordinality q(v,ord) where (c->>'definition'='basic-009' or ml_p4d.p4d_recipient(s,c,(v#>>'{}')::int)) and ml_p4d.stage4_on_board(s,(v#>>'{}')::int) and not(c->'cancelled' @> jsonb_build_array(v)) and ml_p4d.stage3_card_allowed(s,(v#>>'{}')::int,c->>'definition',c->'effect') and not(coalesce(c#>'{stage4,officeExempt}','[]') @> jsonb_build_array(v)) $$;
 create or replace function ml_p4d.stage4_map_choose(s jsonb,cmd jsonb,at double precision,timeout boolean) returns jsonb language plpgsql volatile
-set search_path=pg_catalog,ml_private as $$ declare choice jsonb:=s->'choice';a integer:=(choice->>'actor')::int;kind text:=choice->>'kind';option text:=cmd->>'option';mode text:=choice#>>'{data,mode}';card text:=cmd->>'card';ap boolean;pending jsonb;roll integer;cell text:=cmd->>'cell';cells jsonb;origin text;jobs jsonb;begin
+set search_path=pg_catalog,ml_private as $$ declare choice jsonb:=s->'choice';a integer:=(choice->>'actor')::int;kind text:=choice->>'kind';option text:=cmd->>'option';mode text:=choice#>>'{data,mode}';card text:=cmd->>'card';ap boolean;pending jsonb;roll integer;cell text:=cmd->>'cell';cells jsonb;origin text;jobs jsonb;pay_root integer;begin
  if kind='native-shore' then if timeout then cell:=choice#>>'{cells,0}';end if;perform ml_p4d.need(cell is not null and choice->'cells' ? cell and ml_p4d.stage4_board_empty(s,a,cell,jsonb_build_array(a)),'请选择合法岸边');s:=s||jsonb_build_object('_gearReactiveSkip',true);s:=ml_p4d.stage3_relocate(s,a,cell,false,false);s:=ml_p4d.stage3_prepend(s,s->'_relocationTasks');return s-'_relocationTasks'-'_gearReactiveSkip';end if;
  if kind='board-path' then
   if option is null and timeout then select key into option from jsonb_each(choice->'options') order by key::int limit 1;end if;perform ml_p4d.need(option is not null and choice->'options' ? option,'请选择一条合法路径');return ml_p4d.stage4_queue_path(s,a,choice->'options'->option,(choice#>>'{data,serial}')::int);
  elsif kind='board-tax' then
+  pay_root:=ml_p4d.p4d_payment_root(s,choice);
+  if ml_p4d.p4d_loss_cleared(s,a,pay_root) then return s;end if;
   ap:=mode='desert' and (cmd->>'action'='ap' or timeout and (s#>>array['players',a::text,'ap'])::int>0);ap:=coalesce(ap,false);
   if card is null and timeout then select v#>>'{}' into card from ml_p4d.arr(s#>array['players',a::text,'hand']) v order by v#>>'{}' limit 1;end if;
   if mode='desert' then perform ml_p4d.need(case when ap then (s#>>array['players',a::text,'ap'])::int>0 else card is not null and choice->'cards' ? card end,'请选择1AP或一张手牌');else perform ml_p4d.need(card is not null and choice->'cards' ? card,'请选择一张上交牌');end if;
-  return ml_p4d.stage4_pay(s,a,(choice->>'source')::int,mode,card,ap);
+  return ml_p4d.stage4_pay(s,a,(choice->>'source')::int,mode,card,ap,pay_root);
  elsif kind='board-guess' then
   pending:=s#>'{cardStack,stack,-1}';roll:=(pending#>>'{stage4,guessDie}')::int;perform ml_p4d.need(timeout or jsonb_typeof(cmd->'guess')='number' and (cmd->>'guess')::numeric=trunc((cmd->>'guess')::numeric) and (cmd->>'guess')::int between 1 and 6,'请选择1—6');
   s:=ml_p4d.emit(s,'dice','卫汶找你：d6 = '||roll,to_jsonb(roll));if ml_p4d.p3g_enabled(s) then s:=ml_p4d.p3g_after_die(s,'卫汶找你',(pending->>'actor')::int,roll);roll:=(s->>'_roll')::int;s:=s-'_roll';end if;if s->>'version' in ('web-v0.1.10','web-v0.1.11','web-v0.1.12','web-v0.1.13','web-v0.1.14','web-v0.1.15','web-v0.1.16','web-v0.1.17','web-v0.1.18','web-v0.1.19','web-v0.1.24') then s:=ml_p4d.emit(s,'effect',case when timeout or (cmd->>'guess')::int<>roll then '卫汶找你：S'||(a+1)||case when timeout then '猜点超时' else '猜错' end||'，由S'||((pending->>'actor')::int+1)||'选择传送落点' else '卫汶找你：S'||(a+1)||'猜中，位置不变' end);end if;if timeout or (cmd->>'guess')::int<>roll then s:=ml_p4d.stage3_prepend(s,jsonb_build_array(ml_p4d.stage3_task('board-teleport',jsonb_build_object('target',a,'serial',pending->'serial'))));end if;return s-'_fPlacement';
@@ -3199,6 +3210,7 @@ create or replace function ml_p4d.p3g_equipment_zones(s jsonb,zones jsonb) retur
 create or replace function ml_p4d.p3g_equipment_task(s jsonb,t jsonb,at double precision) returns jsonb language plpgsql volatile set search_path=pg_catalog,ml_private as $$declare action text:=t->>'action';a integer:=coalesce((t->>'actor')::int,(s->>'active')::int);data jsonb:=t->'data';g jsonb;c jsonb;options jsonb;replacement text;old jsonb;target integer;tasks jsonb:='[]';idx text;begin
  if not ml_p4d.p3g_enabled(s) then return s||jsonb_build_object('_gEquipmentHandled',false);end if;
  if action='g-paired-transfer' then
+  if ml_p4d.p4d_loss_cleared(s,(data->>'source')::int,ml_p4d.p4d_transfer_root(s,t)) then return s||jsonb_build_object('_gEquipmentHandled',true);end if;
   g:=data->'gear';if not ml_p4d.stage4_on_board(s,a) or not(s#>array['stage3','equipment',data->>'source'] ? (g->>'card')) then return s||jsonb_build_object('_gEquipmentHandled',true);end if;options:=ml_p4d.stage3_equipment_options(s,a,g->>'card');
   if options->>'allowed'<>'true' or g->>'definition' in ('basic-063','basic-064') and ml_p4d.stage4_board_water(s,s#>>array['players',a::text,'cell'],a) or options->>'required'='true' and (data->>'replacement' is null or data->>'replaced'='true' or not(options->'cards' ? (data->>'replacement'))) then return ml_p4d.emit(s,'transfer','成对装备件无法合法安装，留在原装备区')||jsonb_build_object('_gEquipmentHandled',true);end if;
   if options->>'required'='true' then old:=ml_p4d.stage4_gear_snapshot(s,a,data->>'replacement');s:=ml_p4d.stage4_gear_detach(s,a,old,true);s:=ml_p4d.stage3_prepend(s,jsonb_build_array(ml_p4d.stage3_task('gear-loss',jsonb_build_object('actor',a,'data',old)),ml_p4d.stage3_task(action,jsonb_build_object('actor',a,'data',data||jsonb_build_object('replaced',true)))));
@@ -3206,7 +3218,7 @@ create or replace function ml_p4d.p3g_equipment_task(s jsonb,t jsonb,at double p
  end if;
  c:=s#>'{cardStack,stack,-1}';if action='effect' and c->>'definition'='basic-024' and c#>>'{stage4,take}'='equipment' and ml_p4d.p3g_piece_physical(s,c#>>'{stage4,item}') is not null then
   a:=(c->>'actor')::int;s:=ml_p4d.stage3_record_combo(s,a,c->>'definition');select (v#>>'{}')::int into target from ml_p4d.arr(ml_p4d.stage4_map_targets(s,c)) v limit 1;
-  if target is not null and s#>array['stage3','equipment',target::text] ? (c#>>'{stage4,item}') then g:=ml_p4d.stage4_gear_snapshot(s,target,c#>>'{stage4,item}');tasks:=jsonb_build_array(ml_p4d.stage3_task('g-paired-transfer',jsonb_build_object('actor',a,'data',jsonb_build_object('source',target,'gear',g)||case when c ? 'replacement' then jsonb_build_object('replacement',c->'replacement') else '{}'::jsonb end)));end if;
+  if target is not null and s#>array['stage3','equipment',target::text] ? (c#>>'{stage4,item}') then g:=ml_p4d.stage4_gear_snapshot(s,target,c#>>'{stage4,item}');tasks:=jsonb_build_array(ml_p4d.stage3_task('g-paired-transfer',jsonb_build_object('actor',a,'data',jsonb_build_object('source',target,'gear',g,'cardSerial',coalesce(c#>'{p4d,root}',c->'serial'))||case when c ? 'replacement' then jsonb_build_object('replacement',c->'replacement') else '{}'::jsonb end)));end if;
   return ml_p4d.stage3_prepend(s,tasks||jsonb_build_array(ml_p4d.stage3_task('cleanup',jsonb_build_object('serial',c->'serial'))))||jsonb_build_object('_gEquipmentHandled',true);
  end if;
  if c->'g' is null or ml_p4d.rule_card(s,c->>'definition')->>'type'<>'equipment' then return s||jsonb_build_object('_gEquipmentHandled',false);end if;a:=(c->>'actor')::int;
@@ -3807,6 +3819,30 @@ create or replace function ml_p4d.p4d_valid(s jsonb) returns boolean language pl
  if jsonb_typeof(f)<>'object' or (select count(*) from jsonb_object_keys(f))<>5 or not f ?& array['key','actor','source','cell','resume'] or jsonb_typeof(f->'key')<>'string' or jsonb_typeof(f->'actor')<>'number' or jsonb_typeof(f->'cell') not in ('string','null') or jsonb_typeof(f->'resume')<>'array' or exists(select 1 from jsonb_array_elements(f->'resume') t where jsonb_typeof(t)<>'object' or jsonb_typeof(t->'kind') is distinct from 'string') then return false;end if;
  foreach k in array array['actor','source'] loop if k='source' and f->k='null'::jsonb then continue;end if;if jsonb_typeof(f->k)<>'number' then return false;end if;n:=(f->>k)::numeric;if n not between 0 and 3 or n<>trunc(n) then return false;end if;end loop;end if;return true;exception when others then return false;end$$;
 create or replace function ml_p4d.p4d_loss_cleared(s jsonb,a integer,serial integer) returns boolean language sql immutable as $$select coalesce(serial>0 and serial<=(s#>>array['p4','d','washThroughSerial',a::text])::int,false)$$;
+-- D2: new v24 deferred payments carry their committed root. Older saved
+-- payments may recover it only from the matching active payer/source pair.
+create or replace function ml_p4d.p4d_payment_root(s jsonb, job jsonb) returns integer language plpgsql immutable as $$
+declare c jsonb:=s#>'{cardStack,stack,-1}';mode text:=job#>>'{data,mode}';
+begin
+ if mode is null or mode not in ('lmm','tribute') then return null;end if;
+ if job#>>'{data,cardSerial}' is not null then return (job#>>'{data,cardSerial}')::int;end if;
+ if c->>'definition'=(case when mode='lmm' then 'basic-026' else 'basic-031' end)
+    and c->'actor'=job->'source' and c->'targets' @> jsonb_build_array(job->'actor')
+ then return coalesce(c#>>'{p4d,root}',c->>'serial')::int;end if;
+ return null;
+end$$;
+-- The skill transfer path has no card token. Never borrow an unrelated top
+-- card's serial, nor undo an already detached physical piece.
+create or replace function ml_p4d.p4d_transfer_root(s jsonb, job jsonb) returns integer language plpgsql immutable as $$
+declare c jsonb:=s#>'{cardStack,stack,-1}';
+begin
+ if job#>>'{data,cardSerial}' is not null then return (job#>>'{data,cardSerial}')::int;end if;
+ if c->>'definition'='basic-024' and c->'actor'=job->'actor'
+    and c->'targets' @> jsonb_build_array(job#>'{data,source}')
+    and c#>>'{stage4,take}'='equipment' and c#>'{stage4,item}'=job#>'{data,gear,card}'
+ then return coalesce(c#>>'{p4d,root}',c->>'serial')::int;end if;
+ return null;
+end$$;
 create or replace function ml_p4d.p4d_environment(s jsonb,a integer,n numeric) returns numeric language sql stable as $$select case when ml_p4d.p4d_in_academy(s,a) then ml_p4d.p4a_half(n,1,2) else n end$$;
 create or replace function ml_p4d.p4d_recipient(s jsonb,c jsonb,a integer) returns boolean language sql stable as $$select not ml_p4d.p4d_loss_cleared(s,a,coalesce((c#>>'{p4d,root}')::int,(c->>'serial')::int)) or (ml_p4d.rule_card(s,c->>'definition')->>'type'<>'attack' and c->>'definition' not in ('basic-002','basic-007','basic-011','basic-012','basic-013','basic-014','basic-018','basic-019','basic-022','basic-024','basic-026','basic-029','basic-030','basic-031'))$$;
 create or replace function ml_p4d.p4d_damage_allowed(s jsonb,h jsonb) returns boolean language plpgsql stable as $$declare a integer:=(h->>'target')::int;source integer:=(h->>'source')::int;c jsonb:=s#>'{cardStack,stack,-1}';groupn boolean:=coalesce((h->>'group')::boolean,h->>'category'='attack' and not(h ? 'originCard') and c->'actor'=h->'source' and coalesce((ml_p4d.rule_card(s,c->>'definition')->>'group')::boolean,false),false);begin

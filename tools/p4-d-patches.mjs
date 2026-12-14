@@ -1,6 +1,67 @@
 import assert from 'node:assert/strict';
 const replace=(s,a,b)=>{assert(s.includes(a),'Missing D patch '+a.slice(0,140));return s.replaceAll(a,()=>b);};
 function cardDamageCalls(s){const marker='ml_p4d.damage(s,';let at=0;while((at=s.indexOf(marker,at))>=0){const start=at+marker.length;let i=start,depth=1,quoted=false;for(;i<s.length;i++){if(s[i]==="'"){if(quoted&&s[i+1]==="'"){i++;continue;}quoted=!quoted;continue;}if(quoted)continue;if(s[i]==='(')depth++;if(s[i]===')'){depth--;if(depth===0)break;}if(s[i]===','&&depth===1)break;}assert(i<s.length,'Balanced card damage');const expr=s.slice(start,i),wrapped="ml_p4d.p4d_card_hits(s,s#>'{cardStack,stack,-1}',"+expr+')';s=s.slice(0,start)+wrapped+s.slice(i);at=start+wrapped.length;}return s;}
+// D2: attach only to losses originating from a committed card. A later terrain
+// payment or a role transfer cannot inherit whichever card happens to be on top.
+function patchBath(name,s){
+ // The easy branch uses the shared numeric variable only for a die (1 or
+ // an integer _roll); do not coerce any other branch's fractional resources.
+ if(name==='choose_before_stage4'){
+  s=replace(s,"ml_p4d.stage3_counter_card(s,a,cmd->>'accept'='true' and not timeout,at,amount)",
+   "ml_p4d.stage3_counter_card(s,a,coalesce(cmd->>'accept'='true',false) and not timeout,at,amount::int)");
+ }
+ if(name==='watch_view'){
+  s=replace(s,"elsif g->'choice'<>'null'::jsonb then",`elsif g#>>'{choice,kind}' in ('board-tax','forced-card') then
+   g:=jsonb_set(g,'{choice}',jsonb_build_object('id',g#>'{choice,id}','kind',g#>'{choice,kind}','actor',g#>'{choice,actor}','deadline',g#>'{choice,deadline}','source',g#>'{choice,source}'));
+  elsif g->'choice'<>'null'::jsonb then`);
+ }
+ if(name==='stage4_map_targets'){
+  // basic-009 resolves the hit separately (including any gear windows).
+  s=replace(s,'where ml_p4d.stage4_on_board(s,',`where (c->>'definition'='basic-009' or ml_p4d.p4d_recipient(s,c,(v#>>'{}')::int)) and ml_p4d.stage4_on_board(s,`);
+ }
+ if(name==='stage4_counter_task'){
+  s=replace(s,"elsif action='stage4-deliver' then\n  a:=(t->>'actor')::int;if ml_p4d.stage3_alive(s,a) then",
+   "elsif action='stage4-deliver' then\n  a:=(t->>'actor')::int;if ml_p4d.stage4_on_board(s,a) and ml_p4d.p4d_recipient(s,c,a) then");
+ }
+ if(name==='choose'){
+  // Do not return from choose: the shared validator, timeout, pump and clock
+  // paths still apply even when a saved payment has been cancelled.
+  s=replace(s,"elsif c->>'kind'='forced-card' then",`elsif c->>'kind'='forced-card' then
+  parent:=s#>'{cardStack,stack,-1}';
+  perform ml_p4d.need(coalesce(parent->'serial'=c#>'{data,serial}' and parent->'actor'=c->'source'
+   and parent->'targets' @> jsonb_build_array(a) and parent->>'definition' in ('basic-011','basic-012','basic-014'),false),'交牌来源已过期');
+  if ml_p4d.p4d_recipient(s,parent,a) then`);
+  const hit="jsonb_build_array(jsonb_build_object('target',a,'amount',1,'source',c->'source','category','attack','directHp',true))";
+  s=replace(s,'ml_p4d.damage(s,'+hit+')','ml_p4d.damage(s,ml_p4d.p4d_card_hits(s,parent,'+hit+'))');
+  s=replace(s,"elsif card is not null and card<>'' and not timeout then","end if;\n elsif card is not null and card<>'' and not timeout then");
+ }
+ if(name==='p3g_equipment_task'){
+  s=replace(s,"if action='g-paired-transfer' then",`if action='g-paired-transfer' then
+  if ml_p4d.p4d_loss_cleared(s,(data->>'source')::int,ml_p4d.p4d_transfer_root(s,t)) then return s||jsonb_build_object('_gEquipmentHandled',true);end if;`);
+  s=replace(s,"jsonb_build_object('source',target,'gear',g)","jsonb_build_object('source',target,'gear',g,'cardSerial',coalesce(c#>'{p4d,root}',c->'serial'))");
+ }
+ if(name==='stage4_map_task'){
+  s=replace(s,"idx text;begin","idx text;pay_root integer;begin");
+  for(const mode of ['lmm','tribute'])s=replace(s,`jsonb_build_object('mode','${mode}')`,`jsonb_build_object('mode','${mode}','cardSerial',coalesce(c#>'{p4d,root}',c->'serial'))`);
+  s=replace(s,"elsif action='board-pay' then if ml_p4d.stage4_on_board(s,a) then",`elsif action='board-pay' then
+  pay_root:=ml_p4d.p4d_payment_root(s,t);
+  if ml_p4d.stage4_on_board(s,a) and not ml_p4d.p4d_loss_cleared(s,a,pay_root) then`);
+  s=replace(s,"jsonb_build_object('mode',t#>'{data,mode}')","jsonb_strip_nulls(jsonb_build_object('mode',t#>'{data,mode}','cardSerial',pay_root))");
+  s=replace(s,"t#>>'{data,mode}',null,false)","t#>>'{data,mode}',null,false,pay_root)");
+ }
+ if(name==='stage4_map_choose'){
+  s=replace(s,"jobs jsonb;begin","jobs jsonb;pay_root integer;begin");
+  s=replace(s,"elsif kind='board-tax' then",`elsif kind='board-tax' then
+  pay_root:=ml_p4d.p4d_payment_root(s,choice);
+  if ml_p4d.p4d_loss_cleared(s,a,pay_root) then return s;end if;`);
+  s=replace(s,"mode,card,ap);","mode,card,ap,pay_root);");
+ }
+ if(name==='stage4_pay'){
+  s=replace(s,'pay_ap boolean)','pay_ap boolean,pay_root integer default null)');
+  s=replace(s,"'source',owner,'category','attack','directHp',true)","'source',owner,'category','attack','directHp',true)||case when pay_root is null then '{}'::jsonb else jsonb_build_object('cardSerial',pay_root) end");
+ }
+ return s;
+}
 export function patchP4D(name,raw){let s=raw;
  // watch_view starts from seat 0, which may be the west-carry chooser.
  if(name==='watch_view')s=replace(s,"if g->'choice'<>'null'::jsonb then",`if g#>>'{choice,kind}'='west-carry' then
@@ -84,5 +145,5 @@ export function patchP4D(name,raw){let s=raw;
  }
  if(name==='p3e_relocate'){s=replace(s,'source integer,root text)','source integer,root text,d_kind text default \'move\')');s=replace(s,'ml_p4d.stage3_relocate(s,a,cell,voluntary,carry)','ml_p4d.stage3_relocate(s,a,cell,voluntary,carry,d_kind)');}
  if(name==='p3e_task')s=replace(s,"(data->>'reactive')::boolean,source,root)","(data->>'reactive')::boolean,source,root,coalesce(data->>'kind','move'))");
- return s;
+ return patchBath(name,s);
 }

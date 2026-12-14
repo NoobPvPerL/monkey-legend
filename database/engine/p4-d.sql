@@ -19,6 +19,30 @@ create or replace function ml_p4d.p4d_valid(s jsonb) returns boolean language pl
  if jsonb_typeof(f)<>'object' or (select count(*) from jsonb_object_keys(f))<>5 or not f ?& array['key','actor','source','cell','resume'] or jsonb_typeof(f->'key')<>'string' or jsonb_typeof(f->'actor')<>'number' or jsonb_typeof(f->'cell') not in ('string','null') or jsonb_typeof(f->'resume')<>'array' or exists(select 1 from jsonb_array_elements(f->'resume') t where jsonb_typeof(t)<>'object' or jsonb_typeof(t->'kind') is distinct from 'string') then return false;end if;
  foreach k in array array['actor','source'] loop if k='source' and f->k='null'::jsonb then continue;end if;if jsonb_typeof(f->k)<>'number' then return false;end if;n:=(f->>k)::numeric;if n not between 0 and 3 or n<>trunc(n) then return false;end if;end loop;end if;return true;exception when others then return false;end$$;
 create or replace function ml_p4d.p4d_loss_cleared(s jsonb,a integer,serial integer) returns boolean language sql immutable as $$select coalesce(serial>0 and serial<=(s#>>array['p4','d','washThroughSerial',a::text])::int,false)$$;
+-- D2: new v24 deferred payments carry their committed root. Older saved
+-- payments may recover it only from the matching active payer/source pair.
+create or replace function ml_p4d.p4d_payment_root(s jsonb, job jsonb) returns integer language plpgsql immutable as $$
+declare c jsonb:=s#>'{cardStack,stack,-1}';mode text:=job#>>'{data,mode}';
+begin
+ if mode is null or mode not in ('lmm','tribute') then return null;end if;
+ if job#>>'{data,cardSerial}' is not null then return (job#>>'{data,cardSerial}')::int;end if;
+ if c->>'definition'=(case when mode='lmm' then 'basic-026' else 'basic-031' end)
+    and c->'actor'=job->'source' and c->'targets' @> jsonb_build_array(job->'actor')
+ then return coalesce(c#>>'{p4d,root}',c->>'serial')::int;end if;
+ return null;
+end$$;
+-- The skill transfer path has no card token. Never borrow an unrelated top
+-- card's serial, nor undo an already detached physical piece.
+create or replace function ml_p4d.p4d_transfer_root(s jsonb, job jsonb) returns integer language plpgsql immutable as $$
+declare c jsonb:=s#>'{cardStack,stack,-1}';
+begin
+ if job#>>'{data,cardSerial}' is not null then return (job#>>'{data,cardSerial}')::int;end if;
+ if c->>'definition'='basic-024' and c->'actor'=job->'actor'
+    and c->'targets' @> jsonb_build_array(job#>'{data,source}')
+    and c#>>'{stage4,take}'='equipment' and c#>'{stage4,item}'=job#>'{data,gear,card}'
+ then return coalesce(c#>>'{p4d,root}',c->>'serial')::int;end if;
+ return null;
+end$$;
 create or replace function ml_p4d.p4d_environment(s jsonb,a integer,n numeric) returns numeric language sql stable as $$select case when ml_p4d.p4d_in_academy(s,a) then ml_p4d.p4a_half(n,1,2) else n end$$;
 create or replace function ml_p4d.p4d_recipient(s jsonb,c jsonb,a integer) returns boolean language sql stable as $$select not ml_p4d.p4d_loss_cleared(s,a,coalesce((c#>>'{p4d,root}')::int,(c->>'serial')::int)) or (ml_p4d.rule_card(s,c->>'definition')->>'type'<>'attack' and c->>'definition' not in ('basic-002','basic-007','basic-011','basic-012','basic-013','basic-014','basic-018','basic-019','basic-022','basic-024','basic-026','basic-029','basic-030','basic-031'))$$;
 create or replace function ml_p4d.p4d_damage_allowed(s jsonb,h jsonb) returns boolean language plpgsql stable as $$declare a integer:=(h->>'target')::int;source integer:=(h->>'source')::int;c jsonb:=s#>'{cardStack,stack,-1}';groupn boolean:=coalesce((h->>'group')::boolean,h->>'category'='attack' and not(h ? 'originCard') and c->'actor'=h->'source' and coalesce((ml_p4d.rule_card(s,c->>'definition')->>'group')::boolean,false),false);begin

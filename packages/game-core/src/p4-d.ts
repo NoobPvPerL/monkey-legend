@@ -29,6 +29,19 @@ export function p4DBath(s:GameState,a:number,p:Stage3Ports){const action=p4DActi
  p.emit(s,'skill',`S${a+1} 洗澡：支付${action.cost}AP，清除当前及已安排的非课程负面；已结算HP与资源不追回`);
 }
 export function p4DCardLossCleared(s:GameState,a:number,serial:number){return hasP4DRules(s.version)&&serial>0&&serial<=state(s).washThroughSerial[a];}
+/** Keep the original root across Huangchong copies; never tag a role or terrain task. */
+export function p4DLossToken(s:GameState,c:PendingCard):{cardSerial?:number}{
+ return hasP4DRules(s.version)?{cardSerial:c.p4d?.root??c.serial}:{};
+}
+/** Old v24 frames had no token. Only the still-active, precisely matching card
+ * can supply one; never use the global serial or infer from unrelated effects. */
+export function p4DLegacyLossRoot(s:GameState,definition:'basic-024'|'basic-026'|'basic-031',source:number,victim:number,item?:string){
+ if(!hasP4DRules(s.version))return;
+ const c=s.cardStack?.stack.at(-1);
+ if(!c||c.definition!==definition||c.actor!==source||!c.targets.includes(victim))return;
+ if(definition==='basic-024'&&(c.stage4?.take!=='equipment'||!item||c.stage4.item!==item))return;
+ return c.p4d?.root??c.serial;
+}
 /** Only committed card descendants carry this token; role/environment hits never inherit it. */
 export function p4DCardHits(s:GameState,c:PendingCard,hits:DamageHit[]):DamageHit[]{return !hasP4DRules(s.version)?hits:hits.map(h=>({...h,cardSerial:c.p4d?.root??c.serial,group:h.group??Boolean(runtimeForVersion(s.version).cards[c.definition as import('../../game-data/src/index').CardId].group)}));}
 export function p4DCardRecipientAllowed(s:GameState,c:PendingCard,a:number){if(!p4DCardLossCleared(s,a,c.p4d?.root??c.serial))return true;const def=runtimeForVersion(s.version).cards[c.definition as import('../../game-data/src/index').CardId];return def?.type!=='attack'&&!['basic-002','basic-007','basic-011','basic-012','basic-013','basic-014','basic-018','basic-019','basic-022','basic-024','basic-026','basic-029','basic-030','basic-031'].includes(c.definition);}
