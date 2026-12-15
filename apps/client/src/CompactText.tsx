@@ -4,6 +4,17 @@ import type {OnlineGame} from '../../../packages/online/src/protocol';
 
 // Only transform known engine phrases; preserve unrecognized and original text.
 export function compactLine(text:string):string {
+ // Match the engine's whole public line, never free-form text or hidden state.
+ if(text==='60秒行动预算用完')return '60 秒到了，行动结束。';
+ if(text==='风暴：全图叠加永久水层')return '风暴：全图永久覆盖水域。';
+ const leave=text.match(/^S([1-4]) 通校：(同意|拒绝)本次移出学府位移链$/);
+ if(leave)return `S${leave[1]} 通校：${leave[2]}被移出云上学府`;
+ const bath=text.match(/^S([1-4]) 洗澡：支付(\d+(?:\.\d+)?)AP，清除当前及已安排的非课程负面；已结算HP与资源不追回$/);
+ if(bath)return `S${bath[1]} [−${bath[2]} AP] 洗澡：清掉身上和即将生效的非课程负面效果，已经损失的血和资源不返还。`;
+ const run=text.match(/^S([1-4]) 跑饭使整张原牌失效，返还实付(\d+(?:\.\d+)?)AP$/);
+ if(run)return `S${run[1]} 跑饭：整张牌失效，退回 ${run[2]} AP。`;
+ const awaken=text.match(/^S([1-4]) 觉醒：恢复1生命，解除有限上限$/);
+ if(awaken)return `S${awaken[1]} 觉醒：恢复到 1 点血，生命不再有上限。`;
  const play=text.match(/^S([1-4])\s.*? 使用(.+?)，支付(\d+)AP(?:，目标(.*))?$/);
  if(play){const targets=[...(play[4]??'').matchAll(/S([1-4])(?:\s|$)/g)].map(match=>'S'+match[1]);return `S${play[1]} [−${play[3]} AP] ─${play[2]}→ ${targets.length?targets.join('、'):'自己'}`;}
  const damage=text.match(/^S([1-4])\s.*? (环境|普通)伤害(\d+)，护盾抵挡(\d+)，实际失血(\d+)$/);

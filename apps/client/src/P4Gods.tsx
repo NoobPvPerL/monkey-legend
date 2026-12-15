@@ -1,3 +1,4 @@
+import {p4PlayerText} from './p4-readable';
 import {useState} from 'react';
 import {cardForVersion,definitionId,hasP4G1Rules,hasP4G2Rules,hasP4G3Rules,hasP4G4Rules,enabledGodIdsForVersion,isP4PlayableGod,runtimeForVersion} from '../../../packages/game-data/src/index';
 import type {Intent,OnlineGame,RoomSnapshot} from '../../../packages/online/src/protocol';
@@ -28,14 +29,14 @@ export function GodRules({game}:{game:OnlineGame}){
  if(!hasP4G1Rules(game.version))return null;
  const chars=runtimeForVersion(game.version).characters;
  return <section className="g1-rules"><h3>神牌混选</h3>
-  <p>神牌初始阵营为中立，选课后在高亮空陆地选择出生点。阵营计数只看当下存活在图的角色，队友和对手都算。</p>
-  <p>匹配实体牌时，30 秒内可免费声明无视对自己的效果，其他目标照常结算。整张牌结算完，仍存活在图的首位有效声明者回收实体。超时放弃，虚拟牌无实体可取。</p>
-  <p>传承只限制后续提交，普通复活不解除。洗澡可以清除本人禁牌，不能清除全图永久毒区。</p>
+  <p>选到神牌后，你一开始属于中立阵营。选完课，点亮起的空陆地，就能决定从哪儿出发。技能要数某个阵营的人数时，只数还在场上的人，队友和对手都算。</p>
+  <p>草帝汶能回收帝汶牌，猴二能回收外星牌，乔纳森能回收「搏击操」。你有 30 秒决定要不要无视这张牌，不花 AP，也不影响其他人。超时就算放弃。牌用完后，最先选择无视、而且还在场上的人拿走这张牌。虚拟牌只能无视，不能拿走。</p>
+  <p>「传承」只会禁用还没打出的牌。普通复活不能解禁，用「洗澡」可以。但「洗澡」清不掉 May 留下的全图毒区。</p>
   <G2Rules game={game}/>
   <G3Rules game={game}/>
   <G4Rules game={game}/>
   {enabledGodIdsForVersion(game.version).map(id=>isP4PlayableGod(game.version,id)?<details key={id}><summary>{chars[id].name} · 神牌详情</summary>
-   <p>{chars[id].text}</p><img loading="lazy" src={'/references/'+id+'.png'} alt={chars[id].name+'原始牌面'}/>
+   {p4PlayerText(id,chars[id].text).split('\n').map(line=><p key={line}>{line}</p>)}<img loading="lazy" src={'/references/'+id+'.png'} alt={chars[id].name+'原始牌面'}/>
   </details>:null)}
  </section>;
 }
@@ -51,14 +52,14 @@ export function GodChoice({game,seat,blocked,send}:ControlProps){
  if(!hasP4G1Rules(game.version)||!c||c.actor!==seat)return null;
  if(c.kind==='god-birth'||c.kind==='h-birth'){
   const first=c.cells?.[0];
-  return <><span>{c.kind==='god-birth'?'点击棋盘高亮的空陆地出生。':'世界是多元的：点击高亮出生格。'}</span>
+  return <><span>{c.kind==='god-birth'?'点一块亮起的空陆地作为出生点。':'世界是多元的：点亮起的格子选出生点。'}</span>
    <button disabled={blocked||!first} onClick={()=>send({type:'choose',choice:c.id,cell:first})}>选择首个出生格</button></>;
  }
  if(c.kind!=='god-reclaim')return null;
  const card=(c.data as {card?:string}|undefined)?.card;
  const virtual=card==='';
  const title=virtual?'虚拟搏击操':card&&cardForVersion(definitionId(card),game.version)?.name;
- return <><span>{c.source!==undefined?'S'+(c.source+1)+' 使用':''}{title||'匹配牌'}。只无视对你的效果，{virtual?'无实体可取':'结算后回收'}，超时放弃。</span>
+ return <><span>{c.source!==undefined?'S'+(c.source+1)+' 使用':''}{title||'这张牌'}。你可以让它对你无效，其他人不受影响。{virtual?'这是虚拟牌，不能拿到手。':'牌用完后，最先选择无视且还在场上的人能拿到它。'}超时就算放弃。</span>
   <button className="primary" disabled={blocked||!title} onClick={()=>send({type:'choose',choice:c.id,accept:true})}>{virtual?'无视效果':'无视并回收'} · 0 AP</button>
   <button disabled={blocked} onClick={()=>send({type:'choose',choice:c.id,accept:false})}>{virtual?'放弃无视':'放弃回收'}</button></>;
 }
@@ -74,7 +75,7 @@ export function ImagineAction({game,seat,blocked,send}:ControlProps){
  return <>
   <button disabled={blocked||!action.available} onClick={()=>setOpen(true)}>想象一下 · 2 AP</button>
   {open&&<Dialog title="想象一下" className="g1-imagine" onClose={close}>
-   <p>每回合一次。弃 X 张牌，打出虚拟搏击操 X+1。每名目标扣除对应 AP，不足部分扣生命。</p>
+   <p>每回合一次。弃掉至少 1 张手牌，打出一张虚拟「搏击操」。每个目标扣的 AP 比你弃的牌数多 1 点。比如弃 2 张，每人扣 3 AP。AP 不够，差额会变成伤害。</p>
    <fieldset><legend>选择弃牌 · 已选 {cards.length} 张</legend>
     <div className="g1-picker">{hand.map((id,i)=><button key={id} aria-pressed={cards.includes(id)} disabled={blocked}
      onClick={()=>setCards(toggle(cards,id))}><small>{i+1}</small>{cardForVersion(definitionId(id),game.version).name}</button>)}</div>
@@ -84,7 +85,7 @@ export function ImagineAction({game,seat,blocked,send}:ControlProps){
      disabled={blocked||targets.length>=3&&!targets.includes(i)} onClick={()=>setTargets(toggle(targets,i))}>
      <small>S{i+1}</small>{chars[game.players[i].character].name}</button>)}</div>
    </fieldset>
-   <footer><span role="status">{reason??'弃 '+cards.length+' 张 · 搏击操 '+(cards.length+1)}</span>
+   <footer><span role="status">{reason??'弃 '+cards.length+' 张 · 每人扣 '+(cards.length+1)+' AP'}</span>
     <button className="primary" disabled={blocked||!!reason} onClick={()=>{send({type:'skill',kind:'imagine',cards,targets});close();}}>确认发动 · 2 AP</button>
    </footer>
   </Dialog>}

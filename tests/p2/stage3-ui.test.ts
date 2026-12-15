@@ -31,7 +31,7 @@ it('conversion guards use the new identity, allow unquoted materials and still r
 });
 it('revival UI requests a locked quote first and only pays through the confirmation window',()=>{
  const s=fixture('character-045');give(s,'basic-037#01');let game=view(s);expect(controls(game,{selected:'basic-037#01',targets:[1]})).toContain('掷骰锁定复活费用');
- s.stage3!.costLocks['basic-037#01']={turn:s.stage3!.turn,cost:5};s.choice={id:8,kind:'revival-confirm',actor:0,deadline:11000,paused:true,source:1,data:{card:'basic-037#01',cost:5}};s.phase='choice';game=view(s);const html=controls(game);expect(html).toContain('实付 5 AP');expect(html).toContain('支付并复活 S2');expect(html).toContain('取消 · 不重掷');
+ s.stage3!.costLocks['basic-037#01']={turn:s.stage3!.turn,cost:5};s.choice={id:8,kind:'revival-confirm',actor:0,deadline:11000,paused:true,source:1,data:{card:'basic-037#01',cost:5}};s.phase='choice';game=view(s);const html=controls(game);expect(html).toContain('掷出了 5 点，这次复活要花 5 AP。');expect(html).toContain('支付并复活 S2');expect(html).toContain('取消 · 不重掷');
 });
 it('West requires a direction before moving, and carry prompts require both a participant and a highlighted destination',()=>{
  const s=fixture('character-040');const html=controls(view(s));expect(html).toContain('西帝汶声明移动方向');expect(html).toContain('请选择');s.choice={id:1,kind:'west-carry',actor:0,deadline:11000,paused:true,targets:[1],options:{'1':['r1c1']},data:[{actor:1,origin:'r1c2'}]};s.phase='choice';const game=view(s);expect(game.choice!.options).toEqual({'1':['r1c1']});expect(controls(game)).toContain('先点同行玩家的“选择目标”');expect(controls(game,{targets:[1]})).toContain('在棋盘选择同行落点');

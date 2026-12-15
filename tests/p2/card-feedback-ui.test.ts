@@ -23,12 +23,12 @@ it('exposes a named dead revival target directly and requires choosing it before
  s.stage3!.costLocks['basic-037#01']={turn:s.stage3!.turn,cost:3};expect(playBlockReason(view(s),0,'basic-037#01',[1],false,1000)).toBeNull();
 });
 it('explains no eligible revival without offering living players or inventing a new revival period',()=>{
- const s=fixture();give(s,'basic-037#01');const html=render(view(s),{selected:'basic-037#01'});expect(html).toContain('无合法复活目标');expect(html).not.toContain('· 已阵亡');expect(html).toMatch(/disabled=""[^>]*>锁定本张费用/);
+ const s=fixture();give(s,'basic-037#01');const html=render(view(s),{selected:'basic-037#01'});expect(html).toContain('现在没人能复活');expect(html).not.toContain('· 已阵亡');expect(html).toMatch(/disabled=""[^>]*>锁定本张费用/);
 });
 it('labels both Weiwen actors and retains six guess buttons, legal map selection and explicit skip',()=>{
  const s=fixture();give(s,'basic-021#01');expect(render(view(s),{selected:'basic-021#01'})).toContain('aria-label="卫汶找你目标"');
  s.phase='choice';s.choice={id:1,kind:'board-guess',actor:0,deadline:11000,paused:true,source:1};const guess=render(view(s));for(const n of [1,2,3,4,5,6])expect(guess).toContain('>'+n+'</button>');expect(guess).toContain('猜错由出牌者选择传送落点');
- s.choice={...s.choice,kind:'board-cell',source:1,cells:['r4c8']};const cell=render(view(s));expect(cell).toContain('为S2选择落点');expect(cell).toContain('放弃本次位移');expect(render(view(s),{now:11000})).toMatch(/disabled=""[^>]*>放弃本次位移/);
+ s.choice={...s.choice,kind:'board-cell',source:1,cells:['r4c8']};const cell=render(view(s));expect(cell).toContain('要把 S2 传送到哪里？点棋盘上亮起的空格确定落点。');expect(cell).toContain('放弃本次位移');expect(render(view(s),{now:11000})).toMatch(/disabled=""[^>]*>放弃本次位移/);
 });
 it('new rules explain attack-only JJ and distinct bans, while historical descriptions stay version gated',()=>{
  const newer=renderToStaticMarkup(Stage3Rules({stage4:true,playtest:true,exercise:true,cardFeedback:true}));expect(newer).toContain('教学楼只禁止躲避球，秀松苑只禁止猴子游戏');expect(newer).toContain('暴露仅增加攻击牌目标');

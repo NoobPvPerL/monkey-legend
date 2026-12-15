@@ -15,9 +15,9 @@ export function G2Shield({game,seat,detail=false,spectator=false}:{game:OnlineGa
 export function G2Status({game,seat,detail=false}:{game:OnlineGame;seat:number;detail?:boolean}){
  if(!hasP4G2Rules(game.version))return null;
  const labels=[] as Array<[string,string]>;
- if(game.g2?.guards[seat]?.length)labels.push(['守','高唐守护神：防护新增的外来非课程负效，不保护 HP。']);
- if(game.g2?.silence[seat]?.length)labels.push(['封','封技：不能新发动角色或课程主动技，锁定及已提交动作照常。']);
- if(game.g2?.skip[seat])labels.push(['跳','封印时间：跳过下次个人整个回合。']);
+ if(game.g2?.guards[seat]?.length)labels.push(['守','高唐守护神：替你挡住别人新加的负面效果。挡不住课程和掉血。']);
+ if(game.g2?.silence[seat]?.length)labels.push(['封','封技：不能再发动角色和课程的主动技能。锁定技和已经发动的技能照常生效。']);
+ if(game.g2?.skip[seat])labels.push(['跳','封印时间：下次轮到你时，整个回合都会跳过。']);
  if(!labels.length)return null;
  return detail?<p className="g2-status-detail">{labels.map(([symbol,text])=><span key={symbol}>{text}</span>)}</p>:
   <span className="g2-status" title={labels.map(([,text])=>text).join(' ')}>{labels.map(([symbol,text])=><b key={symbol} aria-label={text}>{symbol}</b>)}</span>;
@@ -25,10 +25,10 @@ export function G2Status({game,seat,detail=false}:{game:OnlineGame;seat:number;d
 export function G2Rules({game}:{game:OnlineGame}){
  if(!hasP4G2Rules(game.version))return null;
  return <div className="g2-rules">
-  <h4>第二批神牌</h4>
-  <p>普通盾上限 2 点；Strong哥的陨落盾独立叠加。可抵挡伤害先扣陨落盾，真伤绕盾。</p>
-  <p>守：防护新的外来非课程负效，不清旧状态，也不保护生命。封：不能新用主动技能。跳：跳过下次整个个人回合。</p>
-  <p>拼点只展示公开参与席位、判定及结算摘要，不展示额外手牌。曦掷三取高，同分至多重掷三层，最终最高或最低仍并列则不转移。</p>
+  <h4>护盾、状态和拼点</h4>
+  <p>普通盾最多 2 点。Strong哥给的陨落盾另算。受伤时，先扣陨落盾，再扣普通盾。真实伤害会直接扣血。</p>
+  <p>「守」能挡住别人新加的负面效果，但挡不住课程和掉血，也不会清掉已有状态。「封」表示不能再发动主动技能。「跳」表示下个回合会被整个跳过。</p>
+  <p>拼点时，大家能看见谁参加、掷了几点、谁赢了，看不见别人拿了哪些牌。曦掷 3 个骰子取最高点。同分的人最多重掷 3 次。最高分或最低分还有并列，就不转移手牌和 AP。</p>
  </div>;
 }
 const toggle=(old:number[],seat:number)=>old.includes(seat)?old.filter(s=>s!==seat):old.length<3?[...old,seat]:old;
@@ -43,20 +43,20 @@ export function G2Choice({game,seat,blocked,send}:Props){
  if(c.kind==='g2-echo'){
   const identity=(c.data as {identity?:string}|undefined)?.identity;
   const card=identity?.startsWith('card:')?cardForVersion(identity.slice(5) as Parameters<typeof cardForVersion>[0],game.version)?.name:null;
-  return <><span>{c.source===undefined?'来牌或主动技能':'S'+(c.source+1)+' 的'+(card??'主动技能')}将影响你。每次提交只可回应一次。</span>
+  return <><span>{c.source===undefined?'这张牌或主动技能':'S'+(c.source+1)+' 的'+(card??'主动技能')}就要对你生效了。要掷骰发动「你说」吗？这次只能掷一次。</span>
    <button className="primary" disabled={blocked} onClick={()=>send({type:'choose',choice:c.id,accept:true})}>你说 · 0 AP</button>
    <button disabled={blocked} onClick={()=>send({type:'choose',choice:c.id,accept:false})}>不回应</button></>;
  }
  if(c.kind==='g2-echo-move'){
   const paths=Object.entries(c.options??{});
-  return <><label className="g2-path">你说 · 任选合法两步或留在原地 <select aria-label="你说两步路径" value={path} disabled={blocked} onChange={e=>setPath(e.target.value)}>
+  return <><label className="g2-path">你说 · 选一条走两步的路线，也可以不动 <select aria-label="你说两步路径" value={path} disabled={blocked} onChange={e=>setPath(e.target.value)}>
    <option value="">请选择路径</option>{paths.map(([key,steps])=><option key={key} value={key}>{steps.join(' → ')}</option>)}
    </select></label>
    <button className="primary" disabled={blocked||!Object.hasOwn(c.options??{},path)} onClick={()=>send({type:'choose',choice:c.id,option:path})}>确认两步 · 0 AP</button>
    <button disabled={blocked} onClick={()=>send({type:'choose',choice:c.id})}>原地不动</button></>;
  }
  if(c.kind!=='g2-xi-return')return null;
- return <><span>曦的陨落 · 最多 3 名敌人回到各自的出生格；若原格不可用，不强制挤位。</span>
+ return <><span>曦陨落了。选最多 3 个对手，送回各自的出生格。回不去的人留在原地。</span>
   <div className="g2-choices"><G2Targets game={game} targets={c.targets??[]} picked={picked} blocked={blocked} onPick={i=>setPicked(old=>toggle(old,i))}/></div>
   <button className="primary" disabled={blocked||!picked.length||picked.some(i=>!c.targets?.includes(i))} onClick={()=>send({type:'choose',choice:c.id,targets:picked})}>确认送回 {picked.length} 人</button>
   <button disabled={blocked} onClick={()=>send({type:'choose',choice:c.id,targets:[]})}>放弃陨落选择</button></>;
@@ -72,8 +72,8 @@ export function G2Skills({game,seat,blocked,send}:Props){
    <button disabled={blocked||!a.g2Seal?.available} onClick={()=>setOpen('seal')}>封印时间 · 1 HP</button>
    <button disabled={blocked||!a.g2Guard?.available} onClick={()=>setOpen('guard')}>高唐守护神 · 1 HP</button>
    {open&&<Dialog title={guard?'高唐守护神':'封印时间'} className="g1-imagine g2-picker-dialog" onClose={close}>
-    <p>{guard?'防护当前合法的其他队友。':'使当前可影响的敌人跳过下一次整个个人回合。'}</p>
-    <p>消耗 1 HP，护盾不代付；无额外 AP 费用。合法席位：{projection?.targets.map(i=>'S'+(i+1)).join('、')||'无'}</p>
+    <p>{guard?'替队友挡住别人新加的负面效果，直到下次轮到你或你陨落。挡不住课程和掉血。':'让下列对手跳过下一个完整回合。'}</p>
+    <p>扣自己 1 点血，不能用护盾抵，不花 AP。影响的人：{projection?.targets.map(i=>'S'+(i+1)).join('、')||'无'}</p>
     <footer><button className="primary" disabled={blocked||!projection?.available||p.hp<=1} onClick={()=>{send({type:'skill',kind:guard?'g2-guard':'g2-seal'});close();}}>确认支付 1 HP</button></footer>
    </Dialog>}
   </>;
@@ -83,7 +83,7 @@ export function G2Skills({game,seat,blocked,send}:Props){
  return <>
   <button disabled={blocked||!contest.available} onClick={()=>setOpen('contest')}>物化生年一 · {contest.cost} AP</button>
   {open&&<Dialog title="物化生年一" className="g1-imagine g2-picker-dialog" onClose={close}>
-   <p>你一定参与。请选择 1–3 名其他角色。最高者获最低者当前手牌和剩余 AP；最终最高或最低并列时不转移。</p>
+   <p>选 1 到 3 人和你拼点。你掷 3 个骰子取最高点，别人只掷 1 个。同分的人最多重掷 3 次。最高分拿走最低分的手牌和剩余 AP。最高或最低还有并列，就不转移。</p>
    <G2Targets game={game} targets={contest.targets.filter(i=>i!==seat)} picked={picked} blocked={blocked} onPick={i=>setPicked(old=>toggle(old,i))}/>
    <footer><span role="status">已选 {picked.length} 人 · 支付 {contest.cost} AP</span>
     <button className="primary" disabled={blocked||!contest.available||!picked.length||picked.some(i=>!contest.targets.includes(i))} onClick={()=>{send({type:'skill',kind:'g2-xi-contest',targets:picked});close();}}>确认拼点 · {contest.cost} AP</button>

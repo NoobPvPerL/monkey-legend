@@ -27,6 +27,6 @@ it('both player and spectator boards render restored markers and new poison deno
  }
 });
 it('rules explain eleven protected-region poison choices and cave penalties; wildman deaths have no player attribution',()=>{
- expect(classicEnvironmentText('web-v0.1.5')).toContain('11区');expect(classicEnvironmentText('web-v0.1.4')).toContain('室内毒区');
+ expect(classicEnvironmentText('web-v0.1.5')).toContain('11 个地区');expect(classicEnvironmentText('web-v0.1.4')).toContain('室内毒区');
  expect([...eliminationCauses([{seq:1,type:'cave',text:'S1 山洞连续停留3个个人回合，野人扣2AP并造成1伤害'},{seq:2,type:'damage',text:'S1 跑者 环境伤害1，护盾抵挡0，实际失血1'},{seq:3,type:'eliminate',text:'S1 跑者 淘汰（批次3）'}])]).toEqual([[0,'野人袭击']]);
 });

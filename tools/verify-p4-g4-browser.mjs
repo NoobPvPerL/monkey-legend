@@ -289,7 +289,7 @@ async function exercise(browser,index){
   await manAction.click();
   const selector=man.getByRole('dialog',{name:'选择首位连肘目标'});
   assert.equal(await selector.getByRole('group',{name:'首个目标'}).getByRole('button').count(),a.targets.length);
-  assert(await selector.getByText(`本次支付 ${before.players[manSeat].ap} AP 和 ${before.players[manSeat].handCount} 张实体手牌。`,{exact:false}).isVisible());
+  assert(await selector.getByText(`确认后，你会用光剩下的 ${before.players[manSeat].ap} AP，弃掉手上全部 ${before.players[manSeat].handCount} 张牌。`,{exact:false}).isVisible());
   const pickTarget=a.targets.includes(order[3])?order[3]:a.targets[0];
   await selector.getByRole('button',{name:new RegExp('^S'+(pickTarget+1)+' · ')}).click();
   const commit=button(man,'确认支付并发动连肘');

@@ -137,7 +137,7 @@ async function exercise(viewport,index){
     const after=await rpc('send',()=>target.click());
     assert.equal(after.game.players[0].ap,frame.game.players[0].ap-(commute?0:2));
     if(commute)assert.equal(after.game.players[0].cell,'r4c8');
-    const blocked=button(commute?'通校 · 本个人回合已用':'洗澡 · 冷却至下次自己开始');
+    const blocked=button(commute?'通校 · 本回合已用':'洗澡 · 你的下回合可用');
     await blocked.waitFor();assert(await blocked.isDisabled());
     await clean();await blocked.scrollIntoViewIfNeeded();await shot('spent');
     if(commute){

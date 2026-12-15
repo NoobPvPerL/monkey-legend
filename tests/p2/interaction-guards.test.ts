@@ -39,7 +39,7 @@ it('expired choices are blocked locally and a server race is explained without a
  expect(prepareGameCommand(s,s,{type:'choose',choice:5,accept:true},'x',2000).command).toBeUndefined();
  const command=prepareGameCommand(s,s,{type:'choose',choice:5,accept:true},'x',1500).command!;
  const next=structuredClone(s);next.game!.choice=null;next.game!.revision++;
- expect(commandError(command,{ok:false,error:'命令版本过期',snapshot:next})).toContain('原选择窗口已结束');
+ expect(commandError(command,{ok:false,error:'命令版本过期',snapshot:next})).toContain('这次选择已结束');
  expect(commandError(command,{ok:false,error:'命令版本过期',snapshot:s})).toContain('请查看后重新确认');
  expect(commandError(command,{ok:false,error:'操作结果尚未确认，请重试原请求'})).toContain('重试原请求');
  expect(commandError(command,{ok:true})).toBe('');
@@ -50,5 +50,8 @@ it('compact actions keep card, cost, seats, actual HP, shield and full-AP semant
  expect(compactLine('S4 lemon 普通伤害2，护盾抵挡1，实际失血1')).toBe('S4 [♥ −1] [◇ 抵挡1]');
  expect(compactLine('S4 lemon 环境伤害1，护盾抵挡0，实际失血1')).toContain('⚠ 环境');
  expect(compactLine('S1 lemon 头锤：从S2 美丽学子吸收全部9AP（目标AP 9→0）')).toContain('[AP 9→0]');
+ expect(compactLine('S2 通校：拒绝本次移出学府位移链')).toBe('S2 通校：拒绝被移出云上学府');
+ expect(compactLine('S3 洗澡：支付2AP，清除当前及已安排的非课程负面；已结算HP与资源不追回')).toContain('S3 [−2 AP] 洗澡');
+ expect(compactLine('S1 跑饭使整张原牌失效，返还实付3AP')).toBe('S1 跑饭：整张牌失效，退回 3 AP。');
  expect(compactLine('未知说明<原文>')).toBe('未知说明<原文>');
 });
