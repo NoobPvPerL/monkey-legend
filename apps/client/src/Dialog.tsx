@@ -35,7 +35,7 @@ export default function Dialog({title,onClose,children,className=''}:{title:stri
    <section ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId} className={`online-dialog c-dialog ${className}`}>
     <header>
      <h2 id={titleId}>{title}</h2>
-     <button type="button" onClick={onClose} aria-label={`关闭${title}`}>关闭 ×</button>
+     <button type="button" className="ml-utility" onClick={onClose} aria-label={`关闭${title}`}>关闭 ×</button>
     </header>
     <div className="online-dialog-body" tabIndex={0} role="region" aria-labelledby={titleId}>{children}</div>
    </section>

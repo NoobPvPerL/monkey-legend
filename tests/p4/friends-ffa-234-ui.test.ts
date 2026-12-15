@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {attachSchema,type Member} from '../../packages/online/src/protocol';
-import {lobbyCanStart,roomPlayerCount} from '../../apps/client/src/room-size';
+import {lobbyCanStart,lobbyStartReason,roomPlayerCount} from '../../apps/client/src/room-size';
 
 const identity={name:'玩家',token:'a'.repeat(64),requestId:'new-ffa-room'};
 const member=(seat:number,props:Partial<Member>={}):Member=>({id:String(seat),seat,name:'玩家'+seat,ready:true,online:true,...props});
@@ -18,6 +18,15 @@ describe('friends room capacity at the client boundary',()=>{
   expect(lobbyCanStart({playerCount,members:[member(0,{online:false}),...members.slice(1)]})).toBe(false);
   expect(lobbyCanStart({playerCount,members:[member(0,{ready:false}),...members.slice(1)]})).toBe(false);
   expect(lobbyCanStart({playerCount,members:[member(1),...members.slice(1)]})).toBe(false);
+ });
+ it.each([2,3,4] as const)('shows just the current start blocker to a host in a %s-seat room',playerCount=>{
+  const room={playerCount,seat:0,members:players(playerCount)};
+  const rest=room.members.slice(2);
+  expect(lobbyStartReason({...room,members:[member(0),null,...rest]})).toBe('还差 1 人');
+  expect(lobbyStartReason({...room,members:[member(0),member(1,{online:false}),...rest]})).toBe('等 1 人重连');
+  expect(lobbyStartReason({...room,members:[member(0,{ready:false}),member(1,{ready:false}),...rest]})).toBe('请先准备');
+  expect(lobbyStartReason({...room,members:[member(0),member(1,{ready:false}),...rest]})).toBe('等 1 人准备');
+  expect(lobbyStartReason(room)).toBeNull();
  });
  it.each([0,1,5,2.5,'3',null])('rejects malformed attachment capacity %s',playerCount=>{
   expect(attachSchema.safeParse({op:'create',...identity,playerCount}).success).toBe(false);

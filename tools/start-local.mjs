@@ -26,7 +26,7 @@ try{
   run('npm run build');
  }
  const {server,url}=await startLocalServer({root:join(root,'dist'),port,attempts:explicitPort?1:20});
- console.log(`应猴传说 P1 本地测试桌\n游戏地址：${url}\n关闭此窗口或按Ctrl+C停止游戏。\n本机四座轮换；尚未提供好友联机。`);
+ console.log(`应猴传说 P4 同屏试玩\n游戏地址：${url}\n进入后选「离线试玩」。关闭此窗口或按 Ctrl+C 停止本地预览。`);
  server.on('error',error=>{console.error(error.message);process.exitCode=1;server.close();});
  if(open){
   const child=process.platform==='win32'?spawn(process.env.ComSpec??'cmd.exe',['/d','/s','/c',`start "" "${url}"`],{windowsHide:true,stdio:'ignore'}):process.platform==='darwin'?spawn('open',[url],{stdio:'ignore'}):spawn('xdg-open',[url],{stdio:'ignore'});

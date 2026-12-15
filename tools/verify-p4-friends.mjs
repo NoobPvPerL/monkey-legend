@@ -88,6 +88,28 @@ async function room(god,team,tag,seats=4){
  const pages=[],frames=[],snap=i=>frames[i].snapshot,phone=seats-1;
  const startNamed=async(i,p)=>{
   await p.goto(origin,{waitUntil:'domcontentloaded'});
+  if(smallFfa&&i===0&&!frames[i].ws){
+   await p.getByLabel('本次玩家名').waitFor();
+   assert(!(await p.locator('.entry-paper').innerText()).includes('web-v'),'stats start collapsed');
+   await p.locator('.ml-about summary').click();
+   await p.locator('.ml-about').getByText(/web-v/).waitFor();
+   await p.locator('.ml-about summary').click();
+   assert(await button(p,'离线试玩').isEnabled(),'local play does not require a nickname');
+   if(tag==='普通'){
+    const confirm=button(p,'确认玩家名 →');
+    await p.getByLabel('本次玩家名').focus();await p.keyboard.press('Tab');
+    assert(await confirm.evaluate(el=>el.matches(':focus-visible')&&getComputedStyle(el).outlineStyle==='solid'),'keyboard focus visibly outlined');
+    await confirm.hover();await p.mouse.down();
+    assert.equal(await confirm.evaluate(el=>getComputedStyle(el).transform),'none','reduced motion avoids press movement');
+    await p.mouse.move(2,2);await p.mouse.up();
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    await confirm.hover();await p.mouse.down();
+    await p.waitForFunction(el=>new DOMMatrix(getComputedStyle(el).transform==='none'?undefined:getComputedStyle(el).transform).f>0,await confirm.elementHandle());
+    await p.mouse.move(2,2);await p.mouse.up();
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.screenshot({path:join(dir,'入口-精简.png')});r.controlsKeyboardAndMotion=true;
+   }
+  }
   await p.getByLabel('本次玩家名').fill(names[i]);await button(p,'确认玩家名 →').click();
  };
  try{
@@ -102,15 +124,21 @@ async function room(god,team,tag,seats=4){
    const defaultCapacity=host.getByRole('radio',{name:'4 人'});
    await defaultCapacity.waitFor();
    assert(await defaultCapacity.isChecked(),'capacity defaults to four');
-   if(seats<4)await host.getByRole('radio',{name:seats+' 人'}).check();
+   if(seats<4){
+    await host.getByRole('radio',{name:seats+' 人'}).check();
+    await host.getByText('仅各自为战。双人同盟和神牌混选需 4 人。').waitFor();
+   }
   }
-  await button(host,'创建房间 · 自动生成4位码').click();await connected(host);
+  await button(host,'创建房间').click();await connected(host);
   const code=await host.locator('.room-code').innerText();assert.match(code,/^\d{4}$/);
   await until(()=>frames[0].ws>0,'host WebSocket');
+  if(tag==='普通')await host.screenshot({path:join(dir,'四人大厅-精简.png')});
   if(smallFfa){
    assert.equal(await host.locator('.lobby-members>article').count(),seats,'only actual seats rendered');
    assert.equal(await host.locator('.entry-ready').innerText(),'0 / '+seats+' 已准备');
    assert(await button(host,'开始对局').isDisabled(),'empty seats cannot start');
+   assert.equal(await host.locator('#start-reason').innerText(),`还差 ${seats-1} 人`);
+   assert.equal(await host.locator('.room-lobby > p, .room-lobby > small').count(),0,'no standing lobby instructions');
    await button(host,'准备').click();await button(host,'取消准备').waitFor();
    assert(await button(host,'开始对局').isDisabled(),'ready host cannot start before capacity is filled');
    await button(host,'取消准备').click();await button(host,'准备').waitFor();
@@ -121,8 +149,8 @@ async function room(god,team,tag,seats=4){
   if(seats<4){
    assert.equal(await toggle.count(),0,'no god switch in a small room');
    assert.equal(await host.locator('.lobby-actions select').count(),0,'no team switch in a small room');
-   await host.getByText('神牌混选仅限 4 人房。').waitFor();
-   await host.getByText('各自为战 · 双人同盟仅限 4 人').waitFor();
+   await host.locator('.lobby-actions').getByText('各自为战',{exact:true}).waitFor();
+   assert.equal(await host.locator('.g1-lobby').count(),0,'unavailable god pool not advertised in a small lobby');
   }else{
    assert.equal(await toggle.getAttribute('aria-checked'),'false');
    if(god){await toggle.click();await host.locator('.g1-lobby[data-enabled=true]').waitFor();}
@@ -141,6 +169,13 @@ async function room(god,team,tag,seats=4){
   await until(()=>frames.every(f=>f.ws>0),'all browsers upgraded');
   r.webSockets=frames.length;
   await host.waitForFunction(()=>document.querySelector('.spectator-count')?.textContent==='观众 1');
+  if(smallFfa){
+   await host.locator('.spectator-count').click();
+   const observers=host.getByRole('dialog',{name:'观战席'});
+   await observers.getByText(/所有人的手牌/).waitFor();
+   await observers.getByText(names[seats],{exact:false}).waitFor();
+   await button(host,'关闭观战席').click();
+  }
   r.stage='ready';
   for(let i=0;i<seats;i++){
    const p=pages[i];await p.waitForFunction(n=>document.querySelectorAll('.lobby-members article.ready').length===n,i);
@@ -149,6 +184,7 @@ async function room(god,team,tag,seats=4){
    await button(p,'准备').click();await button(p,'取消准备').waitFor();
   }
   await host.waitForFunction(n=>document.querySelectorAll('.lobby-members article.ready').length===n,seats);
+  if(smallFfa)assert.equal(await host.locator('#start-reason').count(),0,'ready lobby has no blocker');
   await host.screenshot({path:join(dir,tag+'-lobby.png')});
   await button(host,'开始对局').click();
   let pickedGod=0;

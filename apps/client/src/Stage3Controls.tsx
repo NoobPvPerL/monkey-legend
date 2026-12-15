@@ -24,7 +24,7 @@ export default function Stage3Controls(props:Stage3ControlProps){
  useAreaPreview(game,seat,pending,Boolean(pending)&&!blocked);
  if(!actions)return <p>正在更新可用技能…</p>;
  const pick=(extra:Omit<Extract<Intent,{type:'choose'}>,'type'|'choice'>)=>{if(c)send({type:'choose',choice:c.id,...extra});};
- if((c?.actor??game.active)!==seat||me.hp===0)return <span className="waiting-action">左右滑动可以看手牌，点牌或角色可以看详情。</span>;
+ if((c?.actor??game.active)!==seat||me.hp===0)return null;
  if(c){
   if(c.kind==='h-equip-draw')return <div className="equipment-share-control"><span>装备哥：新装备装好了，要免费摸 1 张牌吗？你有 30秒决定。</span><button className="character-skill-button primary" disabled={blocked} onClick={()=>pick({accept:true})}>装备哥 · 免费摸1</button><button disabled={blocked} onClick={()=>pick({accept:false})}>放弃摸牌</button></div>;
   if(c.kind==='h-small')return <div className="small-control"><span>小：你刚经过 S{(c.source??0)+1}。要在 30秒内免费掷骰吗？1—3伤1，4—6随机拿最多2牌。</span><button className="character-skill-button primary" disabled={blocked} onClick={()=>pick({accept:true})}>小 · 免费判定</button><button disabled={blocked} onClick={()=>pick({accept:false})}>放弃判定</button></div>;

@@ -25,7 +25,7 @@ def tree(directory,exts):
         assert f.suffix in exts,path
         add(path)
 
-for f in ('tsconfig.json','vite.config.ts','package-lock.json','tools/build-server.mjs','server-dist/friends.mjs','server-dist/friends-empty.tar.gz','database/verify-p4-g4.sql','database/performance/v40/041_p4_performance.sql','database/performance/v40/verify.sql','database/performance/v40/042_friends_small_ffa.sql','database/performance/v40/verify-friends-small-ffa.sql'):
+for f in ('tsconfig.json','vite.config.ts','package-lock.json','tools/build-server.mjs','tools/build-offline.mjs','tools/package-offline.mjs','server-dist/friends.mjs','server-dist/friends-empty.tar.gz','database/verify-p4-g4.sql','database/performance/v40/041_p4_performance.sql','database/performance/v40/verify.sql','database/performance/v40/042_friends_small_ffa.sql','database/performance/v40/verify-friends-small-ffa.sql'):
     add(f)
 for d in ['apps','packages']:
     tree(d,{'.tsx','.ts','.css','.html','.json','.png','.svg','.webp','.jpg'})
@@ -63,7 +63,7 @@ const refs=JSON.parse(await readFile('public/references/index.json','utf8'));
 if(Object.keys(refs).length!==153) throw Error('牌面数量不符，请从原 ZIP 重新解压。');
 for(const file of Object.values(refs)) await access('public'+file);
 """)
-put('FRIENDS.json',json.dumps(dict(variant='friends-pglite',sourceBase=a.base,appVersion=pkg['version'],engineRevision=40,overlay='041',friendsExtension='042',playerCounts={'ffa':[2,3,4],'team':[4],'gods':[4]},ruleVersions=['web-v0.1.25','web-v0.1.29'],noManagedCloudDatabase=True,requiredProcesses=1),indent=2)+'\n')
+put('FRIENDS.json',json.dumps(dict(variant='friends-pglite',sourceBase=a.base,appVersion=pkg['version'],engineRevision=40,overlay='041',friendsExtension='042',uiEdition='streamlined-hotseat',playerCounts={'ffa':[2,3,4],'team':[4],'gods':[4]},ruleVersions=['web-v0.1.25','web-v0.1.29'],noManagedCloudDatabase=True,requiredProcesses=1),indent=2)+'\n')
 sha=lambda data:hashlib.sha256(data).hexdigest()
 put('SHA256SUMS.txt',''.join(f'{sha(out[name])}  {name}\n' for name in sorted(out)))
 with zipfile.ZipFile(a.target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:

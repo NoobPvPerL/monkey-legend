@@ -6,7 +6,7 @@ import {createRoot} from 'react-dom/client';
 import {io} from 'socket.io-client';
 import type {Socket} from 'socket.io-client';
 import {PLAYER_COUNTS,type Attachment,type Credential,type Intent,type OnlineCommand,type PlayerCount,type RoomReply,type RoomSnapshot} from '../../../packages/online/src/protocol';
-import {lobbyCanStart,roomPlayerCount} from './room-size';
+import {lobbyCanStart,lobbyStartReason,roomPlayerCount} from './room-size';
 import OnlineBoard from './OnlineBoard';
 import DraftBoard from './DraftBoard';
 import type {DraftPickIntent} from '../../../packages/online/src/draft-protocol';
@@ -19,6 +19,7 @@ import './style.css';
 import './online.css';
 import './tabletop/entry.css';
 import './p4-gods.css';
+import './tabletop/controls.css';
 import CampusBoard from './tabletop/entryArt';
 import {CURRENT_RULE_VERSION} from '../../../packages/online/src/version';
 import {runtimeForVersion} from '../../../packages/game-data/src/index';
@@ -37,7 +38,7 @@ function LobbySeats({room}:{room:RoomSnapshot}){
    <span className={`entry-pawn seat-${i}`} role="img" aria-label={`S${i+1}`}/>
    <div>
     <h3>{m?.name??'等待加入'}{m&&room.seat===i&&<small> · 你</small>}</h3>
-    <p>{m?<>{m.id===room.host&&<b>房主 · </b>}{!m.online?'离线 · 暂留座位':ready?'✓ 已准备':'在线 · 未准备'}</>:`空座位 S${i+1}`}</p>
+    {m&&<p>{m.id===room.host&&<b>房主 · </b>}{!m.online?'离线 · 留座 2 分钟':ready?'✓ 已准备':'未准备'}</p>}
    </div>
   </article>;
  })}</div>;
@@ -69,7 +70,7 @@ function App(){
   transport.timeout(25000).emit('command',command,(failure:Error|null,reply:RoomReply)=>{
    if(transport!==socket.current||pending.current?.requestId!==command.requestId)return;
    sending.current=false;
-   if(failure||!reply||/尚未确认/.test(reply.error??'')){setUncertain(true);setError('还没收到上一步的结果。请点「重试原操作」，确认后才能继续。');return;}
+   if(failure||!reply||/尚未确认/.test(reply.error??'')){setUncertain(true);setError('上一步还没确认，请点「重试原操作」。');return;}
    clearPending();if(reply.snapshot)accept(reply.snapshot);
    if(reply.left&&reply.ok){if(credential.current)forget(credential.current);leaveScreen();setError('已离开房间');return;}
    setError(commandError(command,reply));
@@ -84,7 +85,7 @@ function App(){
    const input:Attachment=credential.current?{op:credential.current.kind==='spectator'?'watch-resume':'resume',name:credential.current.name,token:credential.current.token,roomId:credential.current.roomId}:attachment;
    transport.timeout(45000).emit('attach',input,(failure:Error|null,reply:RoomReply)=>{
     attaching=false;if(dead)return;
-    if(failure||!reply||/尚未确认/.test(reply.error??'')){setError('还没收到房间的回复，正在自动重试…');transport.disconnect().connect();return;}
+    if(failure||!reply||/尚未确认/.test(reply.error??'')){setError('进房超时，正在重试…');transport.disconnect().connect();return;}
     if(!reply.ok||!reply.snapshot){setError(reply.error??'入房失败');transport.disconnect();setConnected(false);return;}
     try{
      const s=reply.snapshot,c={name:attachment.name,token:attachment.token,roomId:s.roomId,kind:s.role==='spectator'?'spectator' as const:'player' as const};
@@ -92,14 +93,15 @@ function App(){
      pendingKey.current=`monkey-legend-p2-pending:${s.roomId}:${s.memberId}`;
      const raw=sessionStorage.getItem(pendingKey.current);pending.current=raw?JSON.parse(raw):null;
      accept(s);setConnected(true);setError('');setBusy(Boolean(pending.current));if(pending.current)flush();
-    }catch{setError('浏览器没能记住你的房间。请允许本站保存数据，再重新连接。');transport.disconnect();}
+    }catch{setError('请允许本站保存数据，再重新连接。');transport.disconnect();}
    });
   };
   transport.on('connect',()=>{attaching=false;attach();});
   transport.on('disconnect',()=>{setConnected(false);sending.current=false;attaching=false;});
-  transport.on('connect_error',()=>setError('连接断了，正在重连。倒计时不会停。'));
+  const timerNote=()=>snapshot.current?.status==='playing'||snapshot.current?.status==='drafting'?'倒计时继续。':'';
+  transport.on('connect_error',()=>setError('正在重连。'+timerNote()));
   transport.on('snapshot',(s:RoomSnapshot)=>{if(!dead)accept(s);});
-  transport.on('availability',()=>setError('暂时连不上服务器，倒计时仍在继续。连上后会自动更新对局。'));
+  transport.on('availability',()=>setError('服务器暂时不可用。'+timerNote()));
   transport.on('revoked',({error:message}:{error:string})=>{setRevoked(true);setConnected(false);setError(message);transport.disconnect();});
   transport.connect();return()=>{dead=true;transport.removeAllListeners();transport.disconnect();if(socket.current===transport)socket.current=null;};
  },[attachment]);
@@ -113,7 +115,7 @@ function App(){
  };
  const resume=(c:Saved)=>{credential.current=null;setAttachment({op:c.kind==='spectator'?'watch-resume':'resume',name:name.trim(),token:c.token,roomId:c.roomId});setError('');};
  const errorPanel=error&&<div className="error" role="alert">{playerError(error)}<button type="button" aria-label="关闭提示" onClick={()=>setError('')}>×</button></div>;
- if(local)return <><button className="local-return" onClick={()=>setLocal(false)}>返回联机入口</button><Suspense fallback={<p>载入本地桌…</p>}><LocalTable/></Suspense></>;
+ if(local)return <Suspense fallback={<p>载入离线试玩…</p>}><LocalTable onExit={()=>setLocal(false)}/></Suspense>;
  if(!room)return <main className={`online-entry entry-welcome ${confirmed?'entry-gateway':''}`}>
   <div className="entry-spread">
    <CampusBoard/>
@@ -125,7 +127,7 @@ function App(){
      <label className="online-label">本次玩家名
       <input autoFocus maxLength={24} value={name} onChange={e=>{setName(e.target.value);if(error)setError('');}}
        onKeyDown={e=>{if(e.key==='Enter'&&(e.nativeEvent.isComposing||e.nativeEvent.keyCode===229))e.preventDefault();}}
-       autoComplete="nickname" placeholder="请输入玩家名" aria-invalid={Boolean(error)}/>
+       autoComplete="nickname" placeholder={records.length?'输入玩家名，续局请用原名':'请输入玩家名'} aria-invalid={Boolean(error)}/>
      </label>
      {errorPanel}
      <button className="primary" type="submit">确认玩家名 →</button>
@@ -137,9 +139,9 @@ function App(){
        <input type="radio" name="create-player-count" value={count} checked={createPlayerCount===count} onChange={()=>setCreatePlayerCount(count)}/>
        {count} 人
       </label>)}</div>
-      <p>{createPlayerCount<4?'此人数只玩各自为战；建房后人数不变。':'双人同盟和神牌混选仅限 4 人。'}</p>
+      {createPlayerCount<4&&<p role="status">仅各自为战。双人同盟和神牌混选需 4 人。</p>}
      </fieldset>}
-     <button className="primary" disabled={Boolean(attachment)} onClick={()=>enter('create')}>创建房间 · 自动生成4位码</button>
+     <button className="primary" disabled={Boolean(attachment)} onClick={()=>enter('create')}>创建房间</button>
      <form className="entry-join-form" onSubmit={e=>{e.preventDefault();if(!attachment)enter('join');}}>
       <label className="online-label">4位房间码
        <input disabled={Boolean(attachment)} inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={code} placeholder="输入好友的房间码" onChange={e=>setCode(e.target.value.replace(/[^0-9]/g,''))}/>
@@ -152,14 +154,16 @@ function App(){
      {errorPanel}
      <div className="entry-resume">
       {records.filter(c=>c.name.toLowerCase()===name.toLowerCase()).map(c=><button className="restore-room" disabled={Boolean(attachment)} key={c.roomId} onClick={()=>resume(c)}>恢复{c.kind==='spectator'?'观战':'房间'} {c.code}</button>)}
-      {(()=>{try{const p=JSON.parse(sessionStorage.getItem(intakeKey)??'null') as Attachment|null;return p&&p.name.toLowerCase()===name.toLowerCase()&&!attachment?<button onClick={()=>setAttachment(p)}>再次尝试进入上次的房间</button>:null;}catch{return null;}})()}
-      {attachment&&<><p role="status">{error?'还没进入房间':'正在进入房间…'}</p>{/已满|对局进行中/.test(error)&&<button onClick={()=>{leaveScreen();enter('watch');}}>改为观战 · 可看全部手牌</button>}<button onClick={()=>{setError('');setAttachment({...attachment});}}>重新进房</button><button onClick={leaveScreen}>返回入口，稍后再试</button></>}
+      {(()=>{try{const p=JSON.parse(sessionStorage.getItem(intakeKey)??'null') as Attachment|null;return p&&p.name.toLowerCase()===name.toLowerCase()&&!attachment?<button onClick={()=>setAttachment(p)}>重试上次进房</button>:null;}catch{return null;}})()}
+      {attachment&&<>{!error&&<p role="status">正在进房…</p>}{/已满|对局进行中/.test(error)&&<button onClick={()=>{leaveScreen();enter('watch');}}>改为观战 · 可看全部手牌</button>}<button onClick={()=>{setError('');setAttachment({...attachment});}}>重新进房</button><button onClick={leaveScreen}>返回入口</button></>}
      </div>
-     <button className="entry-link" disabled={Boolean(attachment)} onClick={()=>setLocal(true)}>打开本地测试桌 / 复现工具</button>
     </>}
-    <footer>
-     <strong>{CURRENT_RULE_VERSION} · {currentCatalog.characterIds.length} 名角色 · <span>{Object.keys(currentCatalog.cards).length} 种牌，共 {currentCatalog.allCards.length} 张 · 角色三选一</span></strong><br/>
-     {supportsSmallFfa?'2～4 人好友房 · 各自为战 / 双人同盟仅限 4 人':'四人好友房 · 各自为战 / 双人同盟'}<br/>想回到原来的房间，请用同一浏览器，输入原来的玩家名。断线或关掉页面，倒计时也不会停。
+    <footer className="ml-entry-tools">
+     <button className="entry-link ml-secondary" disabled={Boolean(attachment)} onClick={()=>setLocal(true)}>离线试玩</button>
+     <details className="ml-about">
+      <summary>关于游戏</summary>
+      <p>规则 {CURRENT_RULE_VERSION}<br/>{currentCatalog.characterIds.length} 名角色 · {Object.keys(currentCatalog.cards).length} 种牌，共 {currentCatalog.allCards.length} 张</p>
+     </details>
     </footer>
    </section>
   </div>
@@ -169,24 +173,32 @@ function App(){
  const playerCount=roomPlayerCount(room),fourPlayers=playerCount===4;
  const gods=<GodLobby room={room} disabled={disabled} configure={enabled=>lobby('configure-gods',{enabled})}/>;
  const readyCount=room.members.filter(m=>m?.ready&&m.online).length;
+ const startReason=pre&&host&&!disabled?lobbyStartReason(room):null;
  const readiness=<span role="status" className="entry-ready">{readyCount} / {playerCount} 已准备</span>;
  const lobbyVisible=pre&&(!room.game||(!watching&&showLobby));
- return <div data-player-count={playerCount} className={`table-app online-app${lobbyVisible||room.status==='drafting'?' entry-room':''}`}>{navigation.confirming&&<Dialog title="离开当前对局？" onClose={navigation.cancel}><p>离开后，倒计时照常走。想回来时，用同一浏览器输入原来的玩家名，再恢复房间。</p><button className="primary" onClick={navigation.cancel}>留在对局</button><button onClick={navigation.leave}>离开此页面</button></Dialog>}<header className="topbar"><div className="wordmark">应猴传说</div><span className="local-badge">房间 {room.code}</span><span className="online-identity" title={name}>{name} · {room.role==='spectator'?'观众':`S${room.seat+1}`}</span><span className="top-spacer"/><RoomChat transport={socket.current} room={room} connected={connected&&!revoked}/><button className="spectator-count" onClick={()=>setShowSpectators(true)}>观众 {room.spectators?.length??0}</button><span className={`connection-status ${connected?'connected':''}`} role="status">{revoked?'连接失效':connected?'已连接':'重连中'}</span><button onClick={leaveScreen}>返回入口</button></header>
-  <div className="online-notices">{errorPanel}{uncertain&&<button disabled={!connected||sending.current||revoked} onClick={flush}>重试原操作</button>}{revoked&&<button onClick={leaveScreen}>返回入口</button>}</div>
+ return <div data-player-count={playerCount} className={`table-app online-app${lobbyVisible||room.status==='drafting'?' entry-room':''}`}>{navigation.confirming&&<Dialog title="离开当前对局？" onClose={navigation.cancel}><p>离开后仍会计时。用这个浏览器和原玩家名可续局。</p><button className="primary" onClick={navigation.cancel}>留在对局</button><button onClick={navigation.leave}>离开此页面</button></Dialog>}<header className="topbar"><div className="wordmark">应猴传说</div><span className="local-badge">房间 {room.code}</span><span className="online-identity" title={name}>{name} · {room.role==='spectator'?'观众':`S${room.seat+1}`}</span><span className="top-spacer"/><RoomChat transport={socket.current} room={room} connected={connected&&!revoked}/><button className="spectator-count ml-utility" aria-haspopup="dialog" onClick={()=>setShowSpectators(true)}>观众 {room.spectators?.length??0}</button><span className={`connection-status ml-status ${connected&&!revoked?'connected':''}`} role="status">{revoked?'连接失效':connected?'已连接':'重连中'}</span><button className="ml-utility" onClick={leaveScreen}>返回入口</button></header>
+  <div className="online-notices">{errorPanel}{uncertain&&<button disabled={!connected||sending.current||revoked} onClick={flush}>重试原操作</button>}</div>
   {room.game&&<MatchEffects room={room} dealMatchId={dealMatchId} enabled={animations}/>}
   {room.status==='drafting'&&room.draft&&<DraftBoard draft={room.draft} seat={watching?null:room.seat} members={room.members} serverTime={room.serverTime} busy={disabled} send={draft}/>}
   {room.role==='spectator'?room.game?<SpectatorBoard snapshot={room} animations={animations} onToggleAnimations={()=>setAnimations(!animations)} busy={disabled} onLeave={()=>send({op:'watch-leave',requestId:crypto.randomUUID()})}/>:room.status==='drafting'?null:<section className="room-lobby entry-watch"><h2>观战席 · <strong className="room-code">{room.code}</strong>{readiness}</h2>
-   <p>等房主开局吧。你可以和大家聊天，开局后还能看到所有人的手牌。</p>
    <LobbySeats room={room}/>
    {gods}
-   <div className="lobby-actions"><span>{room.mode==='team'?'双人同盟 · 随机2对2':'各自为战'}</span><button disabled={disabled} onClick={()=>send({op:'watch-leave',requestId:crypto.randomUUID()})}>离开观战</button></div></section>:room.game&&!(pre&&showLobby)&&<OnlineBoard snapshot={room} send={game} busy={disabled} onRematch={()=>setShowLobby(true)} animations={animations} onToggleAnimations={()=>setAnimations(!animations)}/>}
-  {showSpectators&&<Dialog title="观战席" onClose={()=>setShowSpectators(false)}><p>观众不占座位，可以和大家聊天，也能看到所有人的手牌。</p>{room.spectators?.length?room.spectators.map(viewer=><p key={viewer.id}>{viewer.name} · {viewer.online?'在线':'离线暂留'}</p>):<p>暂无观众</p>}</Dialog>}
+   <div className="lobby-actions"><span>{room.mode==='team'?'双人同盟 · 随机2对2':'各自为战'}</span><button className="ml-leave" disabled={disabled} onClick={()=>send({op:'watch-leave',requestId:crypto.randomUUID()})}>离开观战</button></div></section>:room.game&&!(pre&&showLobby)&&<OnlineBoard snapshot={room} send={game} busy={disabled} onRematch={()=>setShowLobby(true)} animations={animations} onToggleAnimations={()=>setAnimations(!animations)}/>}
+  {showSpectators&&<Dialog title="观战席" onClose={()=>setShowSpectators(false)}><p>观众可查看所有人的手牌。</p>{room.spectators?.length?room.spectators.map(viewer=><p key={viewer.id}>{viewer.name} · {viewer.online?'在线':'离线暂留'}</p>):<p>暂无观众</p>}</Dialog>}
   {room.role!=='spectator'&&pre&&(!room.game||showLobby)&&<section className="room-lobby"><h2>{room.status==='finished'?'再来一局':'好友房'} <strong className="room-code">{room.code}</strong>{readiness}</h2>
-   <p>等 {playerCount} 人都在线并点「准备」，房主就能开局。观众能看到所有人的手牌。</p>
    <LobbySeats room={room}/>
    {gods}
-   <div className="lobby-actions">{fourPlayers?<label>游戏模式 <select value={room.mode} disabled={!host||disabled} onChange={e=>lobby('mode',{mode:e.target.value})}><option value="ffa">各自为战</option><option value="team">双人同盟 · 随机2对2</option></select></label>:<span>各自为战 · 双人同盟仅限 4 人</span>}<button className="primary" disabled={disabled} onClick={()=>lobby('ready',{ready:!room.members[room.seat]?.ready})}>{room.members[room.seat]?.ready?'取消准备':'准备'}</button>
-    {host&&<button className="primary" disabled={disabled||!lobbyCanStart(room)} onClick={()=>lobby('start')}>开始对局</button>}{room.game&&<button onClick={()=>setShowLobby(false)}>查看上局结算</button>}<button disabled={disabled} onClick={()=>lobby('leave')}>离开房间</button></div><small>{fourPlayers?'换人或切换模式后':'换人后'}，大家要重新准备。开局前掉线，座位保留 2 分钟。掉线不会暂停倒计时。</small></section>}
+   <div className="lobby-actions">
+    {fourPlayers?<label>游戏模式 <select value={room.mode} disabled={!host||disabled} onChange={e=>lobby('mode',{mode:e.target.value})}>
+     <option value="ffa">各自为战</option><option value="team">双人同盟 · 随机2对2</option>
+    </select></label>:<span className="ml-lobby-mode">各自为战</span>}
+    {startReason&&<small id="start-reason" role="status" className="ml-start-reason">{startReason}</small>}
+    <button className="primary" disabled={disabled} onClick={()=>lobby('ready',{ready:!room.members[room.seat]?.ready})}>{room.members[room.seat]?.ready?'取消准备':'准备'}</button>
+    {host&&<button className="primary" aria-describedby={startReason?'start-reason':undefined} disabled={disabled||!lobbyCanStart(room)} onClick={()=>lobby('start')}>开始对局</button>}
+    {room.game&&<button className="ml-secondary" onClick={()=>setShowLobby(false)}>查看上局结算</button>}
+    <button className="ml-leave" disabled={disabled} onClick={()=>lobby('leave')}>离开房间</button>
+   </div>
+  </section>}
  </div>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

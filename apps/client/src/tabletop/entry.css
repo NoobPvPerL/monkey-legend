@@ -41,19 +41,11 @@
 .entry-welcome footer strong{color:#3f5745}
 .entry-welcome .error{background:#ffebd5;border-color:#cf8f77;color:#8d2e19}
 .entry-welcome .error button{color:inherit;background:none;min-width:38px;min-height:38px}
-.entry-paper button:where(:not(.entry-link,.primary,.error button)),.entry-room :is(.room-lobby,.topbar,.online-notices) button:where(:not(.primary)),.entry-room .room-lobby select{
- background:#164638;color:var(--paper);border:1px solid #68967c;box-shadow:0 2px #09291f;border-radius:7px;min-height:40px;font-size:14px;padding:8px 12px;max-width:100%
-}
+.entry-paper button,.entry-room .room-lobby button{font-size:14px;min-height:44px;padding:8px 13px;max-width:100%}
 .entry-paper button.primary,.entry-room :is(.room-lobby,.draft-confirm) button.primary{
- padding:.65em 1.35em;min-height:46px;border:1.6px solid #9b6218;border-radius:9px;
- background:linear-gradient(#ffdf8b,#ffca54);color:var(--ink);font-weight:800;letter-spacing:.04em;
- box-shadow:inset 0 2px #ffecb4,0 3px #b47422,0 5px #70420f,0 8px 6px #49300a20
+ padding:.65em 1.35em;min-height:46px;letter-spacing:.04em
 }
 .entry-paper button.primary{font-size:clamp(17px,1.4vw,23px);min-height:clamp(52px,4.35vw,72px)}
-.entry-paper button.primary:hover:not(:disabled),.entry-room :is(.room-lobby,.draft-confirm) button.primary:hover:not(:disabled){background:linear-gradient(#ffeaac,#ffd16a)}
-.entry-paper button:active:not(:disabled),.entry-room button.primary:active:not(:disabled){transform:translateY(2px)}
-.entry-paper button:focus-visible{outline:3px solid #255948;outline-offset:5px}
-.entry-paper button.entry-link{padding:6px 2px;background:transparent;border:0;color:#245343;text-decoration:underline;text-underline-offset:4px;min-height:40px;font-size:14px}
 .entry-gateway .entry-paper{padding-block:clamp(26px,3vw,45px)}
 .entry-gateway h1{font-size:clamp(35px,4vw,68px);margin-bottom:1%}
 .entry-identity{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}
@@ -76,18 +68,12 @@
 .entry-join-form input{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.32em;font-weight:700}
 .entry-join-form input::placeholder{font:400 15px sans-serif;letter-spacing:.02em}
 .entry-resume .restore-room{margin:0}
-.entry-paper .entry-resume .restore-room:not(:disabled){
- background:#f5e6bf;color:#214f41;border-color:#c2a476;box-shadow:0 2px #b8975e;font-weight:700
-}
 .entry-join{display:flex;flex-wrap:wrap;gap:10px}
 .entry-join button{flex:auto}
 .entry-resume:not(:empty){display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin:18px 0 8px}
 .entry-resume p{margin:0}
-.entry-paper button:disabled,.entry-room :is(.room-lobby,.draft-confirm) button:disabled{opacity:1;color:#554e40;background:#e1d8bd;border:1px solid #a4987c;box-shadow:none}
-.entry-paper button.entry-link:disabled{color:#6a6658;background:none;text-decoration:none;border:none}
 .entry-room.online-app{max-width:none;height:auto;overflow:visible;padding-bottom:clamp(16px,3vw,50px)}
 .entry-room.online-app .topbar{flex-wrap:wrap;background:#0d362f;height:auto;min-height:56px;padding:6px max(2.5%,(100% - 1370px)/2);gap:14px}
-.entry-room.online-app .topbar button:not(.primary){font-size:15px;min-height:42px;background:transparent;border:0;box-shadow:none;padding:5px}
 .entry-room .topbar .wordmark{font:700 29px var(--kai);color:var(--mint)}
 .entry-room .topbar .local-badge{color:var(--paper);font-size:14px;background:none;border:0;padding:0}
 .entry-room .topbar .connection-status{font-size:12px;width:auto;height:auto;background:none;color:var(--mint)}
@@ -125,7 +111,6 @@
 .entry-room .lobby-members .player.ready p{color:#1e5940;font-weight:700}
 .entry-room .lobby-actions{border-top:1px dashed #8dab95;padding-top:20px;gap:12px}
 .entry-room .lobby-actions label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%;margin-right:auto}
-.entry-room .room-lobby select:disabled{opacity:1;background:#123d34;color:#ded5ba}
 .entry-room .entry-watch .lobby-actions{justify-content:space-between;margin-bottom:0}
 .entry-room .draft-heading strong{font:700 clamp(22px,2.3vw,32px) var(--kai);overflow-wrap:anywhere}
 .entry-room .draft-progress{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:14px}
@@ -197,7 +182,6 @@
 }
 @media(max-width:660px){
  .entry-room.online-app .topbar{padding:6px 9px;gap:6px}
- .entry-room.online-app .topbar button:not(.primary){padding:6px 8px;font-size:12px}
  .entry-room.online-app .topbar .wordmark{font-size:17px}
  .entry-room.online-app :is(.room-lobby,.draft-board){width:calc(100% - 28px);padding:14px;margin-top:19px}
  .entry-room.online-app .lobby-members,.entry-room .lobby-actions{gap:9px}
@@ -258,13 +242,11 @@
  .entry-room.online-app .lobby-actions{padding-top:12px;margin-bottom:11px}
  .entry-room.online-app .topbar{gap:8px;padding:3px 10px;min-height:43px}
  .entry-room.online-app .topbar .wordmark{font-size:22px}
- .entry-room.online-app .topbar button:not(.primary){min-height:37px;font-size:13px}
  .entry-room .draft-progress{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:8px}
  .entry-room .draft-progress li{padding:7px 5px;gap:4px}
 }
 @media(max-width:365px){
  .entry-room.online-app .topbar{gap:3px;padding-inline:6px}
- .entry-room.online-app .topbar button:not(.primary){padding-inline:4px}
  .entry-room.online-app .topbar .local-badge{font-size:12px}
  .entry-room .draft-confirm{gap:6px}
 }

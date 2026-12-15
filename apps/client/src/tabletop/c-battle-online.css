@@ -34,8 +34,8 @@ body .online-app:has(#c-battle) {
 #c-battle .match-status>b {font-size:17px;min-width:3ch}
 #c-battle .match-status nav {gap:8px}
 #c-battle .match-status nav button, #c-battle .map-toolbar button, #c-battle .compact-hand header button, #c-battle .latest-action button {
-  display:inline-block; min-height:36px; height:auto; border:0; background:transparent;
-  font-size:14px; color:var(--paper); padding:2px 5px; line-height:1.3; white-space:nowrap;
+  display:inline-block; min-height:36px; height:auto;
+  font-size:14px; padding:4px 11px; line-height:1.3; white-space:nowrap;
 }
 #c-battle .latest-action {grid-area:latest;display:flex;gap:10px;align-items:center;font-size:14px}
 #c-battle .latest-action>span {display:none}

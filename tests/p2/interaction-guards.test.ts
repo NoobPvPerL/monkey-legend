@@ -55,3 +55,14 @@ it('compact actions keep card, cost, seats, actual HP, shield and full-AP semant
  expect(compactLine('S1 跑饭使整张原牌失效，返还实付3AP')).toBe('S1 跑饭：整张牌失效，退回 3 AP。');
  expect(compactLine('未知说明<原文>')).toBe('未知说明<原文>');
 });
+
+it('shows one short seat prompt and translates only known public choice events',()=>{
+ const g=snapshot().game!;
+ expect(actionBlockReason(g,1,false,1500)).toBe('等待 S1 行动');
+ g.choice={id:4,kind:'water-discard',actor:1,deadline:2200,source:undefined};
+ expect(actionBlockReason(g,0,false,1500)).toBe('等待 S2 选择');
+ expect(compactLine('S4 水母 等待选择：water-discard')).toContain('等待选择：水域弃牌');
+ expect(compactLine('S2 选择超时：runner-roll')).toBe('S2 选择超时：跑者掷骰');
+ expect(compactLine('S2 等待选择：new-kind')).toBe('S2 等待选择：new-kind');
+ expect(compactLine('聊天：等待选择：water-discard')).toBe('聊天：等待选择：water-discard');
+});

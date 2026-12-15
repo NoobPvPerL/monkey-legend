@@ -124,7 +124,7 @@ async function exercise(browser,index){
    await page.goto(origin);await enterName(i);
   }
   const host=pages[0],watch=pages[4];
-  await button(host,'创建房间 · 自动生成4位码').click();await connected(host);
+  await button(host,'创建房间').click();await connected(host);
   const code=await host.locator('.room-code').innerText();
   assert.match(code,/^\d{4}$/);
   if(mode==='team'){

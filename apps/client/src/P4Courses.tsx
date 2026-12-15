@@ -1,3 +1,5 @@
+import {LocalArt} from './local-art';
+import {useContext} from 'react';
 import {p4PlayerText} from './p4-readable';
 import type {OnlineGame,Intent} from '../../../packages/online/src/protocol';
 import {P4_D_COURSES,hasP4ARules,hasP4BRules,hasP4CRules,hasP4DRules,coursesForVersion} from '../../../packages/game-data/src/p4-courses';
@@ -32,7 +34,7 @@ export function P4CourseControls({game,seat,busy,now,send,runMode,onRunMode}:{ga
  {waiting&&<><button className="primary" disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:true})}>大逼兜 · 判定刷新</button><button disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:false})}>放弃刷新</button></>}
  </section>;
 }
-export function P4CourseRules({game}:{game:OnlineGame}){if(!hasP4ARules(game.version))return null;return <section className="p4-course-rules"><h3>{hasP4DRules(game.version)?'P4 D · 八门课程':hasP4CRules(game.version)?'P4 C · 六门课程':hasP4BRules(game.version)?'P4 B · 四门课程':'P4 A · 两门课程'}</h3><p>选完角色，先选课，再出生、发牌。你有 30 秒选一门课，也可以选「不修」。超时就算不修。大家可以选同一门课，选好后不能换，也不能交易。课程不占牌堆里的 191 张基础牌（共 76 种）。</p>
+export function P4CourseRules({game}:{game:OnlineGame}){const localArt=useContext(LocalArt);if(!hasP4ARules(game.version))return null;return <section className="p4-course-rules"><h3>{hasP4DRules(game.version)?'P4 D · 八门课程':hasP4CRules(game.version)?'P4 C · 六门课程':hasP4BRules(game.version)?'P4 B · 四门课程':'P4 A · 两门课程'}</h3><p>选完角色，先选课，再出生、发牌。你有 30 秒选一门课，也可以选「不修」。超时就算不修。大家可以选同一门课，选好后不能换，也不能交易。课程不占牌堆里的 191 张基础牌（共 76 种）。</p>
  <p>用技能或课程不会重置 60 秒倒计时。被封技时不能主动使用课程，已经生效的效果不会消失。JJ 的减费也适用于原本要花 AP 的课程，具体看按钮上的费用。黄虫不能复制课程。角色对主动技或常驻效果的免疫，也适用于同类课程。</p>
  {Object.values(coursesForVersion(game.version)).map(c=><p key={c.id}><strong>{c.name}：</strong>{p4PlayerText(c.id,c.text)}</p>)}
  <h4>遇到这些情况怎么算？</h4>
@@ -51,5 +53,5 @@ export function P4CourseRules({game}:{game:OnlineGame}){if(!hasP4ARules(game.ver
   <p>通校：没选这门课，也能被推或撞进学府。出生、复活和重返地图时，仍按各自的规则选位置。要把选了通校的人强行移出学府，得先征求本人同意。30 秒没答复就算拒绝。</p>
   <p>洗澡：阵营和队伍恢复到开局时的样子。它不会取消技能、毒圈或轰炸造成的扣血，也不影响课程、全图地形和别人的范围效果。</p>
  </>}
- {Object.values(coursesForVersion(game.version)).map(c=><details key={c.id}><summary>{c.name}原始牌面</summary><img style={{maxWidth:'100%',width:360}} src={`/references/${c.id}.jpg`} alt={`${c.name}原始牌面`}/></details>)}</section>;}
+ {Object.values(coursesForVersion(game.version)).map(c=><details key={c.id}><summary>{c.name}原始牌面</summary><img style={{maxWidth:'100%',width:360}} src={localArt?localArt[c.id]:`/references/${c.id}.jpg`} alt={`${c.name}原始牌面`}/></details>)}</section>;}
 export function P4CourseBadge({id}:{id?:CourseId|null}){return <small className="p4-course-badge">课程：{id?P4_D_COURSES[id].name:'不修'}</small>;}
