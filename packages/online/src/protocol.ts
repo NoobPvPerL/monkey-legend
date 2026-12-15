@@ -4,11 +4,16 @@ import type {stage4Actions} from '../../game-core/src/stage4-view';
 import type {stage3Actions} from '../../game-core/src/stage3-engine';
 import type {DraftView} from '../../game-core/src/draft';
 
+export const PLAYER_COUNTS=[2,3,4] as const;
+export type PlayerCount=typeof PLAYER_COUNTS[number];
+
 export type OnlineGame = ReturnType<typeof publicView> & {actions:{targets:Record<string,number[]>;steps:string[];stage3?:ReturnType<typeof stage3Actions>;stage4?:ReturnType<typeof stage4Actions>}};
 export interface Member {id:string;seat:number;name:string;ready:boolean;online:boolean}
 export interface Spectator {id:string;name:string;online:boolean}
 export interface Snapshot {
  protocol:1;roomId:string;code:string;status:'lobby'|'drafting'|'playing'|'finished'|'closed';mode:'ffa'|'team';host:string|null;
+ /** Absent on snapshots produced before variable-size friends rooms; those are four-seat rooms. */
+ playerCount?:PlayerCount;
  members:(Member|null)[];roomRevision:number;matchId:string|null;seat:number;memberId:string;epoch:number;serverTime:number;game:OnlineGame|null;
  role?:'player';spectators?:Spectator[];
  godsEnabled?:boolean;
@@ -27,7 +32,7 @@ const token=z.string().regex(/^[a-f0-9]{64}$/);
 const requestId=z.string().regex(/^[A-Za-z0-9_-]{1,100}$/);
 const revision=z.number().int().nonnegative();
 export const attachSchema=z.discriminatedUnion('op',[
- z.strictObject({op:z.literal('create'),name,token,requestId}),
+ z.strictObject({op:z.literal('create'),name,token,requestId,playerCount:z.literal(PLAYER_COUNTS).optional()}),
  z.strictObject({op:z.literal('join'),name,token,requestId,code:z.string().regex(/^\d{4}$/)}),
  z.strictObject({op:z.literal('resume'),name,token,roomId:z.uuid()}),
  z.strictObject({op:z.literal('watch'),name,token,requestId,code:z.string().regex(/^\d{4}$/)}),

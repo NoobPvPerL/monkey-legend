@@ -40,7 +40,7 @@ body .online-app:has(#c-battle) {
 #c-battle .latest-action {grid-area:latest;display:flex;gap:10px;align-items:center;font-size:14px}
 #c-battle .latest-action>span {display:none}
 #c-battle .latest-action p {font-size:inherit;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
-#c-battle .compact-roster {grid-area:roster;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;overflow:visible;height:auto}
+#c-battle .compact-roster {grid-area:roster;display:grid;grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:12px;overflow:visible;height:auto}
 #c-battle .compact-player {
   --seat-color:#216cab; position:relative; padding:8px 8px 8px clamp(56px,5vw,76px);
   display:flex; flex-direction:column; justify-content:center; gap:3px;
@@ -159,7 +159,7 @@ body .online-app:has(#c-battle) {
   #c-battle .compact-cards, #c-battle .compact-cards:not(:has(>:nth-child(3))) {
     grid-template-rows:var(--card-h); grid-auto-columns:calc((100% - 18px)/4); gap:6px;
   }
-  #c-battle .spectator-tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #c-battle .spectator-tabs {grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr))}
   #c-battle .compact-card {padding:5px;gap:1px}
   #c-battle .compact-card strong {font-size:15px}
   #c-battle .compact-card>span, #c-battle .compact-card small {font-size:11px}

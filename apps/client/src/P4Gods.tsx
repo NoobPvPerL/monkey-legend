@@ -3,6 +3,7 @@ import {useState} from 'react';
 import {cardForVersion,definitionId,hasP4G1Rules,hasP4G2Rules,hasP4G3Rules,hasP4G4Rules,enabledGodIdsForVersion,isP4PlayableGod,runtimeForVersion} from '../../../packages/game-data/src/index';
 import type {Intent,OnlineGame,RoomSnapshot} from '../../../packages/online/src/protocol';
 import Dialog from './Dialog';
+import {roomPlayerCount} from './room-size';
 import {G2Rules} from './P4GodsG2';
 import {G4Rules} from './P4GodsG4';
 import {G3Rules} from './P4GodsG3';
@@ -10,8 +11,13 @@ import {CURRENT_RULE_VERSION} from '../../../packages/online/src/version';
 import {imagineBlockReason} from './p4-god-guards';
 
 export function GodLobby({room,disabled,configure}:{room:RoomSnapshot;disabled:boolean;configure:(enabled:boolean)=>void}){
+ if(room.status!=='lobby'&&room.status!=='finished')return null;
+ if(roomPlayerCount(room)<4)return <section className="g1-lobby" data-enabled={false} aria-label="角色池">
+  <span className="g1-seal" aria-hidden="true">神</span>
+  <div><strong>普通角色池</strong><p>神牌混选仅限 4 人房。</p></div>
+ </section>;
  // An old server omits this capability. Never treat omission as permission to configure.
- if(typeof room.godsEnabled!=='boolean'||(room.status!=='lobby'&&room.status!=='finished'))return null;
+ if(typeof room.godsEnabled!=='boolean')return null;
  const enabled=room.godsEnabled,host=room.status==='lobby'&&room.role!=='spectator'&&room.host===room.memberId;
  const version=room.game?.version??room.draft?.catalogVersion??CURRENT_RULE_VERSION,g2=hasP4G2Rules(version),g3=hasP4G3Rules(version),g4=hasP4G4Rules(version);
  return <section className="g1-lobby" data-enabled={enabled} aria-label="角色池">

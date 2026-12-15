@@ -157,3 +157,7 @@ vite.config.ts.timestamp-*
 /server-dist/
 /config/workbuddy-public.json
 /.release-cache/
+
+# Embedded friends server: local sessions and optional public host setting
+/data/
+/config/friends.json

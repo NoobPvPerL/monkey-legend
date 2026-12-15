@@ -58,6 +58,17 @@
 .entry-gateway h1{font-size:clamp(35px,4vw,68px);margin-bottom:1%}
 .entry-identity{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}
 .entry-identity button{flex:none}
+.entry-player-count{margin:0 0 12px;padding:0;border:0;min-width:0}
+.entry-player-count legend{font-size:14px;font-weight:800;margin-bottom:6px}
+.entry-player-count>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.entry-player-count label{min-height:39px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #a79872;background:#fff8e3;color:#224a3c;border-radius:7px;font-size:14px;font-weight:700;cursor:pointer}
+.entry-player-count label:has(:checked){border-color:#2b6550;background:#e1edda;box-shadow:inset 0 0 0 1px #2b6550}
+.entry-player-count label:has(:disabled){opacity:.72;cursor:default}
+.entry-player-count input[type=radio]{width:16px;height:16px;margin:0;padding:0;flex:none;box-shadow:none;accent-color:#255948}
+.entry-player-count input[type=radio]:focus-visible{outline:2px solid #255948;outline-offset:2px;box-shadow:none}
+.entry-player-count p{margin:6px 0 0;font-size:12px;line-height:1.4;color:#625e4e}
+.online-app[data-player-count="2"]{--room-columns:2}
+.online-app[data-player-count="3"]{--room-columns:3}
 .entry-gateway .primary{width:100%;font-size:clamp(16px,1.2vw,20px)}
 .entry-gateway .online-label{margin:25px 0 12px}
 .entry-gateway footer{margin-top:12px}
@@ -91,7 +102,7 @@
 .entry-room .room-code{font:700 1em Georgia,serif;letter-spacing:.12em;color:var(--mint);font-variant-numeric:tabular-nums}
 .entry-ready{margin-left:auto;font:700 clamp(15px,1.5vw,21px) sans-serif;color:var(--mint)}
 .entry-room.online-app .room-lobby>p,.entry-room .room-lobby small{font-size:14px}
-.entry-room.online-app .lobby-members{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.entry-room.online-app .lobby-members{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:14px}
 .entry-room .lobby-members .player,.entry-room .draft-progress li,.entry-room .draft-candidate{
  position:relative;background:linear-gradient(120deg,#fffdf1,var(--paper) 55%,#f8e9c7);
  color:var(--ink);border:2px solid #dec795;border-radius:10px;box-shadow:0 4px #092b23
@@ -117,7 +128,7 @@
 .entry-room .room-lobby select:disabled{opacity:1;background:#123d34;color:#ded5ba}
 .entry-room .entry-watch .lobby-actions{justify-content:space-between;margin-bottom:0}
 .entry-room .draft-heading strong{font:700 clamp(22px,2.3vw,32px) var(--kai);overflow-wrap:anywhere}
-.entry-room .draft-progress{gap:14px}
+.entry-room .draft-progress{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:14px}
 .entry-room .draft-progress .current{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),0 4px #092b23}
 .entry-room .draft-progress div>*{display:block}
 .entry-room .draft-progress div span{font-size:14px;color:#625a48}
@@ -236,7 +247,7 @@
  .entry-gateway .online-label{margin-top:15px}
  .entry-welcome input,.entry-welcome button.primary{height:42px;min-height:42px}
  .entry-welcome footer{margin-top:18px;padding-top:8px;line-height:1.5}
- .entry-room.online-app .lobby-members{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .entry-room.online-app .lobby-members{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr))}
  .entry-room .entry-pawn{width:30px}
  .entry-room .draft-confirm{padding:5px 0 10px;flex-wrap:nowrap}
  .entry-room .draft-confirm p,.entry-room .draft-confirm button{width:auto;flex:0 1 auto}
@@ -248,7 +259,7 @@
  .entry-room.online-app .topbar{gap:8px;padding:3px 10px;min-height:43px}
  .entry-room.online-app .topbar .wordmark{font-size:22px}
  .entry-room.online-app .topbar button:not(.primary){min-height:37px;font-size:13px}
- .entry-room .draft-progress{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .entry-room .draft-progress{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:8px}
  .entry-room .draft-progress li{padding:7px 5px;gap:4px}
 }
 @media(max-width:365px){
