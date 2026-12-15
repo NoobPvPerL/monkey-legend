@@ -3,7 +3,9 @@ import {readFile} from 'node:fs/promises';
 import {database} from './database';
 import {createGame,dispatch,publicView} from '../../packages/game-core/src/index';
 import {createStage3Draft} from '../../packages/game-core/src/draft';
-import {databaseReady} from '../../packages/online/src/version';
+import {databaseReady as currentDatabaseReady} from '../../packages/online/src/version';
+// Frozen P3 v20 readiness remains explicit even when the application default advances.
+const databaseReady=(h:unknown)=>currentDatabaseReady(h,{ruleVersion:'web-v0.1.20',engineRevision:31,stage4:true});
 import {dwFixture} from './p3-dadiwen-fixture';
 import {commandSchema} from '../../packages/online/src/protocol';
 const db=await database(undefined,30);afterAll(()=>db.close());

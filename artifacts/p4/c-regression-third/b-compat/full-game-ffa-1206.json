@@ -1,0 +1,32 @@
+{
+  "scope": "P4 B v22/033 isolated normal factory; full TS/SQL state per command; no production deployment",
+  "mode": "ffa",
+  "seed": 1206,
+  "characters": [
+    "character-035",
+    "character-036",
+    "character-016",
+    "character-024"
+  ],
+  "commands": 91,
+  "rounds": 8,
+  "entities": 191,
+  "allCommandsCompared": true,
+  "winners": [
+    2
+  ],
+  "events": 212,
+  "choiceResolutionsAndSkills": {
+    "h-birth": 1,
+    "water-discard": 1,
+    "skill:quote-cost": 6,
+    "course:execute": 1,
+    "course-refresh": 1,
+    "course:rage": 1,
+    "card-counter": 6,
+    "discard": 3,
+    "response": 1,
+    "egg-move": 5,
+    "forced-card": 2
+  }
+}

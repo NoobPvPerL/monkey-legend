@@ -1,0 +1,40 @@
+{
+  "scope": "P4 B v22/033 isolated normal factory; full TS/SQL state per command; no production deployment",
+  "mode": "ffa",
+  "seed": 1210,
+  "characters": [
+    "character-050",
+    "character-011",
+    "character-021",
+    "character-034"
+  ],
+  "commands": 139,
+  "rounds": 7,
+  "entities": 191,
+  "allCommandsCompared": true,
+  "winners": [
+    1
+  ],
+  "events": 328,
+  "choiceResolutionsAndSkills": {
+    "skill:quote-cost": 21,
+    "course:rage": 3,
+    "course:military": 4,
+    "skill:circle": 7,
+    "g-food": 1,
+    "h-circle-pay": 2,
+    "board-return": 1,
+    "skill:ren": 2,
+    "h-ren-gear": 2,
+    "gear-loss": 2,
+    "discard": 9,
+    "h-equip-draw": 4,
+    "forced-card": 2,
+    "gear-react": 3,
+    "course:execute": 2,
+    "course-refresh": 2,
+    "water-discard": 1,
+    "card-counter": 1,
+    "h-ren-expel": 2
+  }
+}

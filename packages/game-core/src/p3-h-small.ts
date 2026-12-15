@@ -31,7 +31,7 @@ export function hSmallChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,no
  if(!hEnabled(s.version)||s.choice?.kind!=='h-small')return false;
  const a=s.choice.actor,t=s.choice.source!;
  if(!timeout&&cmd.accept&&allowed(s,a,t)){
-  const roll=p.die(s,'小',a);
+  const roll=p.die(s,'小',a,'judgment');
   if(roll<=3)s.queue.unshift(...p.damage(s,[{source:a,target:t,amount:1,category:'response'}]));
   else{let count=0;for(let n=0;n<2&&s.players[t].hand.length;n++){const hand=s.players[t].hand;s.players[a].hand.push(hand.splice(integer(s.random,hand.length),1)[0]);count++;}p.emit(s,'transfer',`S${a+1} 小：从S${t+1}随机拿${count}张`);}
  }return true;

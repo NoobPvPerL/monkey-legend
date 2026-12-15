@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-24T08:25:14.850Z",
+  "from": 33,
+  "to": 34,
+  "atomicFaultRollback": true,
+  "reapply": true,
+  "roomsAndReceiptsPreserved": true,
+  "savedDraftCompletedAs": "web-v0.1.22",
+  "productionAccess": false
+}

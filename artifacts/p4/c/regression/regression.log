@@ -1,0 +1,503 @@
+
+ RUN  v5.0.5 D:/Users/20753/Desktop/应猴传说/monkey-legend-p4
+
+ ✓ tests/p2/p3-dadiwen-full-game.test.ts (26 tests) 183474ms
+   ✓ dadiwen complete191-card ffa seed42 settles with matching TS/SQL at every command 8598ms
+   ✓ dadiwen complete191-card ffa seed917 settles with matching TS/SQL at every command 5472ms
+   ✓ dadiwen complete191-card ffa seed1201 settles with matching TS/SQL at every command 4772ms
+   ✓ dadiwen complete191-card ffa seed1202 settles with matching TS/SQL at every command 9139ms
+   ✓ dadiwen complete191-card ffa seed1203 settles with matching TS/SQL at every command 6291ms
+   ✓ dadiwen complete191-card ffa seed1204 settles with matching TS/SQL at every command 6885ms
+   ✓ dadiwen complete191-card ffa seed1205 settles with matching TS/SQL at every command 9829ms
+   ✓ dadiwen complete191-card ffa seed1206 settles with matching TS/SQL at every command 4590ms
+   ✓ dadiwen complete191-card ffa seed1207 settles with matching TS/SQL at every command 9974ms
+   ✓ dadiwen complete191-card ffa seed1208 settles with matching TS/SQL at every command 8157ms
+   ✓ dadiwen complete191-card ffa seed1209 settles with matching TS/SQL at every command 6900ms
+   ✓ dadiwen complete191-card ffa seed1210 settles with matching TS/SQL at every command 9286ms
+   ✓ dadiwen complete191-card ffa seed1211 settles with matching TS/SQL at every command 7944ms
+   ✓ dadiwen complete191-card team seed42 settles with matching TS/SQL at every command 7512ms
+   ✓ dadiwen complete191-card team seed917 settles with matching TS/SQL at every command 4221ms
+   ✓ dadiwen complete191-card team seed1201 settles with matching TS/SQL at every command 5192ms
+   ✓ dadiwen complete191-card team seed1202 settles with matching TS/SQL at every command 10170ms
+   ✓ dadiwen complete191-card team seed1203 settles with matching TS/SQL at every command 13141ms
+   ✓ dadiwen complete191-card team seed1204 settles with matching TS/SQL at every command 6188ms
+   ✓ dadiwen complete191-card team seed1205 settles with matching TS/SQL at every command 9852ms
+   ✓ dadiwen complete191-card team seed1206 settles with matching TS/SQL at every command 3722ms
+   ✓ dadiwen complete191-card team seed1207 settles with matching TS/SQL at every command 3819ms
+   ✓ dadiwen complete191-card team seed1208 settles with matching TS/SQL at every command 4596ms
+   ✓ dadiwen complete191-card team seed1209 settles with matching TS/SQL at every command 2503ms
+   ✓ dadiwen complete191-card team seed1210 settles with matching TS/SQL at every command 6957ms
+   ✓ dadiwen complete191-card team seed1211 settles with matching TS/SQL at every command 7742ms
+ ✓ tests/p2/p3-h-install-plan.test.ts (17 tests) 188574ms
+   ✓ actual one-statement package plan 18→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 14502ms
+   ✓ actual one-statement package plan 19→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 14394ms
+   ✓ actual one-statement package plan 20→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 13009ms
+   ✓ actual one-statement package plan 21→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 14216ms
+   ✓ actual one-statement package plan 22→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 13307ms
+   ✓ actual one-statement package plan 23→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 12674ms
+   ✓ actual one-statement package plan 24→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 12661ms
+   ✓ actual one-statement package plan 25→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 12079ms
+   ✓ actual one-statement package plan 26→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 11806ms
+   ✓ actual one-statement package plan 27→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 13258ms
+   ✓ actual one-statement package plan 28→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 11721ms
+   ✓ actual one-statement package plan 29→030 rolls back, repeats and preserves saved room/draft/identities/receipts/catalogs 11049ms
+   ✓ schema1 005—030 single-statement plan upgrades atomically and repeats without reinitialization 18521ms
+   ✓ fresh000—030 install-one-statement.sql plan reaches full H readiness 6964ms
+   ✓ fresh000—030 install.sql plan reaches full H readiness 6677ms
+   ✓ upgrade minimum-baseline guard rejects a stale database before installing successor objects 1728ms
+ ✓ tests/p2/p3-h-activated-full-game.test.ts (26 tests) 167272ms
+   ✓ activated complete191-card ffa seed42 settles with matching TS/SQL at every command 12265ms
+   ✓ activated complete191-card ffa seed917 settles with matching TS/SQL at every command 5025ms
+   ✓ activated complete191-card ffa seed1201 settles with matching TS/SQL at every command 5240ms
+   ✓ activated complete191-card ffa seed1202 settles with matching TS/SQL at every command 9736ms
+   ✓ activated complete191-card ffa seed1203 settles with matching TS/SQL at every command 8466ms
+   ✓ activated complete191-card ffa seed1204 settles with matching TS/SQL at every command 6977ms
+   ✓ activated complete191-card ffa seed1205 settles with matching TS/SQL at every command 9417ms
+   ✓ activated complete191-card ffa seed1206 settles with matching TS/SQL at every command 4009ms
+   ✓ activated complete191-card ffa seed1207 settles with matching TS/SQL at every command 9122ms
+   ✓ activated complete191-card ffa seed1208 settles with matching TS/SQL at every command 7236ms
+   ✓ activated complete191-card ffa seed1209 settles with matching TS/SQL at every command 6159ms
+   ✓ activated complete191-card ffa seed1210 settles with matching TS/SQL at every command 8251ms
+   ✓ activated complete191-card ffa seed1211 settles with matching TS/SQL at every command 7051ms
+   ✓ activated complete191-card team seed42 settles with matching TS/SQL at every command 6149ms
+   ✓ activated complete191-card team seed917 settles with matching TS/SQL at every command 3792ms
+   ✓ activated complete191-card team seed1201 settles with matching TS/SQL at every command 6915ms
+   ✓ activated complete191-card team seed1202 settles with matching TS/SQL at every command 8031ms
+   ✓ activated complete191-card team seed1203 settles with matching TS/SQL at every command 3537ms
+   ✓ activated complete191-card team seed1204 settles with matching TS/SQL at every command 5557ms
+   ✓ activated complete191-card team seed1205 settles with matching TS/SQL at every command 8608ms
+   ✓ activated complete191-card team seed1206 settles with matching TS/SQL at every command 3263ms
+   ✓ activated complete191-card team seed1207 settles with matching TS/SQL at every command 3380ms
+   ✓ activated complete191-card team seed1208 settles with matching TS/SQL at every command 4079ms
+   ✓ activated complete191-card team seed1209 settles with matching TS/SQL at every command 2273ms
+   ✓ activated complete191-card team seed1210 settles with matching TS/SQL at every command 5994ms
+   ✓ activated complete191-card team seed1211 settles with matching TS/SQL at every command 6724ms
+ ✓ tests/p2/p3-h-full-game.test.ts (26 tests) 166624ms
+   ✓ private complete191-card ffa seed42 settles with matching TS/SQL at every command 12211ms
+   ✓ private complete191-card ffa seed917 settles with matching TS/SQL at every command 5119ms
+   ✓ private complete191-card ffa seed1201 settles with matching TS/SQL at every command 5122ms
+   ✓ private complete191-card ffa seed1202 settles with matching TS/SQL at every command 9681ms
+   ✓ private complete191-card ffa seed1203 settles with matching TS/SQL at every command 8632ms
+   ✓ private complete191-card ffa seed1204 settles with matching TS/SQL at every command 6878ms
+   ✓ private complete191-card ffa seed1205 settles with matching TS/SQL at every command 9252ms
+   ✓ private complete191-card ffa seed1206 settles with matching TS/SQL at every command 4001ms
+   ✓ private complete191-card ffa seed1207 settles with matching TS/SQL at every command 9079ms
+   ✓ private complete191-card ffa seed1208 settles with matching TS/SQL at every command 7208ms
+   ✓ private complete191-card ffa seed1209 settles with matching TS/SQL at every command 6087ms
+   ✓ private complete191-card ffa seed1210 settles with matching TS/SQL at every command 8242ms
+   ✓ private complete191-card ffa seed1211 settles with matching TS/SQL at every command 6989ms
+   ✓ private complete191-card team seed42 settles with matching TS/SQL at every command 6117ms
+   ✓ private complete191-card team seed917 settles with matching TS/SQL at every command 3808ms
+   ✓ private complete191-card team seed1201 settles with matching TS/SQL at every command 6895ms
+   ✓ private complete191-card team seed1202 settles with matching TS/SQL at every command 8007ms
+   ✓ private complete191-card team seed1203 settles with matching TS/SQL at every command 3510ms
+   ✓ private complete191-card team seed1204 settles with matching TS/SQL at every command 5573ms
+   ✓ private complete191-card team seed1205 settles with matching TS/SQL at every command 8547ms
+   ✓ private complete191-card team seed1206 settles with matching TS/SQL at every command 3264ms
+   ✓ private complete191-card team seed1207 settles with matching TS/SQL at every command 3403ms
+   ✓ private complete191-card team seed1208 settles with matching TS/SQL at every command 4042ms
+   ✓ private complete191-card team seed1209 settles with matching TS/SQL at every command 2267ms
+   ✓ private complete191-card team seed1210 settles with matching TS/SQL at every command 5957ms
+   ✓ private complete191-card team seed1211 settles with matching TS/SQL at every command 6715ms
+ ✓ tests/p4/full-game-b.test.ts (12 tests) 113098ms
+   ✓ p4-b complete191-card ffa seed42 settles with matching TS/SQL at every command 7632ms
+   ✓ p4-b complete191-card ffa seed1201 settles with matching TS/SQL at every command 5530ms
+   ✓ p4-b complete191-card ffa seed1202 settles with matching TS/SQL at every command 4246ms
+   ✓ p4-b complete191-card ffa seed1204 settles with matching TS/SQL at every command 8146ms
+   ✓ p4-b complete191-card ffa seed1206 settles with matching TS/SQL at every command 5311ms
+   ✓ p4-b complete191-card ffa seed1210 settles with matching TS/SQL at every command 8924ms
+   ✓ p4-b complete191-card team seed42 settles with matching TS/SQL at every command 6198ms
+   ✓ p4-b complete191-card team seed1201 settles with matching TS/SQL at every command 8618ms
+   ✓ p4-b complete191-card team seed1202 settles with matching TS/SQL at every command 35761ms
+   ✓ p4-b complete191-card team seed1204 settles with matching TS/SQL at every command 4920ms
+   ✓ p4-b complete191-card team seed1206 settles with matching TS/SQL at every command 5970ms
+   ✓ p4-b complete191-card team seed1210 settles with matching TS/SQL at every command 11827ms
+ ✓ tests/p4/full-game-c.test.ts (12 tests) 129459ms
+   ✓ p4-c complete191-card ffa seed42 settles with matching TS/SQL at every command 7091ms
+   ✓ p4-c complete191-card ffa seed1201 settles with matching TS/SQL at every command 9633ms
+   ✓ p4-c complete191-card ffa seed1202 settles with matching TS/SQL at every command 45506ms
+   ✓ p4-c complete191-card ffa seed1204 settles with matching TS/SQL at every command 5972ms
+   ✓ p4-c complete191-card ffa seed1206 settles with matching TS/SQL at every command 5466ms
+   ✓ p4-c complete191-card ffa seed1210 settles with matching TS/SQL at every command 8007ms
+   ✓ p4-c complete191-card team seed42 settles with matching TS/SQL at every command 6429ms
+   ✓ p4-c complete191-card team seed1201 settles with matching TS/SQL at every command 13479ms
+   ✓ p4-c complete191-card team seed1202 settles with matching TS/SQL at every command 12955ms
+   ✓ p4-c complete191-card team seed1204 settles with matching TS/SQL at every command 6226ms
+   ✓ p4-c complete191-card team seed1206 settles with matching TS/SQL at every command 4587ms
+   ✓ p4-c complete191-card team seed1210 settles with matching TS/SQL at every command 4091ms
+ ✓ tests/p2/p3-h-upgrade.test.ts (23 tests) 46221ms
+   ✓ 029→030 rolls back atomically, installs repeatedly, preserves the saved v18 room/draft/receipts and all predecessor catalogs 5358ms
+   ✓ normal H ffa draft/new-game parity seed1 4169ms
+   ✓ normal H ffa draft/new-game parity seed42 4112ms
+   ✓ normal H ffa draft/new-game parity seed917 4122ms
+   ✓ normal H team draft/new-game parity seed1 3482ms
+   ✓ normal H team draft/new-game parity seed42 3491ms
+   ✓ normal H team draft/new-game parity seed917 3473ms
+   ✓ all nine H roles remain selectable;035 bypasses fixed birth capacity while041 keeps it 11130ms
+   ✓ normal public room selection uses H without a test profile or state injection 4778ms
+   ✓ owner-arranged H freeze uses the authenticated RPC, charges once and rejects forged/stale/wrong-seat intents 509ms
+   ✓ owner-arranged H035 RPC birth remains private, resumes once after save and keeps the original hand/deadline contract 573ms
+ ✓ tests/p4/full-game.test.ts (12 tests) 75948ms
+   ✓ p4-a complete191-card ffa seed42 settles with matching TS/SQL at every command 7120ms
+   ✓ p4-a complete191-card ffa seed1201 settles with matching TS/SQL at every command 10849ms
+   ✓ p4-a complete191-card ffa seed1202 settles with matching TS/SQL at every command 4812ms
+   ✓ p4-a complete191-card ffa seed1204 settles with matching TS/SQL at every command 5138ms
+   ✓ p4-a complete191-card ffa seed1206 settles with matching TS/SQL at every command 4016ms
+   ✓ p4-a complete191-card ffa seed1210 settles with matching TS/SQL at every command 10877ms
+   ✓ p4-a complete191-card team seed42 settles with matching TS/SQL at every command 3033ms
+   ✓ p4-a complete191-card team seed1201 settles with matching TS/SQL at every command 4465ms
+   ✓ p4-a complete191-card team seed1202 settles with matching TS/SQL at every command 8927ms
+   ✓ p4-a complete191-card team seed1204 settles with matching TS/SQL at every command 4406ms
+   ✓ p4-a complete191-card team seed1206 settles with matching TS/SQL at every command 2365ms
+   ✓ p4-a complete191-card team seed1210 settles with matching TS/SQL at every command 9922ms
+ ✓ tests/p2/p3-g-runtime.test.ts (99 tests) 24567ms
+   ✓ real Haki dispatch traverses two people, persists both choices, and settles the original cost 3326ms
+   ✓ real Haki native leap crosses a water occupant and a bank occupant with original step count 1967ms
+   ✓ real Haki timeout and invalid stopping preserve the temporary occupied state, then return safely on60s expiry 511ms
+   ✓ real Haki damage triggers potato relocation before saved path resumes 1325ms
+   ✓ real Haki lethal reflection ends the movement, while egg waits for the completed segment 2050ms
+   ✓ real player projection and legal actions match TS for Cube restrictions and invisible targets 559ms
+   ✓ real paired Guan injury rechecks current cells separately after each response 401ms
+   ✓ real G paired installation agrees for every equipment identity including snapshotted Bob copying 4116ms
+   ✓ isolated public RPC authenticates G replacement intents, rejects authoritative input and preserves exact retry receipts 514ms
+   ✓ real prime logical identity matrix basic-013 跑操 573ms
+ ✓ tests/p2/p3-g-upgrade.test.ts (4 tests) 26058ms
+   ✓ 028→029 is atomic/idempotent and preserves the saved room, draft and all predecessor profiles 5759ms
+   ✓ G normal draft generation, capacity filtering and new-game factories match in FFA/team 19858ms
+ ✓ tests/p4/rpc-upgrade-c.test.ts (5 tests) 23613ms
+   ✓ 033→034 atomic rollback/reapply preserves rooms, identities, receipts, catalog and saved v21 draft 4948ms
+   ✓ actual public RPC new draft offers6+none, keeps candidates private and entersv22 after8picks 4597ms
+   ✓ C health fails closed on missing graph helpers and catalog drift; roles cannot call private functions 838ms
+   ✓ C actual public RPC run response rejects forgeries, replays once and keeps private cells/frame hidden 12336ms
+   ✓ C actual rescue RPC survives resume and heals before death cleanup without leaking suspended damage 852ms
+ ✓ tests/p2/p3-e-full-game.test.ts (4 tests) 25850ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 6146ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 7268ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 6696ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 5730ms
+ ✓ tests/p2/install.test.ts (3 tests) 24891ms
+   ✓ P2-I01 entire owner migration is atomic and fails closed without WorkBuddy roles 1777ms
+   ✓ P2-I02 full install and read-only verification work; reapply preserves room and identity 15525ms
+   ✓ P2-I03 one prepared DO statement installs atomically on the WorkBuddy single-statement SQL channel 7587ms
+ ✓ tests/p2/p3-h-041.test.ts (32 tests) 22463ms
+   ✓ small basic walking can stop sharing one normal token, and decline preserves movement and budget 791ms
+   ✓ crossing final die1 resolves ordinary damage or at most two random cards 1621ms
+   ✓ crossing final die2 resolves ordinary damage or at most two random cards 1573ms
+   ✓ crossing final die3 resolves ordinary damage or at most two random cards 1474ms
+   ✓ crossing final die4 resolves ordinary damage or at most two random cards 1750ms
+   ✓ crossing final die5 resolves ordinary damage or at most two random cards 1456ms
+   ✓ crossing final die6 resolves ordinary damage or at most two random cards 1453ms
+   ✓ each person is offered only once in the same basic move even after declining and walking back 1549ms
+   ✓ 011 suppresses new crossing judgement but persistent sharing remains legal 524ms
+   ✓ small native water leap crosses water and bank roles in actual path order 779ms
+   ✓ unanswered small judgement times out without rolling and resumes submitted path 1449ms
+   ✓ small normal damage respects shield and active skill immunity 1015ms
+   ✓ small stolen cards still trigger Xiao overflow and preserve191 entities 575ms
+   ✓ programming small die uses the moved skill owner, JSON resumes and applies final value once 541ms
+   ✓ retaliation eliminating small stops the queued walk before any dead token movement 1017ms
+   ✓ circle boundary false gates small before crossing judgement and sharing 1402ms
+   ✓ circle boundary true gates small before crossing judgement and sharing 1432ms
+ ✓ tests/p2/playtest-full-game.test.ts (4 tests) 21677ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 4127ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 6192ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 6234ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 5117ms
+ ✓ tests/p2/p3-g-full-game.test.ts (4 tests) 21595ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 3188ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 10099ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 2793ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 5503ms
+ ✓ tests/p4/courses-c.test.ts (16 tests) 16711ms
+   ✓ C free run pays2, uses current regional range, no basic movement/AP fee and no clock refresh 419ms
+   ✓ C rejects occupied/out-of-range/forged run atomically and active seal applies 528ms
+   ✓ C escaping a single-target card precedes its die, discards it and refunds exact original fee 2667ms
+   ✓ C original caster with an available course can chase once and preserve original card effect 4280ms
+   ✓ C environment escape occurs after bombs are fixed and before exposure/hits, without a second bomb roll 2197ms
+   ✓ C a partial group miss cancels only the escaped target and never refunds a still-effective card 2228ms
+   ✓ C Huangchong both logical copies share one escape opportunity and refund original fee once 2594ms
+   ✓ C read-only SQL audit validates23 catalog snapshots,6courses and private helper permissions 752ms
+ ✓ tests/p2/p3-full-game.test.ts (4 tests) 16775ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 4164ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 2711ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 5832ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 4057ms
+ ✓ tests/p2/p3-c-full-game.test.ts (4 tests) 16065ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 4286ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 6127ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 2446ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 3193ms
+ ✓ tests/p2/exercise-full-game.test.ts (4 tests) 15691ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 3921ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 4093ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 4640ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 3028ms
+ ✓ tests/p2/stage4-full-game.test.ts (4 tests) 13851ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 3756ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 2746ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 4685ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 2657ms
+ ✓ tests/p2/persistence.test.ts (1 test) 12462ms
+   ✓ P2-P01 separate Node processes reopen durable PostgreSQL state, preserve identity/random and catch up deadlines 12461ms
+ ✓ tests/p2/p3-d-draft.test.ts (4 tests) 14388ms
+   ✓ full FFA/team drafts filter filled spawn regions and every completed combination starts identically in TS/SQL 10775ms
+   ✓ custom pools are checked before RNG: no accepted path can leave fewer than three candidates 1189ms
+   ✓ installing026 leaves saved v14 draft creation and timeout RNG unchanged 2392ms
+ ✓ tests/p2/p3-f-full-game.test.ts (4 tests) 11613ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 4224ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 2614ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 2412ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 2351ms
+ ✓ tests/p2/card-feedback-full-game.test.ts (4 tests) 11551ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 2362ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 3950ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 1706ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 3524ms
+ ✓ tests/p2/p3-d-full-game.test.ts (4 tests) 10756ms
+   ✓ complete191-card ffa seed42 settles with matching TS/SQL at every command 4667ms
+   ✓ complete191-card ffa seed917 settles with matching TS/SQL at every command 1785ms
+   ✓ complete191-card team seed42 settles with matching TS/SQL at every command 2718ms
+   ✓ complete191-card team seed917 settles with matching TS/SQL at every command 1573ms
+ ✓ tests/p4/rpc-upgrade-b.test.ts (4 tests) 9960ms
+   ✓ 032→033 atomic rollback/reapply preserves rooms, identities, receipts, catalog and saved v21 draft 4668ms
+   ✓ actual public RPC new draft offers4+none, keeps candidates private and entersv22 after8picks 3597ms
+   ✓ real game RPC pays server fee, executes rage injury/heal, rejects forged and stale inputs, never leaks timers 935ms
+   ✓ B health fails closed on missing graph helpers and catalog drift; roles cannot call private functions 743ms
+ ✓ tests/p2/p3-h-035.test.ts (27 tests) 8674ms
+   ✓ Leap consumes original cost and allowance without any die, then respect moves original destination roles sequentially 1047ms
+   ✓ illegal occupied Leap and in-region respect destination roll back atomically 723ms
+   ✓ Monkey18 can refuse its respect movement without blocking the next original role 710ms
+   ✓ Monkey18 consent and JSON checkpoint allow exactly one later respect relocation 764ms
+   ✓ respect rejects occupied destination and water entry while forbidden mount stays equipped 527ms
+   ✓ circle payment completes Leap once then offers respect; target boundary refusal only cancels that target 770ms
+   ✓ respect from jelly water uses original leave-water die1 once without bypassing dry restriction 666ms
+   ✓ respect from jelly water uses original leave-water die6 once without bypassing dry restriction 588ms
+ ✓ tests/p2/p3-dadiwen.test.ts (14 tests) 8687ms
+   ✓ ordinary v20 factory and inherited H035 pre-draw birth are identical in TS/SQL 329ms
+   ✓ v20 normal drafts preserve faction pools and office capacity while saved v19 drafts remain v19 7083ms
+ ✓ tests/p4/courses.test.ts (12 tests) 8528ms
+   ✓ v21 ordinary factory applies two nonphysical courses with53 roles and exact191 basic entities 428ms
+   ✓ all eight role/course picks, private views, timeoutnone and no extra RNG consumption matchSQL 7335ms
+ ✓ tests/p4/rpc-upgrade.test.ts (4 tests) 8279ms
+   ✓ 031→032 rollback/reapply preserves oldroom draft credentials receipts catalog bytes; olddraft completes v20 3504ms
+   ✓ actual ml_room newdraft requires eight picks, private candidates, course duplicate receipts, then starts v21 3627ms
+   ✓ real game RPC authenticates cost/RNG/refresh, rejects forged inputs and stale/duplicate, protects hidden state 358ms
+   ✓ health fails closed on missing helpers or catalog mismatch, private newnamespace inaccessible to both roles 775ms
+ ✓ tests/p4/courses-b.test.ts (25 tests) 7353ms
+   ✓ v22 course offers4+none, timeout no RNG, private views and all selections equalSQL 3323ms
+   ✓ v21 games/drafts keep2courses and noBfields after installing33; new IDs cannot sneak into old setup 1372ms
+   ✓ B Huangchong splits cards/equipment while rage remains one nonphysical activation 380ms
+   ✓ B read-only SQL audit confirms22saved catalogs, four nonphysical courses and RPC permissions 652ms
+ ✓ tests/p2/p3-h-011.test.ts (38 tests) 7048ms
+   ✓ basic walking pauses before crossing, survives JSON, charges once and resumes original path 932ms
+   ✓ circle reject blocks movement without spending or overlapping 533ms
+   ✓ circle timeout blocks movement without spending or overlapping 509ms
+   ✓ collision circle false preflights push chain before pusher enters occupied square 1042ms
+   ✓ collision circle true preflights push chain before pusher enters occupied square 1128ms
+ ✓ tests/robustness.test.ts (10 tests) 5888ms
+   ✓ 200种开局以真实命令推进到终局，每个稳定点实体守恒 5867ms
+ ✓ tests/p2/p3-h-050.test.ts (43 tests) 6609ms
+   ✓ a paired piece stolen by050 remains separate while sharing both pieces once and discarding backing entity once 483ms
+   ✓ shared free-move mount waives only actual users basic movement AP and retains consumed count 312ms
+ ✓ tests/p2/p3-e-upgrade.test.ts (1 test) 6591ms
+   ✓ 026→027 rolls back, repeats safely, preserves saved v1-v15 and drafts, and public RPC owns E movement/retries 6590ms
+ ✓ tests/p2/card-feedback-upgrade.test.ts (2 tests) 5608ms
+   ✓ 021 upgrades atomically, preserves old games/drafts/profiles/identities and opens only new matches with191 cards 3730ms
+   ✓ v10 FFA and2v2 drafts reproduce TS/PostgreSQL offers, picks, timeouts and public role assignment 1876ms
+ ✓ tests/p2/p3-d-upgrade.test.ts (1 test) 5324ms
+   ✓ 025→026 rolls back, repeats safely, preserves saved v1-v14 and drafts, and public RPC owns D payments/retries 5322ms
+ ✓ tests/p2/playtest-feedback.test.ts (14 tests) 5465ms
+   ✓ West completes a multi-step walk then carries a legal neighbour to a distinct bank, without AP charge 949ms
+   ✓ every native including lemon leaps one straight water segment for one step and cannot stop in water 2561ms
+   ✓ floods trigger reserved shore choices and leave the layer unchanged if no legal bank exists 350ms
+   ✓ a native revived into a flooded fixed spawn immediately chooses a shore instead of remaining in water 552ms
+ ✓ tests/p2/exercise-upgrade.test.ts (2 tests) 4963ms
+   ✓ 020 upgrades atomically, preserves old games/drafts/profiles/identities and opens only new matches with191 cards 3157ms
+   ✓ v9 FFA and2v2 drafts reproduce TS/PostgreSQL offers, picks, timeouts and public role assignment 1805ms
+ ✓ tests/p2/p3-f-upgrade.test.ts (1 test) 4752ms
+   ✓ 027→028 is atomic/repeatable, preserves every saved version/draft, and public RPC owns F damage choices and retry protection 4750ms
+ ✓ tests/p2/p3-h-034.test.ts (25 tests) 5047ms
+   ✓ tie fails, escalating attempts persist through JSON and each personal start resets only used 1513ms
+   ✓ actual injury offers retreat then expel, both retreat choices move source before self without AP 548ms
+   ✓ expel board destination accepts legal outside cell and rejects near cell atomically 809ms
+   ✓ retreat of Monkey18 requires consent before destination and a refusal only skips that move 615ms
+ ✓ tests/p2/p3-c-upgrade.test.ts (1 test) 5004ms
+   ✓ 024→025 is atomic/idempotent, keeps identities, rooms, all old profiles and v13 drafts; public RPC owns C decisions 5002ms
+ ✓ tests/p2/playtest-upgrade.test.ts (2 tests) 4835ms
+   ✓ 019 upgrades atomically, preserves old games/drafts/profiles/identities and opens only new matches with191 cards 3207ms
+   ✓ v8 FFA and2v2 drafts reproduce TS/PostgreSQL offers, picks, timeouts and public role assignment 1627ms
+ ✓ tests/p2/stage4-release-upgrade.test.ts (2 tests) 4825ms
+   ✓ 018 upgrades atomically, preserves old games/drafts/profiles/identities and opens only new matches with191 cards 3216ms
+   ✓ v7 FFA and2v2 drafts reproduce TS/PostgreSQL offers, picks, timeouts and public role assignment 1607ms
+ ✓ tests/p2/rule-parity.test.ts (71 tests) 5340ms
+   ✓ 完整对局与其他关键边界 (14)
+     ✓ T-FFA 第10轮土豆胜，完整64实体账本 1047ms
+     ✓ T-TEAM 第10轮B队胜，淘汰历史保留 1025ms
+     ✓ 同种子同输入完全复现，批量合法开局守恒 1734ms
+ ✓ tests/p2/p3-upgrade.test.ts (1 test) 4574ms
+   ✓ 21→22→23 is atomic, repeatable, private, preserves every historical profile/game and completes old drafts unchanged 4573ms
+ ✓ tests/p2/rooms.test.ts (9 tests) 4518ms
+   ✓ P2-R04 trustworthy seat, private views, actor/tick/setup and cross-room rejection 340ms
+   ✓ P2-R08 long downtime advances original deadlines and rematch retains members/code 443ms
+   ✓ P2-R09 offline reservation expires and empty room closes; old token cannot enter reused code 1814ms
+ ✓ tests/p2/p3-dadiwen-upgrade.test.ts (3 tests) 3384ms
+   ✓ 030→031 is atomic/repeatable and retains old room/draft/credentials/receipts/catalogs byte-for-byte 2831ms
+   ✓ v20 readiness requires Dadiwen functions/catalog flag and denies private access to public roles 320ms
+ ✓ tests/p2/p3-e.test.ts (14 tests) 3455ms
+   ✓ new catalog, public state and available actions agree exactly across SQL, including opening water choice before a personal turn 403ms
+   ✓ exercise-style forced multi-step paths ask only once and refusal keeps the original post-movement resource effect 751ms
+   ✓ v16 spawn capacity extends to all five playground candidates without changing v15 442ms
+   ✓ west carry keeps the original movement root after the basic segment ends, so egg reacts only once 666ms
+ ✓ tests/p2/p3-h-runtime.test.ts (26 tests) 3529ms
+   ✓ development installation is idempotent and leaves all18 saved catalogs and normal defaults intact 561ms
+   ✓ attraction rejects illegal directions atomically and timeout selects a legal direction without clock reset 325ms
+ ✓ tests/p2/social-gateway.test.ts (1 test) 3282ms
+   ✓ polling spectator is read-only, receives all hands and chat, retries a lost send once and restores after gateway restart 1174ms
+ ✓ tests/p2/p3-potato.test.ts (5 tests) 3687ms
+   ✓ 024 is atomic/repeatable, retains v12 catalog and current health requires24 plus potato readiness 3147ms
+ ✓ tests/p2/social.test.ts (9 tests) 2713ms
+   ✓ chat retains 200 records, reads the latest 50 or ascending incremental pages, and cleans closed history after 24 hours 848ms
+ ✓ tests/p2/versioned-upgrade.test.ts (2 tests) 2677ms
+   ✓ 010 is atomic and repeatable; all three saved rulesets and authenticated room identity survive upgrade 1665ms
+   ✓ 010 rejects missing 009 rather than reporting a partial installation ready 1010ms
+ ✓ tests/p2/p3-f.test.ts (20 tests) 2988ms
+   ✓ jelly collision roll5 preserves unused steps on a blocked shore and keeps atomic occupancy 355ms
+   ✓ jelly collision roll6 preserves unused steps on a blocked shore and keeps atomic occupancy 447ms
+ ✓ tests/p2/gateway.test.ts (4 tests) 2317ms
+   ✓ P2-N03 four polling-only clients, lost committed response retry, private snapshots and duplicate game intent 657ms
+ ✓ tests/p2/p3-h-030.test.ts (29 tests) 2433ms
+ ✓ tests/p2/stage3-release-upgrade.test.ts (1 test) 2260ms
+   ✓ 016 promotes the full engine atomically, preserves old matches/profiles/receipts and can reapply during an outstanding draft 2258ms
+ ✓ tests/p2/unlimited-upgrade.test.ts (1 test) 1698ms
+   ✓ 009 is atomic and repeatable; an existing v0.1.2 match stays unchanged and rematch uses v0.1.3 1696ms
+ ✓ tests/p4/delivery-inputs.test.ts (24 tests) 2237ms
+   ✓ actual packaged031→032 statement rolls back on fault, replays safely, preserves identity and rejects downgrade 2190ms
+ ✓ tests/p2/classic-rules.test.ts (13 tests) 1925ms
+   ✓ continues beyond twelve rounds and resolves ordinary environment damage through shield, skills and natural victory 938ms
+ ✓ tests/p2/classic-feedback-upgrade.test.ts (2 tests) 1661ms
+   ✓ 014 atomically upgrades, reapplies without changing prior profiles/rooms/receipts, and authenticates the new game flow 1657ms
+ ✓ tests/p2/classic-rules-upgrade.test.ts (2 tests) 1746ms
+   ✓ 012 rollback/repeat preserves legacy games, profiles, credentials and receipts; only subsequent new matches use classic 1742ms
+ ✓ tests/p2/stage4-board.test.ts (8 tests) 1962ms
+   ✓ shortest forced path prefixes agree for multiple regions, obstacles, both movement limits and cave stopping 1784ms
+ ✓ tests/p2/stale-choice.test.ts (1 test) 1529ms
+   ✓ a real database timeout racing a skill click returns fresh state without executing or replaying the skill 1528ms
+ ✓ tests/p2/stage4-map.test.ts (14 tests) 1854ms
+   ✓ walking across a desert boundary pauses the saved path for tax then resumes without an extra movement fee 367ms
+   ✓ return choice resumes exactly the same personal start once, including timeout random return and water handling 323ms
+ ✓ tests/p2/classic-locations-upgrade.test.ts (2 tests) 1607ms
+   ✓ 011 upgrades lemon metadata and locations atomically, without changing old profiles, rooms or permissions 1602ms
+ ✓ tests/p2/third-batch-upgrade.test.ts (1 test) 1426ms
+   ✓ detects an omitted rule patch, upgrades atomically, and preserves the running match on repeat 1425ms
+ ✓ tests/p2/p3-d.test.ts (21 tests) 1688ms
+ ✓ tests/p2/interaction-upgrade.test.ts (1 test) 1603ms
+   ✓ incremental owner upgrade is atomic, preserves an existing old-rule match, and reapplies without replacing identities 1602ms
+ ✓ tests/p2/draft-upgrade.test.ts (2 tests) 1543ms
+   ✓ 013 is atomic/repeatable and preserves all four profiles, room state, credentials and active health 1540ms
+ ✓ tests/p2/p3-e-sql.test.ts (6 tests) 1613ms
+   ✓ collision refuses before moving either body and preserves unused basic steps; approval only once for the whole push 797ms
+   ✓ egg waits until a complete basic movement segment and cannot recursively react to its own response 324ms
+ ✓ tests/p2/p3-c.test.ts (14 tests) 1402ms
+ ✓ tests/p2/stage4-foundation.test.ts (13 tests) 1466ms
+   ✓ a failed outer017 transaction leaves no partial development data or cost functions 1066ms
+ ✓ tests/p2/stage3-gameplay.test.ts (23 tests) 1379ms
+ ✓ tests/p2/p3-yinghao.test.ts (10 tests) 1321ms
+ ✓ tests/p2/card-feedback.test.ts (10 tests) 1348ms
+   ✓ JJ remains an additional attack target and converted/tea elbows remain attacks 341ms
+ ✓ tests/p2/stage3-resources.test.ts (16 tests) 1344ms
+   ✓ a failed atomic 015 install leaves no catalog or functions behind 1170ms
+ ✓ tests/p2/stage4-movement.test.ts (8 tests) 1246ms
+   ✓ a reactive blocker truncates only the now-invalid saved tail and preserves the accepted choice 426ms
+ ✓ tests/p2/stage4-interrupt.test.ts (14 tests) 1359ms
+ ✓ tests/p2/stage4-combat.test.ts (15 tests) 1380ms
+ ✓ tests/p2/classic-feedback-patch.test.ts (10 tests) 1151ms
+   ✓ server-trusted random openings cover all four seats rather than a fixed S2 822ms
+ ✓ tests/p2/p3-h-compatibility.test.ts (29 tests) 1217ms
+ ✓ tests/p2/p3-h-ren-foundation.test.ts (23 tests) 1263ms
+   ✓ expulsion provides whole-board legal outside-region destinations, including self, with SQL parity 422ms
+   ✓ actual injury jobs preserve injury/action order, zero and fatal losses do not offer 434ms
+ ✓ tests/p2/stage4-equipment.test.ts (19 tests) 1053ms
+ ✓ tests/p2/stage4-terrain.test.ts (9 tests) 974ms
+ ✓ tests/p2/p3-f-sql.test.ts (8 tests) 1005ms
+ ✓ tests/p4/audit.test.ts (3 tests) 952ms
+   ✓ read-only P4 audit verifieshealth32,53 ordinary roles,191 basics,2nonphysical courses and private namespace 732ms
+ ✓ tests/p2/stage4-basic.test.ts (15 tests) 887ms
+ ✓ tests/p2/stage3-rooms.test.ts (4 tests) 713ms
+   ✓ authority factory has exact 12/15 overlapping pools, random first seat, and deterministic TS/SQL draft steps 385ms
+ ✓ tests/p2/p3-g-movement-sql.test.ts (8 tests) 753ms
+   ✓ teleport destination sets preserve occupancy, terrain blocks, water, mounts and farm closure 480ms
+ ✓ tests/p2/stage4-counter.test.ts (10 tests) 649ms
+ ✓ tests/p2/p3-characters.test.ts (14 tests) 639ms
+ ✓ tests/p2/exercise-feedback.test.ts (12 tests) 583ms
+ ✓ tests/p2/stage4-view.test.ts (4 tests) 583ms
+   ✓ projects every one of the191 hand instances with exact TS/PostgreSQL costs, targets and required inputs 462ms
+ ✓ tests/p2/versioned-data.test.ts (5 tests) 575ms
+ ✓ tests/p2/stage4-actions.test.ts (8 tests) 495ms
+ ✓ tests/p2/draft.test.ts (11 tests) 487ms
+   ✓ creates three unique candidates without mutating pools or dealing cards; all seeded FFA/team starts match SQL 309ms
+ ✓ tests/p2/stage4-factions.test.ts (7 tests) 444ms
+ ✓ tests/p2/p3-g-observer-sql.test.ts (9 tests) 393ms
+ ✓ tests/p2/p3-h-links-foundation.test.ts (19 tests) 356ms
+ ✓ tests/p2/p3-g-dice-sql.test.ts (9 tests) 334ms
+ ✓ tests/p2/p3-h-active-policy.test.ts (16 tests) 391ms
+ ✓ tests/rules.test.ts (60 tests) 280ms
+ ✓ tests/p2/p3-g-haki.test.ts (16 tests) 269ms
+ ✓ tests/p2/p3-g-food-sql.test.ts (10 tests) 384ms
+ ✓ tests/p2/p3-g-dice-owners.test.ts (7 tests) 249ms
+ ✓ tests/p2/feedback-rules.test.ts (11 tests) 211ms
+ ✓ tests/p2/p3-g-equipment.test.ts (17 tests) 234ms
+ ✓ tests/p2/p3-g-food.test.ts (17 tests) 216ms
+ ✓ tests/p2/p3-g-cube.test.ts (18 tests) 222ms
+ ✓ tests/p2/p3-g-card-rules.test.ts (14 tests) 196ms
+ ✓ tests/p2/p3-h-050-foundation.test.ts (10 tests) 208ms
+ ✓ tests/p2/p3-g-card-sql.test.ts (9 tests) 173ms
+ ✓ tests/p2/p3-h-ui.test.ts (20 tests) 169ms
+ ✓ tests/p2/deferred-movement.test.ts (5 tests) 179ms
+ ✓ tests/p2/unlimited-attacks.test.ts (4 tests) 159ms
+ ✓ tests/p2/p3-g-observer.test.ts (12 tests) 165ms
+ ✓ tests/p2/p3-f-health.test.ts (3 tests) 116ms
+ ✓ tests/p2/p3-g-prime.test.ts (12 tests) 117ms
+ ✓ tests/p2/p3-f-ui.test.ts (3 tests) 107ms
+ ✓ tests/p2/stage4-ui.test.ts (7 tests) 99ms
+ ✓ tests/local-server.test.ts (4 tests) 88ms
+ ✓ tests/p2/classic-locations.test.ts (8 tests) 109ms
+ ✓ tests/p2/p3-g-skills.test.ts (5 tests) 89ms
+ ✓ tests/p2/stage3-roles.test.ts (11 tests) 97ms
+ ✓ tests/p2/p3-g-card-ui.test.ts (7 tests) 84ms
+ ✓ tests/p2/p3-f-core.test.ts (8 tests) 88ms
+ ✓ tests/p2/p3-g-equipment-ui.test.ts (5 tests) 76ms
+ ✓ tests/p2/p3-e-core.test.ts (6 tests) 80ms
+ ✓ tests/p2/stage3-engine-upgrade.test.ts (1 test) 57ms
+ ✓ tests/p2/p3-g-dice.test.ts (10 tests) 69ms
+ ✓ tests/p2/p3-g-ledger-sql.test.ts (5 tests) 87ms
+ ✓ tests/p2/p3-g-observer-ui.test.ts (2 tests) 36ms
+ ✓ tests/p2/environment-view.test.ts (4 tests) 65ms
+ ✓ tests/p2/character-effect-boundary.test.ts (6 tests) 61ms
+ ✓ tests/p2/p3-e-ui.test.ts (3 tests) 42ms
+ ✓ tests/p2/hand-feedback-ui.test.ts (4 tests) 39ms
+ ✓ tests/p2/stage3-card-stack.test.ts (6 tests) 39ms
+ ✓ tests/p2/mobile-skill-controls.test.ts (4 tests) 40ms
+ ✓ tests/p2/p3-d-ui.test.ts (3 tests) 35ms
+ ✓ tests/p2/p3-c-ui.test.ts (3 tests) 34ms
+ ✓ tests/p2/stage3-ui.test.ts (7 tests) 35ms
+ ✓ tests/p2/card-feedback-ui.test.ts (4 tests) 34ms
+ ✓ tests/p2/p3-delivery-tools.test.ts (13 tests) 29ms
+ ✓ tests/p2/p3-yinghao-ui.test.ts (3 tests) 27ms
+ ✓ tests/ui-fixtures.test.ts (6 tests) 26ms
+ ✓ tests/p2/draft-ui.test.ts (4 tests) 22ms
+ ✓ tests/input-view.test.ts (4 tests) 19ms
+ ✓ tests/p2/playtest-ui.test.ts (3 tests) 15ms
+ ✓ tests/p2/interaction-guards.test.ts (5 tests) 12ms
+ ✓ tests/p2/board-feedback.test.ts (5 tests) 10ms
+ ✓ tests/data.test.ts (3 tests) 9ms
+ ✓ tests/p2/game-audio.test.ts (5 tests) 6ms
+ ✓ tests/p2/classic-layout.test.ts (3 tests) 5ms
+
+ Test Files  156 passed (156)
+      Tests  1679 passed (1679)
+   Start at  16:15:35
+   Duration  953.92s (tests 86%, import 13%)
+
+    Isolate  156 workers spawned · ~147ms startup each (spawn + environment, per file)
+             at least ~11.31s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to D:/Users/20753/Desktop/应猴传说/monkey-legend-p4/artifacts/p4/c-regression-third/regression.json

@@ -1,3 +1,6 @@
+import {hasP4G0Rules,hasP4G1Rules,isP4PlayableGod} from '../../game-data/src/p4-gods';
+import {hasP4ARules,isCourseId,courseIdsForVersion} from '../../game-data/src/p4-courses';
+import type {CourseId} from '../../game-data/src/p4-courses';
 import {CLASSIC_RULE_VERSION,sourceCatalogForVersion,runtimeForVersion,mapForVersion,hasP3DRules,hasP3HRules} from '../../game-data/src/index';
 import {integer,shuffled} from './random';
 import {STAGE3_RULE_VERSION} from '../../game-data/src/stage3';
@@ -6,20 +9,20 @@ import type {Mode,RandomState} from './types';
 
 export const DRAFT_WINDOW_MS=30000;
 export const DRAFT_CATALOG_VERSION=CLASSIC_RULE_VERSION;
-export type DraftCatalogVersion=typeof DRAFT_CATALOG_VERSION|typeof STAGE3_RULE_VERSION|'web-v0.1.7'|'web-v0.1.8'|'web-v0.1.9'|'web-v0.1.10'|'web-v0.1.11'|'web-v0.1.12'|'web-v0.1.13'|'web-v0.1.14'|'web-v0.1.15'|'web-v0.1.16'|'web-v0.1.17'|'web-v0.1.18'|'web-v0.1.19'|'web-v0.1.20';
+export type DraftCatalogVersion=typeof DRAFT_CATALOG_VERSION|typeof STAGE3_RULE_VERSION|'web-v0.1.7'|'web-v0.1.8'|'web-v0.1.9'|'web-v0.1.10'|'web-v0.1.11'|'web-v0.1.12'|'web-v0.1.13'|'web-v0.1.14'|'web-v0.1.15'|'web-v0.1.16'|'web-v0.1.17'|'web-v0.1.18'|'web-v0.1.19'|'web-v0.1.20'|'web-v0.1.21'|'web-v0.1.22'|'web-v0.1.23'|'web-v0.1.24'|'web-v0.1.25'|'web-v0.1.26'|'web-v0.1.27'|'web-v0.1.28'|'web-v0.1.29';
 export interface DraftSetup {mode:Mode;order:number[];teams:string[];pools:Record<string,string[]>;random:RandomState;catalogVersion?:DraftCatalogVersion}
 export interface DraftOffer {id:number;actor:number;candidates:string[];deadline:number}
 export interface DraftEvent {seq:number;kind:'offer'|'pick';actor:number;at:number;character?:string;timedOut?:boolean}
 export interface DraftState extends DraftSetup {
  version:'draft-v1';catalogVersion:DraftCatalogVersion;revision:number;time:number;
- status:'choosing'|'complete';cursor:number;offerSerial:number;offer:DraftOffer|null;
+ status:'choosing'|'courses'|'complete';courses?:{cursor:number;selected:(CourseId|null)[]};cursor:number;offerSerial:number;offer:DraftOffer|null;
  selected:(string|null)[];events:DraftEvent[];requests:{id:string;payload:DraftCommand}[];
 }
 export type DraftCommand={id:string;revision:number;actor:number}&({type:'pick';offer:number;character:string}|{type:'tick'});
 export interface DraftDispatch {state:DraftState;ok:boolean;error?:string;duplicate?:boolean}
 const need=(value:unknown,message:string):void=>{if(!value)throw Error(message);};
 const ids=(version:DraftCatalogVersion)=>Object.keys(sourceCatalogForVersion(version).characters);
-const customSpawn=(version:string,id:string)=>hasP3HRules(version)&&id==='character-035';
+const customSpawn=(version:string,id:string)=>isP4PlayableGod(version,id)||hasP3HRules(version)&&id==='character-035';
 const same=(a:unknown[],b:unknown[])=>a.length===b.length&&[...a].sort().every((v,i)=>v===[...b].sort()[i]);
 function spawnPool(s:Pick<DraftState,'catalogVersion'|'selected'>,pool:string[]){
  if(!hasP3DRules(s.catalogVersion))return [...pool];
@@ -38,7 +41,7 @@ function spawnSafe(s:Pick<DraftState,'catalogVersion'|'selected'|'pools'|'teams'
  return future[0].every(id=>{const selected=[...s.selected];selected[s.order[s.cursor]]=id;return spawnSafe({...s,selected,cursor:s.cursor+1});});
 }
 function offerNext(s:DraftState,at:number){
- if(s.cursor===4){s.status='complete';s.offer=null;return;}
+ if(s.cursor===4){if(hasP4ARules(s.catalogVersion)&&!s.courses){s.courses={cursor:0,selected:[null,null,null,null]};courseOffer(s,at);return;}s.status='complete';s.offer=null;return;}
  const actor=s.order[s.cursor],pool=spawnPool(s,s.pools[s.teams[actor]]),candidates:string[]=[];
  need(pool.length>=3,'角色池不足三个候选，不能开始选择');
  for(let i=0;i<3;i++)candidates.push(pool.splice(integer(s.random,pool.length),1)[0]);
@@ -48,7 +51,7 @@ function offerNext(s:DraftState,at:number){
 export function createDraft(setup:DraftSetup,now:number):DraftState {
  need(setup&&typeof setup==='object'&&!Array.isArray(setup),'选角输入必须为对象');
  need(Number.isFinite(now)&&now>=0,'选角时钟无效');
- const catalogVersion=setup.catalogVersion??DRAFT_CATALOG_VERSION;need(catalogVersion===DRAFT_CATALOG_VERSION||(catalogVersion===STAGE3_RULE_VERSION||catalogVersion==='web-v0.1.7'||catalogVersion==='web-v0.1.8'||catalogVersion==='web-v0.1.9'||catalogVersion==='web-v0.1.10'||catalogVersion==='web-v0.1.11'||catalogVersion==='web-v0.1.12'||catalogVersion==='web-v0.1.13'||catalogVersion==='web-v0.1.14'||catalogVersion==='web-v0.1.15'||catalogVersion==='web-v0.1.16'||catalogVersion==='web-v0.1.17'||catalogVersion==='web-v0.1.18'||catalogVersion==='web-v0.1.19'||catalogVersion==='web-v0.1.20'),'选角目录版本无效');
+ const catalogVersion=setup.catalogVersion??DRAFT_CATALOG_VERSION;need(catalogVersion===DRAFT_CATALOG_VERSION||(catalogVersion===STAGE3_RULE_VERSION||catalogVersion==='web-v0.1.7'||catalogVersion==='web-v0.1.8'||catalogVersion==='web-v0.1.9'||catalogVersion==='web-v0.1.10'||catalogVersion==='web-v0.1.11'||catalogVersion==='web-v0.1.12'||catalogVersion==='web-v0.1.13'||catalogVersion==='web-v0.1.14'||catalogVersion==='web-v0.1.15'||catalogVersion==='web-v0.1.16'||catalogVersion==='web-v0.1.17'||catalogVersion==='web-v0.1.18'||catalogVersion==='web-v0.1.19'||catalogVersion==='web-v0.1.20'||catalogVersion==='web-v0.1.21'||catalogVersion==='web-v0.1.22'||catalogVersion==='web-v0.1.23'||catalogVersion==='web-v0.1.24'||catalogVersion==='web-v0.1.25'||hasP4G1Rules(catalogVersion)),'选角目录版本无效');
  need(Array.isArray(setup.order)&&same(setup.order,[0,1,2,3]),'选角需要四个固定座位的行动顺序');
  need(setup.mode==='ffa'||setup.mode==='team','选角模式无效');
  need(Array.isArray(setup.teams)&&setup.teams.length===4,'选角阵营需要四个座位');
@@ -68,7 +71,13 @@ export function createDraft(setup:DraftSetup,now:number):DraftState {
  need(spawnSafe(state),'出生容量过滤后角色池可能不足三个候选，请补齐角色池');
  offerNext(state,now);validateDraft(state);return state;
 }
+function courseOffer(s:DraftState,at:number){
+ const c=s.courses!;if(c.cursor===4){s.status='complete';s.offer=null;return;}
+ s.status='courses';const actor=s.order[c.cursor];s.offer={id:++s.offerSerial,actor,candidates:[...courseIdsForVersion(s.catalogVersion),'none'],deadline:at+DRAFT_WINDOW_MS};s.events.push({seq:s.events.length+1,kind:'offer',actor,at});
+}
 function pick(s:DraftState,character:string,at:number,timedOut:boolean){
+ if(s.status==='courses'){need(character==='none'||isCourseId(character,s.catalogVersion),'课程不在本批候选');const a=s.offer!.actor;s.courses!.selected[a]=character==='none'?null:character as CourseId;s.events.push({seq:s.events.length+1,kind:'pick',actor:a,at,character,timedOut});s.courses!.cursor++;courseOffer(s,at);return;}
+
  const o=s.offer!;need(o.candidates.includes(character)&&s.selected.every(id=>id!==character),'角色不在本次候选或已经被选中');
  s.selected[o.actor]=character;
  for(const key of Object.keys(s.pools))s.pools[key]=s.pools[key].filter(id=>id!==character);
@@ -76,7 +85,16 @@ function pick(s:DraftState,character:string,at:number,timedOut:boolean){
  s.cursor++;offerNext(s,at);
 }
 export function validateDraft(s:DraftState){
- need((s.status==='choosing'||s.status==='complete')&&s.version==='draft-v1'&&(s.catalogVersion===DRAFT_CATALOG_VERSION||s.catalogVersion===STAGE3_RULE_VERSION||s.catalogVersion==='web-v0.1.7'||s.catalogVersion==='web-v0.1.8'||s.catalogVersion==='web-v0.1.9'||s.catalogVersion==='web-v0.1.10'||s.catalogVersion==='web-v0.1.11'||s.catalogVersion==='web-v0.1.12'||s.catalogVersion==='web-v0.1.13'||s.catalogVersion==='web-v0.1.14'||s.catalogVersion==='web-v0.1.15'||s.catalogVersion==='web-v0.1.16'||s.catalogVersion==='web-v0.1.17'||s.catalogVersion==='web-v0.1.18'||s.catalogVersion==='web-v0.1.19'||s.catalogVersion==='web-v0.1.20')&&same(s.order,[0,1,2,3])&&s.selected.length===4,'选角状态版本或座位无效');
+ if(hasP4G0Rules(s.catalogVersion)){
+  const admitted=new Set(ids(s.catalogVersion));
+  need(!Object.hasOwn(s,'godSpawn')&&Object.values(s.pools).every(pool=>pool.every(id=>admitted.has(id))),hasP4G1Rules(s.catalogVersion)?'G1仅接受已启用角色池':'G0仅接受普通角色池');
+ }
+ if(hasP4ARules(s.catalogVersion)&&s.courses){const c=s.courses;need(Number.isSafeInteger(c.cursor)&&c.cursor>=0&&c.cursor<=4&&c.selected.length===4&&c.selected.every(v=>v===null||isCourseId(v,s.catalogVersion)),'课程选择状态无效');
+  need(s.cursor===4&&(c.cursor===4?s.status==='complete'&&s.offer===null:s.status==='courses'&&s.offer&&s.offer.actor===s.order[c.cursor]&&s.offer.id===s.offerSerial&&same(s.offer.candidates,[...courseIdsForVersion(s.catalogVersion),'none'])&&Number.isFinite(s.offer.deadline)),'课程选择窗口无效');
+  validateDraft({...s,courses:undefined,status:'complete',offer:null});return;
+ }
+
+ need((s.status==='choosing'||s.status==='complete')&&s.version==='draft-v1'&&(s.catalogVersion===DRAFT_CATALOG_VERSION||s.catalogVersion===STAGE3_RULE_VERSION||s.catalogVersion==='web-v0.1.7'||s.catalogVersion==='web-v0.1.8'||s.catalogVersion==='web-v0.1.9'||s.catalogVersion==='web-v0.1.10'||s.catalogVersion==='web-v0.1.11'||s.catalogVersion==='web-v0.1.12'||s.catalogVersion==='web-v0.1.13'||s.catalogVersion==='web-v0.1.14'||s.catalogVersion==='web-v0.1.15'||s.catalogVersion==='web-v0.1.16'||s.catalogVersion==='web-v0.1.17'||s.catalogVersion==='web-v0.1.18'||s.catalogVersion==='web-v0.1.19'||s.catalogVersion==='web-v0.1.20'||s.catalogVersion==='web-v0.1.21'||s.catalogVersion==='web-v0.1.22'||s.catalogVersion==='web-v0.1.23'||s.catalogVersion==='web-v0.1.24'||s.catalogVersion==='web-v0.1.25'||hasP4G1Rules(s.catalogVersion))&&same(s.order,[0,1,2,3])&&s.selected.length===4,'选角状态版本或座位无效');
  const chosen=s.selected.filter(id=>id!==null);need(chosen.length===s.cursor&&new Set(chosen).size===chosen.length&&chosen.every(id=>ids(s.catalogVersion).includes(id)),'已选角色无效或重复');
  if(hasP3DRules(s.catalogVersion)){const catalog=sourceCatalogForVersion(s.catalogVersion).characters,cells=mapForVersion(s.catalogVersion).cells;need(chosen.every(id=>customSpawn(s.catalogVersion,id)||chosen.filter(p=>catalog[p!].spawnRegion===catalog[id!].spawnRegion).length<=cells.filter(c=>c.region===catalog[id!].spawnRegion).length),'已选角色超过出生地区容量');}
  need(s.order.every((a,i)=>(s.selected[a]!==null)===(i<s.cursor)),'选角顺序不一致');
@@ -95,11 +113,11 @@ export function dispatchDraft(previous:DraftState,cmd:DraftCommand,now:number):D
   need(Number.isFinite(now)&&now>=previous.time,'选角时钟必须单调');
   const receipt=previous.requests.find(r=>r.id===cmd.id);
   if(receipt){need(same(Object.keys(receipt.payload),Object.keys(cmd))&&Object.entries(receipt.payload).every(([k,v])=>v===(cmd as unknown as Record<string,unknown>)[k]),'同一请求编号不能替换内容');return {state:previous,ok:true,duplicate:true};}
-  need(previous.status==='choosing','选角已经结束');need(cmd.revision===previous.revision,'选角状态版本过期');
+  need(previous.status==='choosing'||previous.status==='courses','选角已经结束');need(cmd.revision===previous.revision,'选角状态版本过期');
   const s=structuredClone(previous);
   if(cmd.type==='tick'){
    let changed=false;
-   while(s.offer&&now>=s.offer.deadline){const o=s.offer;pick(s,o.candidates[integer(s.random,3)],o.deadline,true);changed=true;}
+   while(s.offer&&now>=s.offer.deadline){const o=s.offer;pick(s,s.status==='courses'?'none':o.candidates[integer(s.random,3)],o.deadline,true);changed=true;}
    if(!changed)return {state:previous,ok:true};
   }else{
    need(s.offer&&now<s.offer.deadline,'选角已经超时，请先同步时钟');
@@ -111,8 +129,8 @@ export function dispatchDraft(previous:DraftState,cmd:DraftCommand,now:number):D
 // Null viewer means an authenticated spectator, not an anonymous observer.
 export function draftView(s:DraftState,viewer:number|null){
  need(viewer===null||Number.isInteger(viewer)&&viewer>=0&&viewer<4,'选角视图身份无效');
- return structuredClone({version:s.version,catalogVersion:s.catalogVersion,revision:s.revision,mode:s.mode,status:s.status,order:s.order,teams:s.teams,selected:s.selected,
-  offer:s.offer?{id:s.offer.id,actor:s.offer.actor,deadline:s.offer.deadline,...(viewer===null||viewer===s.offer.actor?{candidates:s.offer.candidates}:{})}:null,events:s.events});
+ return structuredClone({version:s.version,catalogVersion:s.catalogVersion,revision:s.revision,mode:s.mode,status:s.status,order:s.order,teams:s.teams,selected:s.selected,...(s.courses?{courses:s.courses}:{}),
+  offer:s.offer?{id:s.offer.id,actor:s.offer.actor,deadline:s.offer.deadline,...(viewer===null&&!hasP4G1Rules(s.catalogVersion)||viewer===s.offer.actor?{candidates:s.offer.candidates}:{})}:null,events:s.events});
 }
 export type DraftView=ReturnType<typeof draftView>;
 // Authoritative caller supplies the RNG. Client intents never supply a seed,

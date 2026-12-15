@@ -1,0 +1,6730 @@
+{
+  "state": {
+    "version": "web-v0.1.21",
+    "revision": 68,
+    "time": 1068,
+    "mode": "ffa",
+    "players": [
+      {
+        "seat": 0,
+        "character": "character-001",
+        "team": "S1",
+        "faction": "中立",
+        "hp": 0,
+        "maxHp": 4,
+        "ap": 0,
+        "shield": 0,
+        "cell": "r2c3",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 0,
+        "eliminated": 11
+      },
+      {
+        "seat": 1,
+        "character": "character-015",
+        "team": "S2",
+        "faction": "机械猴子",
+        "hp": 4,
+        "maxHp": 5,
+        "ap": 6,
+        "shield": 0,
+        "cell": "r3c4",
+        "hand": [
+          "basic-001#06",
+          "basic-006#02"
+        ],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 1,
+        "eliminated": null
+      },
+      {
+        "seat": 2,
+        "character": "character-039",
+        "team": "S3",
+        "faction": "中立",
+        "hp": 0,
+        "maxHp": 4,
+        "ap": 0,
+        "shield": 0,
+        "cell": "r3c3",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 3,
+        "eliminated": 31
+      },
+      {
+        "seat": 3,
+        "character": "character-021",
+        "team": "S4",
+        "faction": "中立",
+        "hp": 2,
+        "maxHp": 3,
+        "ap": 6,
+        "shield": 0,
+        "cell": "r2c3",
+        "hand": [
+          "basic-036#02",
+          "basic-071#02",
+          "basic-049#02",
+          "basic-064#02"
+        ],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 2,
+        "damage": 2.5,
+        "eliminated": null
+      }
+    ],
+    "order": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "cursor": 1,
+    "active": 3,
+    "round": 6,
+    "phase": "action",
+    "deck": [
+      "basic-016#01",
+      "basic-029#01",
+      "basic-050#01",
+      "basic-008#02",
+      "basic-061#01",
+      "basic-070#02",
+      "basic-062#01",
+      "basic-020#02",
+      "basic-013#01",
+      "basic-009#11",
+      "basic-026#01",
+      "basic-044#01",
+      "basic-007#01",
+      "basic-047#01",
+      "basic-069#02",
+      "basic-017#02",
+      "basic-050#02",
+      "basic-042#01",
+      "basic-059#02",
+      "basic-068#01",
+      "basic-006#01",
+      "basic-001#05",
+      "basic-043#01",
+      "basic-012#02",
+      "basic-008#03",
+      "basic-040#02",
+      "basic-021#01",
+      "basic-054#01",
+      "basic-024#01",
+      "basic-062#02",
+      "basic-002#04",
+      "basic-052#02",
+      "basic-047#02",
+      "basic-022#02",
+      "basic-060#01",
+      "basic-038#01",
+      "basic-033#01",
+      "basic-037#01",
+      "basic-001#07",
+      "basic-009#06",
+      "basic-023#01",
+      "basic-059#01",
+      "basic-074#02",
+      "basic-024#02",
+      "basic-066#01",
+      "basic-058#02",
+      "basic-001#01",
+      "basic-017#01",
+      "basic-039#01",
+      "basic-076#01",
+      "basic-065#01",
+      "basic-011#02",
+      "basic-069#01",
+      "basic-068#02",
+      "basic-006#03",
+      "basic-035#01",
+      "basic-051#01",
+      "basic-002#03",
+      "basic-009#08",
+      "basic-020#01",
+      "basic-003#08",
+      "basic-007#02",
+      "basic-060#02",
+      "basic-010#01",
+      "basic-075#01",
+      "basic-009#04",
+      "basic-008#06",
+      "basic-006#04",
+      "basic-073#02",
+      "basic-054#02",
+      "basic-030#01",
+      "basic-063#02",
+      "basic-009#10",
+      "basic-005#02",
+      "basic-002#01",
+      "basic-038#02",
+      "basic-072#02",
+      "basic-045#02",
+      "basic-001#04",
+      "basic-003#03",
+      "basic-040#01",
+      "basic-009#01",
+      "basic-031#01",
+      "basic-025#02",
+      "basic-070#01",
+      "basic-018#02",
+      "basic-003#06",
+      "basic-076#02",
+      "basic-006#05",
+      "basic-031#02",
+      "basic-032#01",
+      "basic-034#01",
+      "basic-004#02",
+      "basic-034#02",
+      "basic-071#01",
+      "basic-073#01",
+      "basic-055#02",
+      "basic-046#02",
+      "basic-014#02",
+      "basic-074#01",
+      "basic-067#02",
+      "basic-003#05",
+      "basic-008#04",
+      "basic-044#02",
+      "basic-061#02",
+      "basic-009#12",
+      "basic-001#02",
+      "basic-051#02",
+      "basic-003#02",
+      "basic-027#02",
+      "basic-042#02",
+      "basic-002#02",
+      "basic-014#01",
+      "basic-058#01",
+      "basic-009#05",
+      "basic-043#02",
+      "basic-006#07",
+      "basic-056#02",
+      "basic-075#02",
+      "basic-048#02",
+      "basic-066#02",
+      "basic-065#02",
+      "basic-015#02",
+      "basic-035#02",
+      "basic-055#01",
+      "basic-045#01",
+      "basic-047#04",
+      "basic-004#04",
+      "basic-026#02",
+      "basic-019#01",
+      "basic-047#03",
+      "basic-039#02",
+      "basic-028#02",
+      "basic-019#02",
+      "basic-001#03",
+      "basic-053#02",
+      "basic-057#02",
+      "basic-063#01",
+      "basic-067#01",
+      "basic-001#08",
+      "basic-072#01",
+      "basic-006#08",
+      "basic-018#01",
+      "basic-009#07",
+      "basic-029#02",
+      "basic-027#01",
+      "basic-052#01",
+      "basic-003#07",
+      "basic-004#01"
+    ],
+    "discard": [
+      "basic-008#01",
+      "basic-008#05",
+      "basic-010#02",
+      "basic-015#01",
+      "basic-013#02",
+      "basic-009#03",
+      "basic-009#09",
+      "basic-022#01",
+      "basic-041#02",
+      "basic-048#01",
+      "basic-046#01",
+      "basic-030#02",
+      "basic-025#01",
+      "basic-016#02",
+      "basic-009#02",
+      "basic-004#03",
+      "basic-003#01",
+      "basic-041#01",
+      "basic-012#01",
+      "basic-028#01",
+      "basic-033#02",
+      "basic-005#01",
+      "basic-003#04",
+      "basic-039#04",
+      "basic-039#03",
+      "basic-053#01",
+      "basic-006#06",
+      "basic-011#01",
+      "basic-032#02",
+      "basic-021#02",
+      "basic-036#01",
+      "basic-023#02"
+    ],
+    "resolving": [],
+    "random": {
+      "seed": 353342024,
+      "dice": [],
+      "bombs": [],
+      "reshuffles": [],
+      "sortedReshuffles": false
+    },
+    "queue": [],
+    "choice": null,
+    "choiceSerial": 16,
+    "attack": null,
+    "movement": null,
+    "safe": [
+      "r1c2",
+      "r1c3",
+      "r2c2",
+      "r2c3",
+      "r2c4",
+      "r2c8",
+      "r3c4",
+      "r4c4",
+      "r4c5"
+    ],
+    "bomb": null,
+    "forecast": null,
+    "clock": {
+      "remaining": 60000,
+      "since": 1068
+    },
+    "events": [
+      {
+        "seq": 1,
+        "type": "setup",
+        "text": "四人各自为战 · web-v0.1.21"
+      },
+      {
+        "seq": 2,
+        "type": "draw",
+        "text": "S1 6+6 摸4张",
+        "data": {
+          "actor": 0,
+          "count": 4
+        }
+      },
+      {
+        "seq": 3,
+        "type": "draw",
+        "text": "S2 猴三 摸4张",
+        "data": {
+          "actor": 1,
+          "count": 4
+        }
+      },
+      {
+        "seq": 4,
+        "type": "draw",
+        "text": "S3 忘尘雪 摸4张",
+        "data": {
+          "actor": 2,
+          "count": 4
+        }
+      },
+      {
+        "seq": 5,
+        "type": "draw",
+        "text": "S4 黄虫 摸4张",
+        "data": {
+          "actor": 3,
+          "count": 4
+        }
+      },
+      {
+        "seq": 6,
+        "type": "ap",
+        "text": "S2 猴三 轮开始获得3AP → 8"
+      },
+      {
+        "seq": 7,
+        "type": "ap",
+        "text": "S3 忘尘雪 轮开始获得3AP → 8"
+      },
+      {
+        "seq": 8,
+        "type": "round",
+        "text": "第1轮开始，毒区：红素洋、淘安泽"
+      },
+      {
+        "seq": 9,
+        "type": "turn",
+        "text": "S3 忘尘雪 开始行动"
+      },
+      {
+        "seq": 10,
+        "type": "skill",
+        "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动"
+      },
+      {
+        "seq": 11,
+        "type": "play",
+        "text": "S3 使用头锤，支付1AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-008#01",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 12,
+        "type": "ap",
+        "text": "S3 头锤吸收全部5AP，晓虫收取0AP"
+      },
+      {
+        "seq": 13,
+        "type": "play",
+        "text": "S3 使用头锤，支付1AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-008#05",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 14,
+        "type": "damage",
+        "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 0,
+          "amount": 1,
+          "source": 2,
+          "category": "attack",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 2
+        }
+      },
+      {
+        "seq": 15,
+        "type": "play",
+        "text": "S3 使用猴子游戏，支付2AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-010#02",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 16,
+        "type": "dice",
+        "text": "S1 猴子游戏：d6 = 4",
+        "data": 4
+      },
+      {
+        "seq": 17,
+        "type": "play",
+        "text": "S3 使用咖啡，支付0AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-015#01",
+          "targets": [
+            2
+          ]
+        }
+      },
+      {
+        "seq": 18,
+        "type": "ap",
+        "text": "S3 咖啡获得8AP，晓虫收取0AP"
+      },
+      {
+        "seq": 19,
+        "type": "dice",
+        "text": "基础移动：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 20,
+        "type": "cost",
+        "text": "S3 忘尘雪 移动结束扣费，获得2步"
+      },
+      {
+        "seq": 21,
+        "type": "move",
+        "text": "S3 忘尘雪 → r2c2，消耗1步，余1"
+      },
+      {
+        "seq": 22,
+        "type": "move",
+        "text": "S3 忘尘雪 → r3c2，消耗1步，余0"
+      },
+      {
+        "seq": 23,
+        "type": "cost",
+        "text": "S3 忘尘雪 移动结束支付1AP"
+      },
+      {
+        "seq": 24,
+        "type": "turn",
+        "text": "S4 黄虫 开始行动"
+      },
+      {
+        "seq": 25,
+        "type": "skill",
+        "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算"
+      },
+      {
+        "seq": 26,
+        "type": "choice",
+        "text": "S4 黄虫 等待选择：discard"
+      },
+      {
+        "seq": 27,
+        "type": "discard",
+        "text": "S4 黄虫 自选弃牌1张",
+        "data": [
+          "basic-013#02"
+        ]
+      },
+      {
+        "seq": 28,
+        "type": "choice",
+        "text": "S1 6+6 等待选择：组织部部长"
+      },
+      {
+        "seq": 29,
+        "type": "move",
+        "text": "S3 忘尘雪 → r2c2"
+      },
+      {
+        "seq": 30,
+        "type": "choice",
+        "text": "S1 6+6 等待选择：组织部部长"
+      },
+      {
+        "seq": 31,
+        "type": "move",
+        "text": "S4 黄虫 → r1c2"
+      },
+      {
+        "seq": 32,
+        "type": "choice",
+        "text": "S1 6+6 等待选择：组织部部长"
+      },
+      {
+        "seq": 33,
+        "type": "move",
+        "text": "S2 猴三 → r3c4"
+      },
+      {
+        "seq": 34,
+        "type": "turn",
+        "text": "S1 6+6 开始行动"
+      },
+      {
+        "seq": 35,
+        "type": "dice",
+        "text": "随机费用：d6 = 4",
+        "data": 4
+      },
+      {
+        "seq": 36,
+        "type": "choice",
+        "text": "S1 6+6 等待选择：discard"
+      },
+      {
+        "seq": 37,
+        "type": "discard",
+        "text": "S1 6+6 自选弃牌1张",
+        "data": [
+          "basic-009#03"
+        ]
+      },
+      {
+        "seq": 38,
+        "type": "turn",
+        "text": "S2 猴三 开始行动"
+      },
+      {
+        "seq": 39,
+        "type": "play",
+        "text": "S2 使用高宇涛，支付1AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-056#01",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 40,
+        "type": "equip",
+        "text": "S2 装备高宇涛"
+      },
+      {
+        "seq": 41,
+        "type": "play",
+        "text": "S2 使用躲避球，支付1AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-009#09",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 42,
+        "type": "dice",
+        "text": "躲避球：d6 = 6",
+        "data": 6
+      },
+      {
+        "seq": 43,
+        "type": "choice",
+        "text": "S2 猴三 等待选择：狂叫"
+      },
+      {
+        "seq": 44,
+        "type": "dice",
+        "text": "狂叫：d6 = 4",
+        "data": 4
+      },
+      {
+        "seq": 45,
+        "type": "damage",
+        "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 0,
+          "amount": 1,
+          "source": 1,
+          "category": "attack",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 7
+        }
+      },
+      {
+        "seq": 46,
+        "type": "play",
+        "text": "S2 使用谣言，支付1AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-022#01",
+          "targets": [
+            0
+          ]
+        }
+      },
+      {
+        "seq": 47,
+        "type": "effect",
+        "text": "谣言结算"
+      },
+      {
+        "seq": 48,
+        "type": "play",
+        "text": "S2 使用阿萨姆，支付2AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-041#02",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 49,
+        "type": "choice",
+        "text": "S4 黄虫 等待选择：g-food"
+      },
+      {
+        "seq": 50,
+        "type": "heal",
+        "text": "S2 猴三 回复1生命"
+      },
+      {
+        "seq": 51,
+        "type": "effect",
+        "text": "阿萨姆结算"
+      },
+      {
+        "seq": 52,
+        "type": "environment",
+        "text": "第1轮末，轰炸：红素洋、帝汶岛"
+      },
+      {
+        "seq": 53,
+        "type": "ap",
+        "text": "S1 6+6 轮开始获得3AP → 3"
+      },
+      {
+        "seq": 54,
+        "type": "ap",
+        "text": "S2 猴三 轮开始获得3AP → 6"
+      },
+      {
+        "seq": 55,
+        "type": "round",
+        "text": "第2轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛"
+      },
+      {
+        "seq": 56,
+        "type": "turn",
+        "text": "S3 忘尘雪 开始行动"
+      },
+      {
+        "seq": 57,
+        "type": "draw",
+        "text": "S3 忘尘雪 摸2张",
+        "data": {
+          "actor": 2,
+          "count": 2
+        }
+      },
+      {
+        "seq": 58,
+        "type": "play",
+        "text": "S3 使用油泼，支付2AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-048#01",
+          "targets": [
+            2
+          ]
+        }
+      },
+      {
+        "seq": 59,
+        "type": "choice",
+        "text": "S4 黄虫 等待选择：g-food"
+      },
+      {
+        "seq": 60,
+        "type": "dice",
+        "text": "油泼：d6 = 3",
+        "data": 3
+      },
+      {
+        "seq": 61,
+        "type": "heal",
+        "text": "S3 忘尘雪 回复1生命"
+      },
+      {
+        "seq": 62,
+        "type": "effect",
+        "text": "油泼结算"
+      },
+      {
+        "seq": 63,
+        "type": "turn",
+        "text": "S4 黄虫 开始行动"
+      },
+      {
+        "seq": 64,
+        "type": "draw",
+        "text": "S4 黄虫 摸2张",
+        "data": {
+          "actor": 3,
+          "count": 2
+        }
+      },
+      {
+        "seq": 65,
+        "type": "eliminate",
+        "text": "S1 6+6 淘汰（批次11）"
+      },
+      {
+        "seq": 66,
+        "type": "skill",
+        "text": "S4 大逼兜：S1 直接淘汰，不能普通复活"
+      },
+      {
+        "seq": 67,
+        "type": "choice",
+        "text": "S4 黄虫 等待选择：course-refresh"
+      },
+      {
+        "seq": 68,
+        "type": "dice",
+        "text": "大逼兜刷新：d6 = 5",
+        "data": 5
+      },
+      {
+        "seq": 69,
+        "type": "skill",
+        "text": "S4 大逼兜进入冷却"
+      },
+      {
+        "seq": 70,
+        "type": "play",
+        "text": "S4 使用橡胶，支付2AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-016#02",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 71,
+        "type": "move",
+        "text": "S4 黄虫 → r3c4"
+      },
+      {
+        "seq": 72,
+        "type": "move",
+        "text": "S2 猴三 → r1c2"
+      },
+      {
+        "seq": 73,
+        "type": "play",
+        "text": "S4 质数第二份橡胶，不重复支付费用"
+      },
+      {
+        "seq": 74,
+        "type": "move",
+        "text": "S4 黄虫 → r1c2"
+      },
+      {
+        "seq": 75,
+        "type": "move",
+        "text": "S2 猴三 → r3c4"
+      },
+      {
+        "seq": 76,
+        "type": "dice",
+        "text": "随机费用：d6 = 2",
+        "data": 2
+      },
+      {
+        "seq": 77,
+        "type": "choice",
+        "text": "S4 黄虫 等待选择：discard"
+      },
+      {
+        "seq": 78,
+        "type": "discard",
+        "text": "S4 黄虫 自选弃牌1张",
+        "data": [
+          "basic-009#02"
+        ]
+      },
+      {
+        "seq": 79,
+        "type": "turn",
+        "text": "S2 猴三 开始行动"
+      },
+      {
+        "seq": 80,
+        "type": "draw",
+        "text": "S2 猴三 摸2张",
+        "data": {
+          "actor": 1,
+          "count": 2
+        }
+      },
+      {
+        "seq": 81,
+        "type": "play",
+        "text": "S2 使用搏击操Ⅱ，支付4AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-004#03",
+          "targets": [
+            2
+          ]
+        }
+      },
+      {
+        "seq": 82,
+        "type": "ap",
+        "text": "S3 被扣2AP → 10"
+      },
+      {
+        "seq": 83,
+        "type": "environment",
+        "text": "第2轮末，轰炸：樱花大道、高唐农场"
+      },
+      {
+        "seq": 84,
+        "type": "ap",
+        "text": "S2 猴三 轮开始获得3AP → 6"
+      },
+      {
+        "seq": 85,
+        "type": "ap",
+        "text": "S4 黄虫 轮开始获得3AP → 4"
+      },
+      {
+        "seq": 86,
+        "type": "round",
+        "text": "第3轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂"
+      },
+      {
+        "seq": 87,
+        "type": "turn",
+        "text": "S3 忘尘雪 开始行动"
+      },
+      {
+        "seq": 88,
+        "type": "draw",
+        "text": "S3 忘尘雪 摸2张",
+        "data": {
+          "actor": 2,
+          "count": 2
+        }
+      },
+      {
+        "seq": 89,
+        "type": "skill",
+        "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动"
+      },
+      {
+        "seq": 90,
+        "type": "play",
+        "text": "S3 使用搏击操Ⅰ，支付3AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-003#01",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 91,
+        "type": "ap",
+        "text": "S2 被扣1AP → 5"
+      },
+      {
+        "seq": 92,
+        "type": "play",
+        "text": "S3 使用来玩，支付2AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-012#01",
+          "targets": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "seq": 93,
+        "type": "effect",
+        "text": "来玩结算"
+      },
+      {
+        "seq": 94,
+        "type": "choice",
+        "text": "S4 黄虫 等待选择：forced-card"
+      },
+      {
+        "seq": 95,
+        "type": "deliver",
+        "text": "S4 交出1张牌（不发动牌效）"
+      },
+      {
+        "seq": 96,
+        "type": "damage",
+        "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 1,
+          "amount": 1,
+          "source": 2,
+          "category": "attack",
+          "directHp": true,
+          "blocked": 0,
+          "loss": 1,
+          "batch": 17
+        }
+      },
+      {
+        "seq": 97,
+        "type": "dice",
+        "text": "基础移动：d6 = 6",
+        "data": 6
+      },
+      {
+        "seq": 98,
+        "type": "cost",
+        "text": "S3 忘尘雪 移动结束扣费，获得3步"
+      },
+      {
+        "seq": 99,
+        "type": "move",
+        "text": "S3 忘尘雪 → r2c3，消耗1步，余2"
+      },
+      {
+        "seq": 100,
+        "type": "move",
+        "text": "S3 忘尘雪 → r3c3，消耗2步，余0"
+      },
+      {
+        "seq": 101,
+        "type": "choice",
+        "text": "S3 忘尘雪 等待选择：water-discard"
+      },
+      {
+        "seq": 102,
+        "type": "discard",
+        "text": "S3 忘尘雪 自选弃牌1张",
+        "data": [
+          "basic-028#01"
+        ]
+      },
+      {
+        "seq": 103,
+        "type": "cost",
+        "text": "S3 忘尘雪 移动结束支付1AP"
+      },
+      {
+        "seq": 104,
+        "type": "turn",
+        "text": "S4 黄虫 开始行动"
+      },
+      {
+        "seq": 105,
+        "type": "draw",
+        "text": "S4 黄虫 摸2张",
+        "data": {
+          "actor": 3,
+          "count": 2
+        }
+      },
+      {
+        "seq": 106,
+        "type": "skill",
+        "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算"
+      },
+      {
+        "seq": 107,
+        "type": "choice",
+        "text": "S4 黄虫 等待选择：discard"
+      },
+      {
+        "seq": 108,
+        "type": "discard",
+        "text": "S4 黄虫 自选弃牌1张",
+        "data": [
+          "basic-033#02"
+        ]
+      },
+      {
+        "seq": 109,
+        "type": "turn",
+        "text": "S2 猴三 开始行动"
+      },
+      {
+        "seq": 110,
+        "type": "draw",
+        "text": "S2 猴三 摸2张",
+        "data": {
+          "actor": 1,
+          "count": 2
+        }
+      },
+      {
+        "seq": 111,
+        "type": "play",
+        "text": "S2 使用搏击操Ⅲ，支付5AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-005#01",
+          "targets": [
+            2
+          ]
+        }
+      },
+      {
+        "seq": 112,
+        "type": "ap",
+        "text": "S3 被扣3AP → 0"
+      },
+      {
+        "seq": 113,
+        "type": "play",
+        "text": "S2 使用帝汶斗篷，支付1AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-049#01",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 114,
+        "type": "equip",
+        "text": "S2 装备帝汶斗篷"
+      },
+      {
+        "seq": 115,
+        "type": "environment",
+        "text": "第3轮末，轰炸：帝汶岛、红素洋"
+      },
+      {
+        "seq": 116,
+        "type": "damage",
+        "text": "S3 环境伤害0.5，护盾抵挡0，实际失血0.5",
+        "data": {
+          "target": 2,
+          "amount": 0.5,
+          "source": null,
+          "category": "environment",
+          "blocked": 0,
+          "loss": 0.5,
+          "batch": 22
+        }
+      },
+      {
+        "seq": 117,
+        "type": "ap",
+        "text": "S2 猴三 轮开始获得3AP → 3"
+      },
+      {
+        "seq": 118,
+        "type": "ap",
+        "text": "S3 忘尘雪 轮开始获得3AP → 3"
+      },
+      {
+        "seq": 119,
+        "type": "ap",
+        "text": "S4 黄虫 轮开始获得3AP → 7"
+      },
+      {
+        "seq": 120,
+        "type": "round",
+        "text": "第4轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府"
+      },
+      {
+        "seq": 121,
+        "type": "turn",
+        "text": "S3 忘尘雪 开始行动"
+      },
+      {
+        "seq": 122,
+        "type": "draw",
+        "text": "S3 忘尘雪 摸2张",
+        "data": {
+          "actor": 2,
+          "count": 2
+        }
+      },
+      {
+        "seq": 123,
+        "type": "play",
+        "text": "S3 使用搏击操Ⅰ，支付3AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-003#04",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 124,
+        "type": "ap",
+        "text": "S2 被扣1AP → 2"
+      },
+      {
+        "seq": 125,
+        "type": "dice",
+        "text": "随机费用：d6 = 6",
+        "data": 6
+      },
+      {
+        "seq": 126,
+        "type": "turn",
+        "text": "S4 黄虫 开始行动"
+      },
+      {
+        "seq": 127,
+        "type": "draw",
+        "text": "S4 黄虫 摸2张",
+        "data": {
+          "actor": 3,
+          "count": 2
+        }
+      },
+      {
+        "seq": 128,
+        "type": "play",
+        "text": "S4 使用奈雪，支付2AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-039#04",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 129,
+        "type": "heal",
+        "text": "S4 黄虫 回复0生命"
+      },
+      {
+        "seq": 130,
+        "type": "effect",
+        "text": "奈雪结算"
+      },
+      {
+        "seq": 131,
+        "type": "play",
+        "text": "S4 质数第二份奈雪，不重复支付费用"
+      },
+      {
+        "seq": 132,
+        "type": "heal",
+        "text": "S4 黄虫 回复0生命"
+      },
+      {
+        "seq": 133,
+        "type": "effect",
+        "text": "奈雪结算"
+      },
+      {
+        "seq": 134,
+        "type": "play",
+        "text": "S4 使用奈雪，支付2AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-039#03",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 135,
+        "type": "heal",
+        "text": "S4 黄虫 回复0生命"
+      },
+      {
+        "seq": 136,
+        "type": "effect",
+        "text": "奈雪结算"
+      },
+      {
+        "seq": 137,
+        "type": "play",
+        "text": "S4 质数第二份奈雪，不重复支付费用"
+      },
+      {
+        "seq": 138,
+        "type": "heal",
+        "text": "S4 黄虫 回复0生命"
+      },
+      {
+        "seq": 139,
+        "type": "effect",
+        "text": "奈雪结算"
+      },
+      {
+        "seq": 140,
+        "type": "play",
+        "text": "S4 使用面包车，支付2AP",
+        "data": {
+          "actor": 3,
+          "card": "basic-064#01",
+          "targets": [
+            3
+          ]
+        }
+      },
+      {
+        "seq": 141,
+        "type": "equip",
+        "text": "S4 装备面包车"
+      },
+      {
+        "seq": 142,
+        "type": "play",
+        "text": "S4 质数第二份面包车，不重复支付费用"
+      },
+      {
+        "seq": 143,
+        "type": "equip",
+        "text": "S4 装备面包车"
+      },
+      {
+        "seq": 144,
+        "type": "dice",
+        "text": "基础移动：d6 = 4",
+        "data": 4
+      },
+      {
+        "seq": 145,
+        "type": "cost",
+        "text": "S4 黄虫 移动结束扣费，获得2步"
+      },
+      {
+        "seq": 146,
+        "type": "move",
+        "text": "S4 黄虫 → r1c3，消耗1步，余1"
+      },
+      {
+        "seq": 147,
+        "type": "move",
+        "text": "S4 黄虫 → r2c3，消耗1步，余0"
+      },
+      {
+        "seq": 148,
+        "type": "cost",
+        "text": "S4 黄虫 移动结束支付1AP"
+      },
+      {
+        "seq": 149,
+        "type": "damage",
+        "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 2,
+          "amount": 1,
+          "source": 3,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 25
+        }
+      },
+      {
+        "seq": 150,
+        "type": "damage",
+        "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 2,
+          "amount": 1,
+          "source": 3,
+          "category": "response",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 25
+        }
+      },
+      {
+        "seq": 151,
+        "type": "turn",
+        "text": "S2 猴三 开始行动"
+      },
+      {
+        "seq": 152,
+        "type": "draw",
+        "text": "S2 猴三 摸2张",
+        "data": {
+          "actor": 1,
+          "count": 2
+        }
+      },
+      {
+        "seq": 153,
+        "type": "play",
+        "text": "S2 使用花露水，支付1AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-057#01",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 154,
+        "type": "equip",
+        "text": "S2 装备花露水"
+      },
+      {
+        "seq": 155,
+        "type": "environment",
+        "text": "第4轮末，轰炸：樱花大道、帝汶岛"
+      },
+      {
+        "seq": 156,
+        "type": "damage",
+        "text": "S3 环境伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 2,
+          "amount": 1,
+          "source": null,
+          "category": "environment",
+          "blocked": 0,
+          "loss": 1,
+          "batch": 27
+        }
+      },
+      {
+        "seq": 157,
+        "type": "choice",
+        "text": "S3 忘尘雪 等待选择：water-discard"
+      },
+      {
+        "seq": 158,
+        "type": "discard",
+        "text": "S3 忘尘雪 自选弃牌1张",
+        "data": [
+          "basic-053#01"
+        ]
+      },
+      {
+        "seq": 159,
+        "type": "ap",
+        "text": "S2 猴三 轮开始获得3AP → 4"
+      },
+      {
+        "seq": 160,
+        "type": "ap",
+        "text": "S3 忘尘雪 轮开始获得3AP → 4"
+      },
+      {
+        "seq": 161,
+        "type": "ap",
+        "text": "S4 黄虫 轮开始获得3AP → 3"
+      },
+      {
+        "seq": 162,
+        "type": "round",
+        "text": "第5轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府、飞船、XDF；高唐农场已封闭"
+      },
+      {
+        "seq": 163,
+        "type": "turn",
+        "text": "S3 忘尘雪 开始行动"
+      },
+      {
+        "seq": 164,
+        "type": "draw",
+        "text": "S3 忘尘雪 摸2张",
+        "data": {
+          "actor": 2,
+          "count": 2
+        }
+      },
+      {
+        "seq": 165,
+        "type": "skill",
+        "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动"
+      },
+      {
+        "seq": 166,
+        "type": "play",
+        "text": "S3 使用给你加分，支付2AP",
+        "data": {
+          "actor": 2,
+          "card": "basic-011#01",
+          "targets": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "seq": 167,
+        "type": "effect",
+        "text": "给你加分结算"
+      },
+      {
+        "seq": 168,
+        "type": "damage",
+        "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 2,
+          "amount": 1,
+          "source": 2,
+          "category": "attack",
+          "directHp": true,
+          "blocked": 0,
+          "loss": 1,
+          "batch": 28
+        }
+      },
+      {
+        "seq": 169,
+        "type": "damage",
+        "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+        "data": {
+          "target": 3,
+          "amount": 1,
+          "source": 2,
+          "category": "attack",
+          "directHp": true,
+          "blocked": 0,
+          "loss": 1,
+          "batch": 29
+        }
+      },
+      {
+        "seq": 170,
+        "type": "choice",
+        "text": "S2 猴三 等待选择：forced-card"
+      },
+      {
+        "seq": 171,
+        "type": "deliver",
+        "text": "S2 交出1张牌（不发动牌效）"
+      },
+      {
+        "seq": 172,
+        "type": "dice",
+        "text": "随机费用：d6 = 2",
+        "data": 2
+      },
+      {
+        "seq": 173,
+        "type": "turn",
+        "text": "S4 黄虫 开始行动"
+      },
+      {
+        "seq": 174,
+        "type": "draw",
+        "text": "S4 黄虫 摸2张",
+        "data": {
+          "actor": 3,
+          "count": 2
+        }
+      },
+      {
+        "seq": 175,
+        "type": "skill",
+        "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算"
+      },
+      {
+        "seq": 176,
+        "type": "damage",
+        "text": "S3 普通伤害1，护盾抵挡0，实际失血0.5",
+        "data": {
+          "target": 2,
+          "amount": 1,
+          "source": 3,
+          "category": "response",
+          "blocked": 0,
+          "loss": 0.5,
+          "batch": 31
+        }
+      },
+      {
+        "seq": 177,
+        "type": "eliminate",
+        "text": "S3 忘尘雪 淘汰（批次31）"
+      },
+      {
+        "seq": 178,
+        "type": "choice",
+        "text": "S4 黄虫 等待选择：discard"
+      },
+      {
+        "seq": 179,
+        "type": "discard",
+        "text": "S4 黄虫 自选弃牌2张",
+        "data": [
+          "basic-021#02",
+          "basic-036#01"
+        ]
+      },
+      {
+        "seq": 180,
+        "type": "turn",
+        "text": "S2 猴三 开始行动"
+      },
+      {
+        "seq": 181,
+        "type": "draw",
+        "text": "S2 猴三 摸2张",
+        "data": {
+          "actor": 1,
+          "count": 2
+        }
+      },
+      {
+        "seq": 182,
+        "type": "play",
+        "text": "S2 使用占座，支付1AP",
+        "data": {
+          "actor": 1,
+          "card": "basic-023#02",
+          "targets": [
+            1
+          ]
+        }
+      },
+      {
+        "seq": 183,
+        "type": "effect",
+        "text": "basic-023地图效果结算"
+      },
+      {
+        "seq": 184,
+        "type": "environment",
+        "text": "第5轮末，轰炸：淘安泽、红素洋"
+      },
+      {
+        "seq": 185,
+        "type": "ap",
+        "text": "S2 猴三 轮开始获得3AP → 6"
+      },
+      {
+        "seq": 186,
+        "type": "ap",
+        "text": "S4 黄虫 轮开始获得3AP → 6"
+      },
+      {
+        "seq": 187,
+        "type": "round",
+        "text": "第6轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府、飞船、XDF、尚德荟；高唐农场已封闭"
+      },
+      {
+        "seq": 188,
+        "type": "turn",
+        "text": "S4 黄虫 开始行动"
+      },
+      {
+        "seq": 189,
+        "type": "draw",
+        "text": "S4 黄虫 摸2张",
+        "data": {
+          "actor": 3,
+          "count": 2
+        }
+      }
+    ],
+    "eventSerial": 189,
+    "batch": 33,
+    "reshuffleCount": 0,
+    "seen": [
+      "full-p3-1",
+      "full-p3-2",
+      "full-p3-3",
+      "full-p3-4",
+      "full-p3-5",
+      "full-p3-6",
+      "full-p3-7",
+      "full-p3-8",
+      "full-p3-9",
+      "full-p3-10",
+      "full-p3-11",
+      "full-p3-12",
+      "full-p3-13",
+      "full-p3-14",
+      "full-p3-15",
+      "full-p3-16",
+      "full-p3-17",
+      "full-p3-18",
+      "full-p3-19",
+      "full-p3-20",
+      "full-p3-21",
+      "full-p3-22",
+      "full-p3-23",
+      "full-p3-24",
+      "full-p3-25",
+      "full-p3-26",
+      "full-p3-27",
+      "full-p3-28",
+      "full-p3-29",
+      "full-p3-30",
+      "full-p3-31",
+      "full-p3-32",
+      "full-p3-33",
+      "full-p3-34",
+      "full-p3-35",
+      "full-p3-36",
+      "full-p3-37",
+      "full-p3-38",
+      "full-p3-39",
+      "full-p3-40",
+      "full-p3-41",
+      "full-p3-42",
+      "full-p3-43",
+      "full-p3-44",
+      "full-p3-45",
+      "full-p3-46",
+      "full-p3-47",
+      "full-p3-48",
+      "full-p3-49",
+      "full-p3-50",
+      "full-p3-51",
+      "full-p3-52",
+      "full-p3-53",
+      "full-p3-54",
+      "full-p3-55",
+      "full-p3-56",
+      "full-p3-57",
+      "full-p3-58",
+      "full-p3-59",
+      "full-p3-60",
+      "full-p3-61",
+      "full-p3-62",
+      "full-p3-63",
+      "full-p3-64",
+      "full-p3-65",
+      "full-p3-66",
+      "full-p3-67",
+      "full-p3-68"
+    ],
+    "result": null,
+    "classic": {
+      "poison": [
+        "红素洋",
+        "淘安泽",
+        "秀松苑",
+        "帝汶岛",
+        "高唐农场",
+        "食堂",
+        "樱花大道",
+        "云上学府",
+        "飞船",
+        "XDF",
+        "尚德荟"
+      ],
+      "bombs": [
+        "淘安泽",
+        "红素洋"
+      ],
+      "exposure": [
+        {
+          "region": null,
+          "streak": 0
+        },
+        {
+          "region": null,
+          "streak": 0
+        },
+        {
+          "region": "红素洋",
+          "streak": 2
+        },
+        {
+          "region": null,
+          "streak": 0
+        }
+      ],
+      "shipUsed": [],
+      "farmClosed": true,
+      "bombRound": 5,
+      "caveEnds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stage3": {
+      "turn": 17,
+      "completedTurn": 16,
+      "starts": [
+        1,
+        5,
+        5,
+        6
+      ],
+      "ends": [
+        1,
+        5,
+        5,
+        5
+      ],
+      "deathTurns": [
+        -1,
+        null,
+        15,
+        null
+      ],
+      "equipment": [
+        [],
+        [
+          "basic-056#01",
+          "basic-049#01",
+          "basic-057#01"
+        ],
+        [],
+        [
+          "basic-064#01~g1",
+          "basic-064#01~g2"
+        ]
+      ],
+      "equipmentSources": {
+        "basic-056#01": {
+          "origin": "equipment",
+          "actor": 1,
+          "faction": "机械猴子",
+          "roleModifiers": []
+        },
+        "basic-049#01": {
+          "origin": "equipment",
+          "actor": 1,
+          "faction": "机械猴子",
+          "roleModifiers": []
+        },
+        "basic-064#01~g1": {
+          "origin": "equipment",
+          "actor": 3,
+          "faction": "中立",
+          "roleModifiers": [
+            {
+              "actor": 3,
+              "kind": "active"
+            }
+          ]
+        },
+        "basic-064#01~g2": {
+          "origin": "equipment",
+          "actor": 3,
+          "faction": "中立",
+          "roleModifiers": [
+            {
+              "actor": 3,
+              "kind": "active"
+            }
+          ]
+        },
+        "basic-057#01": {
+          "origin": "equipment",
+          "actor": 1,
+          "faction": "机械猴子",
+          "roleModifiers": []
+        }
+      },
+      "costLocks": {},
+      "basicUsed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "voluntaryMoved": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "previousBasic": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "doubleMove": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "horseLocks": [],
+      "horseSources": {},
+      "breadReadyAt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "breadPending": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "breadBlocked": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "coffeeRound": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "coffeeUntilStart": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "jjFree": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "jjExposed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "jjUsed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "combos": {
+        "S3": [
+          "basic-008",
+          "basic-010",
+          "basic-015",
+          "basic-048",
+          "basic-003",
+          "basic-012",
+          "basic-011"
+        ],
+        "S2": [
+          "basic-056",
+          "basic-009",
+          "basic-022",
+          "basic-041",
+          "basic-004",
+          "basic-005",
+          "basic-049",
+          "basic-057",
+          "basic-023"
+        ],
+        "S4": [
+          "basic-016",
+          "basic-039",
+          "basic-064"
+        ]
+      },
+      "c": {
+        "feather": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "blocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "used": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "sleep": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "d": {
+        "clanUsed": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "e": {
+        "current": "turn17",
+        "permissions": {},
+        "eggUsed": {},
+        "moved": {},
+        "escapeUsed": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "f": {
+        "firstDeath": true,
+        "wounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unlimitedCeil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "home": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "executeUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "dry": {},
+        "entered": {},
+        "hitSerial": 32,
+        "results": {}
+      },
+      "g": {
+        "invisEndTurn": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "programUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "counterUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "invisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "face": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "marks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "forecast": null,
+        "pairs": {
+          "basic-064#01": {
+            "parts": [
+              "basic-064#01~g1",
+              "basic-064#01~g2"
+            ],
+            "removed": [],
+            "open": false
+          }
+        },
+        "gearBreadReadyAt": {},
+        "gearTerrain": {}
+      },
+      "h": {
+        "frozenBy": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "freezeReadyAt": [
+          0,
+          0,
+          7,
+          0
+        ],
+        "lowest": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "pendingTurns": [],
+        "extraReturn": null,
+        "rerollRoots": {
+          "1:6": true
+        },
+        "circles": [],
+        "circleUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "circlePermissions": {}
+      }
+    },
+    "cardStack": {
+      "serial": 26,
+      "stack": []
+    },
+    "stage4": {
+      "buffSources": {},
+      "terrainIgnore": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "watches": {},
+      "gearMarks": {},
+      "tongPending": {},
+      "tongBlocked": {},
+      "copies": {},
+      "durability": {},
+      "costs": {
+        "turn": 17,
+        "locks": {}
+      },
+      "tea": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "dodge": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "exerciseFree": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "exerciseGuard": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "downPending": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "drawBlocked": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "baseFactions": [
+        "中立",
+        "机械猴子",
+        "中立",
+        "中立"
+      ],
+      "baseTeams": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "conversion": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "toiletUntil": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "lmmUntil": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "toiletEffects": {},
+      "lmmEffects": {},
+      "lmmSerial": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water": {},
+      "deserts": {},
+      "blocks": [
+        {
+          "region": "山洞",
+          "owner": 1,
+          "effect": {
+            "origin": "card",
+            "actor": 1,
+            "faction": "机械猴子",
+            "roleModifiers": []
+          },
+          "until": 6,
+          "exempt": []
+        }
+      ],
+      "offMap": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "interrupts": [],
+      "interruptTurn": null,
+      "interruptSkipEnd": false
+    },
+    "p4": {
+      "courses": [
+        "course-001",
+        "course-005",
+        "course-005",
+        "course-001"
+      ],
+      "applied": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "executeReadyAt": [
+        0,
+        0,
+        0,
+        4
+      ]
+    },
+    "exercise": {
+      "owners": {
+        "basic-004#03": 1,
+        "basic-003#01": 2,
+        "basic-005#01": 1,
+        "basic-003#04": 2
+      }
+    }
+  },
+  "command": {
+    "id": "full-p3-69",
+    "revision": 68,
+    "actor": 3,
+    "type": "play",
+    "card": "basic-071#02",
+    "targets": [],
+    "northGroup": "others",
+    "replacements": [
+      "basic-064#01~g1",
+      "basic-064#01~g2"
+    ]
+  },
+  "at": 1069,
+  "ts": {
+    "state": {
+      "version": "web-v0.1.21",
+      "revision": 69,
+      "time": 1069,
+      "mode": "ffa",
+      "players": [
+        {
+          "seat": 0,
+          "character": "character-001",
+          "team": "S1",
+          "faction": "中立",
+          "hp": 0,
+          "maxHp": 4,
+          "ap": 0,
+          "shield": 0,
+          "cell": "r2c3",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 0,
+          "eliminated": 11
+        },
+        {
+          "seat": 1,
+          "character": "character-015",
+          "team": "S2",
+          "faction": "机械猴子",
+          "hp": 4,
+          "maxHp": 5,
+          "ap": 6,
+          "shield": 0,
+          "cell": "r3c4",
+          "hand": [
+            "basic-001#06",
+            "basic-006#02"
+          ],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 1,
+          "eliminated": null
+        },
+        {
+          "seat": 2,
+          "character": "character-039",
+          "team": "S3",
+          "faction": "中立",
+          "hp": 0,
+          "maxHp": 4,
+          "ap": 0,
+          "shield": 0,
+          "cell": "r3c3",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 3,
+          "eliminated": 31
+        },
+        {
+          "seat": 3,
+          "character": "character-021",
+          "team": "S4",
+          "faction": "中立",
+          "hp": 2,
+          "maxHp": 3,
+          "ap": 4,
+          "shield": 0,
+          "cell": "r2c3",
+          "hand": [
+            "basic-036#02",
+            "basic-049#02",
+            "basic-064#02"
+          ],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 2,
+          "damage": 2.5,
+          "eliminated": null
+        }
+      ],
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "cursor": 1,
+      "active": 3,
+      "round": 6,
+      "phase": "action",
+      "deck": [
+        "basic-016#01",
+        "basic-029#01",
+        "basic-050#01",
+        "basic-008#02",
+        "basic-061#01",
+        "basic-070#02",
+        "basic-062#01",
+        "basic-020#02",
+        "basic-013#01",
+        "basic-009#11",
+        "basic-026#01",
+        "basic-044#01",
+        "basic-007#01",
+        "basic-047#01",
+        "basic-069#02",
+        "basic-017#02",
+        "basic-050#02",
+        "basic-042#01",
+        "basic-059#02",
+        "basic-068#01",
+        "basic-006#01",
+        "basic-001#05",
+        "basic-043#01",
+        "basic-012#02",
+        "basic-008#03",
+        "basic-040#02",
+        "basic-021#01",
+        "basic-054#01",
+        "basic-024#01",
+        "basic-062#02",
+        "basic-002#04",
+        "basic-052#02",
+        "basic-047#02",
+        "basic-022#02",
+        "basic-060#01",
+        "basic-038#01",
+        "basic-033#01",
+        "basic-037#01",
+        "basic-001#07",
+        "basic-009#06",
+        "basic-023#01",
+        "basic-059#01",
+        "basic-074#02",
+        "basic-024#02",
+        "basic-066#01",
+        "basic-058#02",
+        "basic-001#01",
+        "basic-017#01",
+        "basic-039#01",
+        "basic-076#01",
+        "basic-065#01",
+        "basic-011#02",
+        "basic-069#01",
+        "basic-068#02",
+        "basic-006#03",
+        "basic-035#01",
+        "basic-051#01",
+        "basic-002#03",
+        "basic-009#08",
+        "basic-020#01",
+        "basic-003#08",
+        "basic-007#02",
+        "basic-060#02",
+        "basic-010#01",
+        "basic-075#01",
+        "basic-009#04",
+        "basic-008#06",
+        "basic-006#04",
+        "basic-073#02",
+        "basic-054#02",
+        "basic-030#01",
+        "basic-063#02",
+        "basic-009#10",
+        "basic-005#02",
+        "basic-002#01",
+        "basic-038#02",
+        "basic-072#02",
+        "basic-045#02",
+        "basic-001#04",
+        "basic-003#03",
+        "basic-040#01",
+        "basic-009#01",
+        "basic-031#01",
+        "basic-025#02",
+        "basic-070#01",
+        "basic-018#02",
+        "basic-003#06",
+        "basic-076#02",
+        "basic-006#05",
+        "basic-031#02",
+        "basic-032#01",
+        "basic-034#01",
+        "basic-004#02",
+        "basic-034#02",
+        "basic-071#01",
+        "basic-073#01",
+        "basic-055#02",
+        "basic-046#02",
+        "basic-014#02",
+        "basic-074#01",
+        "basic-067#02",
+        "basic-003#05",
+        "basic-008#04",
+        "basic-044#02",
+        "basic-061#02",
+        "basic-009#12",
+        "basic-001#02",
+        "basic-051#02",
+        "basic-003#02",
+        "basic-027#02",
+        "basic-042#02",
+        "basic-002#02",
+        "basic-014#01",
+        "basic-058#01",
+        "basic-009#05",
+        "basic-043#02",
+        "basic-006#07",
+        "basic-056#02",
+        "basic-075#02",
+        "basic-048#02",
+        "basic-066#02",
+        "basic-065#02",
+        "basic-015#02",
+        "basic-035#02",
+        "basic-055#01",
+        "basic-045#01",
+        "basic-047#04",
+        "basic-004#04",
+        "basic-026#02",
+        "basic-019#01",
+        "basic-047#03",
+        "basic-039#02",
+        "basic-028#02",
+        "basic-019#02",
+        "basic-001#03",
+        "basic-053#02",
+        "basic-057#02",
+        "basic-063#01",
+        "basic-067#01",
+        "basic-001#08",
+        "basic-072#01",
+        "basic-006#08",
+        "basic-018#01",
+        "basic-009#07",
+        "basic-029#02",
+        "basic-027#01",
+        "basic-052#01",
+        "basic-003#07",
+        "basic-004#01"
+      ],
+      "discard": [
+        "basic-008#01",
+        "basic-008#05",
+        "basic-010#02",
+        "basic-015#01",
+        "basic-013#02",
+        "basic-009#03",
+        "basic-009#09",
+        "basic-022#01",
+        "basic-041#02",
+        "basic-048#01",
+        "basic-046#01",
+        "basic-030#02",
+        "basic-025#01",
+        "basic-016#02",
+        "basic-009#02",
+        "basic-004#03",
+        "basic-003#01",
+        "basic-041#01",
+        "basic-012#01",
+        "basic-028#01",
+        "basic-033#02",
+        "basic-005#01",
+        "basic-003#04",
+        "basic-039#04",
+        "basic-039#03",
+        "basic-053#01",
+        "basic-006#06",
+        "basic-011#01",
+        "basic-032#02",
+        "basic-021#02",
+        "basic-036#01",
+        "basic-023#02",
+        "basic-064#01"
+      ],
+      "resolving": [],
+      "random": {
+        "seed": 353342024,
+        "dice": [],
+        "bombs": [],
+        "reshuffles": [],
+        "sortedReshuffles": false
+      },
+      "queue": [],
+      "choice": null,
+      "choiceSerial": 16,
+      "attack": null,
+      "movement": null,
+      "safe": [
+        "r1c2",
+        "r1c3",
+        "r2c2",
+        "r2c3",
+        "r2c4",
+        "r2c8",
+        "r3c4",
+        "r4c4",
+        "r4c5"
+      ],
+      "bomb": null,
+      "forecast": null,
+      "clock": {
+        "remaining": 60000,
+        "since": 1069
+      },
+      "events": [
+        {
+          "seq": 1,
+          "type": "setup",
+          "text": "四人各自为战 · web-v0.1.21"
+        },
+        {
+          "seq": 2,
+          "type": "draw",
+          "text": "S1 6+6 摸4张",
+          "data": {
+            "actor": 0,
+            "count": 4
+          }
+        },
+        {
+          "seq": 3,
+          "type": "draw",
+          "text": "S2 猴三 摸4张",
+          "data": {
+            "actor": 1,
+            "count": 4
+          }
+        },
+        {
+          "seq": 4,
+          "type": "draw",
+          "text": "S3 忘尘雪 摸4张",
+          "data": {
+            "actor": 2,
+            "count": 4
+          }
+        },
+        {
+          "seq": 5,
+          "type": "draw",
+          "text": "S4 黄虫 摸4张",
+          "data": {
+            "actor": 3,
+            "count": 4
+          }
+        },
+        {
+          "seq": 6,
+          "type": "ap",
+          "text": "S2 猴三 轮开始获得3AP → 8"
+        },
+        {
+          "seq": 7,
+          "type": "ap",
+          "text": "S3 忘尘雪 轮开始获得3AP → 8"
+        },
+        {
+          "seq": 8,
+          "type": "round",
+          "text": "第1轮开始，毒区：红素洋、淘安泽"
+        },
+        {
+          "seq": 9,
+          "type": "turn",
+          "text": "S3 忘尘雪 开始行动"
+        },
+        {
+          "seq": 10,
+          "type": "skill",
+          "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动"
+        },
+        {
+          "seq": 11,
+          "type": "play",
+          "text": "S3 使用头锤，支付1AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-008#01",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 12,
+          "type": "ap",
+          "text": "S3 头锤吸收全部5AP，晓虫收取0AP"
+        },
+        {
+          "seq": 13,
+          "type": "play",
+          "text": "S3 使用头锤，支付1AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-008#05",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 14,
+          "type": "damage",
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 0,
+            "amount": 1,
+            "source": 2,
+            "category": "attack",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 2
+          }
+        },
+        {
+          "seq": 15,
+          "type": "play",
+          "text": "S3 使用猴子游戏，支付2AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-010#02",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 16,
+          "type": "dice",
+          "text": "S1 猴子游戏：d6 = 4",
+          "data": 4
+        },
+        {
+          "seq": 17,
+          "type": "play",
+          "text": "S3 使用咖啡，支付0AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-015#01",
+            "targets": [
+              2
+            ]
+          }
+        },
+        {
+          "seq": 18,
+          "type": "ap",
+          "text": "S3 咖啡获得8AP，晓虫收取0AP"
+        },
+        {
+          "seq": 19,
+          "type": "dice",
+          "text": "基础移动：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 20,
+          "type": "cost",
+          "text": "S3 忘尘雪 移动结束扣费，获得2步"
+        },
+        {
+          "seq": 21,
+          "type": "move",
+          "text": "S3 忘尘雪 → r2c2，消耗1步，余1"
+        },
+        {
+          "seq": 22,
+          "type": "move",
+          "text": "S3 忘尘雪 → r3c2，消耗1步，余0"
+        },
+        {
+          "seq": 23,
+          "type": "cost",
+          "text": "S3 忘尘雪 移动结束支付1AP"
+        },
+        {
+          "seq": 24,
+          "type": "turn",
+          "text": "S4 黄虫 开始行动"
+        },
+        {
+          "seq": 25,
+          "type": "skill",
+          "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算"
+        },
+        {
+          "seq": 26,
+          "type": "choice",
+          "text": "S4 黄虫 等待选择：discard"
+        },
+        {
+          "seq": 27,
+          "type": "discard",
+          "text": "S4 黄虫 自选弃牌1张",
+          "data": [
+            "basic-013#02"
+          ]
+        },
+        {
+          "seq": 28,
+          "type": "choice",
+          "text": "S1 6+6 等待选择：组织部部长"
+        },
+        {
+          "seq": 29,
+          "type": "move",
+          "text": "S3 忘尘雪 → r2c2"
+        },
+        {
+          "seq": 30,
+          "type": "choice",
+          "text": "S1 6+6 等待选择：组织部部长"
+        },
+        {
+          "seq": 31,
+          "type": "move",
+          "text": "S4 黄虫 → r1c2"
+        },
+        {
+          "seq": 32,
+          "type": "choice",
+          "text": "S1 6+6 等待选择：组织部部长"
+        },
+        {
+          "seq": 33,
+          "type": "move",
+          "text": "S2 猴三 → r3c4"
+        },
+        {
+          "seq": 34,
+          "type": "turn",
+          "text": "S1 6+6 开始行动"
+        },
+        {
+          "seq": 35,
+          "type": "dice",
+          "text": "随机费用：d6 = 4",
+          "data": 4
+        },
+        {
+          "seq": 36,
+          "type": "choice",
+          "text": "S1 6+6 等待选择：discard"
+        },
+        {
+          "seq": 37,
+          "type": "discard",
+          "text": "S1 6+6 自选弃牌1张",
+          "data": [
+            "basic-009#03"
+          ]
+        },
+        {
+          "seq": 38,
+          "type": "turn",
+          "text": "S2 猴三 开始行动"
+        },
+        {
+          "seq": 39,
+          "type": "play",
+          "text": "S2 使用高宇涛，支付1AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-056#01",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 40,
+          "type": "equip",
+          "text": "S2 装备高宇涛"
+        },
+        {
+          "seq": 41,
+          "type": "play",
+          "text": "S2 使用躲避球，支付1AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-009#09",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 42,
+          "type": "dice",
+          "text": "躲避球：d6 = 6",
+          "data": 6
+        },
+        {
+          "seq": 43,
+          "type": "choice",
+          "text": "S2 猴三 等待选择：狂叫"
+        },
+        {
+          "seq": 44,
+          "type": "dice",
+          "text": "狂叫：d6 = 4",
+          "data": 4
+        },
+        {
+          "seq": 45,
+          "type": "damage",
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 0,
+            "amount": 1,
+            "source": 1,
+            "category": "attack",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 7
+          }
+        },
+        {
+          "seq": 46,
+          "type": "play",
+          "text": "S2 使用谣言，支付1AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-022#01",
+            "targets": [
+              0
+            ]
+          }
+        },
+        {
+          "seq": 47,
+          "type": "effect",
+          "text": "谣言结算"
+        },
+        {
+          "seq": 48,
+          "type": "play",
+          "text": "S2 使用阿萨姆，支付2AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-041#02",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 49,
+          "type": "choice",
+          "text": "S4 黄虫 等待选择：g-food"
+        },
+        {
+          "seq": 50,
+          "type": "heal",
+          "text": "S2 猴三 回复1生命"
+        },
+        {
+          "seq": 51,
+          "type": "effect",
+          "text": "阿萨姆结算"
+        },
+        {
+          "seq": 52,
+          "type": "environment",
+          "text": "第1轮末，轰炸：红素洋、帝汶岛"
+        },
+        {
+          "seq": 53,
+          "type": "ap",
+          "text": "S1 6+6 轮开始获得3AP → 3"
+        },
+        {
+          "seq": 54,
+          "type": "ap",
+          "text": "S2 猴三 轮开始获得3AP → 6"
+        },
+        {
+          "seq": 55,
+          "type": "round",
+          "text": "第2轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛"
+        },
+        {
+          "seq": 56,
+          "type": "turn",
+          "text": "S3 忘尘雪 开始行动"
+        },
+        {
+          "seq": 57,
+          "type": "draw",
+          "text": "S3 忘尘雪 摸2张",
+          "data": {
+            "actor": 2,
+            "count": 2
+          }
+        },
+        {
+          "seq": 58,
+          "type": "play",
+          "text": "S3 使用油泼，支付2AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-048#01",
+            "targets": [
+              2
+            ]
+          }
+        },
+        {
+          "seq": 59,
+          "type": "choice",
+          "text": "S4 黄虫 等待选择：g-food"
+        },
+        {
+          "seq": 60,
+          "type": "dice",
+          "text": "油泼：d6 = 3",
+          "data": 3
+        },
+        {
+          "seq": 61,
+          "type": "heal",
+          "text": "S3 忘尘雪 回复1生命"
+        },
+        {
+          "seq": 62,
+          "type": "effect",
+          "text": "油泼结算"
+        },
+        {
+          "seq": 63,
+          "type": "turn",
+          "text": "S4 黄虫 开始行动"
+        },
+        {
+          "seq": 64,
+          "type": "draw",
+          "text": "S4 黄虫 摸2张",
+          "data": {
+            "actor": 3,
+            "count": 2
+          }
+        },
+        {
+          "seq": 65,
+          "type": "eliminate",
+          "text": "S1 6+6 淘汰（批次11）"
+        },
+        {
+          "seq": 66,
+          "type": "skill",
+          "text": "S4 大逼兜：S1 直接淘汰，不能普通复活"
+        },
+        {
+          "seq": 67,
+          "type": "choice",
+          "text": "S4 黄虫 等待选择：course-refresh"
+        },
+        {
+          "seq": 68,
+          "type": "dice",
+          "text": "大逼兜刷新：d6 = 5",
+          "data": 5
+        },
+        {
+          "seq": 69,
+          "type": "skill",
+          "text": "S4 大逼兜进入冷却"
+        },
+        {
+          "seq": 70,
+          "type": "play",
+          "text": "S4 使用橡胶，支付2AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-016#02",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 71,
+          "type": "move",
+          "text": "S4 黄虫 → r3c4"
+        },
+        {
+          "seq": 72,
+          "type": "move",
+          "text": "S2 猴三 → r1c2"
+        },
+        {
+          "seq": 73,
+          "type": "play",
+          "text": "S4 质数第二份橡胶，不重复支付费用"
+        },
+        {
+          "seq": 74,
+          "type": "move",
+          "text": "S4 黄虫 → r1c2"
+        },
+        {
+          "seq": 75,
+          "type": "move",
+          "text": "S2 猴三 → r3c4"
+        },
+        {
+          "seq": 76,
+          "type": "dice",
+          "text": "随机费用：d6 = 2",
+          "data": 2
+        },
+        {
+          "seq": 77,
+          "type": "choice",
+          "text": "S4 黄虫 等待选择：discard"
+        },
+        {
+          "seq": 78,
+          "type": "discard",
+          "text": "S4 黄虫 自选弃牌1张",
+          "data": [
+            "basic-009#02"
+          ]
+        },
+        {
+          "seq": 79,
+          "type": "turn",
+          "text": "S2 猴三 开始行动"
+        },
+        {
+          "seq": 80,
+          "type": "draw",
+          "text": "S2 猴三 摸2张",
+          "data": {
+            "actor": 1,
+            "count": 2
+          }
+        },
+        {
+          "seq": 81,
+          "type": "play",
+          "text": "S2 使用搏击操Ⅱ，支付4AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-004#03",
+            "targets": [
+              2
+            ]
+          }
+        },
+        {
+          "seq": 82,
+          "type": "ap",
+          "text": "S3 被扣2AP → 10"
+        },
+        {
+          "seq": 83,
+          "type": "environment",
+          "text": "第2轮末，轰炸：樱花大道、高唐农场"
+        },
+        {
+          "seq": 84,
+          "type": "ap",
+          "text": "S2 猴三 轮开始获得3AP → 6"
+        },
+        {
+          "seq": 85,
+          "type": "ap",
+          "text": "S4 黄虫 轮开始获得3AP → 4"
+        },
+        {
+          "seq": 86,
+          "type": "round",
+          "text": "第3轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂"
+        },
+        {
+          "seq": 87,
+          "type": "turn",
+          "text": "S3 忘尘雪 开始行动"
+        },
+        {
+          "seq": 88,
+          "type": "draw",
+          "text": "S3 忘尘雪 摸2张",
+          "data": {
+            "actor": 2,
+            "count": 2
+          }
+        },
+        {
+          "seq": 89,
+          "type": "skill",
+          "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动"
+        },
+        {
+          "seq": 90,
+          "type": "play",
+          "text": "S3 使用搏击操Ⅰ，支付3AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-003#01",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 91,
+          "type": "ap",
+          "text": "S2 被扣1AP → 5"
+        },
+        {
+          "seq": 92,
+          "type": "play",
+          "text": "S3 使用来玩，支付2AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-012#01",
+            "targets": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "seq": 93,
+          "type": "effect",
+          "text": "来玩结算"
+        },
+        {
+          "seq": 94,
+          "type": "choice",
+          "text": "S4 黄虫 等待选择：forced-card"
+        },
+        {
+          "seq": 95,
+          "type": "deliver",
+          "text": "S4 交出1张牌（不发动牌效）"
+        },
+        {
+          "seq": 96,
+          "type": "damage",
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 1,
+            "amount": 1,
+            "source": 2,
+            "category": "attack",
+            "directHp": true,
+            "blocked": 0,
+            "loss": 1,
+            "batch": 17
+          }
+        },
+        {
+          "seq": 97,
+          "type": "dice",
+          "text": "基础移动：d6 = 6",
+          "data": 6
+        },
+        {
+          "seq": 98,
+          "type": "cost",
+          "text": "S3 忘尘雪 移动结束扣费，获得3步"
+        },
+        {
+          "seq": 99,
+          "type": "move",
+          "text": "S3 忘尘雪 → r2c3，消耗1步，余2"
+        },
+        {
+          "seq": 100,
+          "type": "move",
+          "text": "S3 忘尘雪 → r3c3，消耗2步，余0"
+        },
+        {
+          "seq": 101,
+          "type": "choice",
+          "text": "S3 忘尘雪 等待选择：water-discard"
+        },
+        {
+          "seq": 102,
+          "type": "discard",
+          "text": "S3 忘尘雪 自选弃牌1张",
+          "data": [
+            "basic-028#01"
+          ]
+        },
+        {
+          "seq": 103,
+          "type": "cost",
+          "text": "S3 忘尘雪 移动结束支付1AP"
+        },
+        {
+          "seq": 104,
+          "type": "turn",
+          "text": "S4 黄虫 开始行动"
+        },
+        {
+          "seq": 105,
+          "type": "draw",
+          "text": "S4 黄虫 摸2张",
+          "data": {
+            "actor": 3,
+            "count": 2
+          }
+        },
+        {
+          "seq": 106,
+          "type": "skill",
+          "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算"
+        },
+        {
+          "seq": 107,
+          "type": "choice",
+          "text": "S4 黄虫 等待选择：discard"
+        },
+        {
+          "seq": 108,
+          "type": "discard",
+          "text": "S4 黄虫 自选弃牌1张",
+          "data": [
+            "basic-033#02"
+          ]
+        },
+        {
+          "seq": 109,
+          "type": "turn",
+          "text": "S2 猴三 开始行动"
+        },
+        {
+          "seq": 110,
+          "type": "draw",
+          "text": "S2 猴三 摸2张",
+          "data": {
+            "actor": 1,
+            "count": 2
+          }
+        },
+        {
+          "seq": 111,
+          "type": "play",
+          "text": "S2 使用搏击操Ⅲ，支付5AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-005#01",
+            "targets": [
+              2
+            ]
+          }
+        },
+        {
+          "seq": 112,
+          "type": "ap",
+          "text": "S3 被扣3AP → 0"
+        },
+        {
+          "seq": 113,
+          "type": "play",
+          "text": "S2 使用帝汶斗篷，支付1AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-049#01",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 114,
+          "type": "equip",
+          "text": "S2 装备帝汶斗篷"
+        },
+        {
+          "seq": 115,
+          "type": "environment",
+          "text": "第3轮末，轰炸：帝汶岛、红素洋"
+        },
+        {
+          "seq": 116,
+          "type": "damage",
+          "text": "S3 环境伤害0.5，护盾抵挡0，实际失血0.5",
+          "data": {
+            "target": 2,
+            "amount": 0.5,
+            "source": null,
+            "category": "environment",
+            "blocked": 0,
+            "loss": 0.5,
+            "batch": 22
+          }
+        },
+        {
+          "seq": 117,
+          "type": "ap",
+          "text": "S2 猴三 轮开始获得3AP → 3"
+        },
+        {
+          "seq": 118,
+          "type": "ap",
+          "text": "S3 忘尘雪 轮开始获得3AP → 3"
+        },
+        {
+          "seq": 119,
+          "type": "ap",
+          "text": "S4 黄虫 轮开始获得3AP → 7"
+        },
+        {
+          "seq": 120,
+          "type": "round",
+          "text": "第4轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府"
+        },
+        {
+          "seq": 121,
+          "type": "turn",
+          "text": "S3 忘尘雪 开始行动"
+        },
+        {
+          "seq": 122,
+          "type": "draw",
+          "text": "S3 忘尘雪 摸2张",
+          "data": {
+            "actor": 2,
+            "count": 2
+          }
+        },
+        {
+          "seq": 123,
+          "type": "play",
+          "text": "S3 使用搏击操Ⅰ，支付3AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-003#04",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 124,
+          "type": "ap",
+          "text": "S2 被扣1AP → 2"
+        },
+        {
+          "seq": 125,
+          "type": "dice",
+          "text": "随机费用：d6 = 6",
+          "data": 6
+        },
+        {
+          "seq": 126,
+          "type": "turn",
+          "text": "S4 黄虫 开始行动"
+        },
+        {
+          "seq": 127,
+          "type": "draw",
+          "text": "S4 黄虫 摸2张",
+          "data": {
+            "actor": 3,
+            "count": 2
+          }
+        },
+        {
+          "seq": 128,
+          "type": "play",
+          "text": "S4 使用奈雪，支付2AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-039#04",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 129,
+          "type": "heal",
+          "text": "S4 黄虫 回复0生命"
+        },
+        {
+          "seq": 130,
+          "type": "effect",
+          "text": "奈雪结算"
+        },
+        {
+          "seq": 131,
+          "type": "play",
+          "text": "S4 质数第二份奈雪，不重复支付费用"
+        },
+        {
+          "seq": 132,
+          "type": "heal",
+          "text": "S4 黄虫 回复0生命"
+        },
+        {
+          "seq": 133,
+          "type": "effect",
+          "text": "奈雪结算"
+        },
+        {
+          "seq": 134,
+          "type": "play",
+          "text": "S4 使用奈雪，支付2AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-039#03",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 135,
+          "type": "heal",
+          "text": "S4 黄虫 回复0生命"
+        },
+        {
+          "seq": 136,
+          "type": "effect",
+          "text": "奈雪结算"
+        },
+        {
+          "seq": 137,
+          "type": "play",
+          "text": "S4 质数第二份奈雪，不重复支付费用"
+        },
+        {
+          "seq": 138,
+          "type": "heal",
+          "text": "S4 黄虫 回复0生命"
+        },
+        {
+          "seq": 139,
+          "type": "effect",
+          "text": "奈雪结算"
+        },
+        {
+          "seq": 140,
+          "type": "play",
+          "text": "S4 使用面包车，支付2AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-064#01",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 141,
+          "type": "equip",
+          "text": "S4 装备面包车"
+        },
+        {
+          "seq": 142,
+          "type": "play",
+          "text": "S4 质数第二份面包车，不重复支付费用"
+        },
+        {
+          "seq": 143,
+          "type": "equip",
+          "text": "S4 装备面包车"
+        },
+        {
+          "seq": 144,
+          "type": "dice",
+          "text": "基础移动：d6 = 4",
+          "data": 4
+        },
+        {
+          "seq": 145,
+          "type": "cost",
+          "text": "S4 黄虫 移动结束扣费，获得2步"
+        },
+        {
+          "seq": 146,
+          "type": "move",
+          "text": "S4 黄虫 → r1c3，消耗1步，余1"
+        },
+        {
+          "seq": 147,
+          "type": "move",
+          "text": "S4 黄虫 → r2c3，消耗1步，余0"
+        },
+        {
+          "seq": 148,
+          "type": "cost",
+          "text": "S4 黄虫 移动结束支付1AP"
+        },
+        {
+          "seq": 149,
+          "type": "damage",
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 2,
+            "amount": 1,
+            "source": 3,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 25
+          }
+        },
+        {
+          "seq": 150,
+          "type": "damage",
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 2,
+            "amount": 1,
+            "source": 3,
+            "category": "response",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 25
+          }
+        },
+        {
+          "seq": 151,
+          "type": "turn",
+          "text": "S2 猴三 开始行动"
+        },
+        {
+          "seq": 152,
+          "type": "draw",
+          "text": "S2 猴三 摸2张",
+          "data": {
+            "actor": 1,
+            "count": 2
+          }
+        },
+        {
+          "seq": 153,
+          "type": "play",
+          "text": "S2 使用花露水，支付1AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-057#01",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 154,
+          "type": "equip",
+          "text": "S2 装备花露水"
+        },
+        {
+          "seq": 155,
+          "type": "environment",
+          "text": "第4轮末，轰炸：樱花大道、帝汶岛"
+        },
+        {
+          "seq": 156,
+          "type": "damage",
+          "text": "S3 环境伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 2,
+            "amount": 1,
+            "source": null,
+            "category": "environment",
+            "blocked": 0,
+            "loss": 1,
+            "batch": 27
+          }
+        },
+        {
+          "seq": 157,
+          "type": "choice",
+          "text": "S3 忘尘雪 等待选择：water-discard"
+        },
+        {
+          "seq": 158,
+          "type": "discard",
+          "text": "S3 忘尘雪 自选弃牌1张",
+          "data": [
+            "basic-053#01"
+          ]
+        },
+        {
+          "seq": 159,
+          "type": "ap",
+          "text": "S2 猴三 轮开始获得3AP → 4"
+        },
+        {
+          "seq": 160,
+          "type": "ap",
+          "text": "S3 忘尘雪 轮开始获得3AP → 4"
+        },
+        {
+          "seq": 161,
+          "type": "ap",
+          "text": "S4 黄虫 轮开始获得3AP → 3"
+        },
+        {
+          "seq": 162,
+          "type": "round",
+          "text": "第5轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府、飞船、XDF；高唐农场已封闭"
+        },
+        {
+          "seq": 163,
+          "type": "turn",
+          "text": "S3 忘尘雪 开始行动"
+        },
+        {
+          "seq": 164,
+          "type": "draw",
+          "text": "S3 忘尘雪 摸2张",
+          "data": {
+            "actor": 2,
+            "count": 2
+          }
+        },
+        {
+          "seq": 165,
+          "type": "skill",
+          "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动"
+        },
+        {
+          "seq": 166,
+          "type": "play",
+          "text": "S3 使用给你加分，支付2AP",
+          "data": {
+            "actor": 2,
+            "card": "basic-011#01",
+            "targets": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "seq": 167,
+          "type": "effect",
+          "text": "给你加分结算"
+        },
+        {
+          "seq": 168,
+          "type": "damage",
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 2,
+            "amount": 1,
+            "source": 2,
+            "category": "attack",
+            "directHp": true,
+            "blocked": 0,
+            "loss": 1,
+            "batch": 28
+          }
+        },
+        {
+          "seq": 169,
+          "type": "damage",
+          "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+          "data": {
+            "target": 3,
+            "amount": 1,
+            "source": 2,
+            "category": "attack",
+            "directHp": true,
+            "blocked": 0,
+            "loss": 1,
+            "batch": 29
+          }
+        },
+        {
+          "seq": 170,
+          "type": "choice",
+          "text": "S2 猴三 等待选择：forced-card"
+        },
+        {
+          "seq": 171,
+          "type": "deliver",
+          "text": "S2 交出1张牌（不发动牌效）"
+        },
+        {
+          "seq": 172,
+          "type": "dice",
+          "text": "随机费用：d6 = 2",
+          "data": 2
+        },
+        {
+          "seq": 173,
+          "type": "turn",
+          "text": "S4 黄虫 开始行动"
+        },
+        {
+          "seq": 174,
+          "type": "draw",
+          "text": "S4 黄虫 摸2张",
+          "data": {
+            "actor": 3,
+            "count": 2
+          }
+        },
+        {
+          "seq": 175,
+          "type": "skill",
+          "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算"
+        },
+        {
+          "seq": 176,
+          "type": "damage",
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血0.5",
+          "data": {
+            "target": 2,
+            "amount": 1,
+            "source": 3,
+            "category": "response",
+            "blocked": 0,
+            "loss": 0.5,
+            "batch": 31
+          }
+        },
+        {
+          "seq": 177,
+          "type": "eliminate",
+          "text": "S3 忘尘雪 淘汰（批次31）"
+        },
+        {
+          "seq": 178,
+          "type": "choice",
+          "text": "S4 黄虫 等待选择：discard"
+        },
+        {
+          "seq": 179,
+          "type": "discard",
+          "text": "S4 黄虫 自选弃牌2张",
+          "data": [
+            "basic-021#02",
+            "basic-036#01"
+          ]
+        },
+        {
+          "seq": 180,
+          "type": "turn",
+          "text": "S2 猴三 开始行动"
+        },
+        {
+          "seq": 181,
+          "type": "draw",
+          "text": "S2 猴三 摸2张",
+          "data": {
+            "actor": 1,
+            "count": 2
+          }
+        },
+        {
+          "seq": 182,
+          "type": "play",
+          "text": "S2 使用占座，支付1AP",
+          "data": {
+            "actor": 1,
+            "card": "basic-023#02",
+            "targets": [
+              1
+            ]
+          }
+        },
+        {
+          "seq": 183,
+          "type": "effect",
+          "text": "basic-023地图效果结算"
+        },
+        {
+          "seq": 184,
+          "type": "environment",
+          "text": "第5轮末，轰炸：淘安泽、红素洋"
+        },
+        {
+          "seq": 185,
+          "type": "ap",
+          "text": "S2 猴三 轮开始获得3AP → 6"
+        },
+        {
+          "seq": 186,
+          "type": "ap",
+          "text": "S4 黄虫 轮开始获得3AP → 6"
+        },
+        {
+          "seq": 187,
+          "type": "round",
+          "text": "第6轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府、飞船、XDF、尚德荟；高唐农场已封闭"
+        },
+        {
+          "seq": 188,
+          "type": "turn",
+          "text": "S4 黄虫 开始行动"
+        },
+        {
+          "seq": 189,
+          "type": "draw",
+          "text": "S4 黄虫 摸2张",
+          "data": {
+            "actor": 3,
+            "count": 2
+          }
+        },
+        {
+          "seq": 190,
+          "type": "play",
+          "text": "S4 使用勿一羊，支付2AP",
+          "data": {
+            "actor": 3,
+            "card": "basic-071#02",
+            "targets": [
+              3
+            ]
+          }
+        },
+        {
+          "seq": 191,
+          "type": "equip",
+          "text": "S4 装备勿一羊"
+        },
+        {
+          "seq": 192,
+          "type": "play",
+          "text": "S4 质数第二份勿一羊，不重复支付费用"
+        },
+        {
+          "seq": 193,
+          "type": "equip",
+          "text": "S4 装备勿一羊"
+        }
+      ],
+      "eventSerial": 193,
+      "batch": 33,
+      "reshuffleCount": 0,
+      "seen": [
+        "full-p3-1",
+        "full-p3-2",
+        "full-p3-3",
+        "full-p3-4",
+        "full-p3-5",
+        "full-p3-6",
+        "full-p3-7",
+        "full-p3-8",
+        "full-p3-9",
+        "full-p3-10",
+        "full-p3-11",
+        "full-p3-12",
+        "full-p3-13",
+        "full-p3-14",
+        "full-p3-15",
+        "full-p3-16",
+        "full-p3-17",
+        "full-p3-18",
+        "full-p3-19",
+        "full-p3-20",
+        "full-p3-21",
+        "full-p3-22",
+        "full-p3-23",
+        "full-p3-24",
+        "full-p3-25",
+        "full-p3-26",
+        "full-p3-27",
+        "full-p3-28",
+        "full-p3-29",
+        "full-p3-30",
+        "full-p3-31",
+        "full-p3-32",
+        "full-p3-33",
+        "full-p3-34",
+        "full-p3-35",
+        "full-p3-36",
+        "full-p3-37",
+        "full-p3-38",
+        "full-p3-39",
+        "full-p3-40",
+        "full-p3-41",
+        "full-p3-42",
+        "full-p3-43",
+        "full-p3-44",
+        "full-p3-45",
+        "full-p3-46",
+        "full-p3-47",
+        "full-p3-48",
+        "full-p3-49",
+        "full-p3-50",
+        "full-p3-51",
+        "full-p3-52",
+        "full-p3-53",
+        "full-p3-54",
+        "full-p3-55",
+        "full-p3-56",
+        "full-p3-57",
+        "full-p3-58",
+        "full-p3-59",
+        "full-p3-60",
+        "full-p3-61",
+        "full-p3-62",
+        "full-p3-63",
+        "full-p3-64",
+        "full-p3-65",
+        "full-p3-66",
+        "full-p3-67",
+        "full-p3-68",
+        "full-p3-69"
+      ],
+      "result": null,
+      "classic": {
+        "poison": [
+          "红素洋",
+          "淘安泽",
+          "秀松苑",
+          "帝汶岛",
+          "高唐农场",
+          "食堂",
+          "樱花大道",
+          "云上学府",
+          "飞船",
+          "XDF",
+          "尚德荟"
+        ],
+        "bombs": [
+          "淘安泽",
+          "红素洋"
+        ],
+        "exposure": [
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": "红素洋",
+            "streak": 2
+          },
+          {
+            "region": null,
+            "streak": 0
+          }
+        ],
+        "shipUsed": [],
+        "farmClosed": true,
+        "bombRound": 5,
+        "caveEnds": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stage3": {
+        "turn": 17,
+        "completedTurn": 16,
+        "starts": [
+          1,
+          5,
+          5,
+          6
+        ],
+        "ends": [
+          1,
+          5,
+          5,
+          5
+        ],
+        "deathTurns": [
+          -1,
+          null,
+          15,
+          null
+        ],
+        "equipment": [
+          [],
+          [
+            "basic-056#01",
+            "basic-049#01",
+            "basic-057#01"
+          ],
+          [],
+          [
+            "basic-071#02~g1",
+            "basic-071#02~g2"
+          ]
+        ],
+        "equipmentSources": {
+          "basic-056#01": {
+            "origin": "equipment",
+            "actor": 1,
+            "faction": "机械猴子",
+            "roleModifiers": []
+          },
+          "basic-049#01": {
+            "origin": "equipment",
+            "actor": 1,
+            "faction": "机械猴子",
+            "roleModifiers": []
+          },
+          "basic-057#01": {
+            "origin": "equipment",
+            "actor": 1,
+            "faction": "机械猴子",
+            "roleModifiers": []
+          },
+          "basic-071#02~g1": {
+            "origin": "equipment",
+            "actor": 3,
+            "faction": "中立",
+            "roleModifiers": [
+              {
+                "actor": 3,
+                "kind": "active"
+              }
+            ]
+          },
+          "basic-071#02~g2": {
+            "origin": "equipment",
+            "actor": 3,
+            "faction": "中立",
+            "roleModifiers": [
+              {
+                "actor": 3,
+                "kind": "active"
+              }
+            ]
+          }
+        },
+        "costLocks": {},
+        "basicUsed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voluntaryMoved": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "previousBasic": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "doubleMove": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "horseLocks": [],
+        "horseSources": {},
+        "breadReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "breadPending": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "breadBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "coffeeRound": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "coffeeUntilStart": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "jjFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjExposed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "combos": {
+          "S3": [
+            "basic-008",
+            "basic-010",
+            "basic-015",
+            "basic-048",
+            "basic-003",
+            "basic-012",
+            "basic-011"
+          ],
+          "S2": [
+            "basic-056",
+            "basic-009",
+            "basic-022",
+            "basic-041",
+            "basic-004",
+            "basic-005",
+            "basic-049",
+            "basic-057",
+            "basic-023"
+          ],
+          "S4": [
+            "basic-016",
+            "basic-039",
+            "basic-064",
+            "basic-071"
+          ]
+        },
+        "c": {
+          "feather": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "blocked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "used": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "sleep": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "d": {
+          "clanUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "e": {
+          "current": "revision68",
+          "permissions": {},
+          "eggUsed": {},
+          "moved": {},
+          "escapeUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "f": {
+          "firstDeath": true,
+          "wounds": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "unlimitedCeil": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "home": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "executeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "dry": {},
+          "entered": {},
+          "hitSerial": 32,
+          "results": {}
+        },
+        "g": {
+          "invisEndTurn": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "programUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "counterUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "invisible": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "face": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marks": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "forecast": null,
+          "pairs": {
+            "basic-071#02": {
+              "parts": [
+                "basic-071#02~g1",
+                "basic-071#02~g2"
+              ],
+              "removed": [],
+              "open": false
+            }
+          },
+          "gearBreadReadyAt": {},
+          "gearTerrain": {}
+        },
+        "h": {
+          "frozenBy": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "freezeReadyAt": [
+            0,
+            0,
+            7,
+            0
+          ],
+          "lowest": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "pendingTurns": [],
+          "extraReturn": null,
+          "rerollRoots": {
+            "1:6": true
+          },
+          "circles": [],
+          "circleUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "circlePermissions": {}
+        }
+      },
+      "cardStack": {
+        "serial": 28,
+        "stack": []
+      },
+      "stage4": {
+        "buffSources": {},
+        "terrainIgnore": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "watches": {},
+        "gearMarks": {},
+        "tongPending": {},
+        "tongBlocked": {},
+        "copies": {},
+        "durability": {},
+        "costs": {
+          "turn": 17,
+          "locks": {}
+        },
+        "tea": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "dodge": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseGuard": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "downPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "drawBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "baseFactions": [
+          "中立",
+          "机械猴子",
+          "中立",
+          "中立"
+        ],
+        "baseTeams": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "conversion": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "toiletUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lmmUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "toiletEffects": {},
+        "lmmEffects": {},
+        "lmmSerial": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "water": {},
+        "deserts": {},
+        "blocks": [
+          {
+            "region": "山洞",
+            "owner": 1,
+            "effect": {
+              "origin": "card",
+              "actor": 1,
+              "faction": "机械猴子",
+              "roleModifiers": []
+            },
+            "until": 6,
+            "exempt": []
+          }
+        ],
+        "offMap": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "interrupts": [],
+        "interruptTurn": null,
+        "interruptSkipEnd": false
+      },
+      "p4": {
+        "courses": [
+          "course-001",
+          "course-005",
+          "course-005",
+          "course-001"
+        ],
+        "applied": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "executeReadyAt": [
+          0,
+          0,
+          0,
+          4
+        ]
+      },
+      "exercise": {
+        "owners": {
+          "basic-004#03": 1,
+          "basic-003#01": 2,
+          "basic-005#01": 1,
+          "basic-003#04": 2
+        }
+      }
+    },
+    "ok": true
+  },
+  "sql": {
+    "ok": false,
+    "error": "请先选择合法装备替换对象",
+    "state": {
+      "p4": {
+        "applied": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "courses": [
+          "course-001",
+          "course-005",
+          "course-005",
+          "course-001"
+        ],
+        "executeReadyAt": [
+          0,
+          0,
+          0,
+          4
+        ]
+      },
+      "bomb": null,
+      "deck": [
+        "basic-016#01",
+        "basic-029#01",
+        "basic-050#01",
+        "basic-008#02",
+        "basic-061#01",
+        "basic-070#02",
+        "basic-062#01",
+        "basic-020#02",
+        "basic-013#01",
+        "basic-009#11",
+        "basic-026#01",
+        "basic-044#01",
+        "basic-007#01",
+        "basic-047#01",
+        "basic-069#02",
+        "basic-017#02",
+        "basic-050#02",
+        "basic-042#01",
+        "basic-059#02",
+        "basic-068#01",
+        "basic-006#01",
+        "basic-001#05",
+        "basic-043#01",
+        "basic-012#02",
+        "basic-008#03",
+        "basic-040#02",
+        "basic-021#01",
+        "basic-054#01",
+        "basic-024#01",
+        "basic-062#02",
+        "basic-002#04",
+        "basic-052#02",
+        "basic-047#02",
+        "basic-022#02",
+        "basic-060#01",
+        "basic-038#01",
+        "basic-033#01",
+        "basic-037#01",
+        "basic-001#07",
+        "basic-009#06",
+        "basic-023#01",
+        "basic-059#01",
+        "basic-074#02",
+        "basic-024#02",
+        "basic-066#01",
+        "basic-058#02",
+        "basic-001#01",
+        "basic-017#01",
+        "basic-039#01",
+        "basic-076#01",
+        "basic-065#01",
+        "basic-011#02",
+        "basic-069#01",
+        "basic-068#02",
+        "basic-006#03",
+        "basic-035#01",
+        "basic-051#01",
+        "basic-002#03",
+        "basic-009#08",
+        "basic-020#01",
+        "basic-003#08",
+        "basic-007#02",
+        "basic-060#02",
+        "basic-010#01",
+        "basic-075#01",
+        "basic-009#04",
+        "basic-008#06",
+        "basic-006#04",
+        "basic-073#02",
+        "basic-054#02",
+        "basic-030#01",
+        "basic-063#02",
+        "basic-009#10",
+        "basic-005#02",
+        "basic-002#01",
+        "basic-038#02",
+        "basic-072#02",
+        "basic-045#02",
+        "basic-001#04",
+        "basic-003#03",
+        "basic-040#01",
+        "basic-009#01",
+        "basic-031#01",
+        "basic-025#02",
+        "basic-070#01",
+        "basic-018#02",
+        "basic-003#06",
+        "basic-076#02",
+        "basic-006#05",
+        "basic-031#02",
+        "basic-032#01",
+        "basic-034#01",
+        "basic-004#02",
+        "basic-034#02",
+        "basic-071#01",
+        "basic-073#01",
+        "basic-055#02",
+        "basic-046#02",
+        "basic-014#02",
+        "basic-074#01",
+        "basic-067#02",
+        "basic-003#05",
+        "basic-008#04",
+        "basic-044#02",
+        "basic-061#02",
+        "basic-009#12",
+        "basic-001#02",
+        "basic-051#02",
+        "basic-003#02",
+        "basic-027#02",
+        "basic-042#02",
+        "basic-002#02",
+        "basic-014#01",
+        "basic-058#01",
+        "basic-009#05",
+        "basic-043#02",
+        "basic-006#07",
+        "basic-056#02",
+        "basic-075#02",
+        "basic-048#02",
+        "basic-066#02",
+        "basic-065#02",
+        "basic-015#02",
+        "basic-035#02",
+        "basic-055#01",
+        "basic-045#01",
+        "basic-047#04",
+        "basic-004#04",
+        "basic-026#02",
+        "basic-019#01",
+        "basic-047#03",
+        "basic-039#02",
+        "basic-028#02",
+        "basic-019#02",
+        "basic-001#03",
+        "basic-053#02",
+        "basic-057#02",
+        "basic-063#01",
+        "basic-067#01",
+        "basic-001#08",
+        "basic-072#01",
+        "basic-006#08",
+        "basic-018#01",
+        "basic-009#07",
+        "basic-029#02",
+        "basic-027#01",
+        "basic-052#01",
+        "basic-003#07",
+        "basic-004#01"
+      ],
+      "mode": "ffa",
+      "safe": [
+        "r1c2",
+        "r1c3",
+        "r2c2",
+        "r2c3",
+        "r2c4",
+        "r2c8",
+        "r3c4",
+        "r4c4",
+        "r4c5"
+      ],
+      "seen": [
+        "full-p3-1",
+        "full-p3-2",
+        "full-p3-3",
+        "full-p3-4",
+        "full-p3-5",
+        "full-p3-6",
+        "full-p3-7",
+        "full-p3-8",
+        "full-p3-9",
+        "full-p3-10",
+        "full-p3-11",
+        "full-p3-12",
+        "full-p3-13",
+        "full-p3-14",
+        "full-p3-15",
+        "full-p3-16",
+        "full-p3-17",
+        "full-p3-18",
+        "full-p3-19",
+        "full-p3-20",
+        "full-p3-21",
+        "full-p3-22",
+        "full-p3-23",
+        "full-p3-24",
+        "full-p3-25",
+        "full-p3-26",
+        "full-p3-27",
+        "full-p3-28",
+        "full-p3-29",
+        "full-p3-30",
+        "full-p3-31",
+        "full-p3-32",
+        "full-p3-33",
+        "full-p3-34",
+        "full-p3-35",
+        "full-p3-36",
+        "full-p3-37",
+        "full-p3-38",
+        "full-p3-39",
+        "full-p3-40",
+        "full-p3-41",
+        "full-p3-42",
+        "full-p3-43",
+        "full-p3-44",
+        "full-p3-45",
+        "full-p3-46",
+        "full-p3-47",
+        "full-p3-48",
+        "full-p3-49",
+        "full-p3-50",
+        "full-p3-51",
+        "full-p3-52",
+        "full-p3-53",
+        "full-p3-54",
+        "full-p3-55",
+        "full-p3-56",
+        "full-p3-57",
+        "full-p3-58",
+        "full-p3-59",
+        "full-p3-60",
+        "full-p3-61",
+        "full-p3-62",
+        "full-p3-63",
+        "full-p3-64",
+        "full-p3-65",
+        "full-p3-66",
+        "full-p3-67",
+        "full-p3-68"
+      ],
+      "time": 1068,
+      "batch": 33,
+      "clock": {
+        "since": 1068,
+        "remaining": 60000
+      },
+      "order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "phase": "action",
+      "queue": [],
+      "round": 6,
+      "active": 3,
+      "attack": null,
+      "choice": null,
+      "cursor": 1,
+      "events": [
+        {
+          "seq": 1,
+          "text": "四人各自为战 · web-v0.1.21",
+          "type": "setup"
+        },
+        {
+          "seq": 2,
+          "data": {
+            "actor": 0,
+            "count": 4
+          },
+          "text": "S1 6+6 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 3,
+          "data": {
+            "actor": 1,
+            "count": 4
+          },
+          "text": "S2 猴三 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 4,
+          "data": {
+            "actor": 2,
+            "count": 4
+          },
+          "text": "S3 忘尘雪 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 5,
+          "data": {
+            "actor": 3,
+            "count": 4
+          },
+          "text": "S4 黄虫 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 6,
+          "text": "S2 猴三 轮开始获得3AP → 8",
+          "type": "ap"
+        },
+        {
+          "seq": 7,
+          "text": "S3 忘尘雪 轮开始获得3AP → 8",
+          "type": "ap"
+        },
+        {
+          "seq": 8,
+          "text": "第1轮开始，毒区：红素洋、淘安泽",
+          "type": "round"
+        },
+        {
+          "seq": 9,
+          "text": "S3 忘尘雪 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 10,
+          "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动",
+          "type": "skill"
+        },
+        {
+          "seq": 11,
+          "data": {
+            "card": "basic-008#01",
+            "actor": 2,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S3 使用头锤，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 12,
+          "text": "S3 头锤吸收全部5AP，晓虫收取0AP",
+          "type": "ap"
+        },
+        {
+          "seq": 13,
+          "data": {
+            "card": "basic-008#05",
+            "actor": 2,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S3 使用头锤，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 14,
+          "data": {
+            "loss": 1,
+            "batch": 2,
+            "amount": 1,
+            "source": 2,
+            "target": 0,
+            "blocked": 0,
+            "category": "attack"
+          },
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 15,
+          "data": {
+            "card": "basic-010#02",
+            "actor": 2,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S3 使用猴子游戏，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 16,
+          "data": 4,
+          "text": "S1 猴子游戏：d6 = 4",
+          "type": "dice"
+        },
+        {
+          "seq": 17,
+          "data": {
+            "card": "basic-015#01",
+            "actor": 2,
+            "targets": [
+              2
+            ]
+          },
+          "text": "S3 使用咖啡，支付0AP",
+          "type": "play"
+        },
+        {
+          "seq": 18,
+          "text": "S3 咖啡获得8AP，晓虫收取0AP",
+          "type": "ap"
+        },
+        {
+          "seq": 19,
+          "data": 3,
+          "text": "基础移动：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 20,
+          "text": "S3 忘尘雪 移动结束扣费，获得2步",
+          "type": "cost"
+        },
+        {
+          "seq": 21,
+          "text": "S3 忘尘雪 → r2c2，消耗1步，余1",
+          "type": "move"
+        },
+        {
+          "seq": 22,
+          "text": "S3 忘尘雪 → r3c2，消耗1步，余0",
+          "type": "move"
+        },
+        {
+          "seq": 23,
+          "text": "S3 忘尘雪 移动结束支付1AP",
+          "type": "cost"
+        },
+        {
+          "seq": 24,
+          "text": "S4 黄虫 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 25,
+          "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算",
+          "type": "skill"
+        },
+        {
+          "seq": 26,
+          "text": "S4 黄虫 等待选择：discard",
+          "type": "choice"
+        },
+        {
+          "seq": 27,
+          "data": [
+            "basic-013#02"
+          ],
+          "text": "S4 黄虫 自选弃牌1张",
+          "type": "discard"
+        },
+        {
+          "seq": 28,
+          "text": "S1 6+6 等待选择：组织部部长",
+          "type": "choice"
+        },
+        {
+          "seq": 29,
+          "text": "S3 忘尘雪 → r2c2",
+          "type": "move"
+        },
+        {
+          "seq": 30,
+          "text": "S1 6+6 等待选择：组织部部长",
+          "type": "choice"
+        },
+        {
+          "seq": 31,
+          "text": "S4 黄虫 → r1c2",
+          "type": "move"
+        },
+        {
+          "seq": 32,
+          "text": "S1 6+6 等待选择：组织部部长",
+          "type": "choice"
+        },
+        {
+          "seq": 33,
+          "text": "S2 猴三 → r3c4",
+          "type": "move"
+        },
+        {
+          "seq": 34,
+          "text": "S1 6+6 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 35,
+          "data": 4,
+          "text": "随机费用：d6 = 4",
+          "type": "dice"
+        },
+        {
+          "seq": 36,
+          "text": "S1 6+6 等待选择：discard",
+          "type": "choice"
+        },
+        {
+          "seq": 37,
+          "data": [
+            "basic-009#03"
+          ],
+          "text": "S1 6+6 自选弃牌1张",
+          "type": "discard"
+        },
+        {
+          "seq": 38,
+          "text": "S2 猴三 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 39,
+          "data": {
+            "card": "basic-056#01",
+            "actor": 1,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S2 使用高宇涛，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 40,
+          "text": "S2 装备高宇涛",
+          "type": "equip"
+        },
+        {
+          "seq": 41,
+          "data": {
+            "card": "basic-009#09",
+            "actor": 1,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S2 使用躲避球，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 42,
+          "data": 6,
+          "text": "躲避球：d6 = 6",
+          "type": "dice"
+        },
+        {
+          "seq": 43,
+          "text": "S2 猴三 等待选择：狂叫",
+          "type": "choice"
+        },
+        {
+          "seq": 44,
+          "data": 4,
+          "text": "狂叫：d6 = 4",
+          "type": "dice"
+        },
+        {
+          "seq": 45,
+          "data": {
+            "loss": 1,
+            "batch": 7,
+            "amount": 1,
+            "source": 1,
+            "target": 0,
+            "blocked": 0,
+            "category": "attack"
+          },
+          "text": "S1 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 46,
+          "data": {
+            "card": "basic-022#01",
+            "actor": 1,
+            "targets": [
+              0
+            ]
+          },
+          "text": "S2 使用谣言，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 47,
+          "text": "谣言结算",
+          "type": "effect"
+        },
+        {
+          "seq": 48,
+          "data": {
+            "card": "basic-041#02",
+            "actor": 1,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S2 使用阿萨姆，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 49,
+          "text": "S4 黄虫 等待选择：g-food",
+          "type": "choice"
+        },
+        {
+          "seq": 50,
+          "text": "S2 猴三 回复1生命",
+          "type": "heal"
+        },
+        {
+          "seq": 51,
+          "text": "阿萨姆结算",
+          "type": "effect"
+        },
+        {
+          "seq": 52,
+          "text": "第1轮末，轰炸：红素洋、帝汶岛",
+          "type": "environment"
+        },
+        {
+          "seq": 53,
+          "text": "S1 6+6 轮开始获得3AP → 3",
+          "type": "ap"
+        },
+        {
+          "seq": 54,
+          "text": "S2 猴三 轮开始获得3AP → 6",
+          "type": "ap"
+        },
+        {
+          "seq": 55,
+          "text": "第2轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛",
+          "type": "round"
+        },
+        {
+          "seq": 56,
+          "text": "S3 忘尘雪 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 57,
+          "data": {
+            "actor": 2,
+            "count": 2
+          },
+          "text": "S3 忘尘雪 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 58,
+          "data": {
+            "card": "basic-048#01",
+            "actor": 2,
+            "targets": [
+              2
+            ]
+          },
+          "text": "S3 使用油泼，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 59,
+          "text": "S4 黄虫 等待选择：g-food",
+          "type": "choice"
+        },
+        {
+          "seq": 60,
+          "data": 3,
+          "text": "油泼：d6 = 3",
+          "type": "dice"
+        },
+        {
+          "seq": 61,
+          "text": "S3 忘尘雪 回复1生命",
+          "type": "heal"
+        },
+        {
+          "seq": 62,
+          "text": "油泼结算",
+          "type": "effect"
+        },
+        {
+          "seq": 63,
+          "text": "S4 黄虫 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 64,
+          "data": {
+            "actor": 3,
+            "count": 2
+          },
+          "text": "S4 黄虫 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 65,
+          "text": "S1 6+6 淘汰（批次11）",
+          "type": "eliminate"
+        },
+        {
+          "seq": 66,
+          "text": "S4 大逼兜：S1 直接淘汰，不能普通复活",
+          "type": "skill"
+        },
+        {
+          "seq": 67,
+          "text": "S4 黄虫 等待选择：course-refresh",
+          "type": "choice"
+        },
+        {
+          "seq": 68,
+          "data": 5,
+          "text": "大逼兜刷新：d6 = 5",
+          "type": "dice"
+        },
+        {
+          "seq": 69,
+          "text": "S4 大逼兜进入冷却",
+          "type": "skill"
+        },
+        {
+          "seq": 70,
+          "data": {
+            "card": "basic-016#02",
+            "actor": 3,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S4 使用橡胶，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 71,
+          "text": "S4 黄虫 → r3c4",
+          "type": "move"
+        },
+        {
+          "seq": 72,
+          "text": "S2 猴三 → r1c2",
+          "type": "move"
+        },
+        {
+          "seq": 73,
+          "text": "S4 质数第二份橡胶，不重复支付费用",
+          "type": "play"
+        },
+        {
+          "seq": 74,
+          "text": "S4 黄虫 → r1c2",
+          "type": "move"
+        },
+        {
+          "seq": 75,
+          "text": "S2 猴三 → r3c4",
+          "type": "move"
+        },
+        {
+          "seq": 76,
+          "data": 2,
+          "text": "随机费用：d6 = 2",
+          "type": "dice"
+        },
+        {
+          "seq": 77,
+          "text": "S4 黄虫 等待选择：discard",
+          "type": "choice"
+        },
+        {
+          "seq": 78,
+          "data": [
+            "basic-009#02"
+          ],
+          "text": "S4 黄虫 自选弃牌1张",
+          "type": "discard"
+        },
+        {
+          "seq": 79,
+          "text": "S2 猴三 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 80,
+          "data": {
+            "actor": 1,
+            "count": 2
+          },
+          "text": "S2 猴三 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 81,
+          "data": {
+            "card": "basic-004#03",
+            "actor": 1,
+            "targets": [
+              2
+            ]
+          },
+          "text": "S2 使用搏击操Ⅱ，支付4AP",
+          "type": "play"
+        },
+        {
+          "seq": 82,
+          "text": "S3 被扣2AP → 10",
+          "type": "ap"
+        },
+        {
+          "seq": 83,
+          "text": "第2轮末，轰炸：樱花大道、高唐农场",
+          "type": "environment"
+        },
+        {
+          "seq": 84,
+          "text": "S2 猴三 轮开始获得3AP → 6",
+          "type": "ap"
+        },
+        {
+          "seq": 85,
+          "text": "S4 黄虫 轮开始获得3AP → 4",
+          "type": "ap"
+        },
+        {
+          "seq": 86,
+          "text": "第3轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂",
+          "type": "round"
+        },
+        {
+          "seq": 87,
+          "text": "S3 忘尘雪 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 88,
+          "data": {
+            "actor": 2,
+            "count": 2
+          },
+          "text": "S3 忘尘雪 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 89,
+          "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动",
+          "type": "skill"
+        },
+        {
+          "seq": 90,
+          "data": {
+            "card": "basic-003#01",
+            "actor": 2,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S3 使用搏击操Ⅰ，支付3AP",
+          "type": "play"
+        },
+        {
+          "seq": 91,
+          "text": "S2 被扣1AP → 5",
+          "type": "ap"
+        },
+        {
+          "seq": 92,
+          "data": {
+            "card": "basic-012#01",
+            "actor": 2,
+            "targets": [
+              1,
+              3
+            ]
+          },
+          "text": "S3 使用来玩，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 93,
+          "text": "来玩结算",
+          "type": "effect"
+        },
+        {
+          "seq": 94,
+          "text": "S4 黄虫 等待选择：forced-card",
+          "type": "choice"
+        },
+        {
+          "seq": 95,
+          "text": "S4 交出1张牌（不发动牌效）",
+          "type": "deliver"
+        },
+        {
+          "seq": 96,
+          "data": {
+            "loss": 1,
+            "batch": 17,
+            "amount": 1,
+            "source": 2,
+            "target": 1,
+            "blocked": 0,
+            "category": "attack",
+            "directHp": true
+          },
+          "text": "S2 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 97,
+          "data": 6,
+          "text": "基础移动：d6 = 6",
+          "type": "dice"
+        },
+        {
+          "seq": 98,
+          "text": "S3 忘尘雪 移动结束扣费，获得3步",
+          "type": "cost"
+        },
+        {
+          "seq": 99,
+          "text": "S3 忘尘雪 → r2c3，消耗1步，余2",
+          "type": "move"
+        },
+        {
+          "seq": 100,
+          "text": "S3 忘尘雪 → r3c3，消耗2步，余0",
+          "type": "move"
+        },
+        {
+          "seq": 101,
+          "text": "S3 忘尘雪 等待选择：water-discard",
+          "type": "choice"
+        },
+        {
+          "seq": 102,
+          "data": [
+            "basic-028#01"
+          ],
+          "text": "S3 忘尘雪 自选弃牌1张",
+          "type": "discard"
+        },
+        {
+          "seq": 103,
+          "text": "S3 忘尘雪 移动结束支付1AP",
+          "type": "cost"
+        },
+        {
+          "seq": 104,
+          "text": "S4 黄虫 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 105,
+          "data": {
+            "actor": 3,
+            "count": 2
+          },
+          "text": "S4 黄虫 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 106,
+          "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算",
+          "type": "skill"
+        },
+        {
+          "seq": 107,
+          "text": "S4 黄虫 等待选择：discard",
+          "type": "choice"
+        },
+        {
+          "seq": 108,
+          "data": [
+            "basic-033#02"
+          ],
+          "text": "S4 黄虫 自选弃牌1张",
+          "type": "discard"
+        },
+        {
+          "seq": 109,
+          "text": "S2 猴三 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 110,
+          "data": {
+            "actor": 1,
+            "count": 2
+          },
+          "text": "S2 猴三 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 111,
+          "data": {
+            "card": "basic-005#01",
+            "actor": 1,
+            "targets": [
+              2
+            ]
+          },
+          "text": "S2 使用搏击操Ⅲ，支付5AP",
+          "type": "play"
+        },
+        {
+          "seq": 112,
+          "text": "S3 被扣3AP → 0",
+          "type": "ap"
+        },
+        {
+          "seq": 113,
+          "data": {
+            "card": "basic-049#01",
+            "actor": 1,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S2 使用帝汶斗篷，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 114,
+          "text": "S2 装备帝汶斗篷",
+          "type": "equip"
+        },
+        {
+          "seq": 115,
+          "text": "第3轮末，轰炸：帝汶岛、红素洋",
+          "type": "environment"
+        },
+        {
+          "seq": 116,
+          "data": {
+            "loss": 0.5,
+            "batch": 22,
+            "amount": 0.5,
+            "source": null,
+            "target": 2,
+            "blocked": 0,
+            "category": "environment"
+          },
+          "text": "S3 环境伤害0.5，护盾抵挡0，实际失血0.5",
+          "type": "damage"
+        },
+        {
+          "seq": 117,
+          "text": "S2 猴三 轮开始获得3AP → 3",
+          "type": "ap"
+        },
+        {
+          "seq": 118,
+          "text": "S3 忘尘雪 轮开始获得3AP → 3",
+          "type": "ap"
+        },
+        {
+          "seq": 119,
+          "text": "S4 黄虫 轮开始获得3AP → 7",
+          "type": "ap"
+        },
+        {
+          "seq": 120,
+          "text": "第4轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府",
+          "type": "round"
+        },
+        {
+          "seq": 121,
+          "text": "S3 忘尘雪 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 122,
+          "data": {
+            "actor": 2,
+            "count": 2
+          },
+          "text": "S3 忘尘雪 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 123,
+          "data": {
+            "card": "basic-003#04",
+            "actor": 2,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S3 使用搏击操Ⅰ，支付3AP",
+          "type": "play"
+        },
+        {
+          "seq": 124,
+          "text": "S2 被扣1AP → 2",
+          "type": "ap"
+        },
+        {
+          "seq": 125,
+          "data": 6,
+          "text": "随机费用：d6 = 6",
+          "type": "dice"
+        },
+        {
+          "seq": 126,
+          "text": "S4 黄虫 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 127,
+          "data": {
+            "actor": 3,
+            "count": 2
+          },
+          "text": "S4 黄虫 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 128,
+          "data": {
+            "card": "basic-039#04",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用奈雪，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 129,
+          "text": "S4 黄虫 回复0生命",
+          "type": "heal"
+        },
+        {
+          "seq": 130,
+          "text": "奈雪结算",
+          "type": "effect"
+        },
+        {
+          "seq": 131,
+          "text": "S4 质数第二份奈雪，不重复支付费用",
+          "type": "play"
+        },
+        {
+          "seq": 132,
+          "text": "S4 黄虫 回复0生命",
+          "type": "heal"
+        },
+        {
+          "seq": 133,
+          "text": "奈雪结算",
+          "type": "effect"
+        },
+        {
+          "seq": 134,
+          "data": {
+            "card": "basic-039#03",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用奈雪，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 135,
+          "text": "S4 黄虫 回复0生命",
+          "type": "heal"
+        },
+        {
+          "seq": 136,
+          "text": "奈雪结算",
+          "type": "effect"
+        },
+        {
+          "seq": 137,
+          "text": "S4 质数第二份奈雪，不重复支付费用",
+          "type": "play"
+        },
+        {
+          "seq": 138,
+          "text": "S4 黄虫 回复0生命",
+          "type": "heal"
+        },
+        {
+          "seq": 139,
+          "text": "奈雪结算",
+          "type": "effect"
+        },
+        {
+          "seq": 140,
+          "data": {
+            "card": "basic-064#01",
+            "actor": 3,
+            "targets": [
+              3
+            ]
+          },
+          "text": "S4 使用面包车，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 141,
+          "text": "S4 装备面包车",
+          "type": "equip"
+        },
+        {
+          "seq": 142,
+          "text": "S4 质数第二份面包车，不重复支付费用",
+          "type": "play"
+        },
+        {
+          "seq": 143,
+          "text": "S4 装备面包车",
+          "type": "equip"
+        },
+        {
+          "seq": 144,
+          "data": 4,
+          "text": "基础移动：d6 = 4",
+          "type": "dice"
+        },
+        {
+          "seq": 145,
+          "text": "S4 黄虫 移动结束扣费，获得2步",
+          "type": "cost"
+        },
+        {
+          "seq": 146,
+          "text": "S4 黄虫 → r1c3，消耗1步，余1",
+          "type": "move"
+        },
+        {
+          "seq": 147,
+          "text": "S4 黄虫 → r2c3，消耗1步，余0",
+          "type": "move"
+        },
+        {
+          "seq": 148,
+          "text": "S4 黄虫 移动结束支付1AP",
+          "type": "cost"
+        },
+        {
+          "seq": 149,
+          "data": {
+            "loss": 1,
+            "batch": 25,
+            "amount": 1,
+            "source": 3,
+            "target": 2,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 150,
+          "data": {
+            "loss": 1,
+            "batch": 25,
+            "amount": 1,
+            "source": 3,
+            "target": 2,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 151,
+          "text": "S2 猴三 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 152,
+          "data": {
+            "actor": 1,
+            "count": 2
+          },
+          "text": "S2 猴三 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 153,
+          "data": {
+            "card": "basic-057#01",
+            "actor": 1,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S2 使用花露水，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 154,
+          "text": "S2 装备花露水",
+          "type": "equip"
+        },
+        {
+          "seq": 155,
+          "text": "第4轮末，轰炸：樱花大道、帝汶岛",
+          "type": "environment"
+        },
+        {
+          "seq": 156,
+          "data": {
+            "loss": 1,
+            "batch": 27,
+            "amount": 1,
+            "source": null,
+            "target": 2,
+            "blocked": 0,
+            "category": "environment"
+          },
+          "text": "S3 环境伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 157,
+          "text": "S3 忘尘雪 等待选择：water-discard",
+          "type": "choice"
+        },
+        {
+          "seq": 158,
+          "data": [
+            "basic-053#01"
+          ],
+          "text": "S3 忘尘雪 自选弃牌1张",
+          "type": "discard"
+        },
+        {
+          "seq": 159,
+          "text": "S2 猴三 轮开始获得3AP → 4",
+          "type": "ap"
+        },
+        {
+          "seq": 160,
+          "text": "S3 忘尘雪 轮开始获得3AP → 4",
+          "type": "ap"
+        },
+        {
+          "seq": 161,
+          "text": "S4 黄虫 轮开始获得3AP → 3",
+          "type": "ap"
+        },
+        {
+          "seq": 162,
+          "text": "第5轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府、飞船、XDF；高唐农场已封闭",
+          "type": "round"
+        },
+        {
+          "seq": 163,
+          "text": "S3 忘尘雪 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 164,
+          "data": {
+            "actor": 2,
+            "count": 2
+          },
+          "text": "S3 忘尘雪 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 165,
+          "text": "S3 冰封之力支付2AP，S4下次个人回合跳过自由行动",
+          "type": "skill"
+        },
+        {
+          "seq": 166,
+          "data": {
+            "card": "basic-011#01",
+            "actor": 2,
+            "targets": [
+              1,
+              2,
+              3
+            ]
+          },
+          "text": "S3 使用给你加分，支付2AP",
+          "type": "play"
+        },
+        {
+          "seq": 167,
+          "text": "给你加分结算",
+          "type": "effect"
+        },
+        {
+          "seq": 168,
+          "data": {
+            "loss": 1,
+            "batch": 28,
+            "amount": 1,
+            "source": 2,
+            "target": 2,
+            "blocked": 0,
+            "category": "attack",
+            "directHp": true
+          },
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 169,
+          "data": {
+            "loss": 1,
+            "batch": 29,
+            "amount": 1,
+            "source": 2,
+            "target": 3,
+            "blocked": 0,
+            "category": "attack",
+            "directHp": true
+          },
+          "text": "S4 普通伤害1，护盾抵挡0，实际失血1",
+          "type": "damage"
+        },
+        {
+          "seq": 170,
+          "text": "S2 猴三 等待选择：forced-card",
+          "type": "choice"
+        },
+        {
+          "seq": 171,
+          "text": "S2 交出1张牌（不发动牌效）",
+          "type": "deliver"
+        },
+        {
+          "seq": 172,
+          "data": 2,
+          "text": "随机费用：d6 = 2",
+          "type": "dice"
+        },
+        {
+          "seq": 173,
+          "text": "S4 黄虫 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 174,
+          "data": {
+            "actor": 3,
+            "count": 2
+          },
+          "text": "S4 黄虫 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 175,
+          "text": "S4 冰封之力：跳过本次自由行动，继续个人结束结算",
+          "type": "skill"
+        },
+        {
+          "seq": 176,
+          "data": {
+            "loss": 0.5,
+            "batch": 31,
+            "amount": 1,
+            "source": 3,
+            "target": 2,
+            "blocked": 0,
+            "category": "response"
+          },
+          "text": "S3 普通伤害1，护盾抵挡0，实际失血0.5",
+          "type": "damage"
+        },
+        {
+          "seq": 177,
+          "text": "S3 忘尘雪 淘汰（批次31）",
+          "type": "eliminate"
+        },
+        {
+          "seq": 178,
+          "text": "S4 黄虫 等待选择：discard",
+          "type": "choice"
+        },
+        {
+          "seq": 179,
+          "data": [
+            "basic-021#02",
+            "basic-036#01"
+          ],
+          "text": "S4 黄虫 自选弃牌2张",
+          "type": "discard"
+        },
+        {
+          "seq": 180,
+          "text": "S2 猴三 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 181,
+          "data": {
+            "actor": 1,
+            "count": 2
+          },
+          "text": "S2 猴三 摸2张",
+          "type": "draw"
+        },
+        {
+          "seq": 182,
+          "data": {
+            "card": "basic-023#02",
+            "actor": 1,
+            "targets": [
+              1
+            ]
+          },
+          "text": "S2 使用占座，支付1AP",
+          "type": "play"
+        },
+        {
+          "seq": 183,
+          "text": "basic-023地图效果结算",
+          "type": "effect"
+        },
+        {
+          "seq": 184,
+          "text": "第5轮末，轰炸：淘安泽、红素洋",
+          "type": "environment"
+        },
+        {
+          "seq": 185,
+          "text": "S2 猴三 轮开始获得3AP → 6",
+          "type": "ap"
+        },
+        {
+          "seq": 186,
+          "text": "S4 黄虫 轮开始获得3AP → 6",
+          "type": "ap"
+        },
+        {
+          "seq": 187,
+          "text": "第6轮开始，毒区：红素洋、淘安泽、秀松苑、帝汶岛、高唐农场、食堂、樱花大道、云上学府、飞船、XDF、尚德荟；高唐农场已封闭",
+          "type": "round"
+        },
+        {
+          "seq": 188,
+          "text": "S4 黄虫 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 189,
+          "data": {
+            "actor": 3,
+            "count": 2
+          },
+          "text": "S4 黄虫 摸2张",
+          "type": "draw"
+        }
+      ],
+      "random": {
+        "dice": [],
+        "seed": 353342024,
+        "bombs": [],
+        "reshuffles": [],
+        "sortedReshuffles": false
+      },
+      "result": null,
+      "stage3": {
+        "c": {
+          "used": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "sleep": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "blocked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "feather": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "d": {
+          "clanUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "e": {
+          "moved": {},
+          "current": "turn17",
+          "eggUsed": {},
+          "escapeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "permissions": {}
+        },
+        "f": {
+          "dry": {},
+          "home": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "wounds": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "entered": {},
+          "results": {},
+          "hitSerial": 32,
+          "firstDeath": true,
+          "executeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "unlimitedCeil": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "g": {
+          "face": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marks": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "pairs": {
+            "basic-064#01": {
+              "open": false,
+              "parts": [
+                "basic-064#01~g1",
+                "basic-064#01~g2"
+              ],
+              "removed": []
+            }
+          },
+          "forecast": null,
+          "invisible": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "counterUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "gearTerrain": {},
+          "programUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "invisEndTurn": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "gearBreadReadyAt": {}
+        },
+        "h": {
+          "lowest": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "circles": [],
+          "frozenBy": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "circleUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "extraReturn": null,
+          "rerollRoots": {
+            "1:6": true
+          },
+          "pendingTurns": [],
+          "freezeReadyAt": [
+            0,
+            0,
+            7,
+            0
+          ],
+          "circlePermissions": {}
+        },
+        "ends": [
+          1,
+          5,
+          5,
+          5
+        ],
+        "turn": 17,
+        "combos": {
+          "S2": [
+            "basic-056",
+            "basic-009",
+            "basic-022",
+            "basic-041",
+            "basic-004",
+            "basic-005",
+            "basic-049",
+            "basic-057",
+            "basic-023"
+          ],
+          "S3": [
+            "basic-008",
+            "basic-010",
+            "basic-015",
+            "basic-048",
+            "basic-003",
+            "basic-012",
+            "basic-011"
+          ],
+          "S4": [
+            "basic-016",
+            "basic-039",
+            "basic-064"
+          ]
+        },
+        "jjFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "starts": [
+          1,
+          5,
+          5,
+          6
+        ],
+        "basicUsed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "costLocks": {},
+        "equipment": [
+          [],
+          [
+            "basic-056#01",
+            "basic-049#01",
+            "basic-057#01"
+          ],
+          [],
+          [
+            "basic-064#01~g1",
+            "basic-064#01~g2"
+          ]
+        ],
+        "jjExposed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "deathTurns": [
+          -1,
+          null,
+          15,
+          null
+        ],
+        "doubleMove": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "horseLocks": [],
+        "coffeeRound": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadPending": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "breadReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "horseSources": {},
+        "completedTurn": 16,
+        "previousBasic": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "voluntaryMoved": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "coffeeUntilStart": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "equipmentSources": {
+          "basic-049#01": {
+            "actor": 1,
+            "origin": "equipment",
+            "faction": "机械猴子",
+            "roleModifiers": []
+          },
+          "basic-056#01": {
+            "actor": 1,
+            "origin": "equipment",
+            "faction": "机械猴子",
+            "roleModifiers": []
+          },
+          "basic-057#01": {
+            "actor": 1,
+            "origin": "equipment",
+            "faction": "机械猴子",
+            "roleModifiers": []
+          },
+          "basic-064#01~g1": {
+            "actor": 3,
+            "origin": "equipment",
+            "faction": "中立",
+            "roleModifiers": [
+              {
+                "kind": "active",
+                "actor": 3
+              }
+            ]
+          },
+          "basic-064#01~g2": {
+            "actor": 3,
+            "origin": "equipment",
+            "faction": "中立",
+            "roleModifiers": [
+              {
+                "kind": "active",
+                "actor": 3
+              }
+            ]
+          }
+        }
+      },
+      "stage4": {
+        "tea": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "costs": {
+          "turn": 17,
+          "locks": {}
+        },
+        "dodge": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "water": {},
+        "blocks": [
+          {
+            "owner": 1,
+            "until": 6,
+            "effect": {
+              "actor": 1,
+              "origin": "card",
+              "faction": "机械猴子",
+              "roleModifiers": []
+            },
+            "exempt": [],
+            "region": "山洞"
+          }
+        ],
+        "copies": {},
+        "offMap": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "deserts": {},
+        "watches": {},
+        "lmmUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "baseTeams": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "gearMarks": {},
+        "lmmSerial": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conversion": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "durability": {},
+        "interrupts": [],
+        "lmmEffects": {},
+        "buffSources": {},
+        "downPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "drawBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "toiletUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "tongBlocked": {},
+        "tongPending": {},
+        "baseFactions": [
+          "中立",
+          "机械猴子",
+          "中立",
+          "中立"
+        ],
+        "exerciseFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseGuard": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "interruptTurn": null,
+        "terrainIgnore": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "toiletEffects": {},
+        "interruptSkipEnd": false
+      },
+      "classic": {
+        "bombs": [
+          "淘安泽",
+          "红素洋"
+        ],
+        "poison": [
+          "红素洋",
+          "淘安泽",
+          "秀松苑",
+          "帝汶岛",
+          "高唐农场",
+          "食堂",
+          "樱花大道",
+          "云上学府",
+          "飞船",
+          "XDF",
+          "尚德荟"
+        ],
+        "caveEnds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exposure": [
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": "红素洋",
+            "streak": 2
+          },
+          {
+            "region": null,
+            "streak": 0
+          }
+        ],
+        "shipUsed": [],
+        "bombRound": 5,
+        "farmClosed": true
+      },
+      "discard": [
+        "basic-008#01",
+        "basic-008#05",
+        "basic-010#02",
+        "basic-015#01",
+        "basic-013#02",
+        "basic-009#03",
+        "basic-009#09",
+        "basic-022#01",
+        "basic-041#02",
+        "basic-048#01",
+        "basic-046#01",
+        "basic-030#02",
+        "basic-025#01",
+        "basic-016#02",
+        "basic-009#02",
+        "basic-004#03",
+        "basic-003#01",
+        "basic-041#01",
+        "basic-012#01",
+        "basic-028#01",
+        "basic-033#02",
+        "basic-005#01",
+        "basic-003#04",
+        "basic-039#04",
+        "basic-039#03",
+        "basic-053#01",
+        "basic-006#06",
+        "basic-011#01",
+        "basic-032#02",
+        "basic-021#02",
+        "basic-036#01",
+        "basic-023#02"
+      ],
+      "players": [
+        {
+          "ap": 0,
+          "hp": 0,
+          "cell": "r2c3",
+          "hand": [],
+          "seat": 0,
+          "team": "S1",
+          "kills": 0,
+          "maxHp": 4,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-001",
+          "skillUsed": false,
+          "eliminated": 11
+        },
+        {
+          "ap": 6,
+          "hp": 4,
+          "cell": "r3c4",
+          "hand": [
+            "basic-001#06",
+            "basic-006#02"
+          ],
+          "seat": 1,
+          "team": "S2",
+          "kills": 0,
+          "maxHp": 5,
+          "moved": false,
+          "damage": 1,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "机械猴子",
+          "rewarded": [],
+          "character": "character-015",
+          "skillUsed": false,
+          "eliminated": null
+        },
+        {
+          "ap": 0,
+          "hp": 0,
+          "cell": "r3c3",
+          "hand": [],
+          "seat": 2,
+          "team": "S3",
+          "kills": 0,
+          "maxHp": 4,
+          "moved": false,
+          "damage": 3,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-039",
+          "skillUsed": false,
+          "eliminated": 31
+        },
+        {
+          "ap": 6,
+          "hp": 2,
+          "cell": "r2c3",
+          "hand": [
+            "basic-036#02",
+            "basic-071#02",
+            "basic-049#02",
+            "basic-064#02"
+          ],
+          "seat": 3,
+          "team": "S4",
+          "kills": 2,
+          "maxHp": 3,
+          "moved": false,
+          "damage": 2.5,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-021",
+          "skillUsed": false,
+          "eliminated": null
+        }
+      ],
+      "version": "web-v0.1.21",
+      "exercise": {
+        "owners": {
+          "basic-003#01": 2,
+          "basic-003#04": 2,
+          "basic-004#03": 1,
+          "basic-005#01": 1
+        }
+      },
+      "forecast": null,
+      "movement": null,
+      "revision": 68,
+      "cardStack": {
+        "stack": [],
+        "serial": 26
+      },
+      "resolving": [],
+      "eventSerial": 189,
+      "choiceSerial": 16,
+      "reshuffleCount": 0
+    }
+  }
+}

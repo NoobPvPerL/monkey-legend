@@ -1,0 +1,3020 @@
+{
+  "scope": "Local durablePGlite diagnostic; sanitization changed only inside disposable testDB",
+  "path": "D:\\Users\\20753\\Desktop\\应猴传说\\monkey-legend-p4\\.cache\\p4-persistence-diagnostic\\c17ec3ba-0f1b-4662-9307-eb93af382f01",
+  "steps": [
+    {
+      "stage": "init",
+      "snapshot": {
+        "code": "2279",
+        "game": {
+          "p4": {
+            "action": {
+              "course": null,
+              "execute": {
+                "cost": 2,
+                "reason": "未修大逼兜",
+                "targets": [],
+                "available": false,
+                "remaining": 0
+              }
+            },
+            "courses": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "apBonuses": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "handLimits": [
+              3,
+              4,
+              4,
+              5
+            ],
+            "executeRemaining": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "bomb": null,
+          "mode": "ffa",
+          "safe": [
+            "r1c1",
+            "r1c2",
+            "r1c3",
+            "r1c4",
+            "r1c5",
+            "r1c6",
+            "r1c7",
+            "r1c8",
+            "r2c1",
+            "r2c2",
+            "r2c3",
+            "r2c4",
+            "r2c5",
+            "r2c6",
+            "r2c7",
+            "r2c8",
+            "r3c1",
+            "r3c2",
+            "r3c3",
+            "r3c4",
+            "r3c5",
+            "r3c6",
+            "r3c7",
+            "r3c8",
+            "r4c1",
+            "r4c2",
+            "r4c3",
+            "r4c4",
+            "r4c5",
+            "r4c6",
+            "r4c7",
+            "r4c8"
+          ],
+          "clock": {
+            "since": null,
+            "remaining": 60000
+          },
+          "order": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "phase": "choice",
+          "round": 1,
+          "active": 3,
+          "attack": null,
+          "choice": {
+            "id": 1,
+            "kind": "water-discard",
+            "actor": 0,
+            "cards": [
+              "basic-016#01",
+              "basic-074#02",
+              "basic-054#02",
+              "basic-053#01"
+            ],
+            "count": 1,
+            "deadline": 1010000
+          },
+          "events": [
+            {
+              "seq": 1,
+              "text": "四人各自为战 · web-v0.1.21",
+              "type": "setup"
+            },
+            {
+              "seq": 2,
+              "text": "S1 水母 摸4张",
+              "type": "draw"
+            },
+            {
+              "seq": 3,
+              "text": "S2 美丽学子 摸4张",
+              "type": "draw"
+            },
+            {
+              "seq": 4,
+              "text": "S3 QB 摸4张",
+              "type": "draw"
+            },
+            {
+              "seq": 5,
+              "text": "S4 猴十八 摸4张",
+              "type": "draw"
+            },
+            {
+              "seq": 6,
+              "text": "S1 水母 等待选择：water-discard",
+              "type": "choice"
+            }
+          ],
+          "result": null,
+          "stage3": {
+            "c": {
+              "used": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "sleep": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "blocked": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "feather": [
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "d": {
+              "clanUsed": [
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "e": {
+              "escapeUsed": [
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "f": {
+              "home": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "wounds": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "firstDeath": false,
+              "executeUsed": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "unlimitedCeil": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "g": {
+              "face": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [
+                null,
+                null,
+                null,
+                null
+              ],
+              "invisible": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "counterUsed": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "gearTerrain": {},
+              "programUsed": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "gearBreadReadyAt": {}
+            },
+            "h": {
+              "ren": null,
+              "circles": [],
+              "frozenBy": [
+                null,
+                null,
+                null,
+                null
+              ],
+              "circleUsed": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "cooperation": null,
+              "freezeReadyAt": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "turn": 0,
+            "combos": {},
+            "jjFree": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "basicUsed": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "equipment": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "jjExposed": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "horseLocks": [],
+            "breadBlocked": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "breadReadyAt": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "stage4": {
+            "lmm": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "tea": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "dodge": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "water": {},
+            "blocks": [],
+            "copies": {},
+            "offMap": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "toilet": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "deserts": {},
+            "durability": {},
+            "tongBlocked": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "exerciseFree": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "exerciseGuard": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "terrainIgnore": [
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "actions": {
+            "steps": [],
+            "stage3": {
+              "jj": false,
+              "dog": {
+                "targets": [],
+                "available": false
+              },
+              "gas": {
+                "available": false
+              },
+              "ren": {
+                "used": false,
+                "targets": [],
+                "attempts": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "available": false
+              },
+              "clan": {
+                "used": false,
+                "targets": [
+                  0
+                ],
+                "available": false
+              },
+              "cube": {
+                "face": 0,
+                "teleportCells": []
+              },
+              "leap": {
+                "cells": []
+              },
+              "mayi": {
+                "cost": 3,
+                "targets": [],
+                "available": false
+              },
+              "cards": {
+                "basic-016#01": {
+                  "cost": 1,
+                  "blocked": false,
+                  "targets": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "equipment": null,
+                  "needsQuote": false,
+                  "convertTargets": []
+                },
+                "basic-053#01": {
+                  "cost": null,
+                  "blocked": false,
+                  "targets": [],
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": true,
+                  "convertTargets": []
+                },
+                "basic-054#02": {
+                  "cost": 2,
+                  "blocked": false,
+                  "targets": [],
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": false,
+                  "convertTargets": []
+                },
+                "basic-074#02": {
+                  "cost": null,
+                  "blocked": false,
+                  "targets": [],
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": true,
+                  "convertTargets": []
+                }
+              },
+              "magma": {
+                "available": false
+              },
+              "circle": {
+                "used": false,
+                "available": false
+              },
+              "escape": {
+                "used": false,
+                "regions": [
+                  "高唐农场",
+                  "教学楼",
+                  "秀松苑",
+                  "尚德荟",
+                  "食堂",
+                  "飞船",
+                  "XDF",
+                  "操场",
+                  "山洞",
+                  "帝汶岛",
+                  "红素洋",
+                  "樱花大道",
+                  "办公室",
+                  "淘安泽",
+                  "云上学府"
+                ],
+                "available": false
+              },
+              "freeze": {
+                "targets": [],
+                "available": false,
+                "remaining": 0
+              },
+              "execute": {
+                "used": false,
+                "targets": [],
+                "available": false
+              },
+              "feather": {
+                "active": false,
+                "available": false
+              },
+              "moveCost": 1,
+              "cooperate": {
+                "used": false,
+                "targets": [],
+                "available": false
+              },
+              "elbowPush": {},
+              "locations": {
+                "ship": [],
+                "commute": []
+              },
+              "primitive": {
+                "used": false,
+                "sleep": false
+              },
+              "breadTargets": [],
+              "activeBlocker": null,
+              "revivalTargets": [],
+              "movementBlocked": false,
+              "directionRequired": false,
+              "basicMovesRemaining": 1
+            },
+            "stage4": {
+              "cards": {
+                "basic-016#01": {
+                  "tea": false,
+                  "cost": 1,
+                  "elbow": false,
+                  "pushes": {},
+                  "region": false,
+                  "allowed": true,
+                  "blocked": false,
+                  "counter": false,
+                  "targets": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "costKind": "fixed",
+                  "playable": true,
+                  "targeted": true,
+                  "equipment": null,
+                  "needsQuote": false,
+                  "printedCost": "1",
+                  "convertTargets": []
+                },
+                "basic-053#01": {
+                  "tea": false,
+                  "cost": null,
+                  "elbow": false,
+                  "pushes": {},
+                  "region": false,
+                  "allowed": true,
+                  "blocked": false,
+                  "counter": false,
+                  "targets": [],
+                  "costKind": "tiers",
+                  "playable": true,
+                  "targeted": false,
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": true,
+                  "printedCost": "2/3",
+                  "convertTargets": []
+                },
+                "basic-054#02": {
+                  "tea": false,
+                  "cost": 2,
+                  "elbow": false,
+                  "pushes": {},
+                  "region": false,
+                  "allowed": true,
+                  "blocked": false,
+                  "counter": false,
+                  "targets": [],
+                  "costKind": "fixed",
+                  "playable": true,
+                  "targeted": false,
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": false,
+                  "printedCost": "2",
+                  "convertTargets": []
+                },
+                "basic-074#02": {
+                  "tea": false,
+                  "cost": null,
+                  "elbow": false,
+                  "pushes": {},
+                  "region": false,
+                  "allowed": true,
+                  "blocked": false,
+                  "counter": false,
+                  "targets": [],
+                  "costKind": "tiers",
+                  "playable": true,
+                  "targeted": false,
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": true,
+                  "printedCost": "0/1",
+                  "convertTargets": []
+                }
+              },
+              "regions": [
+                "XDF",
+                "云上学府",
+                "办公室",
+                "尚德荟",
+                "山洞",
+                "帝汶岛",
+                "操场",
+                "教学楼",
+                "樱花大道",
+                "淘安泽",
+                "秀松苑",
+                "红素洋",
+                "飞船",
+                "食堂",
+                "高唐农场"
+              ],
+              "watchCell": null,
+              "copyMounts": [],
+              "flightCost": 2,
+              "flightCells": [],
+              "giftTargets": [],
+              "canInterrupt": false,
+              "stealEquipment": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {}
+              },
+              "equipmentSkills": {
+                "bread": [],
+                "watch": [],
+                "terrain": []
+              },
+              "terrainSelectable": false
+            },
+            "targets": {
+              "basic-016#01": [],
+              "basic-053#01": [],
+              "basic-054#02": [],
+              "basic-074#02": []
+            }
+          },
+          "classic": {
+            "bombs": [],
+            "poison": [],
+            "caveEnds": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "exposure": [
+              {
+                "region": null,
+                "streak": 0
+              },
+              {
+                "region": null,
+                "streak": 0
+              },
+              {
+                "region": null,
+                "streak": 0
+              },
+              {
+                "region": null,
+                "streak": 0
+              }
+            ],
+            "shipUsed": [],
+            "bombRound": 0,
+            "farmClosed": false
+          },
+          "discard": [],
+          "players": [
+            {
+              "ap": 5,
+              "hp": 3,
+              "cell": "r3c1",
+              "hand": [
+                "basic-016#01",
+                "basic-074#02",
+                "basic-054#02",
+                "basic-053#01"
+              ],
+              "seat": 0,
+              "team": "S1",
+              "kills": 0,
+              "maxHp": 3,
+              "moved": false,
+              "damage": 0,
+              "shield": 0,
+              "attacks": 0,
+              "faction": "中立",
+              "rewarded": [],
+              "character": "character-036",
+              "handCount": 4,
+              "skillUsed": false,
+              "eliminated": null
+            },
+            {
+              "ap": 5,
+              "hp": 4,
+              "cell": "r3c2",
+              "seat": 1,
+              "team": "S2",
+              "kills": 0,
+              "maxHp": 4,
+              "moved": false,
+              "damage": 0,
+              "shield": 0,
+              "attacks": 0,
+              "faction": "中立",
+              "rewarded": [],
+              "character": "character-027",
+              "handCount": 4,
+              "skillUsed": false,
+              "eliminated": null
+            },
+            {
+              "ap": 5,
+              "hp": 4,
+              "cell": "r4c1",
+              "seat": 2,
+              "team": "S3",
+              "kills": 0,
+              "maxHp": 4,
+              "moved": false,
+              "damage": 0,
+              "shield": 0,
+              "attacks": 0,
+              "faction": "中立",
+              "rewarded": [],
+              "character": "character-005",
+              "handCount": 4,
+              "skillUsed": false,
+              "eliminated": null
+            },
+            {
+              "ap": 5,
+              "hp": 5,
+              "cell": "r4c2",
+              "seat": 3,
+              "team": "S4",
+              "kills": 0,
+              "maxHp": 5,
+              "moved": false,
+              "damage": 0,
+              "shield": 0,
+              "attacks": 0,
+              "faction": "机械猴子",
+              "rewarded": [],
+              "character": "character-016",
+              "handCount": 4,
+              "skillUsed": false,
+              "eliminated": null
+            }
+          ],
+          "version": "web-v0.1.21",
+          "forecast": null,
+          "movement": null,
+          "revision": 0,
+          "deckCount": 175,
+          "resolving": []
+        },
+        "host": "eab6baf6-2a0a-402c-91d6-b879f066de74",
+        "mode": "ffa",
+        "role": "player",
+        "seat": 0,
+        "epoch": 1,
+        "roomId": "da5b0463-9c00-4ae7-b9a1-23bebd5022fd",
+        "status": "playing",
+        "matchId": "e3c52648-0cf0-4d33-ad09-39b03640cb53",
+        "members": [
+          {
+            "id": "eab6baf6-2a0a-402c-91d6-b879f066de74",
+            "name": "持久测试0",
+            "seat": 0,
+            "ready": false,
+            "online": true
+          },
+          {
+            "id": "40e75662-e7cc-4b6b-8661-275c71325b57",
+            "name": "持久测试1",
+            "seat": 1,
+            "ready": false,
+            "online": true
+          },
+          {
+            "id": "7f083a0d-de1f-46ae-9e42-4ce1bcb83650",
+            "name": "持久测试2",
+            "seat": 2,
+            "ready": false,
+            "online": true
+          },
+          {
+            "id": "7e65da12-8459-448d-93ca-66d15859450d",
+            "name": "持久测试3",
+            "seat": 3,
+            "ready": false,
+            "online": true
+          }
+        ],
+        "memberId": "eab6baf6-2a0a-402c-91d6-b879f066de74",
+        "protocol": 1,
+        "serverTime": 1000000,
+        "spectators": [],
+        "roomRevision": 18
+      },
+      "digest": "c73ddb63518468e09006e914477fb8de41da7f7311b4cbcaddee6fe95ff56281"
+    },
+    {
+      "stage": "resume",
+      "snapshot": {
+        "code": "2279",
+        "game": {
+          "p4": {
+            "action": {
+              "course": null,
+              "execute": {
+                "cost": 2,
+                "reason": "未修大逼兜",
+                "targets": [],
+                "available": false,
+                "remaining": 0
+              }
+            },
+            "courses": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "apBonuses": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "handLimits": [
+              3,
+              4,
+              4,
+              5
+            ],
+            "executeRemaining": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "bomb": null,
+          "mode": "ffa",
+          "safe": [
+            "r1c1",
+            "r1c2",
+            "r1c3",
+            "r1c4",
+            "r1c5",
+            "r1c6",
+            "r1c7",
+            "r1c8",
+            "r2c1",
+            "r2c2",
+            "r2c3",
+            "r2c4",
+            "r2c5",
+            "r2c6",
+            "r2c7",
+            "r2c8",
+            "r3c1",
+            "r3c2",
+            "r3c3",
+            "r3c4",
+            "r3c5",
+            "r3c6",
+            "r3c7",
+            "r3c8",
+            "r4c1",
+            "r4c2",
+            "r4c3",
+            "r4c4",
+            "r4c5",
+            "r4c6",
+            "r4c7",
+            "r4c8"
+          ],
+          "clock": {
+            "since": null,
+            "remaining": 60000
+          },
+          "order": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "phase": "choice",
+          "round": 1,
+          "active": 3,
+          "attack": null,
+          "choice": {
+            "id": 1,
+            "kind": "water-discard",
+            "actor": 0,
+            "cards": [
+              "basic-016#01",
+              "basic-074#02",
+              "basic-054#02",
+              "basic-053#01"
+            ],
+            "count": 1,
+            "deadline": 1010000
+          },
+          "events": [
+            {
+              "seq": 1,
+              "text": "四人各自为战 · web-v0.1.21",
+              "type": "setup"
+            },
+            {
+              "seq": 2,
+              "text": "S1 水母 摸4张",
+              "type": "draw"
+            },
+            {
+              "seq": 3,
+              "text": "S2 美丽学子 摸4张",
+              "type": "draw"
+            },
+            {
+              "seq": 4,
+              "text": "S3 QB 摸4张",
+              "type": "draw"
+            },
+            {
+              "seq": 5,
+              "text": "S4 猴十八 摸4张",
+              "type": "draw"
+            },
+            {
+              "seq": 6,
+              "text": "S1 水母 等待选择：water-discard",
+              "type": "choice"
+            }
+          ],
+          "result": null,
+          "stage3": {
+            "c": {
+              "used": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "sleep": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "blocked": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "feather": [
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "d": {
+              "clanUsed": [
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "e": {
+              "escapeUsed": [
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "f": {
+              "home": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "wounds": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "firstDeath": false,
+              "executeUsed": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "unlimitedCeil": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "g": {
+              "face": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "marks": [
+                null,
+                null,
+                null,
+                null
+              ],
+              "invisible": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "counterUsed": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "gearTerrain": {},
+              "programUsed": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "gearBreadReadyAt": {}
+            },
+            "h": {
+              "ren": null,
+              "circles": [],
+              "frozenBy": [
+                null,
+                null,
+                null,
+                null
+              ],
+              "circleUsed": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "cooperation": null,
+              "freezeReadyAt": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "turn": 0,
+            "combos": {},
+            "jjFree": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "basicUsed": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "equipment": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "jjExposed": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "horseLocks": [],
+            "breadBlocked": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "breadReadyAt": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "stage4": {
+            "lmm": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "tea": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "dodge": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "water": {},
+            "blocks": [],
+            "copies": {},
+            "offMap": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "toilet": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "deserts": {},
+            "durability": {},
+            "tongBlocked": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "exerciseFree": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "exerciseGuard": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "terrainIgnore": [
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "actions": {
+            "steps": [],
+            "stage3": {
+              "jj": false,
+              "dog": {
+                "targets": [],
+                "available": false
+              },
+              "gas": {
+                "available": false
+              },
+              "ren": {
+                "used": false,
+                "targets": [],
+                "attempts": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "available": false
+              },
+              "clan": {
+                "used": false,
+                "targets": [
+                  0
+                ],
+                "available": false
+              },
+              "cube": {
+                "face": 0,
+                "teleportCells": []
+              },
+              "leap": {
+                "cells": []
+              },
+              "mayi": {
+                "cost": 3,
+                "targets": [],
+                "available": false
+              },
+              "cards": {
+                "basic-016#01": {
+                  "cost": 1,
+                  "blocked": false,
+                  "targets": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "equipment": null,
+                  "needsQuote": false,
+                  "convertTargets": []
+                },
+                "basic-053#01": {
+                  "cost": null,
+                  "blocked": false,
+                  "targets": [],
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": true,
+                  "convertTargets": []
+                },
+                "basic-054#02": {
+                  "cost": 2,
+                  "blocked": false,
+                  "targets": [],
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": false,
+                  "convertTargets": []
+                },
+                "basic-074#02": {
+                  "cost": null,
+                  "blocked": false,
+                  "targets": [],
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": true,
+                  "convertTargets": []
+                }
+              },
+              "magma": {
+                "available": false
+              },
+              "circle": {
+                "used": false,
+                "available": false
+              },
+              "escape": {
+                "used": false,
+                "regions": [
+                  "高唐农场",
+                  "教学楼",
+                  "秀松苑",
+                  "尚德荟",
+                  "食堂",
+                  "飞船",
+                  "XDF",
+                  "操场",
+                  "山洞",
+                  "帝汶岛",
+                  "红素洋",
+                  "樱花大道",
+                  "办公室",
+                  "淘安泽",
+                  "云上学府"
+                ],
+                "available": false
+              },
+              "freeze": {
+                "targets": [],
+                "available": false,
+                "remaining": 0
+              },
+              "execute": {
+                "used": false,
+                "targets": [],
+                "available": false
+              },
+              "feather": {
+                "active": false,
+                "available": false
+              },
+              "moveCost": 1,
+              "cooperate": {
+                "used": false,
+                "targets": [],
+                "available": false
+              },
+              "elbowPush": {},
+              "locations": {
+                "ship": [],
+                "commute": []
+              },
+              "primitive": {
+                "used": false,
+                "sleep": false
+              },
+              "breadTargets": [],
+              "activeBlocker": null,
+              "revivalTargets": [],
+              "movementBlocked": false,
+              "directionRequired": false,
+              "basicMovesRemaining": 1
+            },
+            "stage4": {
+              "cards": {
+                "basic-016#01": {
+                  "tea": false,
+                  "cost": 1,
+                  "elbow": false,
+                  "pushes": {},
+                  "region": false,
+                  "allowed": true,
+                  "blocked": false,
+                  "counter": false,
+                  "targets": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "costKind": "fixed",
+                  "playable": true,
+                  "targeted": true,
+                  "equipment": null,
+                  "needsQuote": false,
+                  "printedCost": "1",
+                  "convertTargets": []
+                },
+                "basic-053#01": {
+                  "tea": false,
+                  "cost": null,
+                  "elbow": false,
+                  "pushes": {},
+                  "region": false,
+                  "allowed": true,
+                  "blocked": false,
+                  "counter": false,
+                  "targets": [],
+                  "costKind": "tiers",
+                  "playable": true,
+                  "targeted": false,
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": true,
+                  "printedCost": "2/3",
+                  "convertTargets": []
+                },
+                "basic-054#02": {
+                  "tea": false,
+                  "cost": 2,
+                  "elbow": false,
+                  "pushes": {},
+                  "region": false,
+                  "allowed": true,
+                  "blocked": false,
+                  "counter": false,
+                  "targets": [],
+                  "costKind": "fixed",
+                  "playable": true,
+                  "targeted": false,
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": false,
+                  "printedCost": "2",
+                  "convertTargets": []
+                },
+                "basic-074#02": {
+                  "tea": false,
+                  "cost": null,
+                  "elbow": false,
+                  "pushes": {},
+                  "region": false,
+                  "allowed": true,
+                  "blocked": false,
+                  "counter": false,
+                  "targets": [],
+                  "costKind": "tiers",
+                  "playable": true,
+                  "targeted": false,
+                  "equipment": {
+                    "cards": [],
+                    "allowed": true,
+                    "required": false
+                  },
+                  "needsQuote": true,
+                  "printedCost": "0/1",
+                  "convertTargets": []
+                }
+              },
+              "regions": [
+                "XDF",
+                "云上学府",
+                "办公室",
+                "尚德荟",
+                "山洞",
+                "帝汶岛",
+                "操场",
+                "教学楼",
+                "樱花大道",
+                "淘安泽",
+                "秀松苑",
+                "红素洋",
+                "飞船",
+                "食堂",
+                "高唐农场"
+              ],
+              "watchCell": null,
+              "copyMounts": [],
+              "flightCost": 2,
+              "flightCells": [],
+              "giftTargets": [],
+              "canInterrupt": false,
+              "stealEquipment": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {}
+              },
+              "equipmentSkills": {
+                "bread": [],
+                "watch": [],
+                "terrain": []
+              },
+              "terrainSelectable": false
+            },
+            "targets": {
+              "basic-016#01": [],
+              "basic-053#01": [],
+              "basic-054#02": [],
+              "basic-074#02": []
+            }
+          },
+          "classic": {
+            "bombs": [],
+            "poison": [],
+            "caveEnds": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "exposure": [
+              {
+                "region": null,
+                "streak": 0
+              },
+              {
+                "region": null,
+                "streak": 0
+              },
+              {
+                "region": null,
+                "streak": 0
+              },
+              {
+                "region": null,
+                "streak": 0
+              }
+            ],
+            "shipUsed": [],
+            "bombRound": 0,
+            "farmClosed": false
+          },
+          "discard": [],
+          "players": [
+            {
+              "ap": 5,
+              "hp": 3,
+              "cell": "r3c1",
+              "hand": [
+                "basic-016#01",
+                "basic-074#02",
+                "basic-054#02",
+                "basic-053#01"
+              ],
+              "seat": 0,
+              "team": "S1",
+              "kills": 0,
+              "maxHp": 3,
+              "moved": false,
+              "damage": 0,
+              "shield": 0,
+              "attacks": 0,
+              "faction": "中立",
+              "rewarded": [],
+              "character": "character-036",
+              "handCount": 4,
+              "skillUsed": false,
+              "eliminated": null
+            },
+            {
+              "ap": 5,
+              "hp": 4,
+              "cell": "r3c2",
+              "seat": 1,
+              "team": "S2",
+              "kills": 0,
+              "maxHp": 4,
+              "moved": false,
+              "damage": 0,
+              "shield": 0,
+              "attacks": 0,
+              "faction": "中立",
+              "rewarded": [],
+              "character": "character-027",
+              "handCount": 4,
+              "skillUsed": false,
+              "eliminated": null
+            },
+            {
+              "ap": 5,
+              "hp": 4,
+              "cell": "r4c1",
+              "seat": 2,
+              "team": "S3",
+              "kills": 0,
+              "maxHp": 4,
+              "moved": false,
+              "damage": 0,
+              "shield": 0,
+              "attacks": 0,
+              "faction": "中立",
+              "rewarded": [],
+              "character": "character-005",
+              "handCount": 4,
+              "skillUsed": false,
+              "eliminated": null
+            },
+            {
+              "ap": 5,
+              "hp": 5,
+              "cell": "r4c2",
+              "seat": 3,
+              "team": "S4",
+              "kills": 0,
+              "maxHp": 5,
+              "moved": false,
+              "damage": 0,
+              "shield": 0,
+              "attacks": 0,
+              "faction": "机械猴子",
+              "rewarded": [],
+              "character": "character-016",
+              "handCount": 4,
+              "skillUsed": false,
+              "eliminated": null
+            }
+          ],
+          "version": "web-v0.1.21",
+          "forecast": null,
+          "movement": null,
+          "revision": 0,
+          "deckCount": 175,
+          "resolving": []
+        },
+        "host": "eab6baf6-2a0a-402c-91d6-b879f066de74",
+        "mode": "ffa",
+        "role": "player",
+        "seat": 0,
+        "epoch": 2,
+        "roomId": "da5b0463-9c00-4ae7-b9a1-23bebd5022fd",
+        "status": "playing",
+        "matchId": "e3c52648-0cf0-4d33-ad09-39b03640cb53",
+        "members": [
+          {
+            "id": "eab6baf6-2a0a-402c-91d6-b879f066de74",
+            "name": "持久测试0",
+            "seat": 0,
+            "ready": false,
+            "online": true
+          },
+          {
+            "id": "40e75662-e7cc-4b6b-8661-275c71325b57",
+            "name": "持久测试1",
+            "seat": 1,
+            "ready": false,
+            "online": true
+          },
+          {
+            "id": "7f083a0d-de1f-46ae-9e42-4ce1bcb83650",
+            "name": "持久测试2",
+            "seat": 2,
+            "ready": false,
+            "online": true
+          },
+          {
+            "id": "7e65da12-8459-448d-93ca-66d15859450d",
+            "name": "持久测试3",
+            "seat": 3,
+            "ready": false,
+            "online": true
+          }
+        ],
+        "memberId": "eab6baf6-2a0a-402c-91d6-b879f066de74",
+        "protocol": 1,
+        "serverTime": 1005000,
+        "spectators": [],
+        "roomRevision": 18
+      },
+      "digest": "c73ddb63518468e09006e914477fb8de41da7f7311b4cbcaddee6fe95ff56281"
+    }
+  ],
+  "beforeLate": {
+    "id": "da5b0463-9c00-4ae7-b9a1-23bebd5022fd",
+    "code": "2279",
+    "game": {
+      "p4": {
+        "applied": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "courses": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "executeReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "bomb": null,
+      "deck": [
+        "basic-026#01",
+        "basic-008#02",
+        "basic-044#02",
+        "basic-002#01",
+        "basic-074#01",
+        "basic-008#06",
+        "basic-001#03",
+        "basic-057#01",
+        "basic-052#01",
+        "basic-002#02",
+        "basic-076#01",
+        "basic-050#01",
+        "basic-028#02",
+        "basic-067#01",
+        "basic-006#03",
+        "basic-064#01",
+        "basic-003#02",
+        "basic-003#08",
+        "basic-030#01",
+        "basic-011#01",
+        "basic-048#02",
+        "basic-065#02",
+        "basic-029#01",
+        "basic-067#02",
+        "basic-071#01",
+        "basic-031#01",
+        "basic-063#02",
+        "basic-001#06",
+        "basic-050#02",
+        "basic-004#03",
+        "basic-065#01",
+        "basic-075#01",
+        "basic-051#02",
+        "basic-043#01",
+        "basic-068#01",
+        "basic-033#01",
+        "basic-015#01",
+        "basic-001#02",
+        "basic-001#04",
+        "basic-006#04",
+        "basic-025#01",
+        "basic-024#02",
+        "basic-049#01",
+        "basic-007#01",
+        "basic-012#02",
+        "basic-027#01",
+        "basic-056#01",
+        "basic-047#03",
+        "basic-022#01",
+        "basic-068#02",
+        "basic-062#01",
+        "basic-004#01",
+        "basic-006#07",
+        "basic-009#09",
+        "basic-073#01",
+        "basic-023#02",
+        "basic-061#02",
+        "basic-009#04",
+        "basic-038#02",
+        "basic-047#01",
+        "basic-011#02",
+        "basic-004#02",
+        "basic-005#01",
+        "basic-026#02",
+        "basic-059#01",
+        "basic-006#02",
+        "basic-008#01",
+        "basic-064#02",
+        "basic-009#06",
+        "basic-055#01",
+        "basic-009#03",
+        "basic-048#01",
+        "basic-070#02",
+        "basic-012#01",
+        "basic-017#02",
+        "basic-003#07",
+        "basic-073#02",
+        "basic-047#04",
+        "basic-039#03",
+        "basic-039#01",
+        "basic-032#01",
+        "basic-010#02",
+        "basic-018#01",
+        "basic-060#01",
+        "basic-066#02",
+        "basic-009#10",
+        "basic-014#02",
+        "basic-044#01",
+        "basic-016#02",
+        "basic-023#01",
+        "basic-047#02",
+        "basic-040#01",
+        "basic-009#02",
+        "basic-019#01",
+        "basic-003#01",
+        "basic-049#02",
+        "basic-060#02",
+        "basic-054#01",
+        "basic-014#01",
+        "basic-034#02",
+        "basic-027#02",
+        "basic-058#02",
+        "basic-045#02",
+        "basic-021#01",
+        "basic-040#02",
+        "basic-021#02",
+        "basic-008#03",
+        "basic-005#02",
+        "basic-006#05",
+        "basic-001#07",
+        "basic-006#08",
+        "basic-033#02",
+        "basic-061#01",
+        "basic-028#01",
+        "basic-029#02",
+        "basic-006#01",
+        "basic-051#01",
+        "basic-002#04",
+        "basic-045#01",
+        "basic-058#01",
+        "basic-042#01",
+        "basic-063#01",
+        "basic-003#05",
+        "basic-006#06",
+        "basic-041#02",
+        "basic-072#01",
+        "basic-053#02",
+        "basic-055#02",
+        "basic-019#02",
+        "basic-001#01",
+        "basic-020#02",
+        "basic-030#02",
+        "basic-007#02",
+        "basic-046#01",
+        "basic-001#05",
+        "basic-009#11",
+        "basic-015#02",
+        "basic-010#01",
+        "basic-025#02",
+        "basic-037#01",
+        "basic-062#02",
+        "basic-036#01",
+        "basic-057#02",
+        "basic-069#02",
+        "basic-066#01",
+        "basic-070#01",
+        "basic-039#02",
+        "basic-009#05",
+        "basic-034#01",
+        "basic-020#01",
+        "basic-032#02",
+        "basic-072#02",
+        "basic-009#12",
+        "basic-069#01",
+        "basic-009#01",
+        "basic-003#03",
+        "basic-046#02",
+        "basic-043#02",
+        "basic-008#04",
+        "basic-041#01",
+        "basic-009#08",
+        "basic-004#04",
+        "basic-001#08",
+        "basic-042#02",
+        "basic-002#03",
+        "basic-017#01",
+        "basic-008#05",
+        "basic-056#02",
+        "basic-075#02",
+        "basic-071#02",
+        "basic-076#02",
+        "basic-036#02",
+        "basic-009#07",
+        "basic-018#02",
+        "basic-059#02"
+      ],
+      "mode": "ffa",
+      "safe": [
+        "r1c1",
+        "r1c2",
+        "r1c3",
+        "r1c4",
+        "r1c5",
+        "r1c6",
+        "r1c7",
+        "r1c8",
+        "r2c1",
+        "r2c2",
+        "r2c3",
+        "r2c4",
+        "r2c5",
+        "r2c6",
+        "r2c7",
+        "r2c8",
+        "r3c1",
+        "r3c2",
+        "r3c3",
+        "r3c4",
+        "r3c5",
+        "r3c6",
+        "r3c7",
+        "r3c8",
+        "r4c1",
+        "r4c2",
+        "r4c3",
+        "r4c4",
+        "r4c5",
+        "r4c6",
+        "r4c7",
+        "r4c8"
+      ],
+      "seen": [],
+      "time": 1000000,
+      "batch": 0,
+      "clock": {
+        "since": null,
+        "remaining": 60000
+      },
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "phase": "choice",
+      "queue": [
+        {
+          "kind": "water",
+          "actor": 1
+        },
+        {
+          "kind": "water",
+          "actor": 2
+        },
+        {
+          "kind": "classic-start"
+        }
+      ],
+      "round": 1,
+      "active": 3,
+      "attack": null,
+      "choice": {
+        "id": 1,
+        "kind": "water-discard",
+        "actor": 0,
+        "cards": [
+          "basic-016#01",
+          "basic-074#02",
+          "basic-054#02",
+          "basic-053#01"
+        ],
+        "count": 1,
+        "paused": true,
+        "deadline": 1010000
+      },
+      "cursor": 0,
+      "events": [
+        {
+          "seq": 1,
+          "text": "四人各自为战 · web-v0.1.21",
+          "type": "setup"
+        },
+        {
+          "seq": 2,
+          "data": {
+            "actor": 0,
+            "count": 4
+          },
+          "text": "S1 水母 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 3,
+          "data": {
+            "actor": 1,
+            "count": 4
+          },
+          "text": "S2 美丽学子 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 4,
+          "data": {
+            "actor": 2,
+            "count": 4
+          },
+          "text": "S3 QB 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 5,
+          "data": {
+            "actor": 3,
+            "count": 4
+          },
+          "text": "S4 猴十八 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 6,
+          "text": "S1 水母 等待选择：water-discard",
+          "type": "choice"
+        }
+      ],
+      "random": {
+        "dice": [],
+        "seed": 0,
+        "bombs": [],
+        "secure": true,
+        "reshuffles": [],
+        "sortedReshuffles": false
+      },
+      "result": null,
+      "stage3": {
+        "c": {
+          "used": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "sleep": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "blocked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "feather": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "d": {
+          "clanUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "e": {
+          "moved": {},
+          "current": "turn1",
+          "eggUsed": {},
+          "escapeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "permissions": {}
+        },
+        "f": {
+          "dry": {},
+          "home": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "wounds": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "entered": {},
+          "results": {},
+          "hitSerial": 0,
+          "firstDeath": false,
+          "executeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "unlimitedCeil": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "g": {
+          "face": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marks": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "pairs": {},
+          "forecast": null,
+          "invisible": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "counterUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "gearTerrain": {},
+          "programUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "invisEndTurn": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "gearBreadReadyAt": {}
+        },
+        "h": {
+          "lowest": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "circles": [],
+          "frozenBy": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "circleUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "extraReturn": null,
+          "rerollRoots": {},
+          "pendingTurns": [],
+          "freezeReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "circlePermissions": {}
+        },
+        "ends": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "turn": 0,
+        "combos": {},
+        "jjFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "starts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "basicUsed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "costLocks": {},
+        "equipment": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "jjExposed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "deathTurns": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "doubleMove": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "horseLocks": [],
+        "coffeeRound": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "horseSources": {},
+        "completedTurn": 0,
+        "previousBasic": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "voluntaryMoved": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "coffeeUntilStart": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "equipmentSources": {}
+      },
+      "stage4": {
+        "tea": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "costs": {
+          "turn": 0,
+          "locks": {}
+        },
+        "dodge": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "water": {},
+        "blocks": [],
+        "copies": {},
+        "offMap": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "deserts": {},
+        "watches": {},
+        "lmmUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "baseTeams": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "gearMarks": {},
+        "lmmSerial": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conversion": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "durability": {},
+        "interrupts": [],
+        "lmmEffects": {},
+        "buffSources": {},
+        "downPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "drawBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "toiletUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "tongBlocked": {},
+        "tongPending": {},
+        "baseFactions": [
+          "中立",
+          "中立",
+          "中立",
+          "机械猴子"
+        ],
+        "exerciseFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseGuard": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "interruptTurn": null,
+        "terrainIgnore": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "toiletEffects": {},
+        "interruptSkipEnd": false
+      },
+      "classic": {
+        "bombs": [],
+        "poison": [],
+        "caveEnds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exposure": [
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          }
+        ],
+        "shipUsed": [],
+        "bombRound": 0,
+        "farmClosed": false
+      },
+      "discard": [],
+      "players": [
+        {
+          "ap": 5,
+          "hp": 3,
+          "cell": "r3c1",
+          "hand": [
+            "basic-016#01",
+            "basic-074#02",
+            "basic-054#02",
+            "basic-053#01"
+          ],
+          "seat": 0,
+          "team": "S1",
+          "kills": 0,
+          "maxHp": 3,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-036",
+          "skillUsed": false,
+          "eliminated": null
+        },
+        {
+          "ap": 5,
+          "hp": 4,
+          "cell": "r3c2",
+          "hand": [
+            "basic-031#02",
+            "basic-052#02",
+            "basic-013#01",
+            "basic-022#02"
+          ],
+          "seat": 1,
+          "team": "S2",
+          "kills": 0,
+          "maxHp": 4,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-027",
+          "skillUsed": false,
+          "eliminated": null
+        },
+        {
+          "ap": 5,
+          "hp": 4,
+          "cell": "r4c1",
+          "hand": [
+            "basic-039#04",
+            "basic-003#04",
+            "basic-035#01",
+            "basic-038#01"
+          ],
+          "seat": 2,
+          "team": "S3",
+          "kills": 0,
+          "maxHp": 4,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-005",
+          "skillUsed": false,
+          "eliminated": null
+        },
+        {
+          "ap": 5,
+          "hp": 5,
+          "cell": "r4c2",
+          "hand": [
+            "basic-024#01",
+            "basic-035#02",
+            "basic-003#06",
+            "basic-013#02"
+          ],
+          "seat": 3,
+          "team": "S4",
+          "kills": 0,
+          "maxHp": 5,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "机械猴子",
+          "rewarded": [],
+          "character": "character-016",
+          "skillUsed": false,
+          "eliminated": null
+        }
+      ],
+      "version": "web-v0.1.21",
+      "exercise": {
+        "owners": {
+          "basic-003#04": 2,
+          "basic-003#06": 3
+        }
+      },
+      "forecast": null,
+      "movement": null,
+      "revision": 0,
+      "cardStack": {
+        "stack": [],
+        "serial": 0
+      },
+      "resolving": [],
+      "eventSerial": 6,
+      "choiceSerial": 1,
+      "reshuffleCount": 0
+    },
+    "host": "eab6baf6-2a0a-402c-91d6-b879f066de74",
+    "mode": "ffa",
+    "draft": {
+      "mode": "ffa",
+      "time": 1000000,
+      "offer": null,
+      "order": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "pools": {
+        "S1": [
+          "character-002",
+          "character-003",
+          "character-004",
+          "character-006",
+          "character-010",
+          "character-023",
+          "character-026",
+          "character-031",
+          "character-037",
+          "character-040",
+          "character-043",
+          "character-044",
+          "character-045",
+          "character-048",
+          "character-013",
+          "character-025",
+          "character-046",
+          "character-047",
+          "character-020",
+          "character-029",
+          "character-053",
+          "character-014",
+          "character-024",
+          "character-038",
+          "character-007",
+          "character-017",
+          "character-018",
+          "character-019",
+          "character-032",
+          "character-051",
+          "character-052",
+          "character-009",
+          "character-012",
+          "character-021",
+          "character-022",
+          "character-028",
+          "character-033",
+          "character-042",
+          "character-049",
+          "character-050",
+          "character-041",
+          "character-035",
+          "character-034",
+          "character-030",
+          "character-011",
+          "character-001",
+          "character-015",
+          "character-039",
+          "character-008"
+        ],
+        "S2": [
+          "character-002",
+          "character-003",
+          "character-004",
+          "character-006",
+          "character-010",
+          "character-023",
+          "character-026",
+          "character-031",
+          "character-037",
+          "character-040",
+          "character-043",
+          "character-044",
+          "character-045",
+          "character-048",
+          "character-013",
+          "character-025",
+          "character-046",
+          "character-047",
+          "character-020",
+          "character-029",
+          "character-053",
+          "character-014",
+          "character-024",
+          "character-038",
+          "character-007",
+          "character-017",
+          "character-018",
+          "character-019",
+          "character-032",
+          "character-051",
+          "character-052",
+          "character-009",
+          "character-012",
+          "character-021",
+          "character-022",
+          "character-028",
+          "character-033",
+          "character-042",
+          "character-049",
+          "character-050",
+          "character-041",
+          "character-035",
+          "character-034",
+          "character-030",
+          "character-011",
+          "character-001",
+          "character-015",
+          "character-039",
+          "character-008"
+        ],
+        "S3": [
+          "character-002",
+          "character-003",
+          "character-004",
+          "character-006",
+          "character-010",
+          "character-023",
+          "character-026",
+          "character-031",
+          "character-037",
+          "character-040",
+          "character-043",
+          "character-044",
+          "character-045",
+          "character-048",
+          "character-013",
+          "character-025",
+          "character-046",
+          "character-047",
+          "character-020",
+          "character-029",
+          "character-053",
+          "character-014",
+          "character-024",
+          "character-038",
+          "character-007",
+          "character-017",
+          "character-018",
+          "character-019",
+          "character-032",
+          "character-051",
+          "character-052",
+          "character-009",
+          "character-012",
+          "character-021",
+          "character-022",
+          "character-028",
+          "character-033",
+          "character-042",
+          "character-049",
+          "character-050",
+          "character-041",
+          "character-035",
+          "character-034",
+          "character-030",
+          "character-011",
+          "character-001",
+          "character-015",
+          "character-039",
+          "character-008"
+        ],
+        "S4": [
+          "character-002",
+          "character-003",
+          "character-004",
+          "character-006",
+          "character-010",
+          "character-023",
+          "character-026",
+          "character-031",
+          "character-037",
+          "character-040",
+          "character-043",
+          "character-044",
+          "character-045",
+          "character-048",
+          "character-013",
+          "character-025",
+          "character-046",
+          "character-047",
+          "character-020",
+          "character-029",
+          "character-053",
+          "character-014",
+          "character-024",
+          "character-038",
+          "character-007",
+          "character-017",
+          "character-018",
+          "character-019",
+          "character-032",
+          "character-051",
+          "character-052",
+          "character-009",
+          "character-012",
+          "character-021",
+          "character-022",
+          "character-028",
+          "character-033",
+          "character-042",
+          "character-049",
+          "character-050",
+          "character-041",
+          "character-035",
+          "character-034",
+          "character-030",
+          "character-011",
+          "character-001",
+          "character-015",
+          "character-039",
+          "character-008"
+        ]
+      },
+      "teams": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "cursor": 4,
+      "events": [
+        {
+          "at": 1000000,
+          "seq": 1,
+          "kind": "offer",
+          "actor": 3
+        },
+        {
+          "at": 1000000,
+          "seq": 2,
+          "kind": "pick",
+          "actor": 3,
+          "timedOut": false,
+          "character": "character-016"
+        },
+        {
+          "at": 1000000,
+          "seq": 3,
+          "kind": "offer",
+          "actor": 0
+        },
+        {
+          "at": 1000000,
+          "seq": 4,
+          "kind": "pick",
+          "actor": 0,
+          "timedOut": false,
+          "character": "character-036"
+        },
+        {
+          "at": 1000000,
+          "seq": 5,
+          "kind": "offer",
+          "actor": 1
+        },
+        {
+          "at": 1000000,
+          "seq": 6,
+          "kind": "pick",
+          "actor": 1,
+          "timedOut": false,
+          "character": "character-027"
+        },
+        {
+          "at": 1000000,
+          "seq": 7,
+          "kind": "offer",
+          "actor": 2
+        },
+        {
+          "at": 1000000,
+          "seq": 8,
+          "kind": "pick",
+          "actor": 2,
+          "timedOut": false,
+          "character": "character-005"
+        },
+        {
+          "at": 1000000,
+          "seq": 9,
+          "kind": "offer",
+          "actor": 3
+        },
+        {
+          "at": 1000000,
+          "seq": 10,
+          "kind": "pick",
+          "actor": 3,
+          "timedOut": false,
+          "character": "none"
+        },
+        {
+          "at": 1000000,
+          "seq": 11,
+          "kind": "offer",
+          "actor": 0
+        },
+        {
+          "at": 1000000,
+          "seq": 12,
+          "kind": "pick",
+          "actor": 0,
+          "timedOut": false,
+          "character": "none"
+        },
+        {
+          "at": 1000000,
+          "seq": 13,
+          "kind": "offer",
+          "actor": 1
+        },
+        {
+          "at": 1000000,
+          "seq": 14,
+          "kind": "pick",
+          "actor": 1,
+          "timedOut": false,
+          "character": "none"
+        },
+        {
+          "at": 1000000,
+          "seq": 15,
+          "kind": "offer",
+          "actor": 2
+        },
+        {
+          "at": 1000000,
+          "seq": 16,
+          "kind": "pick",
+          "actor": 2,
+          "timedOut": false,
+          "character": "none"
+        }
+      ],
+      "random": {
+        "dice": [],
+        "seed": 0,
+        "bombs": [],
+        "secure": true,
+        "reshuffles": [],
+        "sortedReshuffles": false
+      },
+      "status": "complete",
+      "courses": {
+        "cursor": 4,
+        "selected": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "version": "draft-v1",
+      "requests": [
+        {
+          "id": "410cb2b9a7dcf7bb0c25fd3493bb4110657b11e6b708796e0cec689edc8c45e1",
+          "payload": {
+            "id": "410cb2b9a7dcf7bb0c25fd3493bb4110657b11e6b708796e0cec689edc8c45e1",
+            "type": "pick",
+            "actor": 3,
+            "offer": 1,
+            "revision": 0,
+            "character": "character-016"
+          }
+        },
+        {
+          "id": "df63b2f7207d8fb4f0cc0a0c2afde95d96bc8d8da727d0b6557d05e401e85c56",
+          "payload": {
+            "id": "df63b2f7207d8fb4f0cc0a0c2afde95d96bc8d8da727d0b6557d05e401e85c56",
+            "type": "pick",
+            "actor": 0,
+            "offer": 2,
+            "revision": 1,
+            "character": "character-036"
+          }
+        },
+        {
+          "id": "6a45a8bed5f47f625021f3615bb7c804a2c54c8ba421bfa18919fda8e1817518",
+          "payload": {
+            "id": "6a45a8bed5f47f625021f3615bb7c804a2c54c8ba421bfa18919fda8e1817518",
+            "type": "pick",
+            "actor": 1,
+            "offer": 3,
+            "revision": 2,
+            "character": "character-027"
+          }
+        },
+        {
+          "id": "cfc56483f4ea65f00abdd00362e36644651357ccf1d1685991032930e6b92923",
+          "payload": {
+            "id": "cfc56483f4ea65f00abdd00362e36644651357ccf1d1685991032930e6b92923",
+            "type": "pick",
+            "actor": 2,
+            "offer": 4,
+            "revision": 3,
+            "character": "character-005"
+          }
+        },
+        {
+          "id": "cdd656e2b7a1824177777e8195ba3257a92e8dc39221888b9193096f39e857f7",
+          "payload": {
+            "id": "cdd656e2b7a1824177777e8195ba3257a92e8dc39221888b9193096f39e857f7",
+            "type": "pick",
+            "actor": 3,
+            "offer": 5,
+            "revision": 4,
+            "character": "none"
+          }
+        },
+        {
+          "id": "5c85c44e1ca5be2eabb0e19a941d33df2c41c6be46c74e10af3fb24933512497",
+          "payload": {
+            "id": "5c85c44e1ca5be2eabb0e19a941d33df2c41c6be46c74e10af3fb24933512497",
+            "type": "pick",
+            "actor": 0,
+            "offer": 6,
+            "revision": 5,
+            "character": "none"
+          }
+        },
+        {
+          "id": "2d4710f751ef9a7ed1f9ee5646324271f188914a9b1afeff99f0f1276c567538",
+          "payload": {
+            "id": "2d4710f751ef9a7ed1f9ee5646324271f188914a9b1afeff99f0f1276c567538",
+            "type": "pick",
+            "actor": 1,
+            "offer": 7,
+            "revision": 6,
+            "character": "none"
+          }
+        },
+        {
+          "id": "1d9015a7d9e1a79dae29e8bcc1364c4b33975282623bc27c443ddd345a38ca3a",
+          "payload": {
+            "id": "1d9015a7d9e1a79dae29e8bcc1364c4b33975282623bc27c443ddd345a38ca3a",
+            "type": "pick",
+            "actor": 2,
+            "offer": 8,
+            "revision": 7,
+            "character": "none"
+          }
+        }
+      ],
+      "revision": 8,
+      "selected": [
+        "character-036",
+        "character-027",
+        "character-005",
+        "character-016"
+      ],
+      "offerSerial": 8,
+      "catalogVersion": "web-v0.1.21"
+    },
+    "status": "playing",
+    "members": [
+      {
+        "id": "eab6baf6-2a0a-402c-91d6-b879f066de74",
+        "key": "持久测试0",
+        "name": "持久测试0",
+        "seat": 0,
+        "epoch": 2,
+        "ready": false,
+        "joinedAt": 1000000,
+        "lastSeen": 1005000,
+        "tokenHash": "3138bb9bc78df27c473ecfd1410f7bd45ebac1f59cf3ff9cfe4db77aab7aedd3",
+        "offlineSince": null
+      },
+      {
+        "id": "40e75662-e7cc-4b6b-8661-275c71325b57",
+        "key": "持久测试1",
+        "name": "持久测试1",
+        "seat": 1,
+        "epoch": 1,
+        "ready": false,
+        "joinedAt": 1000000,
+        "lastSeen": 1000000,
+        "tokenHash": "4f2e8d65483c641648cdb374ae9d8abd368d269e4ddffe092a8237b8162cddd6",
+        "offlineSince": null
+      },
+      {
+        "id": "7f083a0d-de1f-46ae-9e42-4ce1bcb83650",
+        "key": "持久测试2",
+        "name": "持久测试2",
+        "seat": 2,
+        "epoch": 1,
+        "ready": false,
+        "joinedAt": 1000000,
+        "lastSeen": 1000000,
+        "tokenHash": "79bd7d7fd684b399857c582b1b7172ddf277d4fe1b027ec52b28da3ae381e675",
+        "offlineSince": null
+      },
+      {
+        "id": "7e65da12-8459-448d-93ca-66d15859450d",
+        "key": "持久测试3",
+        "name": "持久测试3",
+        "seat": 3,
+        "epoch": 1,
+        "ready": false,
+        "joinedAt": 1000000,
+        "lastSeen": 1000000,
+        "tokenHash": "f435f2420b50c70ec80865cf8e20b169874165fb8576b48633caf2a8176d2e4a",
+        "offlineSince": null
+      }
+    ],
+    "match_id": "e3c52648-0cf0-4d33-ad09-39b03640cb53",
+    "revision": 18,
+    "created_at": 1000000,
+    "updated_at": 1000000,
+    "empty_since": null
+  },
+  "error": {
+    "message": "relation \"ml_p4a.archives\" does not exist",
+    "where": "PL/pgSQL function ml_p4a.refresh_room(rooms,bigint) line 19 at SQL statement\nPL/pgSQL function refresh_room(rooms,bigint) line 1 at RETURN",
+    "code": "42P01"
+  }
+}

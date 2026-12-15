@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {runtimeForVersion} from '../../../packages/game-data/src/index';
+import {hasP4G1Rules,runtimeForVersion} from '../../../packages/game-data/src/index';
 import type {RoomSnapshot} from '../../../packages/online/src/protocol';
 
 type DiceEvent={seq:number;text:string;roll:number};
@@ -12,7 +12,9 @@ export default function MatchEffects({room,dealMatchId,enabled}:{room:RoomSnapsh
   if(enabled&&same){const dice=game.events.filter(e=>e.seq>last.seq&&e.type==='dice'&&Number.isInteger(e.roll)&&e.roll!>=1&&e.roll!<=6) as DiceEvent[];if(dice.length)setQueue(old=>[...old,...dice].slice(-3));}
   else setQueue([]);
   cursor.current={matchId:room.matchId,epoch:room.epoch,seq};
-  if(dealMatchId===room.matchId&&dealt.current!==room.matchId){dealt.current=room.matchId;if(enabled)setDeal(true);}
+  // G1 starts the match at birth selection. No hand exists before the last spawn.
+  const spawning=hasP4G1Rules(game.version)&&(game.choice?.kind==='god-birth'||game.choice?.kind==='h-birth');
+  if(!spawning&&dealMatchId===room.matchId&&dealt.current!==room.matchId){dealt.current=room.matchId;if(enabled)setDeal(true);}
  },[room.matchId,room.epoch,game.revision,enabled,dealMatchId]);
  useEffect(()=>{if(!enabled){setQueue([]);setDeal(false);}},[enabled]);
  useEffect(()=>{if(!deal)return;const timer=setTimeout(()=>setDeal(false),1200);return()=>clearTimeout(timer);},[deal]);

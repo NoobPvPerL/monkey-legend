@@ -1,0 +1,136 @@
+{
+  "steps": [
+    {
+      "file": "000_schema.sql",
+      "ms": 11
+    },
+    {
+      "file": "001_data.sql",
+      "ms": 3
+    },
+    {
+      "file": "002_engine.sql",
+      "ms": 18
+    },
+    {
+      "file": "003_rooms.sql",
+      "ms": 4
+    },
+    {
+      "file": "004_permissions.sql",
+      "ms": 10
+    },
+    {
+      "file": "005_deferred_movement.sql",
+      "ms": 4
+    },
+    {
+      "file": "006_social.sql",
+      "ms": 18
+    },
+    {
+      "file": "007_feedback_rules.sql",
+      "ms": 4
+    },
+    {
+      "file": "008_feedback_diagnostics.sql",
+      "ms": 5
+    },
+    {
+      "file": "009_unlimited_attacks.sql",
+      "ms": 8
+    },
+    {
+      "file": "010_versioned_catalog.sql",
+      "ms": 15
+    },
+    {
+      "file": "011_classic_locations.sql",
+      "ms": 11
+    },
+    {
+      "file": "012_classic_rules.sql",
+      "ms": 17
+    },
+    {
+      "file": "013_draft_foundation.sql",
+      "ms": 13
+    },
+    {
+      "file": "014_classic_feedback_patch.sql",
+      "ms": 25
+    },
+    {
+      "file": "015_stage3_resources.sql",
+      "ms": 22
+    },
+    {
+      "file": "016_stage3_release.sql",
+      "ms": 51
+    },
+    {
+      "file": "017_stage4_foundation.sql",
+      "ms": 64
+    },
+    {
+      "file": "018_stage4_release.sql",
+      "ms": 108
+    },
+    {
+      "file": "019_p2_playtest_feedback.sql",
+      "ms": 80
+    },
+    {
+      "file": "020_p2_exercise_rules.sql",
+      "ms": 84
+    },
+    {
+      "file": "021_p2_card_feedback.sql",
+      "ms": 80
+    },
+    {
+      "file": "022_p3_yinghao_rules.sql",
+      "ms": 81
+    },
+    {
+      "file": "023_p3_characters.sql",
+      "ms": 85
+    },
+    {
+      "file": "024_p3_potato_teleport.sql",
+      "ms": 94
+    },
+    {
+      "file": "025_p3_batch_c.sql",
+      "ms": 107
+    },
+    {
+      "file": "026_p3_batch_d.sql",
+      "ms": 115
+    },
+    {
+      "file": "027_p3_batch_e.sql",
+      "ms": 122
+    },
+    {
+      "file": "028_p3_batch_f.sql",
+      "ms": 138
+    },
+    {
+      "file": "029_p3_batch_g.sql",
+      "ms": 206
+    },
+    {
+      "file": "030_p3_batch_h.sql",
+      "ms": 255
+    },
+    {
+      "file": "031_p3_dadiwen.sql",
+      "ms": 285
+    },
+    {
+      "file": "032_p4_courses_a.sql",
+      "ms": 336
+    }
+  ]
+}

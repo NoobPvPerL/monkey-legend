@@ -1,3 +1,4 @@
+import {g2Protected} from './p4-g2-state';
 import {dadiwenStrong} from './p3-dadiwen';
 import {distanceForVersion,mapForVersion} from '../../game-data/src/index';
 import {eEnabled} from './p3-e';
@@ -34,7 +35,7 @@ export function stage4MovementTask(s:GameState,t:Task,now:number,p:Stage3Ports):
  if(t.action==='gear-push'){
   const card=t.card?(combatGears(s,a,'basic-076').includes(t.card)?t.card:undefined):combatGear(s,a,'basic-076');if(!onBoard(s,a)||!card)return true;
   const direction=(t.data as {direction?:roles.Direction}|undefined)?.direction,region=mapForVersion(s.version).map[s.players[a].cell].region,options:Record<string,string[]>={};
-  for(const q of s.players)if(!dadiwenStrong(s,q.seat,a)&&q.seat!==a&&onBoard(s,q.seat)&&mapForVersion(s.version).map[q.cell].region===region&&allowed(s,a,q.seat,card))for(const d of direction?[direction]:roles.DIRECTIONS){const cell=roles.nextInDirection(q.cell,d);if(cell&&boardEmptyEntry(st,q.seat,cell,[q.seat]))options[`${q.seat}:${d}`]=[cell];}
+  for(const q of s.players)if(!dadiwenStrong(s,q.seat,a)&&!g2Protected(s,q.seat,a,'equipment')&&q.seat!==a&&onBoard(s,q.seat)&&mapForVersion(s.version).map[q.cell].region===region&&allowed(s,a,q.seat,card))for(const d of direction?[direction]:roles.DIRECTIONS){const cell=roles.nextInDirection(q.cell,d);if(cell&&boardEmptyEntry(st,q.seat,cell,[q.seat]))options[`${q.seat}:${d}`]=[cell];}
   if(Object.keys(options).length)p.select(s,'gear-push',a,now,{options,...(t.card?{data:{card:t.card}}:{})});return true;
  }
  if(t.action==='board-desert'&&!(t.data as {noTang?:boolean}|undefined)?.noTang&&currentDesert(st,a)&&onBoard(s,a)&&combatGear(s,a,'basic-069')){
@@ -57,6 +58,6 @@ export function stage4MovementChoose(s:GameState,cmd:Extract<Command,{type:'choo
   }return;
  }
  if(cmd.option){need(c.options&&Object.hasOwn(c.options,cmd.option),'临伟叶方向或目标不合法');const target=Number(cmd.option.split(':')[0]),cell=c.options![cmd.option][0],piece=(c.data as {card?:string}|undefined)?.card,card=piece?(combatGears(s,a,'basic-076').includes(piece)?piece:undefined):combatGear(s,a,'basic-076');
-  need(!dadiwenStrong(s,target,a)&&card&&allowed(s,a,target,card)&&boardEmptyEntry(st,target,cell,[target]),'临伟叶落点已失效');s.queue.unshift(...p.relocate(s,target,cell,false,true,false));
+  need(!dadiwenStrong(s,target,a)&&card&&allowed(s,a,target,card)&&boardEmptyEntry(st,target,cell,[target]),'临伟叶落点已失效');s.queue.unshift(...p.relocate(s,target,cell,false,true,false,...(s.p4?.g2?[{actor:a,g2Origin:'equipment' as const}]:[])));
  }
 }

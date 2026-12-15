@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 
-import {CARDS,CHARACTERS,CELLS,definitionId,safeCells} from '../../../packages/game-data/src/index';
+import {hasP4G1Rules,CARDS,CHARACTERS,CELLS,definitionId,safeCells} from '../../../packages/game-data/src/index';
 import {budget,createGame,dispatch,legalTargets,legalSteps} from '../../../packages/game-core/src/index';
 import {replay,tabletopCommand,tabletopSetup} from '../../../packages/game-core/src/replay';
 import type {ReplayFile} from '../../../packages/game-core/src/replay';
@@ -35,7 +35,7 @@ export default function LocalTable(){
   try{const setup:Setup=scripted?tabletopSetup(mode):{mode,seed:Number(seed),seats:[0,1,2,3]};epoch.current=performance.now();const s=createGame(setup,0);recording.current={format:'monkey-legend-replay-v1',setup,commands:[]};setGame(s);current.current=s;setViewer(null);setSelected(null);setTargets([]);setDiscard([]);setError('');setNow(0);setLab(scripted);}catch(e){setError(String(e));}
  };
  const exportReplay=()=>{if(!recording.current)return;const blob=new Blob([JSON.stringify(recording.current,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='monkey-legend-replay.json';a.click();URL.revokeObjectURL(url);};
- const importReplay=async(file:File)=>{try{if(file.size>5_000_000)throw Error('复现文件不得超过5MB');const input=JSON.parse(await file.text()) as ReplayFile;const s=replay(input);const at=input.commands.at(-1)?.at??0;epoch.current=performance.now()-at;recording.current=input;current.current=s;setGame(s);setNow(at);setViewer(null);setSelected(null);setTargets([]);setDiscard([]);setError('');setLab(false);}catch(e){setError(`载入失败：${String(e)}`);}};
+ const importReplay=async(file:File)=>{try{if(file.size>5_000_000)throw Error('复现文件不得超过5MB');const input=JSON.parse(await file.text()) as ReplayFile;if(hasP4G1Rules(input?.setup?.ruleVersion))throw Error('神牌局需要联机房间，不支持导入本地测试桌。');const s=replay(input);const at=input.commands.at(-1)?.at??0;epoch.current=performance.now()-at;recording.current=input;current.current=s;setGame(s);setNow(at);setViewer(null);setSelected(null);setTargets([]);setDiscard([]);setError('');setLab(false);}catch(e){setError(`载入失败：${String(e)}`);}};
  const requested=game?(game.choice?.actor??game.active):0;
  useEffect(()=>{if(game&&viewer!==null&&viewer!==requested)setViewer(null);},[requested,game?.revision]);
  const panelRef=useRef<HTMLDialogElement>(null),[focusCell,setFocusCell]=useState<string|null>(null);

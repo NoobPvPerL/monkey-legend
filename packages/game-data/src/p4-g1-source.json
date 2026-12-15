@@ -1,0 +1,48 @@
+{
+  "characters": {
+    "god-003": {
+      "id": "god-003",
+      "name": "May",
+      "source": "docs/cards/神牌.md#god-003",
+      "text": "- 锁定技 超级玩家：你的卡牌/行动点没有上限，且每人每回合你的卡牌/行动点+1。\n- 神的陨落 创始人的愤怒：你死亡之后，全场变成毒圈。",
+      "notes": "印刷阵营、出生地未注明。G0、G1批准裁定见 docs/p4-g1-proposal.md。",
+      "printedHp": "4",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-006": {
+      "id": "god-006",
+      "name": "草帝汶",
+      "source": "docs/cards/神牌.md#god-006",
+      "text": "- 锁定技 汶王：场上X个帝汶玩家，则你每回合多摸X张牌，多回X行动点。\n- 锁定技 入侵：场上有人打出“帝汶”之后，你可以无视其的效果，并且回收该卡牌（队友仍有效）。\n- 神的陨落 传承：你死亡后，对方无法再使用“帝汶”卡牌。",
+      "notes": "印刷阵营、出生地未注明。G0、G1批准裁定见 docs/p4-g1-proposal.md。",
+      "printedHp": "4",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-009": {
+      "id": "god-009",
+      "name": "猴二",
+      "source": "docs/cards/神牌.md#god-009",
+      "text": "- 锁定技 猴王：场上X个猴子玩家，则你每回合多摸X张牌，多回X行动点。\n- 锁定技 机械：场上有人打出“外星”之后，你可以无视其的效果，并且回收该卡牌（队友仍有效）。\n- 神的陨落 传承：你死亡后，对方无法再使用“外星”卡牌。",
+      "notes": "印刷阵营、出生地未注明。G0、G1批准裁定见 docs/p4-g1-proposal.md。",
+      "printedHp": "4",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-010": {
+      "id": "god-010",
+      "name": "乔纳森",
+      "source": "docs/cards/神牌.md#god-010",
+      "text": "- 主动技 想象一下：你弃置X张牌，视做打出“搏击操X+1”。\n- 锁定技 搏击之王：场上有人打出搏击操之后，你可以无视其的效果，并且回收该卡牌（你的队友还是有效的）。\n- 神的陨落 传承：你死亡后，对方无法再使用搏击操。",
+      "notes": "印刷阵营、出生地未注明。G0、G1批准裁定见 docs/p4-g1-proposal.md。",
+      "printedHp": "4",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    }
+  }
+}

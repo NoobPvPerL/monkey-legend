@@ -1,0 +1,14 @@
+{
+  "checked": [
+    "docs/p4-plan.md",
+    "docs/p4-inventory.md",
+    "docs/web-rules-v0.1.22.md",
+    "docs/p4-b-decisions.md",
+    "docs/p4-b-validation.md",
+    "docs/p4-c-decisions.md",
+    "docs/p4-d-decisions.md",
+    "docs/p4-g0-proposal.md",
+    "docs/p4-delivery.md"
+  ],
+  "missing": []
+}

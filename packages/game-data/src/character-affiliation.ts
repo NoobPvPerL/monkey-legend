@@ -1,3 +1,4 @@
+import {isP4G1God,isP4G2God,isP4G3God} from './p4-gods';
 import {P3_DADIWEN_CHARACTERS} from './p3-dadiwen-characters';
 import {P3_H_CHARACTERS} from './p3-h-characters';
 import {P3_G_CHARACTERS} from './p3-g-characters';
@@ -14,6 +15,7 @@ export function familyForName(name:string):CharacterFamily {
  if(name==='lemon'||/^.+帝汶$/.test(name))return '帝汶家族';return '中立';
 }
 export function characterFamily(id:string):CharacterFamily {
+ if(isP4G1God(id)||isP4G2God(id)||isP4G3God(id))return '中立';
  const entry=({...source.characters,...P3_CHARACTERS,...P3_C_CHARACTERS,...P3_D_CHARACTERS,...P3_E_CHARACTERS,...P3_F_CHARACTERS,...P3_G_CHARACTERS,...P3_H_CHARACTERS,...P3_DADIWEN_CHARACTERS} as Record<string,{name:string}>)[id];if(!entry)throw Error('角色未在本批目录');return familyForName(entry.name);
 }
 // Only the caller's explicitly enabled, fully implemented IDs may enter a pool.

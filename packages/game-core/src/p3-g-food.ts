@@ -1,3 +1,4 @@
+import {p4DCardHits} from './p4-d';
 import {hActiveAllowed} from './p3-h-active';
 import {runtimeForVersion} from '../../game-data/src/index';
 import {gEnabled} from './p3-g-state';
@@ -8,7 +9,7 @@ import {cardEffectAllowed} from './stage3-roles';
 import {recordCombo} from './stage3-resources';
 import {cMarkFood} from './p3-c';
 import {dPay} from './p3-d';
-import {fUncapped} from './p3-f';
+import {fAnyUncapped} from './p3-f';
 import type {ResourceState,EquipmentSource} from './stage3-resources';
 import type {GameState,Task,Command} from './types';
 import type {PendingCard} from './stage3-card-stack';
@@ -19,7 +20,7 @@ const st=(s:GameState)=>s as GameState&ResourceState;
 export function gFoodOriginalAllowed(s:GameState,c:PendingCard,target:number):boolean {
  if(c.countered||!onBoard(s,target))return false;
  // Aloe's counter remains the caster's effect; its self-heal is the transferable portion.
- if(c.definition==='basic-038')return Boolean(c.stage4?.counterEffective);
+ if(c.definition==='basic-038')return Boolean(c.stage4?.counterEffective)&&!c.cancelled.includes(target);
  return !c.cancelled.includes(target)&&cardEffectAllowed(st(s),target,c.definition,c.effect)&&!c.stage4?.officeExempt?.includes(target);
 }
 export function gFoodThief(s:GameState,c:PendingCard,target:number):number|undefined {
@@ -32,8 +33,8 @@ function applyFood(s:GameState,c:PendingCard,target:number,thief:number|undefine
  if(!onBoard(s,target)||thief!==undefined&&(!cardEffectAllowed(st(s),target,c.definition,effect)||!terrainEffect(s,target,c.definition)))return;
  cMarkFood(s,c,[target]);
  if(c.definition==='basic-048'){
-  if(p.die(s,'油泼',c.actor)===6)s.queue.unshift(...p.damage(s,[{target,amount:1,source:c.actor,category:'attack'}]));
-  else p.heal(s,target,fUncapped(st(s),target)?2:s.players[target].maxHp-s.players[target].hp,true);
+  if(p.die(s,'油泼',c.actor,'judgment')===6)s.queue.unshift(...p.damage(s,p4DCardHits(s,c,[{target,amount:1,source:c.actor,category:'attack'}])));
+  else p.heal(s,target,fAnyUncapped(st(s),target)?2:s.players[target].maxHp-s.players[target].hp,true);
   return;
  }
  p.heal(s,target,c.definition==='basic-046'?2:c.definition==='basic-040'&&s.players[target].character==='character-040'?s.players[target].maxHp-s.players[target].hp:1,true);
@@ -45,7 +46,7 @@ export function gFoodTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean {
  if(!gEnabled(s.version))return false;const c=s.cardStack!.stack.at(-1);
  if(!c||t.serial!==undefined&&t.serial!==c.serial)return false;
  if(t.action==='effect'&&c.responseTo===null&&runtimeForVersion(s.version).cards[c.definition as keyof ReturnType<typeof runtimeForVersion>['cards']].type==='food'){
-  recordCombo(st(s),c.actor,c.definition);const targets=s.order.filter(a=>c.targets.includes(a)&&gFoodOriginalAllowed(s,c,a));
+  if(c.g3?.copy!==2)recordCombo(st(s),c.actor,c.definition);const targets=s.order.filter(a=>c.targets.includes(a)&&gFoodOriginalAllowed(s,c,a));
   s.queue.unshift(...gFoodPortions(c,targets),task('g-food-finish',{serial:c.serial}),task('cleanup',{serial:c.serial}));return true;
  }
  if(t.action==='g-food-finish'){p.emit(s,'effect',runtimeForVersion(s.version).cards[c.definition as keyof ReturnType<typeof runtimeForVersion>['cards']].name+'结算');return true;}

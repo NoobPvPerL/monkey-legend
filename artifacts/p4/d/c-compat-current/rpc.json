@@ -1,0 +1,8 @@
+{
+  "scope": "Actual isolated public.ml_room; arranged midgames, run/refund and rescue; full TS/SQL state per accepted game command",
+  "comparisons": 4,
+  "privateFrame": true,
+  "duplicateAndStale": true,
+  "forgedInputsRejected": true,
+  "productionAccess": false
+}

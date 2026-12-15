@@ -1,3 +1,8 @@
+import {g4ChoiceKind,g4ChoiceLabels,g4FallenChoice} from './p4-g4-controls';
+import {hasP4G4Rules} from '../../../packages/game-data/src/index';
+import {g3FallenChoice} from './p4-g3-controls';
+import {g3ChoiceKind,g3ChoiceLabels} from './P4GodsG3';
+import {g2FallenChoice} from './p4-g2-controls';
 import type {OnlineGame} from '../../../packages/online/src/protocol';
 import {hasExerciseRules,runtimeForVersion} from '../../../packages/game-data/src/index';
 import {elbowEffect} from './card-effect-description';
@@ -16,8 +21,8 @@ export function publicCardEffect(game:OnlineGame,event:PublicEvent){
 }
 export const latestAction=(events:PublicEvent[])=>events.findLast(event=>actions.has(event.type))??events.at(-1);
 export function attention(game:OnlineGame,seat:number):{key:string;text:string}|null {
- if(game.result||game.players[seat].hp<=0)return null;
- if(game.choice)return game.choice.actor===seat?{key:`choice:${game.choice.id}`,text:game.choice.kind==='response'?'轮到你响应攻击':game.choice.kind==='water-discard'?'轮到你弃置水域手牌':'轮到你作出选择'}:null;
+ if(game.result||game.players[seat].hp<=0&&!g2FallenChoice(game,seat)&&!g3FallenChoice(game,seat)&&!g4FallenChoice(game,seat))return null;
+ if(game.choice)return game.choice.actor===seat?{key:`choice:${game.choice.id}`,text:hasP4G4Rules(game.version)&&g4ChoiceKind(game.choice.kind)?g4ChoiceLabels[game.choice.kind]:g3ChoiceKind(game.choice.kind)?g3ChoiceLabels[game.choice.kind]:game.choice.kind==='g2-xi-return'?'轮到你处理陨落':game.choice.kind==='g2-echo'?'是否发动「你说」？':game.choice.kind==='g2-echo-move'?'选择合法两步':game.choice.kind==='god-birth'?'选择高亮空陆地出生':game.choice.kind==='god-reclaim'?'是否无视并回收？':game.choice.kind==='response'?'轮到你响应攻击':game.choice.kind==='water-discard'?'轮到你弃置水域手牌':'轮到你作出选择'}:null;
  return game.active===seat?{key:`turn:${game.round}:${game.active}`,text:game.phase==='moving'?'选择移动路径':'轮到你行动'}:null;
 }
 export function nextFeedback(previous:{matchId:string|null;seq:number;attention:string|null}|null,matchId:string|null,game:OnlineGame,seat:number) {

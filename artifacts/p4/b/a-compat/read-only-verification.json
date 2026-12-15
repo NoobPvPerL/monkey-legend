@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "scope": "Read-only SQL run against isolatedPGlite only",
+  "results": [
+    [
+      {
+        "health": {
+          "ok": true,
+          "engine": "postgresql",
+          "p4AReady": true,
+          "draftReady": true,
+          "batchCReady": true,
+          "batchDReady": true,
+          "batchEReady": true,
+          "batchFReady": true,
+          "batchGReady": true,
+          "batchHReady": true,
+          "ruleVersion": "web-v0.1.21",
+          "stage3Ready": true,
+          "stage4Ready": true,
+          "dadiwenReady": true,
+          "cardInstances": 191,
+          "schemaVersion": 2,
+          "engineRevision": 32,
+          "godDefinitions": 0,
+          "cardDefinitions": 76,
+          "classicPlayable": true,
+          "p4CatalogSha256": "3b5c19d8f84d89a0ec5985f42d93422ec4c57a1312a23bb096c5b0cab806b3cd",
+          "waterRulesReady": true,
+          "potatoRulesReady": true,
+          "classicPatchReady": true,
+          "courseDefinitions": 2,
+          "locationDataReady": true,
+          "p3CharactersReady": true,
+          "yinghaoRulesReady": true,
+          "classicRuleVersion": "web-v0.1.21",
+          "feedbackRulesReady": true,
+          "legacyRuleVersions": [
+            "web-v0.1.1",
+            "web-v0.1.2",
+            "web-v0.1.3",
+            "web-v0.1.4",
+            "web-v0.1.5",
+            "web-v0.1.6",
+            "web-v0.1.7"
+          ],
+          "locationRulesReady": true,
+          "versionedDataReady": true,
+          "characterDefinitions": 53,
+          "characterSkillsReady": true,
+          "environmentRulesReady": true
+        }
+      }
+    ],
+    [
+      {
+        "p4_a_ready_must_be_true": true
+      }
+    ],
+    [
+      {
+        "key": "ruleset:web-v0.1.21",
+        "ordinary_roles_53": true,
+        "basic_definitions_76": true,
+        "basic_entities_191": true,
+        "course_definitions_2": true,
+        "courses_nonphysical": true
+      }
+    ],
+    [
+      {
+        "rolname": "anon",
+        "private_schema_must_be_false": false,
+        "p4_schema_must_be_false": false,
+        "p4_execute_must_be_false": false,
+        "room_rpc_must_be_true": true,
+        "watch_rpc_must_be_true": true
+      },
+      {
+        "rolname": "authenticated",
+        "private_schema_must_be_false": false,
+        "p4_schema_must_be_false": false,
+        "p4_execute_must_be_false": false,
+        "room_rpc_must_be_true": true,
+        "watch_rpc_must_be_true": true
+      }
+    ],
+    [
+      {
+        "saved_version_catalogs_21": true
+      }
+    ]
+  ]
+}

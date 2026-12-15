@@ -1,3 +1,7 @@
+import {g2Protected} from './p4-g2-state';
+import {p4DCardRecipientAllowed,p4DCardLossCleared,p4DLossToken,p4DLegacyLossRoot} from './p4-d';
+import {p4DGroup} from './p4-d';
+import {p4DTeleportAllowed} from './p4-d';
 import {hEquipmentCards,hEquipmentSource,hEquipmentForget,hEquipmentInstallTasks} from './p3-h-equipment';
 import {discardCards} from './exercise';
 import {gPrimeActive} from './p3-g-cards';
@@ -60,6 +64,18 @@ function detach(s:State,a:number,snapshot:GearSnapshot,discard:boolean){
  s.players[a].moved=s.stage3.basicUsed[a]>=resources.basicMoveAllowance(s,a);resources.refreshSharedEquipment(s);
 }
 function lossTask(a:number,snapshot:GearSnapshot):Task{return task('gear-loss',{actor:a,data:snapshot});}
+/** Reuse normal loss bookkeeping for a claimed card, including both live
+ * fragments of paired gear. gDiscardEntries reunites them exactly once. */
+export function detachReclaimedEquipment(s:GameState,physical:string):Task[]{
+ const st=state(s),losses:Task[]=[];
+ for(const actor of s.order)for(const card of [...st.stage3.equipment[actor]]){
+  if(card!==physical&&gPiecePhysical(st,card)!==physical)continue;
+  const snapshot=gearSnapshot(s,actor,card);
+  detach(st,actor,snapshot,true);
+  losses.push(lossTask(actor,snapshot));
+ }
+ return losses;
+}
 function install(s:State,a:number,g:GearSnapshot,p:Stage3Ports){
  hEquipmentForget(s,g.card);
  s.resolving=s.resolving.filter(c=>c!==g.card);s.stage3.equipment[a].push(g.card);
@@ -86,7 +102,10 @@ export function transferEquipmentTasks(s:GameState,a:number,source:number,card:s
 export function stage4EquipmentTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean {
  const st=state(s),a=t.actor??s.active;
  if(t.action==='g-paired-transfer'){
-  const data=t.data as {source:number;gear:GearSnapshot;replacement?:string;replaced?:boolean},g=data.gear;
+  const data=t.data as {source:number;gear:GearSnapshot;replacement?:string;replaced?:boolean;cardSerial?:number},g=data.gear;
+  // The original wearer still owns this piece until detach, even after a replacement.
+  const root=data.cardSerial??p4DLegacyLossRoot(s,'basic-024',a,data.source,g.card);
+  if(root!==undefined&&p4DCardLossCleared(s,data.source,root))return true;
   if(!onBoard(s,a)||!st.stage3.equipment[data.source].includes(g.card))return true;
   const options=resources.equipmentReplacements(st,a,g.card),waterBlocked=['basic-063','basic-064'].includes(g.definition)&&boardWater(st,s.players[a].cell,a);
   if(!options.allowed||waterBlocked||options.required&&(!data.replacement||data.replaced||!options.cards.includes(data.replacement))){p.emit(s,'transfer','成对装备件无法合法安装，留在原装备区');return true;}
@@ -99,7 +118,7 @@ export function stage4EquipmentTask(s:GameState,t:Task,now:number,p:Stage3Ports)
   for(const card of hEquipmentCards(s,a)){const definition=resources.equipmentDefinition(st,card),effect={...hEquipmentSource(st,a,card),origin:'equipment' as const};
    if(definition!=='basic-050'&&definition!=='basic-064'||definition==='basic-050'&&here.region==='教学楼')continue;
    for(const q of s.players){const there=map[q.cell];if(q.seat===a||!onBoard(s,q.seat)||s.mode==='team'&&q.team===user.team||!roles.cardEffectAllowed(st,q.seat,definition,effect))continue;
-    if(definition==='basic-050'?here.region===there.region:(here.row===there.row||here.col===there.col)&&!resources.equipped(st,q.seat,'basic-063'))hits.push({target:q.seat,amount:1,source:a,category:'response'});
+    if(definition==='basic-050'?here.region===there.region:(here.row===there.row||here.col===there.col)&&!resources.equipped(st,q.seat,'basic-063'))hits.push({target:q.seat,amount:1,source:a,category:'response',...p4DGroup(s)});
    }
   }s.queue.unshift(...p.damage(s,hits));return true;
  }
@@ -136,11 +155,11 @@ export function stage4EquipmentTask(s:GameState,t:Task,now:number,p:Stage3Ports)
  if(t.action!=='effect')return false;
  const c=stack.currentCard(st),def=runtimeForVersion(s.version).cards[id(c.definition)];
  if(c.definition==='basic-024'){
-  resources.recordCombo(st,c.actor,c.definition);const jobs:Task[]=[];const target=c.targets.find(t=>onBoard(s,t)&&!c.cancelled.includes(t)&&roles.cardEffectAllowed(st,t,c.definition,c.effect)&&!c.stage4?.officeExempt?.includes(t));
-  if(target!==undefined){
+  resources.recordCombo(st,c.actor,c.definition);const jobs:Task[]=[];const target=c.targets.find(t=>p4DCardRecipientAllowed(s,c,t)&&onBoard(s,t)&&!c.cancelled.includes(t)&&roles.cardEffectAllowed(st,t,c.definition,c.effect)&&!c.stage4?.officeExempt?.includes(t));
+  if(target!==undefined&&!g2Protected(s,target,c.actor,c.effect.origin)){
    if(c.stage4!.take==='hand'){for(let i=0;i<2&&s.players[target].hand.length;i++){const hand=s.players[target].hand;s.players[c.actor].hand.push(hand.splice(integer(s.random,hand.length),1)[0]);}p.emit(s,'transfer',`S${c.actor+1} 转学手册随机拿取手牌`);}
    else if(st.stage3.equipment[target].includes(c.stage4!.item!)){
-    const g=gearSnapshot(s,target,c.stage4!.item!);if(gPiecePhysical(st,g.card)){jobs.push(task('g-paired-transfer',{actor:c.actor,data:{source:target,gear:g,...(c.replacement?{replacement:c.replacement}:{})}}));}else{detach(st,target,g,false);
+    const g=gearSnapshot(s,target,c.stage4!.item!);if(gPiecePhysical(st,g.card)){jobs.push(task('g-paired-transfer',{actor:c.actor,data:{source:target,gear:g,...p4DLossToken(s,c),...(c.replacement?{replacement:c.replacement}:{})}}));}else{detach(st,target,g,false);
     jobs.push(lossTask(target,g),task('gear-transfer-install',{actor:c.actor,data:{gear:g,...(c.replacement?{replacement:c.replacement}:{})}}));
     p.emit(s,'transfer',`S${c.actor+1} 转学手册拿取公开装备`);}
    }
@@ -149,7 +168,7 @@ export function stage4EquipmentTask(s:GameState,t:Task,now:number,p:Stage3Ports)
  if(def.type!=='equipment')return false;
  resources.recordCombo(st,c.actor,c.definition);
  const tasks:Task[]=[];
- if(onBoard(s,c.actor)&&roles.cardEffectAllowed(st,c.actor,c.definition,c.effect)){
+ if(onBoard(s,c.actor)&&!c.cancelled.includes(c.actor)&&roles.cardEffectAllowed(st,c.actor,c.definition,c.effect)){
   const options=resources.equipmentReplacements(st,c.actor,c.card),replacement=c.g?(options.required?c.g.replacements?.find(card=>st.stage3.equipment[c.actor].includes(card)&&options.cards.includes(card)):undefined):c.replacement;
   if(c.g&&(!options.allowed||options.required&&!replacement||['basic-063','basic-064'].includes(c.stage4?.copy??c.definition)&&boardWater(st,s.players[c.actor].cell,c.actor))){s.queue.unshift(task('cleanup',{serial:c.serial}));return true;}
   if(replacement&&st.stage3.equipment[c.actor].includes(replacement)){const g=gearSnapshot(s,c.actor,replacement);detach(st,c.actor,g,true);tasks.push(lossTask(c.actor,g));}
@@ -161,6 +180,6 @@ export function stage4GearLossChoose(s:GameState,cmd:Extract<Command,{type:'choo
  const st=state(s),c=s.choice!,a=c.actor,g=c.data as GearSnapshot;if(timeout||!onBoard(s,a))return;
  if(cmd.accept&&g.definition==='basic-054')p.heal(s,a,2);
  else if(cmd.accept&&g.definition==='basic-059')p.heal(s,a,1);
- else if(cmd.cell&&g.definition==='basic-063'){need(c.cells?.includes(cmd.cell)&&boardEmptyEntry(st,a,cmd.cell,[a]),'山洞落点不合法');s.queue.unshift(...p.relocate(s,a,cmd.cell,true));}
+ else if(cmd.cell&&g.definition==='basic-063'){need(c.cells?.includes(cmd.cell)&&p4DTeleportAllowed(s,a,cmd.cell)&&boardEmptyEntry(st,a,cmd.cell,[a]),'山洞落点不合法');s.queue.unshift(...p.relocate(s,a,cmd.cell,true,true,true,{actor:a,kind:'teleport'}));}
  else if(cmd.target!==undefined&&g.definition==='basic-052'){need(c.targets?.includes(cmd.target)&&onBoard(s,cmd.target),'粉笔失去目标不合法');s.queue.unshift(...p.damage(s,[{target:cmd.target,amount:1,source:a,category:'response'}]));}
 }

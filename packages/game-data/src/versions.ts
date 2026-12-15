@@ -1,3 +1,8 @@
+import g4Source from './p4-g4-source.json';
+import g3Source from './p4-g3-source.json';
+import g2Source from './p4-g2-source.json';
+import g1Source from './p4-g1-source.json';
+import {P4_G0_RULE_VERSION,P4_G1_RULE_VERSION,hasP4G1Rules,hasP4G2Rules,isP4PlayableGod,P4_G1_GODS,P4_G2_GODS,P4_G2_RULE_VERSION,hasP4G3Rules,P4_G3_GODS,P4_G3_RULE_VERSION,hasP4G4Rules,P4_G4_GODS,P4_G4_RULE_VERSION} from './p4-gods';
 import {P3_DADIWEN_CHARACTERS} from './p3-dadiwen-characters';
 import p3DadiwenSource from './p3-dadiwen-source.json';
 import {P3_H_CHARACTERS} from './p3-h-characters';
@@ -35,7 +40,9 @@ export const P3_F_RULE_VERSION='web-v0.1.17' as const;
 export const P3_G_RULE_VERSION='web-v0.1.18' as const;
 export const P3_H_RULE_VERSION='web-v0.1.19' as const;
 export const P3_DADIWEN_RULE_VERSION='web-v0.1.20' as const;
-export const hasDadiwenRules=(version:string|undefined)=>version===P3_DADIWEN_RULE_VERSION;
+export {P4_A_RULE_VERSION,P4_B_RULE_VERSION,P4_C_RULE_VERSION,P4_D_RULE_VERSION,hasP4ARules} from './p4-courses';
+import {P4_A_RULE_VERSION,P4_B_RULE_VERSION,P4_C_RULE_VERSION,P4_D_RULE_VERSION,hasP4ARules} from './p4-courses';
+export const hasDadiwenRules=(version:string|undefined)=>version===P3_DADIWEN_RULE_VERSION||hasP4ARules(version);
 export const hasP3HRules=(version:string|undefined)=>version===P3_H_RULE_VERSION||hasDadiwenRules(version);
 export const hasP3GRules=(version:string|undefined)=>version===P3_G_RULE_VERSION||hasP3HRules(version);
 export const hasP3FRules=(version:string|undefined)=>version===P3_F_RULE_VERSION||hasP3GRules(version);
@@ -48,7 +55,7 @@ export const hasYinghaoRules=(version:string|undefined)=>version===YINGHAO_RULE_
 export const hasCardFeedbackRules=(version:string|undefined)=>version===CARD_FEEDBACK_RULE_VERSION||hasYinghaoRules(version);
 export const hasExerciseRules=(version:string|undefined)=>version===EXERCISE_RULE_VERSION||hasCardFeedbackRules(version);
 export const hasPlaytestRules=(version:string|undefined)=>version===PLAYTEST_RULE_VERSION||hasExerciseRules(version);
-export const ACTIVE_RULE_VERSIONS=['web-v0.1.1','web-v0.1.2','web-v0.1.3','web-v0.1.4','web-v0.1.5',STAGE3_RULE_VERSION,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION,P3_DADIWEN_RULE_VERSION] as const;
+export const ACTIVE_RULE_VERSIONS=['web-v0.1.1','web-v0.1.2','web-v0.1.3','web-v0.1.4','web-v0.1.5',STAGE3_RULE_VERSION,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION,P3_DADIWEN_RULE_VERSION,P4_A_RULE_VERSION,P4_B_RULE_VERSION,P4_C_RULE_VERSION,P4_D_RULE_VERSION,P4_G0_RULE_VERSION,P4_G1_RULE_VERSION,P4_G2_RULE_VERSION,P4_G3_RULE_VERSION,P4_G4_RULE_VERSION] as const;
 export type RuleVersion=typeof P3_H_RULE_VERSION|typeof ACTIVE_RULE_VERSIONS[number]|typeof STAGE4_RULE_VERSION|typeof P3_G_RULE_VERSION;
 export const CLASSIC_RULE_VERSION='web-v0.1.4' as const;
 export const PATCH_RULE_VERSION='web-v0.1.5' as const;
@@ -79,7 +86,7 @@ function makeManifest(version:DataVersion){
  const classic=isClassicVersion(version);
  return frozen({version,status:'playable' as const,mapId:classic?CLASSIC_MAP_ID:LEGACY_MAP_ID,catalogId:hasStage4(version)?'stage4-content-v1':hasStage3(version)?'stage3-content-v1':classic?'classic-content-v1':version,environmentId:hasClassicPatch(version)?'classic-regions-v2':classic?'classic-regions-v1':'legacy-cells-v1',spawnPolicy:classic?'fixed-region-random-empty':'legacy-fixed-cell',spawnConflicts:[] as string[]});
 }
-const manifests=Object.fromEntries([...DATA_VERSIONS,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION,P3_DADIWEN_RULE_VERSION].map(v=>[v,makeManifest(v)])) as Record<DataVersion,ReturnType<typeof makeManifest>>;
+const manifests=Object.fromEntries([...DATA_VERSIONS,STAGE4_RULE_VERSION,PLAYTEST_RULE_VERSION,EXERCISE_RULE_VERSION,CARD_FEEDBACK_RULE_VERSION,YINGHAO_RULE_VERSION,P3_CHARACTER_RULE_VERSION,POTATO_RULE_VERSION,P3_C_RULE_VERSION,P3_D_RULE_VERSION,P3_E_RULE_VERSION,P3_F_RULE_VERSION,P3_G_RULE_VERSION,P3_H_RULE_VERSION,P3_DADIWEN_RULE_VERSION,P4_A_RULE_VERSION,P4_B_RULE_VERSION,P4_C_RULE_VERSION,P4_D_RULE_VERSION,P4_G0_RULE_VERSION,P4_G1_RULE_VERSION,P4_G2_RULE_VERSION,P4_G3_RULE_VERSION,P4_G4_RULE_VERSION].map(v=>[v,makeManifest(v)])) as Record<DataVersion,ReturnType<typeof makeManifest>>;
 export function ruleManifest(version:string){if(!Object.hasOwn(manifests,version))throw Error(`未知规则版本：${version}`);return manifests[version as DataVersion];}
 export function mapForVersion(version:string):MapDefinition{return hasP3GRules(version)?classicMap:ruleManifest(version).mapId===CLASSIC_MAP_ID?classicMap:legacyMap;}
 export function environmentForVersion(version:string){return hasClassicPatch(version)?frozen({...classicEnvironment,kind:'classic-regions-v2',poisonPool:'all-except-cave-and-protected',poisonRegionCount:11,protectedRegions:[...PROTECTED_REGIONS],protectedBombsAfterPoisonComplete:true,caveEveryPersonalEnds:3,caveApLoss:2,caveDamage:1}):ruleManifest(version).environmentId==='classic-regions-v1'?classicEnvironment:legacyEnvironment;}
@@ -89,6 +96,10 @@ const runtime=Object.fromEntries(ACTIVE_RULE_VERSIONS.filter(version=>!hasStage3
  cardTags:Object.fromEntries(legacy.CARD_IDS.map(id=>[id,[...source.cards[id].tags]])),
 })])) as Record<RuleVersion,RuntimeData>;
 export function runtimeForVersion(version:string):RuntimeData {
+ if(hasP4G4Rules(version))return g4Runtime;
+ if(hasP4G3Rules(version))return g3Runtime;
+ if(hasP4G2Rules(version))return g2Runtime;
+ if(hasP4G1Rules(version))return g1Runtime;
  if(hasDadiwenRules(version))return dadiwenRuntime;
  if(hasP3HRules(version))return p3HRuntime;
  if(hasP3GRules(version))return p3GRuntime;
@@ -114,7 +125,7 @@ const legacySource=makeSourceCatalog(false),classicSource=makeSourceCatalog(true
 const p3Catalog:typeof classicSource=frozen({...classicSource,characters:{...classicSource.characters,...p3Source.characters}});
 const p3CCatalog:typeof classicSource=frozen({...p3Catalog,characters:{...p3Catalog.characters,...p3CSource.characters}});
 const p3DCatalog:typeof classicSource=frozen({...p3CCatalog,characters:{...p3CCatalog.characters,...p3DSource.characters}});
-export function sourceCatalogForVersion(version:string){return hasDadiwenRules(version)?dadiwenCatalog:hasP3HRules(version)?p3HCatalog:hasP3GRules(version)?p3GCatalog:hasP3FRules(version)?p3FCatalog:hasP3ERules(version)?p3ECatalog:hasP3DRules(version)?p3DCatalog:hasP3CRules(version)?p3CCatalog:hasP3Characters(version)?p3Catalog:isClassicVersion(version)?classicSource:legacySource;}
+export function sourceCatalogForVersion(version:string){return hasP4G4Rules(version)?g4Catalog:hasP4G3Rules(version)?g3Catalog:hasP4G2Rules(version)?g2Catalog:hasP4G1Rules(version)?g1Catalog:hasDadiwenRules(version)?dadiwenCatalog:hasP3HRules(version)?p3HCatalog:hasP3GRules(version)?p3GCatalog:hasP3FRules(version)?p3FCatalog:hasP3ERules(version)?p3ECatalog:hasP3DRules(version)?p3DCatalog:hasP3CRules(version)?p3CCatalog:hasP3Characters(version)?p3Catalog:isClassicVersion(version)?classicSource:legacySource;}
 export function distanceForVersion(version:string,a:string,b:string):number {
  const map=mapForVersion(version).map,x=map[a],y=map[b];if(!x||!y)throw Error('位置无效');return Math.abs(x.row-y.row)+Math.abs(x.col-y.col);
 }
@@ -136,7 +147,7 @@ export function spawnCandidatesForVersion(version:string,character:string):strin
 export function allocateFixedSpawns(version:string,characters:readonly string[],takeIndex:(bound:number)=>number):string[]{
  ruleManifest(version);if(!isClassicVersion(version))throw Error('旧版使用固定坐标出生');
  if(characters.length!==4||new Set(characters).size!==4)throw Error('必须有四个不同角色');
- const custom=(id:string)=>hasP3HRules(version)&&id==='character-035';
+ const custom=(id:string)=>isP4PlayableGod(version,id)||hasP3HRules(version)&&id==='character-035';
  const candidates=characters.map(id=>custom(id)?null:spawnCandidatesForVersion(version,id));
  for(const list of candidates)if(list&&(!list.length||candidates.filter(other=>other?.join()===list.join()).length>list.length))throw Error('出生地区空格不足');
  const used=new Set<string>();return candidates.map(list=>{if(list===null)return '';const empty=list.filter(id=>!used.has(id)),index=takeIndex(empty.length);if(!Number.isInteger(index)||index<0||index>=empty.length)throw Error('随机落格索引无效');const cell=empty[index];used.add(cell);return cell;});
@@ -166,3 +177,43 @@ const p3HCatalog:typeof classicSource=frozen({...p3GCatalog,characters:{...p3GCa
 
 const dadiwenRuntime:RuntimeData=frozen({...p3HRuntime,characters:{...p3HRuntime.characters,...P3_DADIWEN_CHARACTERS},characterIds:[...p3HRuntime.characterIds,...Object.keys(P3_DADIWEN_CHARACTERS)] as legacy.CharacterId[]});
 const dadiwenCatalog:typeof classicSource=frozen({...p3HCatalog,characters:{...p3HCatalog.characters,...p3DadiwenSource.characters}});
+
+const g1Text={
+ 'god-003':'超级玩家：不限手牌上限；每名角色实际开始个人回合时额外摸1张并获得1AP。创始人的愤怒：确认死亡后全图永久为毒区。',
+ 'god-006':'汶王：自己回合开始，按在场帝汶家族人数摸牌和加AP。可无视对自己的帝汶牌效果并于整张牌结算后回收。传承：确认死亡时对方禁用帝汶牌，可洗澡解除。',
+ 'god-009':'猴王：自己回合开始，按在场机械猴子人数摸牌和加AP。可无视对自己的外星牌效果并于整张牌结算后回收。传承：确认死亡时对方禁用外星牌，可洗澡解除。',
+ 'god-010':'想象一下：每个自己的个人回合限一次，支付2AP并弃X张手牌，视作搏击操X+1。可无视对自己的搏击操并回收实体。传承：确认死亡时对方禁用搏击操，可洗澡解除。',
+};
+const g1Characters=Object.fromEntries(Object.values(P4_G1_GODS).map(({id,name,hp,faction})=>[id,{id,name,hp,faction,spawn:'',spawnRegion:'',waterNative:false,text:g1Text[id]}]));
+const g1Runtime:RuntimeData=frozen({...dadiwenRuntime,characters:{...dadiwenRuntime.characters,...g1Characters},characterIds:[...dadiwenRuntime.characterIds,...Object.keys(P4_G1_GODS)] as legacy.CharacterId[]});
+const g1Catalog:typeof classicSource=frozen({...dadiwenCatalog,characters:{...dadiwenCatalog.characters,...g1Source.characters}});
+
+const g2Text={
+ 'god-005':'Looking my eyes：实际失血且存活后判定；1–4 回复1普通盾，5–6 记住该牌或技能身份，之后不同根不再作用于自己。空调的力量：死亡后在场队友各自判定并获得1–6点陨落盾。',
+ 'god-007':'你说：他人的牌或主动技能对自己生效前，可每根免费判定一次；1–2 免疫本根，3 摸2，4 移动两格，5 获得2AP，6 上限与生命各+1。终结：死亡时同区和相邻区域的在场对手本局封技。',
+ 'god-013':'封印时间：支付1生命使适格敌人跳过下个完整个人回合。高唐守护神：支付1生命保护其他适格队友，至自己的下个行动机会或死亡。各每实际个人回合一次。万籁俱静：死亡后适格敌人封技至各自下次行动机会结束。',
+ 'god-014':'物化生年一：每个人回合一次，支付2AP，选择1–3名其他在场角色拼点。你每层掷三取大，最终唯一赢家获取唯一输家的手牌与AP。忧郁：未满血时，同区域对手每次实际个人回合结束受1点绕盾失血。我****：死亡时可选择在场对手，传送回其仍合法的实际初始出生格。',
+};
+const g2Characters=Object.fromEntries(Object.values(P4_G2_GODS).map(({id,name,hp,faction})=>[id,{id,name,hp,faction,spawn:'',spawnRegion:'',waterNative:false,text:g2Text[id]}]));
+const g2Runtime:RuntimeData=frozen({...g1Runtime,characters:{...g1Runtime.characters,...g2Characters},characterIds:[...g1Runtime.characterIds,...Object.keys(P4_G2_GODS)] as legacy.CharacterId[]});
+const g2Catalog:typeof classicSource=frozen({...g1Catalog,characters:{...g1Catalog.characters,...g2Source.characters}});
+
+const g3Text={
+ 'god-001':'比较强势的技能：真实出牌时可选判定。1 强制原牌命中且直接伤害绕盾；2 正费用归零；3 可免费移一格；4 结算同一实体第二逻辑份；5 摸1；6 上限+1并最多回1。自暴自弃：陨落时敌人弃与其死前手牌数相同的手牌，差额扣血。',
+ 'god-002':'灾厄洪流：活着在图时可定同一行或同一列对手一次明确判定的最终点。霉运：每个自己实际个人回合可弃1张手牌，对适格十字敌席各造成1绕盾伤害。不玩了：陨落只留下无规则效果的全图背景。',
+ 'god-012':'躲避球的王者：任意手牌可作零费躲避球，每实际个人回合首球可选最高命中。一起摇摆：自愿位移实际落格后可让其他角色尝试复制位移。陨落：以死前真实手牌与剩余AP为来源逐球结算。',
+ 'god-015':'八爪：每实际个人回合可把他人的合法位移改成等距离路径或传送。海上霸主：处有效水域时抵御外来非生命负面；全水内基础步行可声明0AP。风暴：陨落时先对当时处水的适格敌人各造成2绕盾伤害，再永久叠加全图水层。',
+};
+const g3Characters=Object.fromEntries(Object.values(P4_G3_GODS).map(({id,name,hp,faction})=>[id,{id,name,hp,faction,spawn:'',spawnRegion:'',waterNative:false,text:g3Text[id]}]));
+const g3Runtime:RuntimeData=frozen({...g2Runtime,characters:{...g2Runtime.characters,...g3Characters},characterIds:[...g2Runtime.characterIds,...Object.keys(P4_G3_GODS)] as legacy.CharacterId[]});
+const g3Catalog:typeof classicSource=frozen({...g2Catalog,characters:{...g2Catalog.characters,...g3Source.characters}});
+
+const g4Text={
+ 'god-004':'每次实际归零未获救时可觉醒到1生命，两次为限。觉醒后的生命值无上限，使合格的致命来源暂时易伤。获救后的独立选择可弃全部手牌，摸至多5张、补足AP并插入个人回合。',
+ 'god-008':'在场的实际伤害事件可带来手牌、AP和howl；使用食物也积累howl，首次归零额外获得3。可花3 howl 回复1，或花2AP尝试震开适格席位并令一名席位暂时不能新发主动技能。',
+ 'god-011':'持有三枚可复用的虚构棋盘棋子。可放置、移动，棋盘接触触发区域效果；水中替代为即时棋盘效果，确认陨落只结算现有棋子。',
+ 'god-016':'每次实际个人回合可实付全部AP与手牌发动连肘。实际失血可治疗与产生自然溢出盾；只有合格移动实成才可再选未访问的新席。首次归零另有一次独立实付机会。',
+};
+const g4Characters=Object.fromEntries(Object.values(P4_G4_GODS).map(({id,name,hp,faction})=>[id,{id,name,hp,faction,spawn:'',spawnRegion:'',waterNative:false,text:g4Text[id]}]));
+const g4Runtime:RuntimeData=frozen({...g3Runtime,characters:{...g3Runtime.characters,...g4Characters},characterIds:[...g3Runtime.characterIds,...Object.keys(P4_G4_GODS)] as legacy.CharacterId[]});
+const g4Catalog:typeof classicSource=frozen({...g3Catalog,characters:{...g3Catalog.characters,...g4Source.characters}});

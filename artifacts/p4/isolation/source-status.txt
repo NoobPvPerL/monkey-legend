@@ -1,0 +1,140 @@
+ M README.md
+ M apps/client/src/BatchHRules.tsx
+ M apps/client/src/OnlineBoard.tsx
+ M apps/client/src/SpectatorBoard.tsx
+ M apps/client/src/Stage3Controls.tsx
+ M apps/client/src/Stage3Rules.tsx
+ M database/README.md
+ M docs/development-log.md
+ M docs/p3-backlog.md
+ M docs/p3-character-gap.md
+ M docs/p3-handoff.md
+ M docs/plan.md
+ M package-lock.json
+ M package.json
+ M packages/game-core/src/draft.ts
+ M packages/game-core/src/index.ts
+ M packages/game-core/src/p3-h-active.ts
+ M packages/game-core/src/p3-h-state.ts
+ M packages/game-core/src/playtest.ts
+ M packages/game-core/src/stage3-engine.ts
+ M packages/game-core/src/stage3-resources.ts
+ M packages/game-core/src/stage3-roles.ts
+ M packages/game-core/src/stage4-movement.ts
+ M packages/game-core/src/types.ts
+ M packages/game-data/src/character-affiliation.ts
+ M packages/game-data/src/legacy.ts
+ M packages/game-data/src/versions.ts
+ M packages/online/src/version.ts
+ M tests/p2/gateway.test.ts
+ M tests/p2/p3-delivery-tools.test.ts
+ M tests/p2/p3-h-full-game-runner.ts
+ M tests/p2/p3-h-install-plan.test.ts
+ M tests/p2/p3-h-upgrade.test.ts
+ M tools/database-package-plan.d.mts
+ M tools/database-package-plan.mjs
+ M tools/p3-delivery-profile.json
+ M tools/p3-package-inputs.mjs
+ M tools/package-database.mjs
+ M tools/package-online.mjs
+ M tools/package-p3-delivery.py
+ M tools/prepare-assets.mjs
+ M tools/verify-p3-package.mjs
+?? artifacts/p3-dadiwen/browser-flows.json
+?? artifacts/p3-dadiwen/browser-review.json
+?? artifacts/p3-dadiwen/browser-sql-old-v19-verifier-failed.json
+?? artifacts/p3-dadiwen/browser-sql-replay.json
+?? artifacts/p3-dadiwen/core-combination-final.json
+?? artifacts/p3-dadiwen/core-games.json
+?? artifacts/p3-dadiwen/core-upgrade.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1201.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1202.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1203.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1204.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1205.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1206.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1207.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1208.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1209.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1210.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-1211.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-42.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-ffa-917.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1201.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1202.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1203.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1204.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1205.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1206.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1207.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1208.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1209.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1210.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-1211.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-42.json
+?? artifacts/p3-dadiwen/dadiwen-full-game-team-917.json
+?? artifacts/p3-dadiwen/delivery-input-recheck.json
+?? artifacts/p3-dadiwen/final-audit.json
+?? artifacts/p3-dadiwen/frozen-migrations.json
+?? artifacts/p3-dadiwen/full-game-failure-state.json
+?? artifacts/p3-dadiwen/full-regression-final.json
+?? artifacts/p3-dadiwen/full-regression-first.json
+?? artifacts/p3-dadiwen/initial.json
+?? artifacts/p3-dadiwen/mirror-reproduction.json
+?? artifacts/p3-dadiwen/owner-review.json
+?? artifacts/p3-dadiwen/review-contact.jpg
+?? artifacts/p3-dadiwen/second.json
+?? artifacts/p3-dadiwen/source-build.json
+?? artifacts/p3-dadiwen/source-build.txt
+?? artifacts/p3-dadiwen/strong-desktop-choice.png
+?? artifacts/p3-dadiwen/strong-desktop-reference.png
+?? artifacts/p3-dadiwen/strong-desktop-rules.png
+?? artifacts/p3-dadiwen/strong-desktop-settled.png
+?? artifacts/p3-dadiwen/strong-landscape-choice.png
+?? artifacts/p3-dadiwen/strong-landscape-reference.png
+?? artifacts/p3-dadiwen/strong-landscape-rules.png
+?? artifacts/p3-dadiwen/strong-landscape-settled.png
+?? artifacts/p3-dadiwen/strong-mobile-choice.png
+?? artifacts/p3-dadiwen/strong-mobile-reference.png
+?? artifacts/p3-dadiwen/strong-mobile-rules.png
+?? artifacts/p3-dadiwen/strong-mobile-settled.png
+?? artifacts/p3-dadiwen/strong-narrow-choice.png
+?? artifacts/p3-dadiwen/strong-narrow-reference.png
+?? artifacts/p3-dadiwen/strong-narrow-rules.png
+?? artifacts/p3-dadiwen/strong-narrow-settled.png
+?? artifacts/p3-dadiwen/third.json
+?? artifacts/p3-dadiwen/yuwen-desktop-choice.png
+?? artifacts/p3-dadiwen/yuwen-desktop-reference.png
+?? artifacts/p3-dadiwen/yuwen-desktop-rules.png
+?? artifacts/p3-dadiwen/yuwen-desktop-settled.png
+?? artifacts/p3-dadiwen/yuwen-landscape-choice.png
+?? artifacts/p3-dadiwen/yuwen-landscape-reference.png
+?? artifacts/p3-dadiwen/yuwen-landscape-rules.png
+?? artifacts/p3-dadiwen/yuwen-landscape-settled.png
+?? artifacts/p3-dadiwen/yuwen-mobile-choice.png
+?? artifacts/p3-dadiwen/yuwen-mobile-reference.png
+?? artifacts/p3-dadiwen/yuwen-mobile-rules.png
+?? artifacts/p3-dadiwen/yuwen-mobile-settled.png
+?? artifacts/p3-dadiwen/yuwen-narrow-choice.png
+?? artifacts/p3-dadiwen/yuwen-narrow-reference.png
+?? artifacts/p3-dadiwen/yuwen-narrow-rules.png
+?? artifacts/p3-dadiwen/yuwen-narrow-settled.png
+?? database/engine/p3-dadiwen.sql
+?? database/migrations/031_p3_dadiwen.sql
+?? database/verify-p3-dadiwen.sql
+?? docs/p3-dadiwen-decisions.md
+?? docs/p3-dadiwen-validation.md
+?? docs/p3-dadiwen-workbuddy.md
+?? docs/web-rules-v0.1.20.md
+?? packages/game-core/src/p3-dadiwen.ts
+?? packages/game-data/src/p3-dadiwen-characters.ts
+?? packages/game-data/src/p3-dadiwen-source.json
+?? tests/browser/p3-dadiwen-review.tsx
+?? tests/p2/p3-dadiwen-fixture.ts
+?? tests/p2/p3-dadiwen-full-game.test.ts
+?? tests/p2/p3-dadiwen-upgrade.test.ts
+?? tests/p2/p3-dadiwen.test.ts
+?? tools/generate-p3-dadiwen-patch.mjs
+?? tools/review-p3-dadiwen.mjs
+?? tools/verify-p3-dadiwen-browser-sql.mjs
+?? tools/verify-p3-dadiwen-browser.mjs

@@ -1,0 +1,852 @@
+{
+  "scope": "P4 B production boards, actual public.ml_room and ml_watch in isolatedPGlite; viewport emulation, not real mobile/production",
+  "screenshots": [
+    {
+      "path": "artifacts/p4/b/draft-desktop-course-select.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 82022,
+      "sha256": "09c334473ba49134af36f43e2992e3a492b8288f3b310ff1f806a5a9b24e3325"
+    },
+    {
+      "path": "artifacts/p4/b/draft-desktop-course-picked.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 29398,
+      "sha256": "ec4ac5d34871884d31c8ced0a36f84e1b175dc86905bc39249b1120eb372bc55"
+    },
+    {
+      "path": "artifacts/p4/b/draft-mobile-course-select.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 46490,
+      "sha256": "23752b2e36b942fe2389a0fab7ed4f11582ce6ad4852fb68d365b749bb8a2e52"
+    },
+    {
+      "path": "artifacts/p4/b/draft-mobile-course-picked.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 24466,
+      "sha256": "e3e3d8e7161770b7ba309642b5031ba29a4e3f7907fd593e26deb922956d3092"
+    },
+    {
+      "path": "artifacts/p4/b/draft-narrow-course-select.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 33619,
+      "sha256": "18714203c7381a5525a8098f5e3919494461092b3458106f4efe80d10589d2a7"
+    },
+    {
+      "path": "artifacts/p4/b/draft-narrow-course-picked.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 22483,
+      "sha256": "c4abf93d02771c460e785b2a6416146e81da13f45a5d8e6ed380cbedf55ef86d"
+    },
+    {
+      "path": "artifacts/p4/b/draft-landscape-course-select.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 30573,
+      "sha256": "5cc1a4f237ddd9dae230cf1411ac6051f269b490c75c41843fc41581dec35d92"
+    },
+    {
+      "path": "artifacts/p4/b/draft-landscape-course-picked.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 13223,
+      "sha256": "4e7b8cd494d5238cc25c5d46d73073254b7ffd4997e76d1f2f78f17883676f1e"
+    },
+    {
+      "path": "artifacts/p4/b/rage-desktop-action.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 105466,
+      "sha256": "34a2f4c04d3249d6de76f9eed243a4590e1f41c038f8a3cfed11c96183d3099b"
+    },
+    {
+      "path": "artifacts/p4/b/rage-desktop-card-selected.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 116425,
+      "sha256": "cf8b1bdda66750ecc4c65c46c788dbdd03d8a5407b7efdd4ab7eb3a2c1ab6639"
+    },
+    {
+      "path": "artifacts/p4/b/rage-desktop-activated.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 118896,
+      "sha256": "684ea0e42f316f359a5d4925da37c64822956ab2373cdb727fc2c1d0541751be"
+    },
+    {
+      "path": "artifacts/p4/b/rage-desktop-rules.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 148385,
+      "sha256": "4d4413386e6ad1401ae14a13cccc6f3c7391b982cedc8079e46f7913b4380097"
+    },
+    {
+      "path": "artifacts/p4/b/rage-mobile-action.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 67775,
+      "sha256": "d8806bd0eb8b7d94cf742055218e35cecdd9128a9cfae548cc1bd7cbe6ca5b03"
+    },
+    {
+      "path": "artifacts/p4/b/rage-mobile-card-selected.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 72750,
+      "sha256": "d4e76733ba9e701421614a60ba6d582468be454ea0c1b888cb26d21a9c3c52e8"
+    },
+    {
+      "path": "artifacts/p4/b/rage-mobile-activated.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 75434,
+      "sha256": "e58cdc2da604f867e721a0e0e845747549bb4a9bb76912a4ada26f4b46846204"
+    },
+    {
+      "path": "artifacts/p4/b/rage-mobile-rules.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 64055,
+      "sha256": "9550ace9ed46f4d5555acf240fa8acb35f25fb931ef20a1ab69f37151745ffb9"
+    },
+    {
+      "path": "artifacts/p4/b/rage-narrow-action.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 65203,
+      "sha256": "af57eb94a92e8db658a50a827bcd90de369ce0e819fceb6da415e3a9b079b9b2"
+    },
+    {
+      "path": "artifacts/p4/b/rage-narrow-card-selected.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 70000,
+      "sha256": "041190cde2cfb5879efbc239f21d5257fbd1fa4b91bb366cd58fbbc3eff98cbe"
+    },
+    {
+      "path": "artifacts/p4/b/rage-narrow-activated.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 72148,
+      "sha256": "f94392bdf4e7066aa3db5112319a0abe005c7fc7b7a55978a59fea1368a37e9b"
+    },
+    {
+      "path": "artifacts/p4/b/rage-narrow-rules.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 48551,
+      "sha256": "dbd5e54104eee07494f06364af98774c8855a1902203824b0d0f45a148b15c46"
+    },
+    {
+      "path": "artifacts/p4/b/rage-landscape-action.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 60967,
+      "sha256": "75aab67e62a0ebc572156c67186dcbb7a2c5134895eaa4b8bc9e029fd7764284"
+    },
+    {
+      "path": "artifacts/p4/b/rage-landscape-card-selected.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 66535,
+      "sha256": "ade05026e50e0a4178bbb8a76a24fcf976a354228a22cf56e0c5669a81982c41"
+    },
+    {
+      "path": "artifacts/p4/b/rage-landscape-activated.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 68094,
+      "sha256": "63d380f74eded9c2f8a8703ad0a40383267d89a5210087ad8b62a46c37228728"
+    },
+    {
+      "path": "artifacts/p4/b/rage-landscape-rules.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 63452,
+      "sha256": "8209ec23c25dc2eefcd5e18a517c4319ca3475e699bb05e3ef8f68795cc4984c"
+    },
+    {
+      "path": "artifacts/p4/b/military-desktop-action.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 105297,
+      "sha256": "fb3929e7860b9e49ec435bddf35f67a288bbfd457129589f187e7ca358942ccd"
+    },
+    {
+      "path": "artifacts/p4/b/military-desktop-card-selected.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 116290,
+      "sha256": "1558550b4afc70840df10417ea45bb387c0aa0bffa3342f7113c06e0bc2f5bc6"
+    },
+    {
+      "path": "artifacts/p4/b/military-desktop-activated.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 118815,
+      "sha256": "b12fcefefd8cf0f2dbfa211eb885c92b934ded7402c1fe8eda7208c58cfb2f5a"
+    },
+    {
+      "path": "artifacts/p4/b/military-desktop-rules.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 148330,
+      "sha256": "21759b7f4c22a2a1385b7d96f94d34e1828457e01ad15ab0e8af638d08ec1762"
+    },
+    {
+      "path": "artifacts/p4/b/military-mobile-action.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 67622,
+      "sha256": "090f9df4bf0f0697dbcd32feac784c00a9b2150a880953d8c431a2a95d9da3cc"
+    },
+    {
+      "path": "artifacts/p4/b/military-mobile-card-selected.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 72555,
+      "sha256": "efc7d8aa587ee326de96a3b025d8e35551f87370ee7dd882212a47690fd7d510"
+    },
+    {
+      "path": "artifacts/p4/b/military-mobile-activated.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 75148,
+      "sha256": "0985e8ffac3c99f85a1b73223053e6c0e57601c8fe7781beff5a6fdc15ba148a"
+    },
+    {
+      "path": "artifacts/p4/b/military-mobile-rules.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 63948,
+      "sha256": "d6b62b0ed160e1fe7aafb3c5fffb51759971ef21becf47dee16420d1758f20fa"
+    },
+    {
+      "path": "artifacts/p4/b/military-narrow-action.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 64979,
+      "sha256": "732cb61d44122a4c226221b5266bfddb0bbae7e1be8af322f0b54372fc902503"
+    },
+    {
+      "path": "artifacts/p4/b/military-narrow-card-selected.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 69762,
+      "sha256": "72483af64d40dc5de0006551532eecb141d6c76b042b2b60b6d13c82cf971fd1"
+    },
+    {
+      "path": "artifacts/p4/b/military-narrow-activated.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 71848,
+      "sha256": "0ede8b5b5b02af78e8dcc53b34d848e5d570e07804975b99fccf0e868dc00619"
+    },
+    {
+      "path": "artifacts/p4/b/military-narrow-rules.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 48378,
+      "sha256": "97a9947c89c06e5993862452a7f95aef3f0e094890aa8278cc99ac670fc2d39d"
+    },
+    {
+      "path": "artifacts/p4/b/military-landscape-action.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 60848,
+      "sha256": "25e8af03f8569861ed17011247bf9526901ebb765634477738ce1162c68077ba"
+    },
+    {
+      "path": "artifacts/p4/b/military-landscape-card-selected.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 66426,
+      "sha256": "ce12293ddbf74f8fc1a95d0e13ff52611d112b4313acf21da98a58165c9071a0"
+    },
+    {
+      "path": "artifacts/p4/b/military-landscape-activated.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 67983,
+      "sha256": "472298b43888baf9b1e1819875c01920074696fa7efbf31c80e1b2955bd8927b"
+    },
+    {
+      "path": "artifacts/p4/b/military-landscape-rules.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 63427,
+      "sha256": "9b971574f9acf8f9c32bdf768180ab19313c1007789c4442643c726c24c34025"
+    },
+    {
+      "path": "artifacts/p4/b/merit-desktop-merit.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 114007,
+      "sha256": "b9d9580cda379e60f7befe366031b62d755ebb69b4c415021cd0e2049e349037"
+    },
+    {
+      "path": "artifacts/p4/b/merit-desktop-discard.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 110077,
+      "sha256": "f455c3b5d3c57b2aecc4f334d9c9d1af221669e7380221a954625c822ce05d6d"
+    },
+    {
+      "path": "artifacts/p4/b/merit-mobile-merit.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 75719,
+      "sha256": "e896552be9ac450d824763c87f7d10b781b8fb74f116b32a37c574f4085eb929"
+    },
+    {
+      "path": "artifacts/p4/b/merit-mobile-discard.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 73184,
+      "sha256": "3f139164f08b3f52f8eac154c9aa9d3ee42ec6d8806e984eb160dc9c81ed78f2"
+    },
+    {
+      "path": "artifacts/p4/b/merit-narrow-merit.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 70924,
+      "sha256": "a39c1650f826ea18fd171bd84a414e719b1ef84b29e3e3451ca2a9c0532ac653"
+    },
+    {
+      "path": "artifacts/p4/b/merit-narrow-discard.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 68538,
+      "sha256": "5b80cbef88f86578f9b4460948b8cc24de2e45e294b36ee25bea7796e52259d1"
+    },
+    {
+      "path": "artifacts/p4/b/merit-landscape-merit.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 69037,
+      "sha256": "6bdc0957e8d8934409b5334bb8eb7e9f57af8a4a51e1d4d8ca42d73791d1a258"
+    },
+    {
+      "path": "artifacts/p4/b/merit-landscape-discard.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 66575,
+      "sha256": "1b7eedea9a65a3d3779b2456540b63cb5d94dbc3914a8621171926b58707c28e"
+    },
+    {
+      "path": "artifacts/p4/b/spectator-desktop-watch.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 94957,
+      "sha256": "cb443daeb408b3955d5a16c404d466249eb113290512fd02c00a3d588467a659"
+    },
+    {
+      "path": "artifacts/p4/b/spectator-desktop-left.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 6465,
+      "sha256": "df342f4e3eb35a4ff5381d865e8d9d8f301710762ea52351dea77991854074d8"
+    },
+    {
+      "path": "artifacts/p4/b/spectator-mobile-watch.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 59659,
+      "sha256": "6f8b618ca4833fcc4e810ba6400fcae15a72bdad566ab395be4939ec38d4eef0"
+    },
+    {
+      "path": "artifacts/p4/b/spectator-mobile-left.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 4082,
+      "sha256": "e43b8beb625735b4140457544862d4cbcdd4767fd6be8a183d194343daa3126c"
+    },
+    {
+      "path": "artifacts/p4/b/spectator-narrow-watch.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 57972,
+      "sha256": "0905b10a1ff219e0def025a633b8c25aab7c1b9dca0201a89108b3b46a89093f"
+    },
+    {
+      "path": "artifacts/p4/b/spectator-narrow-left.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 3471,
+      "sha256": "1c6645919fe3d9105530973e832bda651d3386b36f506491d2dcbab923a50a32"
+    },
+    {
+      "path": "artifacts/p4/b/spectator-landscape-watch.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 49071,
+      "sha256": "d00dbc748177870af270bf8148701ff03c5855d50be355f64a44bf189c38ef6a"
+    },
+    {
+      "path": "artifacts/p4/b/spectator-landscape-left.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 3177,
+      "sha256": "f400700c1e4521c051b91bc546b93d18bc47e6560a90653ef66b152c90b18462"
+    }
+  ],
+  "flows": [
+    {
+      "view": "desktop",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-002"
+          },
+          "ok": true,
+          "at": 1792812267490,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-002"
+          },
+          "ok": true,
+          "at": 1792812273019,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-002"
+          },
+          "ok": true,
+          "at": 1792812278220,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "draft",
+      "logs": [
+        {
+          "intent": {
+            "type": "draft-pick",
+            "offer": 5,
+            "character": "course-002"
+          },
+          "ok": true,
+          "at": 1792812283582,
+          "rpc": "public.ml_room/draft-pick"
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "rage",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "rage"
+          },
+          "ok": true,
+          "at": 1792812289906,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "rage",
+            "id": "b51617c8-f5bc-44c4-add2-4a21550607e9:4d3fb1fd-4253-47af-8d01-5ec54d01e5e6:ui610",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "rage",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "rage"
+          },
+          "ok": true,
+          "at": 1792812296015,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "rage",
+            "id": "acc03d30-316c-42f6-840c-0bd797803873:6927cf46-b522-4592-bfae-dcacc484054a:ui636",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "rage",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "rage"
+          },
+          "ok": true,
+          "at": 1792812302413,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "rage",
+            "id": "33ead3a2-4b61-4682-a9a2-0814d0c46e68:92a3b5c4-4225-4506-9d1a-2569b33befc8:ui662",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "rage",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "rage"
+          },
+          "ok": true,
+          "at": 1792812308669,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "rage",
+            "id": "c0624f99-2d65-4a91-930a-1e9dde2462fb:13dd27d6-134b-4a17-b7ba-4751a8281435:ui688",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "military",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "military"
+          },
+          "ok": true,
+          "at": 1792812315593,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "military",
+            "id": "23d394e4-58ea-44ee-a413-02565ecc737d:118e4ac2-a2b9-4206-9026-45fe9a72d511:ui714",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "military",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "military"
+          },
+          "ok": true,
+          "at": 1792812321986,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "military",
+            "id": "f5ca90cd-c0cc-4753-a7f6-3179bb81301d:13cd1c1d-750d-4b2b-9905-71602e220756:ui740",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "military",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "military"
+          },
+          "ok": true,
+          "at": 1792812329090,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "military",
+            "id": "b0bfdd54-e2a7-4f09-85fb-d118db7afc33:0982005e-b6cd-4dce-a94a-4032d793db81:ui766",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "military",
+      "logs": [
+        {
+          "intent": {
+            "type": "course",
+            "kind": "military"
+          },
+          "ok": true,
+          "at": 1792812335410,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "course",
+            "kind": "military",
+            "id": "2186a438-26d3-4f12-bc95-349dcc056a15:009343eb-4499-474c-bfef-ada8e5f09638:ui792",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "merit",
+      "logs": [
+        {
+          "intent": {
+            "type": "end"
+          },
+          "ok": true,
+          "at": 1792812341661,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "end",
+            "id": "63301909-49a7-46f7-a8f9-7f38842786b8:dde93df1-ba67-4ef1-a1e7-9eb3e704b5ba:ui818",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "mobile",
+      "scenario": "merit",
+      "logs": [
+        {
+          "intent": {
+            "type": "end"
+          },
+          "ok": true,
+          "at": 1792812347604,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "end",
+            "id": "ebc586c0-295c-44fd-86e6-1a00c890ed1d:1e8ffddc-f46f-4c9d-abfe-1780bd94c909:ui844",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "narrow",
+      "scenario": "merit",
+      "logs": [
+        {
+          "intent": {
+            "type": "end"
+          },
+          "ok": true,
+          "at": 1792812353708,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "end",
+            "id": "7cc55cc9-a582-4801-b708-c5cb75e2715f:c537217e-8466-482b-a4a2-20c30f9bdce6:ui870",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "landscape",
+      "scenario": "merit",
+      "logs": [
+        {
+          "intent": {
+            "type": "end"
+          },
+          "ok": true,
+          "at": 1792812359854,
+          "rpc": "public.ml_room/game",
+          "fullStateCompared": true,
+          "command": {
+            "type": "end",
+            "id": "210c80c3-b4c3-4546-98f0-913b2b914ad4:dcb14467-94e8-4cea-8591-8d869550fab9:ui896",
+            "revision": 0,
+            "actor": 0
+          }
+        }
+      ],
+      "role": "player"
+    },
+    {
+      "view": "desktop",
+      "scenario": "spectator",
+      "logs": [
+        {
+          "type": "watch-leave",
+          "ok": true,
+          "at": 1792812365766
+        }
+      ],
+      "left": true
+    },
+    {
+      "view": "mobile",
+      "scenario": "spectator",
+      "logs": [
+        {
+          "type": "watch-leave",
+          "ok": true,
+          "at": 1792812371421
+        }
+      ],
+      "left": true
+    },
+    {
+      "view": "narrow",
+      "scenario": "spectator",
+      "logs": [
+        {
+          "type": "watch-leave",
+          "ok": true,
+          "at": 1792812377052
+        }
+      ],
+      "left": true
+    },
+    {
+      "view": "landscape",
+      "scenario": "spectator",
+      "logs": [
+        {
+          "type": "watch-leave",
+          "ok": true,
+          "at": 1792812383218
+        }
+      ],
+      "left": true
+    }
+  ],
+  "errors": []
+}

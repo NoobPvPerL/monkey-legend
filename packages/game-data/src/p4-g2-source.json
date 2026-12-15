@@ -1,0 +1,48 @@
+{
+  "characters": {
+    "god-005": {
+      "id": "god-005",
+      "name": "Strong哥",
+      "source": "docs/cards/神牌.md#god-005",
+      "text": "- 锁定技 Looking my eyes：你受伤时进行判定：1-4.你回复一点护盾；5-6.同一卡牌/技能之后都对你无效。\n- 神的陨落 空调的力量：你死后，所有的队友回复1-6点护盾（由他们自己进行判定）。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g2-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-007": {
+      "id": "god-007",
+      "name": "呆呆",
+      "source": "docs/cards/神牌.md#god-007",
+      "text": "- 主动技 你说：你被他人使用卡牌/技能的时候，可以进行判定：1-2.对方卡牌/技能无效；3.你再摸2张牌；4.你移动两格；5.你恢复2行动点；6.你最大生命值+1，血量+1。\n- 神的陨落 终结：和你相同/相邻区域的对手不可以在使用任何技能。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g2-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-013": {
+      "id": "god-013",
+      "name": "忘栗冻",
+      "source": "docs/cards/神牌.md#god-013",
+      "text": "- 主动技 封印时间：扣除自身一点血量，使所有的对手跳过一个回合，即不可以摸牌，也不可以回复行动点。\n- 主动技 高唐守护神：扣除自身一点血量，到你下个回合之前，你的队友不能带上负面效果（除了扣血）。\n- 神的陨落 万籁俱静：你死亡后，封锁对手所有技能1回合。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g2-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    },
+    "god-014": {
+      "id": "god-014",
+      "name": "曦",
+      "source": "docs/cards/神牌.md#god-014",
+      "text": "- 主动技 物化生年一：每回合一次，和场上所有人（可选择）进行拼点，你可以摇三次（取最大值），有人相同则相同的人重新拼点，最后最大的玩家获得最小的玩家所有卡牌和行动点。\n- 主动技 忧郁：你不是满血状态时，同格区域的对手每回合扣除一点血量。\n- 神的陨落 我\\*\\*\\*\\*：把所有的对手（可以选择）扔回到出生点。",
+      "notes": "印刷阵营与出生地未注明，网页裁定见 docs/p4-g2-decisions.md。",
+      "printedHp": "3",
+      "spawnRegion": "",
+      "printedFaction": null,
+      "waterNative": false
+    }
+  }
+}

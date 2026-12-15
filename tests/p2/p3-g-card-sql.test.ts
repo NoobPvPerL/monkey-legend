@@ -56,6 +56,15 @@ it('white-eye target filters and its no-card-stack start window match TS/SQL inc
 it('chosen and timeout white-eye transfers preserve random order, original ownership and whole state in TS/SQL',async()=>{
  for(const timeout of [false,true]){const s=gFixture(['character-009','character-048','character-025','character-031']);give(s,1,'basic-039#01');give(s,1,'basic-040#01');give(s,2,'basic-003#01');rememberExerciseOwner(s,2,'basic-003#01');give(s,3,'basic-001#01');s.choice={id:++s.choiceSerial,kind:'g-white-eye',actor:0,targets:[1,2,3],count:2,deadline:s.time+30000,paused:true};const before=structuredClone(s),cmd=command(s,{type:'choose',actor:0,choice:s.choice.id,targets:[2,1]} as any);expect(gCardChoose(s,cmd as any,s.time+1,p,timeout)).toBe(true);const sql=(await db.query<{v:any}>('select ml_private.p3g_card_choose($1::jsonb,$2::jsonb,$3,$4) v',[JSON.stringify(before),JSON.stringify(cmd),s.time+1,timeout])).rows[0].v;delete sql._gCardHandled;expect(sql).toEqual(s);expect(s.players[0].hand).toHaveLength(2);expect(s.deck).toEqual(before.deck);expect(s.exercise).toEqual(before.exercise);}
 });
+it('white-eye authority still rejects selecting all three legal opponents without changing state',async()=>{
+ const s=gFixture(['character-009','character-048','character-025','character-031']);
+ give(s,1,'basic-039#01');give(s,2,'basic-003#01');give(s,3,'basic-001#01');
+ expect(gWhiteEyeTargets(s,0)).toEqual([1,2,3]);
+ s.choice={id:++s.choiceSerial,kind:'g-white-eye',actor:0,targets:[1,2,3],count:2,deadline:s.time+30000,paused:true};
+ const before=structuredClone(s);
+ expect(await run(s,{targets:[1,2,3]},false)).toEqual(before);
+ expect(gRun(s,{type:'choose',choice:s.choice.id,targets:[1,2,3]},false)).toEqual(before);
+});
 it('dog target protections, fee and queued direction preserve the full TS/SQL state',async()=>{
  const s=gFixture(['character-022','character-010','character-026','character-031']);s.mode='team';s.players.forEach((q,a)=>q.team=a===0||a===3?'A':'B');expect((await db.query<{v:any}>('select ml_private.p3g_dog_targets($1::jsonb,0) v',[JSON.stringify(s)])).rows[0].v).toEqual(gDogTargets(s,0));const before=structuredClone(s);gDog(s,0,3,'left',p);expect((await db.query<{v:any}>('select ml_private.p3g_dog($1::jsonb,0,3,$2) v',[JSON.stringify(before),'left'])).rows[0].v).toEqual(s);expect(s.queue).toEqual([{kind:'stage3',action:'g-dog-move',actor:0,target:3,data:{direction:'left'}}]);
 });

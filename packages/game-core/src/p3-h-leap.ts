@@ -1,3 +1,4 @@
+import {p4DTeleportAllowed} from './p4-d';
 import {hBlocks,hSmall} from './p3-h-occupancy';
 import {mapForVersion} from '../../game-data/src/index';
 import {hEnabled,hState} from './p3-h-state';
@@ -32,14 +33,14 @@ export function hBirthFinish(s:GameState,cmd:Extract<Command,{type:'choose'}>,ti
 }
 export function hLeapCells(s:GameState,a:number):string[]{
  if(!hLeapRole(s,a)||!onBoard(s,a)||s.players[a].moved||s.stage3?.c?.blocked[a]||mountMovementBlocked(s as GameState&ResourceState,a))return [];
- return mapForVersion(s.version).cells.filter(c=>c.id!==s.players[a].cell&&boardEmptyEntry(s,a,c.id,[a])).map(c=>c.id);
+ return mapForVersion(s.version).cells.filter(c=>c.id!==s.players[a].cell&&p4DTeleportAllowed(s,a,c.id)&&boardEmptyEntry(s,a,c.id,[a])).map(c=>c.id);
 }
 interface Respect {from:string;to:string;region:string;root:string}
 export function hRespectCells(s:GameState,a:number,target:number,region:string):string[]{
  const map=mapForVersion(s.version).map;
  if(!hLeapRole(s,a)||!onBoard(s,a)||!onBoard(s,target)||a===target||map[s.players[a].cell].region!==region||map[s.players[target].cell].region!==region||!hActiveAllowed(s,a)||!roleEffectAllowed({origin:'role-active',actor:a,roleModifiers:[]},s.players[target]))return [];
  return mapForVersion(s.version).cells.filter(c=>{
-  if(c.region===region||!boardEmptyEntry(s,target,c.id,[target])||!canEnterWithMount(s as GameState&ResourceState,target,c.id))return false;
+  if(c.region===region||!p4DTeleportAllowed(s,target,c.id)||!boardEmptyEntry(s,target,c.id,[target])||!canEnterWithMount(s as GameState&ResourceState,target,c.id))return false;
   const actual=relocationCell(s,target,s.players[target].cell,c.id);return actual!==null&&map[actual].region!==region;
  }).map(c=>c.id);
 }
@@ -48,7 +49,7 @@ export function hLeapMove(s:GameState,a:number,cell:string|undefined,cost:number
  const from=s.players[a].cell,region=mapForVersion(s.version).map[cell!].region,root=eRoot(s);
  const original=s.order.filter(t=>t!==a&&onBoard(s,t)&&mapForVersion(s.version).map[s.players[t].cell].region===region);
  dPay(s,a,cost);s.stage3!.basicUsed[a]++;s.players[a].moved=s.stage3!.basicUsed[a]>=basicMoveAllowance(s as GameState&ResourceState,a);
- s.queue.push(...p.relocate(s,a,cell!,true),...original.map(target=>task('h-respect',{actor:a,target,data:{from,to:cell!,region,root} satisfies Respect})));
+ s.queue.push(...p.relocate(s,a,cell!,true,true,true,{actor:a,kind:'teleport'}),...original.map(target=>task('h-respect',{actor:a,target,data:{from,to:cell!,region,root} satisfies Respect})));
  p.emit(s,'cost',`S${a+1} Leap基础传送支付${cost}AP，不掷移动骰`);
 }
 export function hLeapTask(s:GameState,t:Task,now:number,p:Stage3Ports):boolean{
@@ -63,5 +64,5 @@ export function hLeapChoose(s:GameState,cmd:Extract<Command,{type:'choose'}>,now
  const c=s.choice;if(!hEnabled(s.version)||c?.kind!=='h-respect')return false;
  if(timeout||!cmd.cell)return true;const d=c.data as Respect,a=c.actor,target=c.source!;
  need(c.cells?.includes(cmd.cell)&&hRespectCells(s,a,target,d.region).includes(cmd.cell),'respect请选择地区之外的合法空格');eSetRoot(s,d.root);
- s.queue.unshift(...p.relocate(s,target,cmd.cell,false,false,true,{actor:a,root:eRoot(s)}));return true;
+ s.queue.unshift(...p.relocate(s,target,cmd.cell,false,false,true,{actor:a,root:eRoot(s),kind:'teleport'}));return true;
 }

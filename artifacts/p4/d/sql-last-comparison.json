@@ -1,0 +1,2764 @@
+{
+  "s": {
+    "version": "web-v0.1.24",
+    "revision": 1,
+    "time": 1001,
+    "mode": "ffa",
+    "players": [
+      {
+        "seat": 0,
+        "character": "character-022",
+        "team": "S1",
+        "faction": "中立",
+        "hp": 3,
+        "maxHp": 3,
+        "ap": 19,
+        "shield": 0,
+        "cell": "r4c6",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 0,
+        "eliminated": null
+      },
+      {
+        "seat": 1,
+        "character": "character-048",
+        "team": "S2",
+        "faction": "中立",
+        "hp": 5,
+        "maxHp": 5,
+        "ap": 20,
+        "shield": 0,
+        "cell": "r4c8",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 0,
+        "eliminated": null
+      },
+      {
+        "seat": 2,
+        "character": "character-025",
+        "team": "S3",
+        "faction": "中立",
+        "hp": 5,
+        "maxHp": 5,
+        "ap": 20,
+        "shield": 0,
+        "cell": "r1c2",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 0,
+        "eliminated": null
+      },
+      {
+        "seat": 3,
+        "character": "character-031",
+        "team": "S4",
+        "faction": "中立",
+        "hp": 3,
+        "maxHp": 3,
+        "ap": 20,
+        "shield": 0,
+        "cell": "r3c5",
+        "hand": [],
+        "moved": false,
+        "attacks": 0,
+        "skillUsed": false,
+        "rewarded": [],
+        "kills": 0,
+        "damage": 0,
+        "eliminated": null
+      }
+    ],
+    "order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cursor": 0,
+    "active": 0,
+    "round": 1,
+    "phase": "choice",
+    "deck": [
+      "basic-048#01",
+      "basic-028#01",
+      "basic-033#02",
+      "basic-009#02",
+      "basic-006#06",
+      "basic-004#03",
+      "basic-012#01",
+      "basic-003#01",
+      "basic-064#01",
+      "basic-039#04",
+      "basic-049#01",
+      "basic-005#01",
+      "basic-003#04",
+      "basic-053#01",
+      "basic-036#02",
+      "basic-021#02",
+      "basic-057#01",
+      "basic-001#06",
+      "basic-032#02",
+      "basic-011#01",
+      "basic-036#01",
+      "basic-071#02",
+      "basic-006#02",
+      "basic-023#02",
+      "basic-049#02",
+      "basic-064#02",
+      "basic-016#01",
+      "basic-029#01",
+      "basic-050#01",
+      "basic-008#02",
+      "basic-061#01",
+      "basic-070#02",
+      "basic-062#01",
+      "basic-020#02",
+      "basic-013#01",
+      "basic-009#11",
+      "basic-026#01",
+      "basic-044#01",
+      "basic-007#01",
+      "basic-047#01",
+      "basic-069#02",
+      "basic-017#02",
+      "basic-050#02",
+      "basic-042#01",
+      "basic-059#02",
+      "basic-068#01",
+      "basic-006#01",
+      "basic-001#05",
+      "basic-043#01",
+      "basic-012#02",
+      "basic-008#03",
+      "basic-040#02",
+      "basic-021#01",
+      "basic-054#01",
+      "basic-024#01",
+      "basic-062#02",
+      "basic-002#04",
+      "basic-052#02",
+      "basic-047#02",
+      "basic-022#02",
+      "basic-060#01",
+      "basic-038#01",
+      "basic-033#01",
+      "basic-037#01",
+      "basic-001#07",
+      "basic-009#06",
+      "basic-023#01",
+      "basic-059#01",
+      "basic-074#02",
+      "basic-024#02",
+      "basic-066#01",
+      "basic-058#02",
+      "basic-001#01",
+      "basic-017#01",
+      "basic-039#01",
+      "basic-076#01",
+      "basic-065#01",
+      "basic-011#02",
+      "basic-069#01",
+      "basic-068#02",
+      "basic-006#03",
+      "basic-035#01",
+      "basic-051#01",
+      "basic-002#03",
+      "basic-009#08",
+      "basic-020#01",
+      "basic-003#08",
+      "basic-007#02",
+      "basic-060#02",
+      "basic-010#01",
+      "basic-075#01",
+      "basic-009#04",
+      "basic-008#06",
+      "basic-006#04",
+      "basic-073#02",
+      "basic-054#02",
+      "basic-030#01",
+      "basic-063#02",
+      "basic-009#10",
+      "basic-005#02",
+      "basic-002#01",
+      "basic-038#02",
+      "basic-072#02",
+      "basic-045#02",
+      "basic-001#04",
+      "basic-003#03",
+      "basic-040#01",
+      "basic-009#01",
+      "basic-031#01",
+      "basic-025#02",
+      "basic-070#01",
+      "basic-018#02",
+      "basic-003#06",
+      "basic-076#02",
+      "basic-006#05",
+      "basic-031#02",
+      "basic-032#01",
+      "basic-034#01",
+      "basic-004#02",
+      "basic-034#02",
+      "basic-071#01",
+      "basic-073#01",
+      "basic-055#02",
+      "basic-046#02",
+      "basic-014#02",
+      "basic-074#01",
+      "basic-067#02",
+      "basic-003#05",
+      "basic-008#04",
+      "basic-044#02",
+      "basic-061#02",
+      "basic-009#12",
+      "basic-001#02",
+      "basic-051#02",
+      "basic-003#02",
+      "basic-027#02",
+      "basic-042#02",
+      "basic-002#02",
+      "basic-014#01",
+      "basic-058#01",
+      "basic-009#05",
+      "basic-043#02",
+      "basic-006#07",
+      "basic-056#02",
+      "basic-075#02",
+      "basic-048#02",
+      "basic-066#02",
+      "basic-065#02",
+      "basic-015#02",
+      "basic-035#02",
+      "basic-055#01",
+      "basic-045#01",
+      "basic-047#04",
+      "basic-004#04",
+      "basic-026#02",
+      "basic-019#01",
+      "basic-047#03",
+      "basic-039#02",
+      "basic-028#02",
+      "basic-019#02",
+      "basic-001#03",
+      "basic-053#02",
+      "basic-057#02",
+      "basic-063#01",
+      "basic-067#01",
+      "basic-001#08",
+      "basic-072#01",
+      "basic-006#08",
+      "basic-018#01",
+      "basic-009#07",
+      "basic-029#02",
+      "basic-027#01",
+      "basic-052#01",
+      "basic-003#07",
+      "basic-004#01",
+      "basic-046#01",
+      "basic-030#02",
+      "basic-009#03",
+      "basic-025#01",
+      "basic-009#09",
+      "basic-022#01",
+      "basic-056#01",
+      "basic-041#02",
+      "basic-008#05",
+      "basic-015#01",
+      "basic-010#02",
+      "basic-008#01",
+      "basic-041#01",
+      "basic-039#03",
+      "basic-013#02",
+      "basic-016#02"
+    ],
+    "discard": [],
+    "resolving": [],
+    "random": {
+      "seed": 3704343965,
+      "dice": [],
+      "bombs": [],
+      "reshuffles": [],
+      "sortedReshuffles": false
+    },
+    "queue": [],
+    "choice": {
+      "id": 1,
+      "kind": "course-leave",
+      "actor": 1,
+      "deadline": 31001,
+      "paused": true,
+      "source": 0,
+      "data": {
+        "cell": "r4c7"
+      }
+    },
+    "choiceSerial": 1,
+    "attack": null,
+    "movement": null,
+    "safe": [
+      "r1c1",
+      "r1c2",
+      "r1c3",
+      "r1c4",
+      "r1c5",
+      "r1c6",
+      "r1c7",
+      "r1c8",
+      "r2c1",
+      "r2c2",
+      "r2c3",
+      "r2c4",
+      "r2c5",
+      "r2c6",
+      "r2c7",
+      "r2c8",
+      "r3c1",
+      "r3c2",
+      "r3c4",
+      "r3c5",
+      "r3c6",
+      "r3c7",
+      "r3c8",
+      "r4c1",
+      "r4c2",
+      "r4c4",
+      "r4c5",
+      "r4c8"
+    ],
+    "bomb": null,
+    "forecast": null,
+    "clock": {
+      "remaining": 59999,
+      "since": null
+    },
+    "events": [
+      {
+        "seq": 1,
+        "type": "setup",
+        "text": "四人各自为战 · web-v0.1.24"
+      },
+      {
+        "seq": 2,
+        "type": "draw",
+        "text": "S1 假原始人 摸4张",
+        "data": {
+          "actor": 0,
+          "count": 4
+        }
+      },
+      {
+        "seq": 3,
+        "type": "draw",
+        "text": "S2 涨佳选 摸4张",
+        "data": {
+          "actor": 1,
+          "count": 4
+        }
+      },
+      {
+        "seq": 4,
+        "type": "draw",
+        "text": "S3 马懿 摸4张",
+        "data": {
+          "actor": 2,
+          "count": 4
+        }
+      },
+      {
+        "seq": 5,
+        "type": "draw",
+        "text": "S4 跑者 摸4张",
+        "data": {
+          "actor": 3,
+          "count": 4
+        }
+      },
+      {
+        "seq": 6,
+        "type": "round",
+        "text": "第1轮开始，毒区：红素洋、淘安泽"
+      },
+      {
+        "seq": 7,
+        "type": "turn",
+        "text": "S1 假原始人 开始行动"
+      },
+      {
+        "seq": 8,
+        "type": "skill",
+        "text": "S1 狗头军师支付1AP，推动S2"
+      },
+      {
+        "seq": 9,
+        "type": "choice",
+        "text": "S2 涨佳选 等待选择：course-leave"
+      }
+    ],
+    "eventSerial": 9,
+    "batch": 0,
+    "reshuffleCount": 0,
+    "seen": [
+      "d-sql9"
+    ],
+    "result": null,
+    "classic": {
+      "poison": [
+        "红素洋",
+        "淘安泽"
+      ],
+      "bombs": [],
+      "exposure": [
+        {
+          "region": null,
+          "streak": 0
+        },
+        {
+          "region": null,
+          "streak": 0
+        },
+        {
+          "region": null,
+          "streak": 0
+        },
+        {
+          "region": null,
+          "streak": 0
+        }
+      ],
+      "shipUsed": [],
+      "farmClosed": false,
+      "bombRound": 0,
+      "caveEnds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "stage3": {
+      "turn": 1,
+      "completedTurn": 0,
+      "starts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "ends": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deathTurns": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "equipment": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "equipmentSources": {},
+      "costLocks": {},
+      "basicUsed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "voluntaryMoved": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "previousBasic": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "doubleMove": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "horseLocks": [],
+      "horseSources": {},
+      "breadReadyAt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "breadPending": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "breadBlocked": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "coffeeRound": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "coffeeUntilStart": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "jjFree": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "jjExposed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "jjUsed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "combos": {},
+      "c": {
+        "feather": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "blocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "used": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "sleep": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "d": {
+        "clanUsed": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "e": {
+        "current": "revision0",
+        "permissions": {},
+        "eggUsed": {},
+        "moved": {},
+        "escapeUsed": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "f": {
+        "firstDeath": false,
+        "wounds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unlimitedCeil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "home": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "executeUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "dry": {},
+        "entered": {},
+        "hitSerial": 0,
+        "results": {}
+      },
+      "g": {
+        "invisEndTurn": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "programUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "counterUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "invisible": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "face": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "marks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "forecast": null,
+        "pairs": {},
+        "gearBreadReadyAt": {},
+        "gearTerrain": {}
+      },
+      "h": {
+        "frozenBy": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "freezeReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "lowest": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "pendingTurns": [],
+        "extraReturn": null,
+        "rerollRoots": {},
+        "circles": [],
+        "circleUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "circlePermissions": {}
+      }
+    },
+    "cardStack": {
+      "serial": 0,
+      "stack": []
+    },
+    "stage4": {
+      "buffSources": {},
+      "terrainIgnore": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "watches": {},
+      "gearMarks": {},
+      "tongPending": {},
+      "tongBlocked": {},
+      "copies": {},
+      "durability": {},
+      "costs": {
+        "turn": 1,
+        "locks": {}
+      },
+      "tea": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "dodge": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "exerciseFree": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "exerciseGuard": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "downPending": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "drawBlocked": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "baseFactions": [
+        "中立",
+        "中立",
+        "中立",
+        "中立"
+      ],
+      "baseTeams": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "conversion": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "toiletUntil": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "lmmUntil": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "toiletEffects": {},
+      "lmmEffects": {},
+      "lmmSerial": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water": {},
+      "deserts": {},
+      "blocks": [],
+      "offMap": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "interrupts": [],
+      "interruptTurn": null,
+      "interruptSkipEnd": false
+    },
+    "p4": {
+      "courses": [
+        null,
+        "course-007",
+        null,
+        null
+      ],
+      "applied": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "executeReadyAt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "b": {
+        "rageUntil": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "militaryUntil": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rageReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "militaryReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "c": {
+        "runReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "medicineReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pendingKills": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "environmentPrepared": false,
+        "rescueTarget": null,
+        "rescue": null,
+        "cards": {}
+      },
+      "d": {
+        "commuteUsedAt": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "bathReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "washThroughSerial": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "consents": {},
+        "pendingConsent": {
+          "key": "revision0:0:1",
+          "actor": 1,
+          "source": 0,
+          "cell": "r4c7",
+          "resume": [
+            {
+              "kind": "stage3",
+              "action": "e-relocate",
+              "actor": 1,
+              "data": {
+                "cell": "r4c7",
+                "voluntary": false,
+                "carry": false,
+                "reactive": false,
+                "source": 0,
+                "root": "revision0",
+                "kind": "move"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "exercise": {
+      "owners": {}
+    }
+  },
+  "cmd": {
+    "id": "d-sql10",
+    "revision": 1,
+    "actor": 1,
+    "type": "choose",
+    "choice": 1,
+    "accept": false
+  },
+  "at": 1002,
+  "r": {
+    "state": {
+      "version": "web-v0.1.24",
+      "revision": 2,
+      "time": 1002,
+      "mode": "ffa",
+      "players": [
+        {
+          "seat": 0,
+          "character": "character-022",
+          "team": "S1",
+          "faction": "中立",
+          "hp": 3,
+          "maxHp": 3,
+          "ap": 19,
+          "shield": 0,
+          "cell": "r4c6",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 0,
+          "eliminated": null
+        },
+        {
+          "seat": 1,
+          "character": "character-048",
+          "team": "S2",
+          "faction": "中立",
+          "hp": 5,
+          "maxHp": 5,
+          "ap": 20,
+          "shield": 0,
+          "cell": "r4c8",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 0,
+          "eliminated": null
+        },
+        {
+          "seat": 2,
+          "character": "character-025",
+          "team": "S3",
+          "faction": "中立",
+          "hp": 5,
+          "maxHp": 5,
+          "ap": 20,
+          "shield": 0,
+          "cell": "r1c2",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 0,
+          "eliminated": null
+        },
+        {
+          "seat": 3,
+          "character": "character-031",
+          "team": "S4",
+          "faction": "中立",
+          "hp": 3,
+          "maxHp": 3,
+          "ap": 20,
+          "shield": 0,
+          "cell": "r3c5",
+          "hand": [],
+          "moved": false,
+          "attacks": 0,
+          "skillUsed": false,
+          "rewarded": [],
+          "kills": 0,
+          "damage": 0,
+          "eliminated": null
+        }
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cursor": 0,
+      "active": 0,
+      "round": 1,
+      "phase": "action",
+      "deck": [
+        "basic-048#01",
+        "basic-028#01",
+        "basic-033#02",
+        "basic-009#02",
+        "basic-006#06",
+        "basic-004#03",
+        "basic-012#01",
+        "basic-003#01",
+        "basic-064#01",
+        "basic-039#04",
+        "basic-049#01",
+        "basic-005#01",
+        "basic-003#04",
+        "basic-053#01",
+        "basic-036#02",
+        "basic-021#02",
+        "basic-057#01",
+        "basic-001#06",
+        "basic-032#02",
+        "basic-011#01",
+        "basic-036#01",
+        "basic-071#02",
+        "basic-006#02",
+        "basic-023#02",
+        "basic-049#02",
+        "basic-064#02",
+        "basic-016#01",
+        "basic-029#01",
+        "basic-050#01",
+        "basic-008#02",
+        "basic-061#01",
+        "basic-070#02",
+        "basic-062#01",
+        "basic-020#02",
+        "basic-013#01",
+        "basic-009#11",
+        "basic-026#01",
+        "basic-044#01",
+        "basic-007#01",
+        "basic-047#01",
+        "basic-069#02",
+        "basic-017#02",
+        "basic-050#02",
+        "basic-042#01",
+        "basic-059#02",
+        "basic-068#01",
+        "basic-006#01",
+        "basic-001#05",
+        "basic-043#01",
+        "basic-012#02",
+        "basic-008#03",
+        "basic-040#02",
+        "basic-021#01",
+        "basic-054#01",
+        "basic-024#01",
+        "basic-062#02",
+        "basic-002#04",
+        "basic-052#02",
+        "basic-047#02",
+        "basic-022#02",
+        "basic-060#01",
+        "basic-038#01",
+        "basic-033#01",
+        "basic-037#01",
+        "basic-001#07",
+        "basic-009#06",
+        "basic-023#01",
+        "basic-059#01",
+        "basic-074#02",
+        "basic-024#02",
+        "basic-066#01",
+        "basic-058#02",
+        "basic-001#01",
+        "basic-017#01",
+        "basic-039#01",
+        "basic-076#01",
+        "basic-065#01",
+        "basic-011#02",
+        "basic-069#01",
+        "basic-068#02",
+        "basic-006#03",
+        "basic-035#01",
+        "basic-051#01",
+        "basic-002#03",
+        "basic-009#08",
+        "basic-020#01",
+        "basic-003#08",
+        "basic-007#02",
+        "basic-060#02",
+        "basic-010#01",
+        "basic-075#01",
+        "basic-009#04",
+        "basic-008#06",
+        "basic-006#04",
+        "basic-073#02",
+        "basic-054#02",
+        "basic-030#01",
+        "basic-063#02",
+        "basic-009#10",
+        "basic-005#02",
+        "basic-002#01",
+        "basic-038#02",
+        "basic-072#02",
+        "basic-045#02",
+        "basic-001#04",
+        "basic-003#03",
+        "basic-040#01",
+        "basic-009#01",
+        "basic-031#01",
+        "basic-025#02",
+        "basic-070#01",
+        "basic-018#02",
+        "basic-003#06",
+        "basic-076#02",
+        "basic-006#05",
+        "basic-031#02",
+        "basic-032#01",
+        "basic-034#01",
+        "basic-004#02",
+        "basic-034#02",
+        "basic-071#01",
+        "basic-073#01",
+        "basic-055#02",
+        "basic-046#02",
+        "basic-014#02",
+        "basic-074#01",
+        "basic-067#02",
+        "basic-003#05",
+        "basic-008#04",
+        "basic-044#02",
+        "basic-061#02",
+        "basic-009#12",
+        "basic-001#02",
+        "basic-051#02",
+        "basic-003#02",
+        "basic-027#02",
+        "basic-042#02",
+        "basic-002#02",
+        "basic-014#01",
+        "basic-058#01",
+        "basic-009#05",
+        "basic-043#02",
+        "basic-006#07",
+        "basic-056#02",
+        "basic-075#02",
+        "basic-048#02",
+        "basic-066#02",
+        "basic-065#02",
+        "basic-015#02",
+        "basic-035#02",
+        "basic-055#01",
+        "basic-045#01",
+        "basic-047#04",
+        "basic-004#04",
+        "basic-026#02",
+        "basic-019#01",
+        "basic-047#03",
+        "basic-039#02",
+        "basic-028#02",
+        "basic-019#02",
+        "basic-001#03",
+        "basic-053#02",
+        "basic-057#02",
+        "basic-063#01",
+        "basic-067#01",
+        "basic-001#08",
+        "basic-072#01",
+        "basic-006#08",
+        "basic-018#01",
+        "basic-009#07",
+        "basic-029#02",
+        "basic-027#01",
+        "basic-052#01",
+        "basic-003#07",
+        "basic-004#01",
+        "basic-046#01",
+        "basic-030#02",
+        "basic-009#03",
+        "basic-025#01",
+        "basic-009#09",
+        "basic-022#01",
+        "basic-056#01",
+        "basic-041#02",
+        "basic-008#05",
+        "basic-015#01",
+        "basic-010#02",
+        "basic-008#01",
+        "basic-041#01",
+        "basic-039#03",
+        "basic-013#02",
+        "basic-016#02"
+      ],
+      "discard": [],
+      "resolving": [],
+      "random": {
+        "seed": 3704343965,
+        "dice": [],
+        "bombs": [],
+        "reshuffles": [],
+        "sortedReshuffles": false
+      },
+      "queue": [],
+      "choice": null,
+      "choiceSerial": 1,
+      "attack": null,
+      "movement": null,
+      "safe": [
+        "r1c1",
+        "r1c2",
+        "r1c3",
+        "r1c4",
+        "r1c5",
+        "r1c6",
+        "r1c7",
+        "r1c8",
+        "r2c1",
+        "r2c2",
+        "r2c3",
+        "r2c4",
+        "r2c5",
+        "r2c6",
+        "r2c7",
+        "r2c8",
+        "r3c1",
+        "r3c2",
+        "r3c4",
+        "r3c5",
+        "r3c6",
+        "r3c7",
+        "r3c8",
+        "r4c1",
+        "r4c2",
+        "r4c4",
+        "r4c5",
+        "r4c8"
+      ],
+      "bomb": null,
+      "forecast": null,
+      "clock": {
+        "remaining": 59999,
+        "since": 1002
+      },
+      "events": [
+        {
+          "seq": 1,
+          "type": "setup",
+          "text": "四人各自为战 · web-v0.1.24"
+        },
+        {
+          "seq": 2,
+          "type": "draw",
+          "text": "S1 假原始人 摸4张",
+          "data": {
+            "actor": 0,
+            "count": 4
+          }
+        },
+        {
+          "seq": 3,
+          "type": "draw",
+          "text": "S2 涨佳选 摸4张",
+          "data": {
+            "actor": 1,
+            "count": 4
+          }
+        },
+        {
+          "seq": 4,
+          "type": "draw",
+          "text": "S3 马懿 摸4张",
+          "data": {
+            "actor": 2,
+            "count": 4
+          }
+        },
+        {
+          "seq": 5,
+          "type": "draw",
+          "text": "S4 跑者 摸4张",
+          "data": {
+            "actor": 3,
+            "count": 4
+          }
+        },
+        {
+          "seq": 6,
+          "type": "round",
+          "text": "第1轮开始，毒区：红素洋、淘安泽"
+        },
+        {
+          "seq": 7,
+          "type": "turn",
+          "text": "S1 假原始人 开始行动"
+        },
+        {
+          "seq": 8,
+          "type": "skill",
+          "text": "S1 狗头军师支付1AP，推动S2"
+        },
+        {
+          "seq": 9,
+          "type": "choice",
+          "text": "S2 涨佳选 等待选择：course-leave"
+        },
+        {
+          "seq": 10,
+          "type": "skill",
+          "text": "S2 通校：拒绝本次移出学府位移链"
+        }
+      ],
+      "eventSerial": 10,
+      "batch": 0,
+      "reshuffleCount": 0,
+      "seen": [
+        "d-sql9",
+        "d-sql10"
+      ],
+      "result": null,
+      "classic": {
+        "poison": [
+          "红素洋",
+          "淘安泽"
+        ],
+        "bombs": [],
+        "exposure": [
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          }
+        ],
+        "shipUsed": [],
+        "farmClosed": false,
+        "bombRound": 0,
+        "caveEnds": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stage3": {
+        "turn": 1,
+        "completedTurn": 0,
+        "starts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ends": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "deathTurns": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "equipment": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "equipmentSources": {},
+        "costLocks": {},
+        "basicUsed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "voluntaryMoved": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "previousBasic": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "doubleMove": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "horseLocks": [],
+        "horseSources": {},
+        "breadReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "breadPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "coffeeRound": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "coffeeUntilStart": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "jjFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjExposed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "combos": {},
+        "c": {
+          "feather": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "blocked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "used": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "sleep": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "d": {
+          "clanUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "e": {
+          "current": "revision0",
+          "permissions": {},
+          "eggUsed": {},
+          "moved": {},
+          "escapeUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "f": {
+          "firstDeath": false,
+          "wounds": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "unlimitedCeil": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "home": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "executeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "dry": {},
+          "entered": {},
+          "hitSerial": 0,
+          "results": {}
+        },
+        "g": {
+          "invisEndTurn": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "programUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "counterUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "invisible": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "face": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marks": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "forecast": null,
+          "pairs": {},
+          "gearBreadReadyAt": {},
+          "gearTerrain": {}
+        },
+        "h": {
+          "frozenBy": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "freezeReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lowest": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "pendingTurns": [],
+          "extraReturn": null,
+          "rerollRoots": {},
+          "circles": [],
+          "circleUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "circlePermissions": {}
+        }
+      },
+      "cardStack": {
+        "serial": 0,
+        "stack": []
+      },
+      "stage4": {
+        "buffSources": {},
+        "terrainIgnore": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "watches": {},
+        "gearMarks": {},
+        "tongPending": {},
+        "tongBlocked": {},
+        "copies": {},
+        "durability": {},
+        "costs": {
+          "turn": 1,
+          "locks": {}
+        },
+        "tea": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "dodge": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseGuard": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "downPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "drawBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "baseFactions": [
+          "中立",
+          "中立",
+          "中立",
+          "中立"
+        ],
+        "baseTeams": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "conversion": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "toiletUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lmmUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "toiletEffects": {},
+        "lmmEffects": {},
+        "lmmSerial": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "water": {},
+        "deserts": {},
+        "blocks": [],
+        "offMap": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "interrupts": [],
+        "interruptTurn": null,
+        "interruptSkipEnd": false
+      },
+      "p4": {
+        "courses": [
+          null,
+          "course-007",
+          null,
+          null
+        ],
+        "applied": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "executeReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "b": {
+          "rageUntil": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "militaryUntil": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rageReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "militaryReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "c": {
+          "runReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "medicineReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pendingKills": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "environmentPrepared": false,
+          "rescueTarget": null,
+          "rescue": null,
+          "cards": {}
+        },
+        "d": {
+          "commuteUsedAt": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "bathReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "washThroughSerial": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "consents": {
+            "revision0:0:1": false
+          },
+          "pendingConsent": null
+        }
+      },
+      "exercise": {
+        "owners": {}
+      }
+    },
+    "ok": true
+  },
+  "sql": {
+    "ok": true,
+    "state": {
+      "p4": {
+        "b": {
+          "rageUntil": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rageReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "militaryUntil": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "militaryReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "c": {
+          "cards": {},
+          "rescue": null,
+          "runReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pendingKills": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "rescueTarget": null,
+          "medicineReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "environmentPrepared": false
+        },
+        "d": {
+          "consents": {
+            "revision0:0:1": false
+          },
+          "bathReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "commuteUsedAt": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "pendingConsent": null,
+          "washThroughSerial": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "applied": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "courses": [
+          null,
+          "course-007",
+          null,
+          null
+        ],
+        "executeReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "bomb": null,
+      "deck": [
+        "basic-048#01",
+        "basic-028#01",
+        "basic-033#02",
+        "basic-009#02",
+        "basic-006#06",
+        "basic-004#03",
+        "basic-012#01",
+        "basic-003#01",
+        "basic-064#01",
+        "basic-039#04",
+        "basic-049#01",
+        "basic-005#01",
+        "basic-003#04",
+        "basic-053#01",
+        "basic-036#02",
+        "basic-021#02",
+        "basic-057#01",
+        "basic-001#06",
+        "basic-032#02",
+        "basic-011#01",
+        "basic-036#01",
+        "basic-071#02",
+        "basic-006#02",
+        "basic-023#02",
+        "basic-049#02",
+        "basic-064#02",
+        "basic-016#01",
+        "basic-029#01",
+        "basic-050#01",
+        "basic-008#02",
+        "basic-061#01",
+        "basic-070#02",
+        "basic-062#01",
+        "basic-020#02",
+        "basic-013#01",
+        "basic-009#11",
+        "basic-026#01",
+        "basic-044#01",
+        "basic-007#01",
+        "basic-047#01",
+        "basic-069#02",
+        "basic-017#02",
+        "basic-050#02",
+        "basic-042#01",
+        "basic-059#02",
+        "basic-068#01",
+        "basic-006#01",
+        "basic-001#05",
+        "basic-043#01",
+        "basic-012#02",
+        "basic-008#03",
+        "basic-040#02",
+        "basic-021#01",
+        "basic-054#01",
+        "basic-024#01",
+        "basic-062#02",
+        "basic-002#04",
+        "basic-052#02",
+        "basic-047#02",
+        "basic-022#02",
+        "basic-060#01",
+        "basic-038#01",
+        "basic-033#01",
+        "basic-037#01",
+        "basic-001#07",
+        "basic-009#06",
+        "basic-023#01",
+        "basic-059#01",
+        "basic-074#02",
+        "basic-024#02",
+        "basic-066#01",
+        "basic-058#02",
+        "basic-001#01",
+        "basic-017#01",
+        "basic-039#01",
+        "basic-076#01",
+        "basic-065#01",
+        "basic-011#02",
+        "basic-069#01",
+        "basic-068#02",
+        "basic-006#03",
+        "basic-035#01",
+        "basic-051#01",
+        "basic-002#03",
+        "basic-009#08",
+        "basic-020#01",
+        "basic-003#08",
+        "basic-007#02",
+        "basic-060#02",
+        "basic-010#01",
+        "basic-075#01",
+        "basic-009#04",
+        "basic-008#06",
+        "basic-006#04",
+        "basic-073#02",
+        "basic-054#02",
+        "basic-030#01",
+        "basic-063#02",
+        "basic-009#10",
+        "basic-005#02",
+        "basic-002#01",
+        "basic-038#02",
+        "basic-072#02",
+        "basic-045#02",
+        "basic-001#04",
+        "basic-003#03",
+        "basic-040#01",
+        "basic-009#01",
+        "basic-031#01",
+        "basic-025#02",
+        "basic-070#01",
+        "basic-018#02",
+        "basic-003#06",
+        "basic-076#02",
+        "basic-006#05",
+        "basic-031#02",
+        "basic-032#01",
+        "basic-034#01",
+        "basic-004#02",
+        "basic-034#02",
+        "basic-071#01",
+        "basic-073#01",
+        "basic-055#02",
+        "basic-046#02",
+        "basic-014#02",
+        "basic-074#01",
+        "basic-067#02",
+        "basic-003#05",
+        "basic-008#04",
+        "basic-044#02",
+        "basic-061#02",
+        "basic-009#12",
+        "basic-001#02",
+        "basic-051#02",
+        "basic-003#02",
+        "basic-027#02",
+        "basic-042#02",
+        "basic-002#02",
+        "basic-014#01",
+        "basic-058#01",
+        "basic-009#05",
+        "basic-043#02",
+        "basic-006#07",
+        "basic-056#02",
+        "basic-075#02",
+        "basic-048#02",
+        "basic-066#02",
+        "basic-065#02",
+        "basic-015#02",
+        "basic-035#02",
+        "basic-055#01",
+        "basic-045#01",
+        "basic-047#04",
+        "basic-004#04",
+        "basic-026#02",
+        "basic-019#01",
+        "basic-047#03",
+        "basic-039#02",
+        "basic-028#02",
+        "basic-019#02",
+        "basic-001#03",
+        "basic-053#02",
+        "basic-057#02",
+        "basic-063#01",
+        "basic-067#01",
+        "basic-001#08",
+        "basic-072#01",
+        "basic-006#08",
+        "basic-018#01",
+        "basic-009#07",
+        "basic-029#02",
+        "basic-027#01",
+        "basic-052#01",
+        "basic-003#07",
+        "basic-004#01",
+        "basic-046#01",
+        "basic-030#02",
+        "basic-009#03",
+        "basic-025#01",
+        "basic-009#09",
+        "basic-022#01",
+        "basic-056#01",
+        "basic-041#02",
+        "basic-008#05",
+        "basic-015#01",
+        "basic-010#02",
+        "basic-008#01",
+        "basic-041#01",
+        "basic-039#03",
+        "basic-013#02",
+        "basic-016#02"
+      ],
+      "mode": "ffa",
+      "safe": [
+        "r1c1",
+        "r1c2",
+        "r1c3",
+        "r1c4",
+        "r1c5",
+        "r1c6",
+        "r1c7",
+        "r1c8",
+        "r2c1",
+        "r2c2",
+        "r2c3",
+        "r2c4",
+        "r2c5",
+        "r2c6",
+        "r2c7",
+        "r2c8",
+        "r3c1",
+        "r3c2",
+        "r3c4",
+        "r3c5",
+        "r3c6",
+        "r3c7",
+        "r3c8",
+        "r4c1",
+        "r4c2",
+        "r4c4",
+        "r4c5",
+        "r4c8"
+      ],
+      "seen": [
+        "d-sql9",
+        "d-sql10"
+      ],
+      "time": 1002,
+      "batch": 0,
+      "clock": {
+        "since": 1002,
+        "remaining": 59999
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "phase": "action",
+      "queue": [],
+      "round": 1,
+      "active": 0,
+      "attack": null,
+      "choice": null,
+      "cursor": 0,
+      "events": [
+        {
+          "seq": 1,
+          "text": "四人各自为战 · web-v0.1.24",
+          "type": "setup"
+        },
+        {
+          "seq": 2,
+          "data": {
+            "actor": 0,
+            "count": 4
+          },
+          "text": "S1 假原始人 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 3,
+          "data": {
+            "actor": 1,
+            "count": 4
+          },
+          "text": "S2 涨佳选 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 4,
+          "data": {
+            "actor": 2,
+            "count": 4
+          },
+          "text": "S3 马懿 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 5,
+          "data": {
+            "actor": 3,
+            "count": 4
+          },
+          "text": "S4 跑者 摸4张",
+          "type": "draw"
+        },
+        {
+          "seq": 6,
+          "text": "第1轮开始，毒区：红素洋、淘安泽",
+          "type": "round"
+        },
+        {
+          "seq": 7,
+          "text": "S1 假原始人 开始行动",
+          "type": "turn"
+        },
+        {
+          "seq": 8,
+          "text": "S1 狗头军师支付1AP，推动S2",
+          "type": "skill"
+        },
+        {
+          "seq": 9,
+          "text": "S2 涨佳选 等待选择：course-leave",
+          "type": "choice"
+        },
+        {
+          "seq": 10,
+          "text": "S2 通校：拒绝本次移出学府位移链",
+          "type": "skill"
+        }
+      ],
+      "random": {
+        "dice": [],
+        "seed": 3704343965,
+        "bombs": [],
+        "reshuffles": [],
+        "sortedReshuffles": false
+      },
+      "result": null,
+      "stage3": {
+        "c": {
+          "used": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "sleep": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "blocked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "feather": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "d": {
+          "clanUsed": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "e": {
+          "moved": {},
+          "current": "revision0",
+          "eggUsed": {},
+          "escapeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "permissions": {}
+        },
+        "f": {
+          "dry": {},
+          "home": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "wounds": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "entered": {},
+          "results": {},
+          "hitSerial": 0,
+          "firstDeath": false,
+          "executeUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "unlimitedCeil": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "g": {
+          "face": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marks": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "pairs": {},
+          "forecast": null,
+          "invisible": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "counterUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "gearTerrain": {},
+          "programUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "invisEndTurn": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "gearBreadReadyAt": {}
+        },
+        "h": {
+          "lowest": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "circles": [],
+          "frozenBy": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "circleUsed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "extraReturn": null,
+          "rerollRoots": {},
+          "pendingTurns": [],
+          "freezeReadyAt": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "circlePermissions": {}
+        },
+        "ends": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "turn": 1,
+        "combos": {},
+        "jjFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "jjUsed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "starts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "basicUsed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "costLocks": {},
+        "equipment": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "jjExposed": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "deathTurns": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "doubleMove": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "horseLocks": [],
+        "coffeeRound": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "breadReadyAt": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "horseSources": {},
+        "completedTurn": 0,
+        "previousBasic": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "voluntaryMoved": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "coffeeUntilStart": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "equipmentSources": {}
+      },
+      "stage4": {
+        "tea": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "costs": {
+          "turn": 1,
+          "locks": {}
+        },
+        "dodge": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "water": {},
+        "blocks": [],
+        "copies": {},
+        "offMap": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "deserts": {},
+        "watches": {},
+        "lmmUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "baseTeams": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "gearMarks": {},
+        "lmmSerial": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conversion": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "durability": {},
+        "interrupts": [],
+        "lmmEffects": {},
+        "buffSources": {},
+        "downPending": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "drawBlocked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "toiletUntil": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "tongBlocked": {},
+        "tongPending": {},
+        "baseFactions": [
+          "中立",
+          "中立",
+          "中立",
+          "中立"
+        ],
+        "exerciseFree": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exerciseGuard": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "interruptTurn": null,
+        "terrainIgnore": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "toiletEffects": {},
+        "interruptSkipEnd": false
+      },
+      "classic": {
+        "bombs": [],
+        "poison": [
+          "红素洋",
+          "淘安泽"
+        ],
+        "caveEnds": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exposure": [
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          },
+          {
+            "region": null,
+            "streak": 0
+          }
+        ],
+        "shipUsed": [],
+        "bombRound": 0,
+        "farmClosed": false
+      },
+      "discard": [],
+      "players": [
+        {
+          "ap": 19,
+          "hp": 3,
+          "cell": "r4c6",
+          "hand": [],
+          "seat": 0,
+          "team": "S1",
+          "kills": 0,
+          "maxHp": 3,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-022",
+          "skillUsed": false,
+          "eliminated": null
+        },
+        {
+          "ap": 20,
+          "hp": 5,
+          "cell": "r4c8",
+          "hand": [],
+          "seat": 1,
+          "team": "S2",
+          "kills": 0,
+          "maxHp": 5,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-048",
+          "skillUsed": false,
+          "eliminated": null
+        },
+        {
+          "ap": 20,
+          "hp": 5,
+          "cell": "r1c2",
+          "hand": [],
+          "seat": 2,
+          "team": "S3",
+          "kills": 0,
+          "maxHp": 5,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-025",
+          "skillUsed": false,
+          "eliminated": null
+        },
+        {
+          "ap": 20,
+          "hp": 3,
+          "cell": "r3c5",
+          "hand": [],
+          "seat": 3,
+          "team": "S4",
+          "kills": 0,
+          "maxHp": 3,
+          "moved": false,
+          "damage": 0,
+          "shield": 0,
+          "attacks": 0,
+          "faction": "中立",
+          "rewarded": [],
+          "character": "character-031",
+          "skillUsed": false,
+          "eliminated": null
+        }
+      ],
+      "version": "web-v0.1.24",
+      "exercise": {
+        "owners": {}
+      },
+      "forecast": null,
+      "movement": null,
+      "revision": 2,
+      "cardStack": {
+        "stack": [],
+        "serial": 0
+      },
+      "resolving": [],
+      "eventSerial": 10,
+      "choiceSerial": 1,
+      "reshuffleCount": 0
+    }
+  }
+}

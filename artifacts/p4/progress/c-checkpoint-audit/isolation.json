@@ -1,0 +1,4085 @@
+{
+  "at": "2026-10-24T08:57:37.484Z",
+  "source": "D:\\Users\\20753\\Desktop\\应猴传说\\monkey-legend",
+  "sourceHead": "b4a314f9ff709d272c2c1f74e4b299e708b55b5f",
+  "sourceBranch": "main",
+  "sourceHeadUnchanged": true,
+  "sourceStatusUnchanged": true,
+  "sourceFilesCompared": 1762,
+  "originalDifferences": [],
+  "p3SourceDriftRequiresReview": false,
+  "frozenMigrations": [
+    {
+      "path": "database/migrations/000_schema.sql",
+      "sha256": "764b5f4a791e446cfc57131b2081b86bdd9a99dcf2ad5e8d97006b68a7d5517e",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/001_data.sql",
+      "sha256": "3807f7a364b526b7cc398ec9e711cadeeee725869e0935d9846654dba3139af1",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/002_engine.sql",
+      "sha256": "ee889ff2e82bc717f5f3372d895b01927e09c7b6b42d2a4afd2085b28c846a87",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/003_rooms.sql",
+      "sha256": "2a478f372e7c9f5fe639d77cfd7b1655e5454c2fdc7cf9483ecfbae8776fbef3",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/004_permissions.sql",
+      "sha256": "314893cfcb9a0c2a96fbff4b24aeb1368aa15ccbcd61ae2ebde955cd1a0eeced",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/005_deferred_movement.sql",
+      "sha256": "98ca01333d3cd2a616fa96fa14070763ac7059db1f706083658a2bf0420a6d77",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/006_social.sql",
+      "sha256": "2558fff2bd05d664f85a956128bc0e32590c2bd29b8e516c6d5dd1d9dba838e6",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/007_feedback_rules.sql",
+      "sha256": "1573c4fb698a4f5fa09cfe147ba3688219342d0d163098174b59d6830030c5ae",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/008_feedback_diagnostics.sql",
+      "sha256": "f1535f8adbdd06badaa33c67b0adbfa71c7b284a704fdca18cc5e8f3ce7ff69a",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/009_unlimited_attacks.sql",
+      "sha256": "9aee1392ded8743df865aa0bbe18669184f4971b2f14a75bc343e81cf3fb59da",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/010_versioned_catalog.sql",
+      "sha256": "59fba1a3a58d36c9e9682b90abf32c44f43c9ec5004f6c9498ee9e0acb9c1a21",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/011_classic_locations.sql",
+      "sha256": "64f7b4efccaf3ea37fd0732faf1848fdc7d372f3f301f345c114135208290ae7",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/012_classic_rules.sql",
+      "sha256": "70f9968f124342340d88f03ccde9b7aab71ff853716b4594f856469a038dbea0",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/013_draft_foundation.sql",
+      "sha256": "27fe642f255159e4e0548c194d47e08b1a1e15d9ac438b5e16f8970c3a0e82f0",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/014_classic_feedback_patch.sql",
+      "sha256": "11e692548ecd618031236ce75e836e82e6f431e8b41814c9365d842ee1419b6f",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/015_stage3_resources.sql",
+      "sha256": "dd64ee9bfd5e970803ae24f7a0c9465dc1bc944d4a0bed8424807c443b067011",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/016_stage3_release.sql",
+      "sha256": "acfeedf9e7b4860647aff3eb20c28afec5e36c1652c34df11280e44b710a9403",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/017_stage4_foundation.sql",
+      "sha256": "39b24f79e0315435073ceb60a3e560834ddb40b9b72202780ec2ea4095e1709b",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/018_stage4_release.sql",
+      "sha256": "095003f979080ba3c308c694318934545baba927e318960ac099e7fb68ddc7fb",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/019_p2_playtest_feedback.sql",
+      "sha256": "fa82f62863c17458ca74b99b145e0bf8619c81099448b51776c1bd01e401bb12",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/020_p2_exercise_rules.sql",
+      "sha256": "cfe00fc19d6a695561712f412c1ad8b89764d3851afa540fb7dd249692925c6f",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/021_p2_card_feedback.sql",
+      "sha256": "24d9f1f5faee7899c24df9cc37f7b95df223de4dfed8f1899482b76aa278ed5f",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/022_p3_yinghao_rules.sql",
+      "sha256": "8a622795db5da60467bbcb00138a6223559f94a4dec0a328619f3b4f8a715f93",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/023_p3_characters.sql",
+      "sha256": "220a52601750b96c5588deef5b5a0771255546474a87decab68cf3b85060d4b5",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/024_p3_potato_teleport.sql",
+      "sha256": "48da41b3b5954fc6569a593fab4b20f1593cb3eea6889298ad2d9afd757d4733",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/025_p3_batch_c.sql",
+      "sha256": "389cea0e525cc93c668c41e9877d759a235ee13b80cba6807656c16f2aa277e2",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/026_p3_batch_d.sql",
+      "sha256": "8e4ee95cf3568917eaafefcdd72517601984f9da107fb46a8319ef26c71e1eb2",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/027_p3_batch_e.sql",
+      "sha256": "144d9ae9f076669daec7703f1ebbd006c77f84d41e4c0542589fc33c9da9efaf",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/028_p3_batch_f.sql",
+      "sha256": "955d2ab51b5ad93a37ff9a4fa1ced2368696f5c7002031427c084670890321a0",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/029_p3_batch_g.sql",
+      "sha256": "f5179b99332e27585cd1db7dd7f1d12c640656e828b24710949eca1abef2b473",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/030_p3_batch_h.sql",
+      "sha256": "53eb97826cc0186df6879c2c14aabb5033200558d7fa0e17a87d40f0d036ddf3",
+      "unchanged": true
+    },
+    {
+      "path": "database/migrations/031_p3_dadiwen.sql",
+      "sha256": "575cc861d9df413df3677158d29d1769d7210c9962b0d20c889a9249b906f73e",
+      "unchanged": true
+    }
+  ],
+  "inheritedEvidence": [
+    {
+      "path": "artifacts/p1-release/SHA256SUMS.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/build.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/candidate-package.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/final-package.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/github-release.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/release-game.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/release-manifest.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/source-hashes.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/tests.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1-release/typecheck.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/browser-console.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/browser-interactions.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/browser-resume-ids.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/browser-roundtrip.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/build.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/p1-card-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/p1-ffa-result.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/p1-local-table.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/p1-team-result.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/source-hashes.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/tests.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p1/typecheck.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/authenticated-rpc.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/before.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/compatibility.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/controls-heavy-360x520.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/controls-heavy-390x844.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/default-audio-browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/default-audio-mobile.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/default-audio-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/engine-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/final-boundaries.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/package-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/pc-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/revival-mobile-result.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/revival-mobile-selected.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/revival-pc-1920.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/revival-pc-selected.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/ui-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/upgrade-full-game.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/weiwen-mobile-destination.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-card-feedback/weiwen-mobile-result.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-closeout/document-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-closeout/evidence.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-closeout/github-issues.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/archive-hashes.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/exercise-free-response.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/final-release-checks.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/final-release-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/mobile-bob-390-full.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/mobile-map-360.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/mobile-map-390.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/package-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/pc-1440.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/pc-bob-1280.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-exercise/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-feedback-patch/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-feedback-patch/desktop-1200-spectator.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-feedback-patch/final-sql-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-feedback-patch/mobile-390-early.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-feedback-patch/mobile-390-late.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-feedback-patch/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-feedback-patch/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-feedback-patch/ui-final-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/mobile-360-converted-effect.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/mobile-360-effect.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/mobile-360-expanded-actions.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/mobile-360-free-response.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/mobile-360-main.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/mobile-360-play-toast.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/mobile-390-effect.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/mobile-390-main.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/package-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/pc-card-effect.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/pc-play-toast.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/ui-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-hand-feedback/yinghao-diagnostic.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/chat-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/chat-final.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/danmaku-final.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/deal-animation.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/dice-animation.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/group-attack-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/lobby-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/movement-fee-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/node22-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/package-verification.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/player-mobile-final.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/spectator-mobile-final.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/spectator-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-interactions/viewport-checks.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/attack-limit-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/compact-log-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/expired-skill-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/markers-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/unlimited-markers-360.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/unlimited-markers-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-issue13-followup/unlimited-third-attack-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/pc-check-1440.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/phone-360.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/phone-360x520.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/phone-390.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/response-360.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/spectator-360.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-mobile-single-screen/ui-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/desktop-1699-bob.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/mobile-360-map.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/mobile-390-bob.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/mobile-390-map.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/navigation-back-confirmation.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/package-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/spectator-public-costs.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-playtest/west-carry-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage1/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage1/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage2/location-internal-summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage2/mobile-spectator-390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage2/mobile-water-390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage2/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage2/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/browser/desktop-1200-equipment.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/browser/mobile-390-draft.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/browser/mobile-390-elbow-preview.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/browser/mobile-390-elbow-result.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/browser/mobile-390-revival-quote.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/browser/mobile-390-west.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/browser/validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/desktop-draft-1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/mobile-draft-390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage3/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage4/browser-desert.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage4/browser-mobile-hand.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage4/browser-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage4/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage4/package-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-stage4/summary.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-third-batch/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-third-batch/dice-result.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-third-batch/headbutt-9ap.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-third-batch/settlement-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-third-batch/settlement-three-kills.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-third-batch/spectator-settlement-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-third-batch/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/board-1280x720.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/board-360x640.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/board-390x844.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/board-768x1024.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/hand-scroll.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/rules-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/settlement-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/settlement-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/settlement-team-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/team-terminal.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-usability/viewport-checks.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/bread-360-controls.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/browser-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/gear-heavy-390.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/jj-360-selected.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/jj-pc-1440-selected.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/laoda-360-direction.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/pc-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/ui-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2-visible-skills/west-360-direction.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/database/build.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/database/cloud-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/database/source-hashes.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/database/sql-data.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/database/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/database/tests.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/database/typecheck.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/browser-board.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/build.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/cloud-gateway.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/deployment-confirmation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/github-release.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/node22-build.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/node22-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/node22-tests.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/package-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/source-hashes.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/sql-data.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/test-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/tests.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p2/online/typecheck.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/final-compatibility.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/full-regression-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/full-regression-verified.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/mobile-mayi-preview.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/mobile-potato-teleport.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/mobile-small-mayi-preview.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/pc-mayi-preview.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/pc-mayi-result.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/pc-monkey-targets.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/pc-potato-teleport.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-ab/pc-potato-water-discard.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/browser-layout.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-fail-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-fail-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-fail-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-fail-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-failed-attempt-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-target-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/feather-target-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/final-ui-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/full-regression-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/mobile-feather-failure.dom.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/mobile-primitive-choice.dom.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/mobile-primitive-result.dom.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/pc-feather-range.dom.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/pc-feather-result.dom.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/predecessor-hashes.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/primitive-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/primitive-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/primitive-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-c/primitive-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/clan-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/clan-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/clan-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/clan-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/dragon-failed-attempt-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/dragon-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/dragon-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/dragon-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/dragon-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/dragon-target-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/dragon-target-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/encourage-discard-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/encourage-discard-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/encourage-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/encourage-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/encourage-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/encourage-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/full-regression-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/full-regression-pre-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-d/predecessor-hashes.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/escape-direction-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/escape-direction-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/escape-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/escape-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/escape-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/escape-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/full-regression-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/full-regression-pre-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/gas-consent-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/gas-consent-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/gas-egg-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/gas-egg-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/gas-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/gas-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/gas-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/gas-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/highest-direction-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/highest-direction-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/highest-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/highest-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/highest-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/highest-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-e/predecessor-hashes.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/bccb-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/bccb-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/bccb-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/bccb-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-flows-before-execute-fix.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-flows-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-flows-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-flows-recheck2.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-flows-recheck3.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-flows.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-review-before-execute-fix.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-review-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-review-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-review-recheck2.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-review-recheck3.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-browser-sql-replay.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-contact-sheets.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet01.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet02.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet03.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet04.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet05.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet06.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet07.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet08.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet09.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet10.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-desktop-sheet11.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-mobile-sheet01.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-mobile-sheet02.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-mobile-sheet03.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-mobile-sheet04.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-mobile-sheet05.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-mobile-sheet06.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-mobile-sheet07.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/cdef-ui-regression-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/execute-failed-attempt-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/execute-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/execute-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/execute-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/execute-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/execute-target-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/execute-target-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/full-regression-cdef-ui-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/full-regression-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/full-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/home-failed-attempt-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/home-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/home-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/home-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/home-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/monkey5-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/monkey5-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/monkey5-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/monkey5-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/predecessor-hashes.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/self-discard-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/self-discard-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/self-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/self-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/self-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/self-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/sting-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/sting-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/sting-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/sting-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/tenacity-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/tenacity-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/tenacity-start-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/tenacity-start-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/tenacity-tenacity-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-f/tenacity-tenacity-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/activation029-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/audit-log.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/card-skills-and-foundation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/card-skills-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/cube-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/cube-landscape844.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/cube-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/cube-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/cube2-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/cube2-narrow320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/dice-checkpoint-core.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/dice-foundation-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/dice-sql-and-owners.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-bread-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-bread-844.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-bread-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-bread-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-replace-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-replace-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-replace-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-terrain-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-terrain-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-watch-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-watch-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/equipment-watch-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/food-and-foundation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/food-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/food-browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/food-desktop1200.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/food-final-and-foundation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/food-final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/food-mobile390-success.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/food-mobile390.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/formal-full-game-ffa-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/formal-full-game-ffa-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/formal-full-game-team-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/formal-full-game-team-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/formal-runtime.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/frozen-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-game-ffa-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-game-ffa-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-game-team-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-game-team-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-card-skills.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-dice-foundation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-food-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-food.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-movement.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-observer.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-prime-equipment-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-prime-equipment.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-runtime-equipment.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression-runtime-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/full-regression029.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/haki-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/haki-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/haki-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/movement-and-foundation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/movement-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/movement-browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-and-foundation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-browser.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-desktop1200.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-mobile390-success.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-mobile390.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-other-mobile390.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-spectator-desktop1200.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-spectator-landscape844.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-spectator-mobile390.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/observer-spectator-narrow320.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/predecessor-hashes.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/prime-equipment-and-dice.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/prime-equipment-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/rules-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/rules-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/rules-ui029.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-authority-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-card-matrix-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-card-matrix-second.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-combat-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-combat-second.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-combat-third.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-complete.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-fifth.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-fourth.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-reactions-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-second.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-equipment-third.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-full-games-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-g-closed.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-g-final-verified.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-g-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-initial-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-initial-second.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-initial-third.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-interrupt-counter-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-last-identities-verified.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-last-identities.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-public-rpc-final-verified.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-public-rpc-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-public-rpc-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-public-rpc-second.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/runtime-whole-chain.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-browser029.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-counter-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-counter-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-counter-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-dog-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-dog-844.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-dog-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-dog-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-dog-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-math-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-math-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-math-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-program-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-program-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-white-desktop1200.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-white-mobile390-success.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/skills-white-mobile390.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-g/upgrade029.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-combinations-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-combinations-recheck.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-core-pass.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-equipment-ui-recheck.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-final-ui.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-first-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-integration-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-integration-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-legacy-install-recheck.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-second-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/011-third-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-combinations-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-foundation-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-integrated-games-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-integration-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-integration-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-integration-recheck2.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-integration-recheck3.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-integration-recheck4.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-legacy-diagnostic.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-ui-runtime-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/030-wire-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-board-ui-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-combination-recheck.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-foundation-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-foundation-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-integrated-games-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-integrated-games-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-integrated-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-integrated-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-root-recheck.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/034-wire-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/035-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/035-browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/035-combinations-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/035-integrated-games-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/035-integrated-games-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/035-integrated-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/035-integrated-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/035-ui-layout-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-combinations-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-integrated-games-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-integrated-games-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-integrated-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-integrated-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-integrated-recheck2.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-integrated-recheck3.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-runtime-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-runtime-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-runtime-recheck2.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/041-targeted-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-browser-actions.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-browser-review-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-browser-review-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-combinations-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-combinations-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-commands-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-commands-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-equipment-matrix-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-equipment-matrix-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-equipment-matrix-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-foundation-combinations-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-foundation-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-foundation-projection.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-full-games-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-integrated-games-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-ui-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/050-ui-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-ffa-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activated-full-game-team-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-before-approval-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-before-install-plan-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-browser-flows.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-browser-sql-replay.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-contact-ffa-desktop.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-contact-ffa-mobile.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-contact-team-desktop.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-contact-team-mobile.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-birth-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-birth-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-draft-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-draft-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-reference-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-reference-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-rules-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-rules-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-started-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-ffa-started-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-integrated-games-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-recheck2.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-targeted-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-birth-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-birth-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-draft-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-draft-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-reference-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-reference-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-rules-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-rules-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-started-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/activation-team-started-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/active-integration-baseline.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/active-integration-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/active-policy-and-runtime.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/attract-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/attract-mobile-chosen.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/attract-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/circle-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/circle-integration-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/circle-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/circle-paid-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/circle-pay-landscape.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/circle-pay-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/circle-pay-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/compatibility-before-fix.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/compatibility-recheck1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/cooperate-complete-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/cooperate-recipient-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/cooperate-recipient-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/cooperate-source-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/cooperate-source-landscape.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/cooperate-source-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/cooperate-source-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/delivery-assembly-preflight.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/delivery-final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/delivery-python-unit-initial.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/delivery-python-unit-release.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/delivery-python-unit.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/delivery-tools-tests-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/delivery-tools-tests-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/delivery-tools-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-bread-cooldown-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-bread-cooldown-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-bread-target-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-bread-target-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-drawn-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-drawn-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-install-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-install-landscape.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-install-mobile-initial-cli.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-install-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-install-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-selected-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-selected-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-shared-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-shared-landscape-initial.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-shared-landscape.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-shared-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/equipment-shared-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/final-combinations-and-ui.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/final-first-tranche.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/first-tranche-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/freeze-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/freeze-landscape.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/freeze-mobile-after.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/freeze-mobile-before.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/freeze-mobile-skipped.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/freeze-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-011-serial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-030-local-network.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-030-serial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-050-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-050.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-activation-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-activation-share-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-compatibility-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-complete-first-tranche.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-first-tranche.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-release-approved.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-release-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-with-011.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/full-regression-with-active-policy.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/github-anonymous-download-verification.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/github-public-release-verification.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/github-release-upload-first-timeout.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/github-release-upload.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/github-source-verification.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/github-upload-retry-notes.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/independent-source-build.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/install-plan-matrix-initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/install-plan-matrix.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/install-plan-tests-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/install-plan-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/leap-birth-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/leap-birth-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/leap-birth-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/leap-born-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/leap-select-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/leap-select-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/legacy-d-recheck-1.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/legacy-d-recheck-2.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/legacy-d-recheck-3.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/legacy-d-recheck-4.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/legacy-d-recheck-5.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/legacy-d-recheck-6.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/legacy-persistence-recheck.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/loopback-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/outer-package-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/owner-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/package-validation.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-ffa-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/activated-full-game-team-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-ffa-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/pre-conversion-fix-games/private-full-game-team-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/predecessor-snapshot.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-ffa-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/private-full-game-team-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-auth-preflight.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-browser-flows-failed-attempt.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-browser-flows.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-browser-review-failed-attempt.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-browser-sql-replay.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-config-provenance.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-contact-ffa-desktop.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-contact-ffa-mobile.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-contact-team-desktop.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-contact-team-mobile.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-birth-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-birth-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-draft-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-draft-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-reference-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-reference-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-rules-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-rules-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-started-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-ffa-started-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-sensitive-input-scan.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-source-build.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-birth-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-birth-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-draft-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-draft-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-reference-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-reference-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-rules-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-rules-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-started-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/release-team-started-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/remote-ref-preflight.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-back-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-expel-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-expel-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-gear-complete-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-gear-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-gear-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-retreat-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-retreat-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-source-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-source-landscape.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-source-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-source-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-win-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/ren-win-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/reroll-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/reroll-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/respect-complete-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/respect-complete-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/respect-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/respect-landscape.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/respect-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/rules-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/rules-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/runtime-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/shared-conversion-before-fix.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/shared-conversion-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/shared-conversion-fixed.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/shared-conversion-reproduced.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/silence-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/silence-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/silence-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/six-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/six-mobile-drawn.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/six-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/small-choice-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/small-choice-landscape.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/small-choice-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/small-choice-narrow-320.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/small-result-desktop.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/small-result-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/small-select-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-batch-h/small-shared-mobile.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/browser-flows.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/browser-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/browser-sql-old-v19-verifier-failed.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/browser-sql-replay.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/core-combination-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/core-games.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/core-upgrade.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-ffa-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1201.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1202.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1203.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1204.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1205.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1206.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1207.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1208.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1209.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1210.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-1211.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-42.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/dadiwen-full-game-team-917.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/delivery-input-recheck.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/final-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/frozen-migrations.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/full-game-failure-state.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/full-regression-final.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/full-regression-first.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/initial.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/mirror-reproduction.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/owner-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/review-contact.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/second.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/source-build.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/source-build.txt",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-desktop-choice.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-desktop-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-desktop-rules.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-desktop-settled.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-landscape-choice.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-landscape-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-landscape-rules.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-landscape-settled.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-mobile-choice.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-mobile-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-mobile-rules.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-mobile-settled.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-narrow-choice.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-narrow-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-narrow-rules.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/strong-narrow-settled.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/third.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-desktop-choice.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-desktop-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-desktop-rules.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-desktop-settled.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-landscape-choice.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-landscape-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-landscape-rules.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-landscape-settled.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-mobile-choice.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-mobile-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-mobile-rules.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-mobile-settled.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-narrow-choice.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-narrow-reference.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-narrow-rules.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/p3-dadiwen/yuwen-narrow-settled.png",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/spectator-layout/desktop-1200.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/spectator-layout/gateway-regression.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/spectator-layout/layout-checks.json",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/spectator-layout/mobile-320-ended.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/spectator-layout/mobile-390.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/spectator-layout/mobile-landscape.jpg",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/spectator-layout/ui-regression.json",
+      "unchanged": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "a",
+      "sourceCommit": "74a17f3ae16876e3ec317977aa3485887aafaa2f",
+      "checked": 171,
+      "mismatches": []
+    },
+    {
+      "id": "b",
+      "sourceCommit": "217d999ce58b8138fdd5b3e5b98f314c7d65288b",
+      "checked": 186,
+      "mismatches": []
+    },
+    {
+      "id": "c",
+      "sourceCommit": "706efd8f0af4e2806ad092a52a24257f3b6b29f8",
+      "checked": 339,
+      "mismatches": []
+    }
+  ],
+  "originalWorktreeWrittenByP4": false,
+  "productionAccess": false
+}

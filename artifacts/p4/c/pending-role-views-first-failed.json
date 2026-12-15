@@ -1,0 +1,94 @@
+{
+  "scope": "Additional C pending-rescue recipient/spectator role views using actual isolated public RPC. Viewport emulation, not devices; no game intents sent.",
+  "flows": [
+    {
+      "role": "recipient",
+      "view": "desktop",
+      "passed": true
+    },
+    {
+      "role": "recipient",
+      "view": "mobile",
+      "passed": true
+    },
+    {
+      "role": "recipient",
+      "view": "narrow",
+      "passed": true
+    },
+    {
+      "role": "recipient",
+      "view": "landscape",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "artifacts/p4/c/recipient-desktop-pending.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 105161,
+      "sha256": "d26f20c2061b99ef1646c15ac6f2f408665b228aea231975784fd197ff924d90"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-desktop-controls.png",
+      "width": 1200,
+      "height": 900,
+      "scrollWidth": 1200,
+      "bytes": 105161,
+      "sha256": "d26f20c2061b99ef1646c15ac6f2f408665b228aea231975784fd197ff924d90"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-mobile-pending.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 66979,
+      "sha256": "5b1df4de22f774f09d326ea120f9b4e814b94509307840a10ee116ee2d5390ad"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-mobile-controls.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "bytes": 66979,
+      "sha256": "5b1df4de22f774f09d326ea120f9b4e814b94509307840a10ee116ee2d5390ad"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-narrow-pending.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 64429,
+      "sha256": "b4eaf61314e140aff9944b2f2612d43882838125de37b321ec18da1f65596a93"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-narrow-controls.png",
+      "width": 320,
+      "height": 740,
+      "scrollWidth": 320,
+      "bytes": 64429,
+      "sha256": "b4eaf61314e140aff9944b2f2612d43882838125de37b321ec18da1f65596a93"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-landscape-pending.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 61771,
+      "sha256": "8eca3cfd1eae1a28b81f87605f898a48a009266561da9812ac40b483dfd47a81"
+    },
+    {
+      "path": "artifacts/p4/c/recipient-landscape-controls.png",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "bytes": 61771,
+      "sha256": "8eca3cfd1eae1a28b81f87605f898a48a009266561da9812ac40b483dfd47a81"
+    }
+  ],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///D:/Users/20753/Desktop/%E5%BA%94%E7%8C%B4%E4%BC%A0%E8%AF%B4/monkey-legend-p4/tools/verify-p4-c-observers.mjs:3:1266"
+  ]
+}

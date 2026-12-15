@@ -1,4 +1,4 @@
-import {hasP3DRules,hasP3GRules,hasPlaytestRules} from '../../../packages/game-data/src/index';
+import {hasP3DRules,hasP3GRules,hasPlaytestRules,hasP4G3Rules} from '../../../packages/game-data/src/index';
 import {northTargets} from '../../../packages/game-core/src/playtest';
 import {cardForVersion,definitionId} from '../../../packages/game-data/src/index';
 import type {Intent,OnlineGame} from '../../../packages/online/src/protocol';
@@ -9,7 +9,12 @@ export function anytimeReason(game:OnlineGame,seat:number,busy:boolean,now:numbe
  const until=game.choice?.deadline??(game.clock.since===null?Infinity:game.clock.since+game.clock.remaining);return now>=until?'操作时间已结束，正在同步':null;
 }
 export function stage4PlayReason(game:OnlineGame,seat:number,card:string,targets:number[],options:PlayOptions={}):string|null {
- const player=game.players[seat],a=game.actions.stage4,info=a?.cards[card],def=cardForVersion(definitionId(card),game.version),dodge=options.as==='dodge',converted=options.as==='elbow'||dodge;
+ const player=game.players[seat],a=game.actions.stage4;
+ if(options.as==='g3-ball'){
+  if(!hasP4G3Rules(game.version)||game.choice||!player.hand?.includes(card)||player.character!=='god-012'||game.stage4?.offMap[seat])return '当前不能把这张牌转为躲避球';
+  return targets.length===1&&a?.g3Cards?.ballTargets.includes(targets[0])?null:'请选择一个合法的躲避球目标';
+ }
+ const info=a?.cards[card],def=cardForVersion(definitionId(card),game.version),dodge=options.as==='dodge',converted=options.as==='elbow'||dodge;
  if(!player.hand?.includes(card)||!info)return '这张牌已不在手中或正在同步';
  if(game.stage4?.offMap[seat])return '离场期间只能结束行动';
  if(def.id==='basic-017'&&!converted)return targets.length?'插队不需要目标':a!.canInterrupt?null:'当前不能提交插队：检查AP、建民限制或移动结算费';

@@ -1,0 +1,22 @@
+{
+  "scope": "Real isolated public.ml_room; authoritative arranged midgame scenario",
+  "ok": true,
+  "course": {
+    "roomId": "d5a48e78-1b7a-4c03-b15f-5ed7055971d6",
+    "matchId": "6da6baac-0ac1-426c-af34-3777b593bdbd",
+    "revision": 0,
+    "requestId": "course-rpc",
+    "intent": {
+      "type": "course",
+      "kind": "execute",
+      "target": 1
+    }
+  },
+  "refresh": {
+    "choice": 1
+  },
+  "roundTrip": true,
+  "serverDice": true,
+  "privacyChecked": true,
+  "permissionsChecked": true
+}

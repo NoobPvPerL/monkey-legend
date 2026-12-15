@@ -1,3 +1,7 @@
+import {g4ActionReason,g4FallenChoice,isDying} from './p4-g4-controls';
+import {g3ActionReason,g3FallenChoice} from './p4-g3-controls';
+import {g2ActionReason,g2FallenChoice} from './p4-g2-controls';
+import {imagineBlockReason} from './p4-god-guards';
 import {anytimeReason,stage4PlayReason} from './stage4-guards';
 import type {PlayOptions} from './stage4-guards';
 import {cardForVersion,definitionId,hasInteractionRules,unlimitedAttacks,hasStage3} from '../../../packages/game-data/src/index';
@@ -8,7 +12,7 @@ import type {Intent,OnlineCommand,OnlineGame,RoomReply,RoomSnapshot} from '../..
 
 export function actionBlockReason(game:OnlineGame,seat:number,busy:boolean,now:number):string|null {
  if(game.result)return '本局已结束';
- if(game.players[seat].hp<=0)return '你已淘汰，可继续查看战场';
+ if(game.players[seat].hp<=0&&!g2FallenChoice(game,seat)&&!g3FallenChoice(game,seat)&&!g4FallenChoice(game,seat))return isDying(game,seat)?'濒死待救援，可继续查看战场':'你已淘汰，可继续查看战场';
  if(busy)return '等待操作确认或连接恢复';
  if((game.choice?.actor??game.active)!==seat)return '等待其他玩家行动';
  const deadline=game.choice?.deadline??(game.clock.since===null?Infinity:game.clock.since+game.clock.remaining);
@@ -16,7 +20,7 @@ export function actionBlockReason(game:OnlineGame,seat:number,busy:boolean,now:n
  return null;
 }
 export function playBlockReason(game:OnlineGame,seat:number,card:string,targets:number[],busy:boolean,now:number,options:PlayOptions={}):string|null {
- const interrupt=Boolean(game.stage4&&definitionId(card)==='basic-017'&&options.as!=='elbow');
+ const interrupt=Boolean(game.stage4&&definitionId(card)==='basic-017'&&options.as!=='elbow'&&options.as!=='g3-ball');
  const blocked=interrupt?anytimeReason(game,seat,busy,now):actionBlockReason(game,seat,busy,now);if(blocked)return blocked;
  if(interrupt)return stage4PlayReason(game,seat,card,targets,options);
  if(game.choice)return '请先完成当前选择';
@@ -61,6 +65,11 @@ export function prepareGameCommand(rendered:RoomSnapshot,latest:RoomSnapshot,int
  if(intent.type==='choose'){
   if(latest.game.choice?.id!==intent.choice)return {error:'原选择窗口已结束，本次操作未发送'};
  }else if(latest.game.choice&&!anytime&&!quote)return {error:'请先完成当前选择'};
+ if(intent.type==='skill'&&intent.kind==='imagine'){
+  const reason=imagineBlockReason(latest.game,latest.seat,intent.cards??[],intent.targets??[]);
+  if(reason)return {error:reason};
+ }
+ const newError=g2ActionReason(latest.game,latest.seat,intent)??g3ActionReason(latest.game,latest.seat,intent)??g4ActionReason(latest.game,latest.seat,intent);if(newError)return {error:newError};
  if(intent.type==='play'){
   const reason=playBlockReason(latest.game,latest.seat,intent.card,intent.targets,false,now,intent);if(reason)return {error:reason};
  }

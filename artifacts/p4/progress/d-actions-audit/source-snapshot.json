@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-24T09:16:01.693Z",
+  "branch": "p4/gods-courses",
+  "baselineCommit": "1401734f16e972caab5daa85e528a630b1445bb5",
+  "sourceHead": "706efd8f0af4e2806ad092a52a24257f3b6b29f8",
+  "files": 856,
+  "manifestSha256": "a06e3bcaee38395d300f1d6802b3d59e3ef83a38faeaba11878d32329704506b",
+  "sourceDirty": true,
+  "scope": "Current P4 source inputs; artifacts/build output/dependencies excluded"
+}
