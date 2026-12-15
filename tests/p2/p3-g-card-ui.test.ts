@@ -33,7 +33,7 @@ it('food theft has direct pay/keep controls and only emits an ordinary choice in
  const packet={op:'game',requestId:'g-food-ui',matchId:'00000000-0000-4000-8000-000000000001',revision:s.revision,intent:{type:'choose',choice:s.choice!.id,accept:true}};expect(commandSchema.safeParse(packet).success).toBe(true);for(const key of ['recipient','thief','effect','cost','gPrimeQuoted'])expect(commandSchema.safeParse({...packet,intent:{...packet.intent,[key]:0}}).success).toBe(false);
 });
 it('Cube teleport remains a direct map-target intent and face2 clearly disables movement',()=>{
- let s=gFixture(['character-028','character-048','character-025','character-031']);s.stage3!.g!.face[0]=6;expect(controls(s)).toContain('魔方传送 · 0 AP');s.stage3!.g!.face[0]=2;expect(controls(s)).toContain('魔法有方2：本个人回合禁止各类位移');expect(cRoleStatus(publicView(s,0) as OnlineGame,0)).toContain('本个人回合禁止移动、传送和离场');
+ let s=gFixture(['character-028','character-048','character-025','character-031']);s.stage3!.g!.face[0]=6;expect(controls(s)).toContain('魔方传送 · 0 AP');s.stage3!.g!.face[0]=2;expect(controls(s)).toContain('魔法有方2：本个人回合禁止各类位移');expect(cRoleStatus(publicView(s,0) as OnlineGame,0)).toContain('这回合不能移动、传送或离场');
  const packet={op:'game',requestId:'g-cube-ui',matchId:'00000000-0000-4000-8000-000000000001',revision:0,intent:{type:'move',cell:'r1c8'}};expect(commandSchema.safeParse(packet).success).toBe(true);for(const key of ['face','haki','marks','roll','cost','state'])expect(commandSchema.safeParse({...packet,intent:{...packet.intent,[key]:6}}).success).toBe(false);
 });
 it('Haki exposes free damage/decline, then disables stop/end until an empty landing is reached',()=>{

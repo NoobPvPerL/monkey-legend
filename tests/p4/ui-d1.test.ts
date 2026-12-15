@@ -13,7 +13,7 @@ const buttons=(html:string)=>[...html.matchAll(/<button\b[^>]*>(同意移出|拒
 
 it('D1 only the pushed player gets one consent pair, never the generic skill fallback',()=>{
  const html=player(1);
- expect(html).toContain('本次强制移出学府 · 30秒，超时拒绝');
+ expect(html).toContain('有人要把你移出云上学府。30 秒内不选，就算拒绝。');
  expect(buttons(html)).toEqual(['同意移出','拒绝移出']);
 });
 it('D1 other seats and spectator have no consent or generic skill buttons',()=>{

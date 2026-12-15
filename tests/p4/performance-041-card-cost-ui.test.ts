@@ -52,6 +52,7 @@ function confirmXUi(game:OnlineGame,seat:number){
  expect(stage4PlayReason(game,seat,rock,[],{x:2})).toBeNull();
  expect(stage4PlayReason(game,seat,rock,[],{x:9})).toContain('X必须');
  expect(controls(game,seat,rock)).toContain('aria-label="收集石头X"');
+ expect(controls(game,seat,rock)).toContain('填几就摸几张牌，费用看下方的确认按钮。');
  expect(controls(game,seat,rock)).not.toContain('锁定本张费用');
 }
 function confirmQuoteUi(before:OnlineGame,after:OnlineGame,seat:number){

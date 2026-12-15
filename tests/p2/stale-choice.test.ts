@@ -22,7 +22,7 @@ it('a real database timeout racing a skill click returns fresh state without exe
   await db.exec(`create or replace function ml_private.now_ms() returns bigint language sql as $$ select ${initial+10001}::bigint $$;`);
   const request={...people[actor],roomId,...command};
   const reply=await call(request);expect(reply.ok).toBe(false);expect(reply.error).toBe('命令版本过期');expect(reply.snapshot!.game!.revision).toBeGreaterThan(view.game!.revision);
-  expect(commandError(command,reply)).toContain('原选择窗口已结束');expect(reply.snapshot!.game!.players[actor].skillUsed).toBe(false);expect(reply.snapshot!.game!.players[actor].ap).toBe(6);
+  expect(commandError(command,reply)).toContain('这次选择已结束');expect(reply.snapshot!.game!.players[actor].skillUsed).toBe(false);expect(reply.snapshot!.game!.players[actor].ap).toBe(6);
   const again=await call(request);expect(again.duplicate).toBe(true);expect(again.ok).toBe(false);expect(again.snapshot!.game!.revision).toBe(reply.snapshot!.game!.revision);
  }finally{await db.close();}
 },30000);

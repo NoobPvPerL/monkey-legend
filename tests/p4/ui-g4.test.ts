@@ -28,6 +28,12 @@ it('the v29 lobby explicitly offers all 16 faces and ordinary/older pools stay u
  expect(faces(V)).toEqual(Array.from({length:16},(_,i)=>`god-${String(i+1).padStart(3,'0')}.png`));
  expect(faces(old)).toHaveLength(12);
 });
+it('explains the displayed cost and when an elbow chain continues',()=>{
+ const rules=html(createElement(GodRules,{game:snapshot()}));
+ expect(rules).toContain('用光剩余 AP，弃掉所有手牌');
+ expect(rules).toContain('让对方掉血并把人撞开一格');
+ expect(rules).toContain('最多肘 3 人，不能重复');
+});
 it('actual public G4 states display without leaking choice internals or old versions',()=>{
  const markup=(game:OnlineGame,seat:number)=>html(createElement(G4Status,{game,seat}));
  expect(markup(snapshot(),3)).toMatch(/临危.*无生命上限/);

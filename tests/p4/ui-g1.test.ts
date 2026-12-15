@@ -59,7 +59,7 @@ it('birth and reclaim are actor-only, including private source and represented e
   expect(control(g,1)).toBe('');
   expect(control({...g,version:G0})).toBe('');
  }
- expect(control(game({choice:choice({kind:'god-reclaim',data:{card:''}})}))).toContain('无实体可取');
+ expect(control(game({choice:choice({kind:'god-reclaim',data:{card:''}})}))).toContain('这是虚拟牌，不能拿到手。');
 });
 
 it('only the four enabled faces can appear in the G1 guide; public bans are per-seat',()=>{

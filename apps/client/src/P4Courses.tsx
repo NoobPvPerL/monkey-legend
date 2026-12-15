@@ -1,22 +1,55 @@
+import {p4PlayerText} from './p4-readable';
 import type {OnlineGame,Intent} from '../../../packages/online/src/protocol';
 import {P4_D_COURSES,hasP4ARules,hasP4BRules,hasP4CRules,hasP4DRules,coursesForVersion} from '../../../packages/game-data/src/p4-courses';
 import type {CourseId} from '../../../packages/game-data/src/p4-courses';
+const cooldownText=(turns:number)=>turns===1?'你的下回合可用':turns===2?'你的下下回合可用':`再轮到你 ${turns} 次后可用`;
+function courseReason(reason?:string){
+ switch(reason){
+  case '等待自己的自由行动':return '等轮到你自由行动时再用';
+  case '主动技能被封禁':return '你被封技了，暂时不能用这门课';
+  case '没有可斩杀目标':return '现在没人符合淘汰条件';
+  case '没有合法闪现空格':return '范围内没有能闪现过去的空格';
+  case '没有合法学府空格':return '学府里没有你能传送到的空格';
+  case '本个人回合已使用':return '这个回合已经用过了';
+  case '行动点不足':return '你的 AP 不够';
+  default:return reason;
+ }
+}
 export function P4CourseControls({game,seat,busy,now,send,runMode,onRunMode}:{game:OnlineGame;seat:number;busy:boolean;now:number;send:(intent:Intent)=>void;runMode:boolean;onRunMode:()=>void}){
  const data=game.p4;if(!data)return null;const held=data.courses[seat],course=held?P4_D_COURSES[held]:null,action=data.action?.execute,choice=game.choice;
  const waiting=choice?.kind==='course-refresh'&&choice.actor===seat,disabled=busy||Boolean(choice&&now>=choice.deadline);
  return <section className="p4-course-controls" aria-label="课程操作"><strong>课程：{course?.name??'不修'}</strong>
- {held==='course-005'&&<span aria-label="十佳学子生效状态">{data.dying===seat?'濒死待救援 · 常驻效果暂保留':game.players[seat].hp>0?`常驻 · ${game.players[seat].character==='god-003'?'手牌不限':'手牌限'+data.handLimits[seat]} · 天道减半`:'淘汰期间暂停'}</span>}
- {(held==='course-002'||held==='course-003')&&(()=>{const kind=held==='course-002'?'rage':'military',act=data.action?.[kind];return <><span>{act?.active?'生效至自己下次个人开始':'当前未生效'}</span><button disabled={disabled||!act?.available} title={act?.reason} onClick={()=>send({type:'course',kind})}>{course?.name} · {act?.remaining?`冷却余${act.remaining}次自己开始`:`${act?.cost??2} AP`}</button></>;})()}
- {held==='course-004'&&<><button disabled={disabled||!data.action?.run?.available} title={data.action?.run?.reason} aria-pressed={runMode} onClick={onRunMode}>跑饭 · {data.action?.run?.remaining?`冷却余${data.action.run.remaining}次自己开始`:`${data.action?.run?.cost??2} AP`}</button>{runMode&&<span>点击棋盘高亮空格闪现；再点跑饭取消</span>}</>}
- {held==='course-007'&&<><span>学府内：群体免伤；他源单体距离须为2；毒炸减半</span><button disabled={disabled||!data.action?.commute?.available} title={data.action?.commute?.reason} aria-pressed={runMode} onClick={onRunMode}>通校 · {data.action?.commute?.used?'本个人回合已用':'0 AP'}</button>{runMode&&<span>点击高亮学府空格传送；再点通校取消</span>}</>}
- {held==='course-008'&&<button disabled={disabled||!data.action?.bath?.available} title={data.action?.bath?.reason} onClick={()=>send({type:'course',kind:'bath'})}>洗澡 · {data.action?.bath?.remaining?'冷却至下次自己开始':`${data.action?.bath?.cost??2} AP`}</button>}
- {choice?.actor===seat&&choice.kind==='course-leave'&&<><span>本次强制移出学府 · 30秒，超时拒绝</span><button disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:true})}>同意移出</button><button disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:false})}>拒绝移出</button></>}
- {held==='course-006'&&(()=>{const med=data.action?.medicine;return med?.targets.length?med.targets.map(target=><button key={target} disabled={disabled||!med.available} title={med.reason} onClick={()=>send({type:'course',kind:'medicine',target})}>树兰医学 · 额外治疗S{target+1} · {med.remaining?`冷却余${med.remaining}次自己开始`:`${med.cost} AP`}</button>):<button disabled={disabled||!med?.available} title={med?.reason} onClick={()=>send({type:'course',kind:'medicine'})}>树兰医学 · {med?.remaining?`冷却余${med.remaining}次自己开始`:`${med?.cost??2} AP`}</button>;})()}
+ {held==='course-005'&&<span aria-label="十佳学子生效状态">{data.dying===seat?'正等人救你，课程仍然生效':game.players[seat].hp>0?`常驻 · ${game.players[seat].character==='god-003'?'手牌不限':'手牌限'+data.handLimits[seat]} · 毒圈和轰炸伤害减半`:'淘汰期间暂停'}</span>}
+ {(held==='course-002'||held==='course-003')&&(()=>{const kind=held==='course-002'?'rage':'military',act=data.action?.[kind];return <><span>{act?.active?'到你下个回合开始时结束':'当前未生效'}</span><button disabled={disabled||!act?.available} title={courseReason(act?.reason)} onClick={()=>send({type:'course',kind})}>{course?.name} · {act?.remaining?cooldownText(act.remaining):`${act?.cost??2} AP`}</button></>;})()}
+ {held==='course-004'&&<><button disabled={disabled||!data.action?.run?.available} title={courseReason(data.action?.run?.reason)} aria-pressed={runMode} onClick={onRunMode}>跑饭 · {data.action?.run?.remaining?cooldownText(data.action.run.remaining):`${data.action?.run?.cost??2} AP`}</button>{runMode&&<span>点亮起的空格闪现，再点「跑饭」取消</span>}</>}
+ {held==='course-007'&&<><span>在学府里，群体伤害无效，毒圈和轰炸伤害减半。别人单独打你，必须刚好相距 2 格。</span><button disabled={disabled||!data.action?.commute?.available} title={courseReason(data.action?.commute?.reason)} aria-pressed={runMode} onClick={onRunMode}>通校 · {data.action?.commute?.used?'本回合已用':'0 AP'}</button>{runMode&&<span>点学府里亮起的空格传送，再点「通校」取消</span>}</>}
+ {held==='course-008'&&<button disabled={disabled||!data.action?.bath?.available} title={courseReason(data.action?.bath?.reason)} onClick={()=>send({type:'course',kind:'bath'})}>洗澡 · {data.action?.bath?.remaining?'你的下回合可用':`${data.action?.bath?.cost??2} AP`}</button>}
+ {choice?.actor===seat&&choice.kind==='course-leave'&&<><span>有人要把你移出云上学府。30 秒内不选，就算拒绝。</span><button disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:true})}>同意移出</button><button disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:false})}>拒绝移出</button></>}
+ {held==='course-006'&&(()=>{const med=data.action?.medicine;return med?.targets.length?med.targets.map(target=><button key={target} disabled={disabled||!med.available} title={courseReason(med.reason)} onClick={()=>send({type:'course',kind:'medicine',target})}>树兰医学 · 额外治疗S{target+1} · {med.remaining?cooldownText(med.remaining):`${med.cost} AP`}</button>):<button disabled={disabled||!med?.available} title={courseReason(med?.reason)} onClick={()=>send({type:'course',kind:'medicine'})}>树兰医学 · {med?.remaining?cooldownText(med.remaining):`${med?.cost??2} AP`}</button>;})()}
  {choice?.actor===seat&&choice.kind==='course-run'&&<><span>跑饭：点击棋盘高亮空格 · {(choice.data as {cost:number})?.cost??2} AP</span><button disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:false})}>放弃跑饭</button></>}
  {choice?.actor===seat&&choice.kind==='course-rescue'&&<><button className="primary" disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:true,target:choice.source})}>树兰医学 · 救援S{(choice.source??0)+1} · {(choice.data as {cost:number})?.cost??2} AP</button><button disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:false})}>放弃救援</button></>}
- {held==='course-001'&&!waiting&&<>{action?.available?action.targets.map(target=><button key={target} disabled={disabled} onClick={()=>send({type:'course',kind:'execute',target})}>大逼兜 · S{target+1} · {action.cost} AP</button>):<button disabled title={action?.reason}>大逼兜 · {action?.remaining?`冷却余${action.remaining}次自己开始`:action?.reason??'等待行动'}</button>}</>}
+ {held==='course-001'&&!waiting&&<>{action?.available?action.targets.map(target=><button key={target} disabled={disabled} onClick={()=>send({type:'course',kind:'execute',target})}>大逼兜 · S{target+1} · {action.cost} AP</button>):<button disabled title={courseReason(action?.reason)}>大逼兜 · {action?.remaining?cooldownText(action.remaining):courseReason(action?.reason)??'等待行动'}</button>}</>}
  {waiting&&<><button className="primary" disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:true})}>大逼兜 · 判定刷新</button><button disabled={disabled} onClick={()=>send({type:'choose',choice:choice.id,accept:false})}>放弃刷新</button></>}
  </section>;
 }
-export function P4CourseRules({game}:{game:OnlineGame}){if(!hasP4ARules(game.version))return null;return <section className="p4-course-rules"><h3>{hasP4DRules(game.version)?'P4 D · 八门课程':hasP4CRules(game.version)?'P4 C · 六门课程':hasP4BRules(game.version)?'P4 B · 四门课程':'P4 A · 两门课程'}</h3><p>选角后、出生发牌前选一门或不修，30秒超时不修；多人可修同课。课程独立于76种191基础牌实体，不可交易或更换。</p><p>大逼兜：自由行动2AP，全图其他在图存活角色（含队友），当前HP≤有限上限一半；直接淘汰且不能普通复活。成功可判定，1—3刷新；否则冷却到自己第二次个人开始。每次仍支付费用；技能／课程不刷新60秒。</p><p>十佳学子：手牌上限floor(HP)+1、有限生命上限+1，当前HP不加；普通补AP门槛6、跑者补足7、晓虫新增AP截流线8。毒圈／轰炸伤害减半，保留累计；山洞野人不减半。猴五仍为∞。死亡暂停、普通复活恢复，不重复增加上限。</p><p>课程按主动／常驻适用免疫；大逼兜受主动封禁及梅梅涛／谢bro保护，JJ固定正技能费优惠适用。黄虫不复制课程。半血按0.5单位；旧局、旧选角保持原版。</p>{hasP4BRules(game.version)&&<p>红温／军训：自己自由行动各2AP，持续至自己下次个人开始，冷却至第二次个人开始。红温出伤×1.5，对他人最终实际失血×2治疗自己，排除自伤、无来源环境和反射。军训光环以同地区为基准，计入望远镜／羽化等现有扩展，不随出牌变化；范围内敌人出伤及本人受伤各减半，多重范围削弱不叠加。倍率精确连乘后向上取0.5，免疫／完全挡住仍0；已发动效果不因后来封禁消失。</p>}{hasP4CRules(game.version)&&<p>跑饭：2AP，自由行动、成为攻击牌目标且判定前、毒圈／轰炸结算前可闪现至同地区及现有范围扩展内合法空格；不占基础移动。仅原出牌者也持有可用跑饭时可付费追击一次。同一实体牌每人一次；逐目标复核范围，全部失效才弃牌并返还原出牌实付AP。冷却至第二次自己开始（与原牌一回合文字不同，按已确认裁定）。树兰医学：2AP，自由行动治疗自己及活队友各0.5，另选队友额外1；队友致死清资源前有30秒救援，恢复至正HP才救成，不救直接淘汰／0上限。每次冷却至第二次自己开始。</p>}{hasP4DRules(game.version)&&<p>通校：自己自由行动0AP，每个人回合一次，传送至合法学府空格，不占基础移动。无通校者不能通过传送进入学府，步行／推挤／撞飞可进入；出生／复活／离场返回沿落格规则。持有者在学府内免疫群体伤害，其他角色来源的单体伤害须严格曼哈顿距离2，毒圈／轰炸减半；强制移出先询问30秒，超时拒绝。洗澡：自由行动2AP，冷却至自己下次个人开始，清除当前和已安排的非课程负面及尚未结算的卡牌HP／AP／手牌／装备损失。已结算资源和HP不追回，不取消技能／天道扣血、不重置次数或冷却；恢复本局原阵营／队伍，课程和场上他人的范围效果保留。</p>}{Object.values(coursesForVersion(game.version)).map(c=><details key={c.id}><summary>{c.name}原始牌面</summary><img style={{maxWidth:'100%',width:360}} src={`/references/${c.id}.jpg`} alt={`${c.name}原始牌面`}/></details>)}</section>;}
+export function P4CourseRules({game}:{game:OnlineGame}){if(!hasP4ARules(game.version))return null;return <section className="p4-course-rules"><h3>{hasP4DRules(game.version)?'P4 D · 八门课程':hasP4CRules(game.version)?'P4 C · 六门课程':hasP4BRules(game.version)?'P4 B · 四门课程':'P4 A · 两门课程'}</h3><p>选完角色，先选课，再出生、发牌。你有 30 秒选一门课，也可以选「不修」。超时就算不修。大家可以选同一门课，选好后不能换，也不能交易。课程不占牌堆里的 191 张基础牌（共 76 种）。</p>
+ <p>用技能或课程不会重置 60 秒倒计时。被封技时不能主动使用课程，已经生效的效果不会消失。JJ 的减费也适用于原本要花 AP 的课程，具体看按钮上的费用。黄虫不能复制课程。角色对主动技或常驻效果的免疫，也适用于同类课程。</p>
+ {Object.values(coursesForVersion(game.version)).map(c=><p key={c.id}><strong>{c.name}：</strong>{p4PlayerText(c.id,c.text)}</p>)}
+ <h4>遇到这些情况怎么算？</h4>
+ <p>大逼兜：梅梅涛和谢bro的保护仍然有效。生命值可以有半点。比如对方的生命上限是 5，剩 2.5 点血时就能选。</p>
+ <p>十佳学子：算手牌上限时，先去掉当前血量的小数，再加 1。猴五的生命仍然没有上限。山洞野人造成的伤害不享受这项减免。淘汰后这门课暂停，普通复活后恢复，不会重复增加上限。</p>
+ {hasP4BRules(game.version)&&<>
+  <p>红温：加伤和回血仍受免疫、伤害上限和治疗限制影响。</p>
+  <p>军训：同区对手都在范围内。望远镜、羽化能扩大范围，换一张攻击牌不会。对手同时受到多人的军训影响，打出的伤害也只减半一次。</p>
+  <p>伤害有多个倍数时，先全部乘完，再向上取到最近的半点。比如 0.75 算 1 点。免疫或完全挡下，仍然是 0 点。</p>
+ </>}
+ {hasP4CRules(game.version)&&<>
+  <p>跑饭：同一张攻击牌，每人只能用一次跑饭。有人闪现后，逐个看还打不打得到。只有所有目标都打不到了，才弃掉这张牌，把出牌实际花的 AP 退给出牌人。</p>
+  <p>树兰医学：队友的血量回到 0 以上才算救活。救人不会重置死亡或觉醒次数。</p>
+ </>}
+ {hasP4DRules(game.version)&&<>
+  <p>通校：没选这门课，也能被推或撞进学府。出生、复活和重返地图时，仍按各自的规则选位置。要把选了通校的人强行移出学府，得先征求本人同意。30 秒没答复就算拒绝。</p>
+  <p>洗澡：阵营和队伍恢复到开局时的样子。它不会取消技能、毒圈或轰炸造成的扣血，也不影响课程、全图地形和别人的范围效果。</p>
+ </>}
+ {Object.values(coursesForVersion(game.version)).map(c=><details key={c.id}><summary>{c.name}原始牌面</summary><img style={{maxWidth:'100%',width:360}} src={`/references/${c.id}.jpg`} alt={`${c.name}原始牌面`}/></details>)}</section>;}
 export function P4CourseBadge({id}:{id?:CourseId|null}){return <small className="p4-course-badge">课程：{id?P4_D_COURSES[id].name:'不修'}</small>;}
