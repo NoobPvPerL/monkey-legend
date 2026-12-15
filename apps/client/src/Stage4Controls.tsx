@@ -21,19 +21,19 @@ export default function Stage4Controls(props:Stage4ControlProps){
  // no equipment. Do not mount those hooks against an empty action object.
  const {game,seat,busy,now,send}=props,c=game.choice;
  if(hasP4G1Rules(game.version)&&(c?.kind==='god-birth'||c?.kind==='h-birth')){
-  if(c.actor!==seat)return <span className="waiting-action">等其他玩家选好出生格。</span>;
+  if(c.actor!==seat)return null;
   return <GodChoice game={game} seat={seat} blocked={!!actionBlockReason(game,seat,busy,now)} send={send}/>;
  }
  if(hasP4G2Rules(game.version)&&(c?.kind==='g2-echo'||c?.kind==='g2-echo-move'||c?.kind==='g2-xi-return')){
-  if(c.actor!==seat)return <span className="waiting-action">等对方选好就能继续。</span>;
+  if(c.actor!==seat)return null;
   return <G2Choice key={c.id} game={game} seat={seat} blocked={!!actionBlockReason(game,seat,busy,now)} send={send}/>;
  }
  if(hasP4G3Rules(game.version)&&g3ChoiceKind(c?.kind)){
-  if(!c||c.actor!==seat)return <span className="waiting-action">等对方选好就能继续。</span>;
+  if(!c||c.actor!==seat)return null;
   return <G3Choice key={c.id} game={game} seat={seat} blocked={!!actionBlockReason(game,seat,busy,now)} send={send}/>;
  }
  if(hasP4G4Rules(game.version)&&g4ChoiceKind(c?.kind)){
-  if(!c||c.actor!==seat)return <span className="waiting-action">等对方选好就能继续。</span>;
+  if(!c||c.actor!==seat)return null;
   return <G4Choice key={c.id} game={game} seat={seat} blocked={!!actionBlockReason(game,seat,busy,now)} send={send}/>;
  }
  return <RegularStage4Controls {...props}/>;
@@ -75,7 +75,7 @@ function RegularStage4Controls(props:Stage4ControlProps){
   if(['gear-cloak','gear-reflect','gear-chalk','gear-terrain'].includes(c.kind))return <>{common}<button className="primary" disabled={blocked||c.kind==='gear-chalk'&&me.ap<1} onClick={()=>choose({accept:true})}>{c.kind==='gear-cloak'?'斗篷 · 掷出单数就能挡住':c.kind==='gear-reflect'?'正装 · 反弹 1 点伤害（耗1耐久）':c.kind==='gear-chalk'?'粉笔 · 花 1 AP 再打 1 点伤害':'唐车 · 忽略本次地形'}</button><button disabled={blocked} onClick={()=>choose({accept:false})}>{c.kind==='gear-terrain'?'保留这次地形效果':'放弃'}</button></>;
   return <>{common}<Stage3Controls {...props}/></>;
  }
- if((c?.actor??game.active)!==seat||me.hp===0)return <>{common}<span className="waiting-action">你可以先看棋盘、手牌和行动记录。</span></>;
+ if((c?.actor??game.active)!==seat||me.hp===0)return common;
  if(game.stage4?.offMap[seat])return <>{common}<span>你已移出地图，等下个回合开始时再选空格回来。</span><button disabled={blocked} onClick={()=>send({type:'end'})}>结束行动</button></>;
  if(game.phase==='moving')return <>{common}<Stage3Controls {...props}/></>;
  const d=selected?cardForVersion(definitionId(selected),game.version):null,info=selected?a.cards[selected]:null;

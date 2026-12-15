@@ -12,9 +12,9 @@ import type {Intent,OnlineCommand,OnlineGame,RoomReply,RoomSnapshot} from '../..
 
 export function actionBlockReason(game:OnlineGame,seat:number,busy:boolean,now:number):string|null {
  if(game.result)return '本局已结束';
- if(game.players[seat].hp<=0&&!g2FallenChoice(game,seat)&&!g3FallenChoice(game,seat)&&!g4FallenChoice(game,seat))return isDying(game,seat)?'你正处于濒死状态，还能继续看战场。':'你已淘汰，还能继续看战场。';
+ if(game.players[seat].hp<=0&&!g2FallenChoice(game,seat)&&!g3FallenChoice(game,seat)&&!g4FallenChoice(game,seat))return isDying(game,seat)?'你正处于濒死状态':'你已淘汰';
  if(busy)return '正在等待操作确认或恢复连接，请稍等。';
- if((game.choice?.actor??game.active)!==seat)return `现在轮到 S${(game.choice?.actor??game.active)+1} ${game.choice?'选择':'行动'}，你可以先看手牌。`;
+ if((game.choice?.actor??game.active)!==seat)return `等待 S${(game.choice?.actor??game.active)+1} ${game.choice?'选择':'行动'}`;
  const deadline=game.choice?.deadline??(game.clock.since===null?Infinity:game.clock.since+game.clock.remaining);
  if(now>=deadline)return game.choice?'选择时间已结束，正在更新战场。':'行动时间已结束，正在更新战场。';
  return null;

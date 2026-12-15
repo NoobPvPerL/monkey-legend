@@ -1,0 +1,195 @@
+/* A shared set of wooden keys. Keep map tiles, cards, names and close glyphs
+   as objects of their own. Local play reuses the same #c-battle surface. */
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) button:not(:where(
+  .cell,.compact-card,.compact-character,.draft-candidate,.error button,.action-toast button
+)),
+button:is(.local-return,.ml-utility,.ml-secondary,.ml-leave),
+.entry-player-count label,
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) select {
+  --cap-top:#fff9e6; --cap-base:#f3e3bb; --cap-ink:#234535;
+  --cap-rim:#af925d; --cap-edge:#a4824b; --cap-glint:#fffef6;
+  --cap-rise:3px; --cap-lift:translateY(-1px); --cap-press:translateY(var(--cap-rise));
+  color:var(--cap-ink);
+  background:linear-gradient(var(--cap-top),var(--cap-base));
+  border:1px solid var(--cap-rim);
+  border-radius:8px;
+  box-shadow:inset 0 1.5px var(--cap-glint),0 var(--cap-rise) var(--cap-edge),
+             0 calc(var(--cap-rise) + 2px) 3px #0f241b24;
+  font-weight:700; line-height:1.35;
+  touch-action:manipulation;
+  transition:transform .12s,box-shadow .12s,filter .12s;
+}
+/* Utility actions sit back against the felt. */
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) :is(
+  .ml-utility,.topbar button,.match-status nav button,.latest-action button,
+  .map-toolbar button,.compact-hand header button,.mobile-actions-toggle,.spectator-tabs button,
+  .card-effect-open,.compact-target
+),
+button:is(.local-return,.ml-utility) {
+  --cap-top:#316955; --cap-base:#225143; --cap-ink:#fff6dc;
+  --cap-rim:#91ac8b; --cap-glint:#ffffff24; --cap-edge:#0b2b22; --cap-rise:2px;
+}
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) button:is(.ml-leave,.watch-leave):not(.primary),
+button.ml-leave {
+  --cap-top:#ffefda; --cap-base:#efd0b4; --cap-ink:#7e3625;
+  --cap-rim:#c98f65; --cap-glint:#fffaf0; --cap-edge:#9f6044;
+}
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) button:is(
+  .primary,.interrupt-action,[aria-pressed=true],[aria-selected=true],[aria-checked=true]
+):not(.draft-candidate,.compact-card,.cell) {
+  --cap-top:#ffdf8b; --cap-base:#ffca54; --cap-ink:#332c20;
+  --cap-rim:#9b6218; --cap-edge:#a66719; --cap-glint:#ffefba;
+  font-weight:800;
+}
+.entry-player-count label:has(:checked) {
+  --cap-rim:#34654e; --cap-ink:#164333; --cap-base:#cce0be; --cap-top:#e7f1d6;
+  --cap-edge:#497457; --cap-glint:#f5ffe7;
+}
+body .entry-player-count label { min-height:44px }
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) :is(
+  button:not(.cell,.compact-card,.compact-character,.draft-candidate,.error button,.action-toast button),
+  select
+):disabled, .entry-player-count label:has(:disabled) {
+  color:#655b47; background:#e1d8bd; border-color:#a4987c;
+  box-shadow:inset 0 1px 2px #705a3921; opacity:1; cursor:default;
+}
+@media (hover:hover) {
+  :is(.entry-welcome,.online-app,#c-battle,.c-dialog) :is(button,select):hover:enabled:not(
+    .cell,.compact-card,.compact-character,.draft-candidate,.error button,.action-toast button
+  ), button.local-return:hover, .entry-player-count label:hover:not(:has(:disabled)) {
+    filter:brightness(1.06) saturate(1.12);
+    transform:var(--cap-lift);
+  }
+}
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) button:active:enabled:not(
+  .cell,.compact-card,.compact-character,.draft-candidate,.error button,.action-toast button
+), button.local-return:active, .entry-player-count label:active:not(:has(:disabled)) {
+  box-shadow:inset 0 2px 3px #38250926;
+  transform:var(--cap-press); filter:brightness(.98);
+}
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) :is(button,summary,select,input):focus-visible,
+button.local-return:focus-visible {
+  outline:2px solid #ffcc54; outline-offset:2px;
+}
+:is(.entry-paper,.local-gate,.local-setup .lobby-members,.c-dialog .online-dialog-body,#c-battle .compact-player) :is(button,input,summary,select):focus-visible {
+  outline-color:#0d5c4b;
+}
+#c-battle :is(.cell,.compact-card):focus-visible,
+.c-dialog .map-dialog-board .cell:focus-visible {outline:3px solid #7c3518;outline-offset:-4px}
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) select {
+  min-height:44px; height:auto; min-width:0; max-width:100%; padding:7px 11px;
+  cursor:pointer; font-size:16px; color-scheme:light;
+}
+:is(.entry-welcome,.online-app,#c-battle,.c-dialog) select option {color:#234535;background:#fff9e6}
+#c-battle input[type=number] {
+  min-height:44px; background:#fffdf4;color:#173e34; border:1px solid #aa945e;
+  border-radius:7px; box-shadow:inset 0 2px #453c191a;
+}
+#c-battle input[type=checkbox] {accent-color:#b87519}
+.entry-room .g1-lobby button[role=switch] i {background:#8c8977;box-shadow:inset 0 1px 3px #3d2b164a}
+.entry-room .g1-lobby button[aria-checked=true] i {background:#245944}
+.entry-room .g1-lobby button[role=switch] i:before {background:#fffcf1;transition:transform .14s}
+.entry-room .g1-lobby button[role=switch] {min-height:44px;white-space:nowrap}
+
+/* Registration, waiting room and draft. */
+.entry-paper .ml-entry-tools {
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px
+}
+.entry-paper .ml-about {
+  padding:0;border:none;color:#3b5a46;font-size:14px;margin:0 0 0 auto;
+}
+.ml-about summary {padding:11px 2px;font-weight:700;min-height:44px}
+.ml-about[open] {flex-basis:100%}
+.ml-about[open] p {margin:0;font-size:14px;line-height:1.65}
+.entry-room .lobby-actions {margin-bottom:4px}
+.entry-room .lobby-actions .ml-lobby-mode {margin-right:auto;font-weight:700}
+.entry-room .lobby-actions .ml-start-reason {color:#f9df9f;line-height:1.4;font-size:14px}
+.entry-room .lobby-actions button {font-size:16px;min-height:46px}
+.entry-room .lobby-actions label {min-width:0}
+.entry-room .room-lobby .lobby-actions select {font-size:15px}
+.entry-room .lobby-actions span:not(.ml-start-reason):first-child {margin-right:auto}
+
+/* Same toolbar in lobby, match and spectator views. */
+body .online-app.table-app .topbar {
+  height:auto; min-height:56px; padding-block:7px 9px; gap:10px; flex-wrap:wrap;
+}
+body .online-app.table-app .topbar button {padding:6px 13px;min-height:38px;font-size:14px}
+body .online-app.table-app .topbar .ml-status {
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;width:auto;height:auto;
+  color:#ffda86;background:transparent;border:0;white-space:nowrap;
+}
+body .online-app.table-app .topbar .ml-status::before {
+  content:"";width:7px;height:7px;background:currentColor;border-radius:50%;
+}
+body .online-app.table-app .topbar .ml-status.connected {color:#afe6c5}
+body .online-app.table-app .topbar .local-badge {
+  color:#fff6de; font-size:14px; border:none; padding:0; white-space:nowrap;
+}
+body .online-app.table-app .topbar .online-identity {min-width:0}
+#c-battle .compact-player .compact-character {
+  min-height:26px;text-decoration:underline dotted #917448; text-underline-offset:3px;
+}
+#c-battle .compact-player .compact-target {min-height:34px;margin:3px 0}
+#c-battle .compact-player .equipment-line button {min-height:30px;margin-block:3px}
+#c-battle .match-status nav {flex-wrap:wrap;gap:7px}
+#c-battle .match-status>div {overflow-wrap:anywhere}
+#c-battle .match-status strong {max-width:100%}
+#c-battle .match-status .c-ap {flex:none}
+#c-battle .compact-hand header {gap:6px;margin-bottom:5px}
+#c-battle .map-toolbar {margin-bottom:5px}
+#c-battle .spectator-tabs {gap:8px;margin-bottom:10px}
+#c-battle .spectator-tabs button {min-height:38px}
+#c-battle .compact-actions .compact-buttons {gap:10px 8px}
+#c-battle .compact-actions .compact-buttons button {min-height:42px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#c-battle .p4-course-controls button {min-height:40px}
+#c-battle .compact-actions .compact-buttons select {min-height:42px;height:auto;font-size:16px}
+body .online-dialog.c-dialog:not(.map-dialog) button,
+body .online-dialog.c-dialog > header button {min-height:42px}
+body .online-dialog.c-dialog .chat-form button {min-height:48px}
+body .online-dialog.c-dialog .online-dialog-body {padding-bottom:20px}
+body .online-dialog.c-dialog .settlement-actions {gap:12px}
+.c-dialog .online-dialog-body details {
+  border-color:var(--border); padding-top:0; font-size:15px; color:var(--text);
+}
+.c-dialog .online-dialog-body summary {
+  color:#165344; font-weight:700; min-height:44px; padding-block:9px; line-height:1.6;
+}
+.c-dialog .online-dialog-body .settlement-stats p {color:#514732}
+body .online-app .c-match-effects button {min-height:38px}
+@media (max-width:999px) {
+  body .online-app.table-app .topbar {padding:6px 10px 9px;min-height:46px;gap:7px}
+  body .online-app.table-app .topbar button {font-size:13px;min-height:38px;padding:5px 10px}
+  #c-battle .compact-actions .mobile-actions-toggle {position:static;margin:0 0 8px auto;min-height:38px;font-size:13px;padding:5px 10px}
+  #c-battle .compact-actions .action-context {padding:0;display:block;min-height:0}
+  #c-battle .compact-actions.expanded-mobile-actions {padding:12px 12px 19px}
+  #c-battle .compact-actions .compact-buttons button {min-height:44px}
+  #c-battle .compact-actions .compact-buttons select {min-height:44px}
+  #c-battle .match-status {padding-block:4px}
+  #c-battle .match-status nav button, #c-battle .map-toolbar button, #c-battle .compact-hand header button, #c-battle .latest-action button {min-height:38px;font-size:13px;padding:4px 8px}
+}
+@media (max-width:680px) {
+  body .online-app.table-app .topbar {gap:6px;padding:6px 8px 9px}
+  body .online-app.table-app .topbar .wordmark {font-size:18px}
+  body .online-app.table-app .topbar .local-badge {font-size:12px}
+  body .online-app.table-app .topbar .top-spacer {display:none}
+  body .online-app.table-app .topbar .ml-status {order:-2; margin-left:auto}
+  body .online-app.table-app .topbar :is(.wordmark,.local-badge) {order:-3}
+  body .online-app.table-app .topbar:has(.chat-launcher)::before {content:"";flex:1 0 100%;height:0;order:-1;margin-top:-6px}
+  body .online-app.table-app .topbar:has(.chat-launcher) button {flex:1}
+  .entry-room .lobby-actions .ml-start-reason {order:2;flex-basis:100%;font-size:13px}
+  .entry-room .lobby-actions .ml-lobby-mode {flex-basis:100%}
+  .entry-room .room-lobby .lobby-actions button {font-size:14px;padding:7px 9px;min-height:44px}
+  #c-battle .match-status {flex-wrap:wrap;gap:5px 8px}
+  #c-battle .match-status>div {flex-basis:45%}
+  #c-battle .match-status nav {width:100%}
+  #c-battle .match-status nav button {flex:1}
+  #c-battle .compact-player .compact-character {min-height:27px}
+  #c-battle .compact-player .compact-target {font-size:11px}
+  #c-battle .spectator-tabs button {min-height:42px}
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.entry-welcome,.online-app,#c-battle,.c-dialog) :is(button,input,select,label),
+  .entry-room .g1-lobby button[role=switch] i:before,button.local-return {
+    transition:none; --cap-lift:none; --cap-press:none;
+  }
+}

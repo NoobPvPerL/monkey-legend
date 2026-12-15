@@ -1,4 +1,4 @@
-import {createServer} from 'node:http';
+import {createServer,type IncomingMessage} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 import {Server} from 'socket.io';
@@ -7,7 +7,7 @@ import {APPLICATION_VERSION,CURRENT_RULE_VERSION,REQUIRED_ENGINE_REVISION,databa
 import type {DatabaseRequirement} from '../../../packages/online/src/version';
 import type {Credential,RoomReply,Rpc,RoomSnapshot,ChatReply,ChatPacket} from '../../../packages/online/src/protocol';
 
-interface Options {rpc:Rpc;origin:string;staticDir?:string;pollMs?:number;maintenanceMs?:number;allowLoopback?:boolean;databaseRequirement?:DatabaseRequirement}
+interface Options {friendsSmallFfa?:true;rpc:Rpc;origin:string;staticDir?:string;pollMs?:number;maintenanceMs?:number;allowLoopback?:boolean;requestAllowed?:(req:IncomingMessage)=>boolean;available?:()=>boolean;databaseRequirement?:DatabaseRequirement}
 const types:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.ico':'image/x-icon','.webp':'image/webp'};
 export function createGateway(options:Options) {
  const root=resolve(options.staticDir??'dist');let stopping=false;
@@ -16,7 +16,8 @@ export function createGateway(options:Options) {
   try {
    const path=new URL(req.url??'/', 'http://localhost').pathname;
    if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405).end();return;}
-   if(path==='/health'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({ok:!stopping,version:APPLICATION_VERSION,ruleVersion:CURRENT_RULE_VERSION,requiredEngineRevision:REQUIRED_ENGINE_REVISION}));return;}
+   if(options.available&&!options.available()){res.writeHead(503,{'Content-Type':'application/json','Retry-After':'2'}).end('{"ok":false}');return;}
+   if(path==='/health'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({ok:!stopping,version:APPLICATION_VERSION,ruleVersion:CURRENT_RULE_VERSION,requiredEngineRevision:REQUIRED_ENGINE_REVISION,...(options.friendsSmallFfa?{friendsSmallFfa:true}:{})}));return;}
    if(path==='/ready') {const ok=databaseReady(await options.rpc('ml_health',{}),options.databaseRequirement);res.writeHead(ok?200:503,{'Content-Type':'application/json'}).end(JSON.stringify({ok}));return;}
    const decoded=decodeURIComponent(path);const file=resolve(root,'.'+(decoded==='/'?'/index.html':decoded));
    if(!file.startsWith(root+sep)||!types[extname(file)]||(await stat(file)).isDirectory()){res.writeHead(404).end();return;}
@@ -24,7 +25,12 @@ export function createGateway(options:Options) {
   }catch{res.writeHead(req.url==='/ready'?503:404).end();}
  });
  const permitted=(origin:string|undefined)=>!origin||origin===options.origin||(options.allowLoopback===true&&/^http:\/\/127\.0\.0\.1:\d+$/.test(origin));
- const io=new Server(http,{maxHttpBufferSize:16384,transports:['polling','websocket'],allowRequest:(req,done)=>done(null,!stopping&&permitted(req.headers.origin)),cors:{origin:(origin,done)=>done(null,permitted(origin))}});
+ const allowed=(req:IncomingMessage)=>!stopping&&(options.available?.()??true)&&
+  (options.requestAllowed?options.requestAllowed(req):permitted(req.headers.origin));
+ const io=new Server(http,{maxHttpBufferSize:16384,transports:['polling','websocket'],allowRequest:(req,done)=>done(null,allowed(req)),
+  cors:options.requestAllowed?undefined:{origin:(origin,done)=>done(null,permitted(origin))}});
+ // The embedded gateway is same-origin only. Also check upgrades and subsequent polls.
+ if(options.requestAllowed)io.engine.use((req:IncomingMessage,_res:unknown,next:(error?:Error)=>void)=>next(allowed(req)?undefined:Error('Origin 拒绝')));
  const tasks=new Set<Promise<unknown>>();
  const track=<T>(p:Promise<T>)=>{tasks.add(p);void p.finally(()=>tasks.delete(p)).catch(()=>{});return p;};
  // Invalidate peers, never broadcast a player's private projection.

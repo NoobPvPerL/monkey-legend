@@ -44,5 +44,5 @@ it('bread activation and its target confirmation remain available in the ordinar
  const s=fixture('character-003');s.stage3!.equipment[0].push('basic-054#01');s.stage3!.equipmentSources['basic-054#01']={origin:'equipment',actor:0,faction:s.players[0].faction,roleModifiers:[]};
  const game=view(s);expect(game.actions.stage3!.breadTargets.length).toBeGreaterThan(0);
  const html=render(game,{breadMode:true,targets:[1]});
- expect(html).toContain('面包黏稠');expect(html).toContain('令所选角色下次不能出牌');expect(html).toContain('取消技能');
+ expect(html).toContain('面包黏稠');expect(html).toContain('让对方下回合不能主动出牌');expect(html).toContain('取消技能');
 });

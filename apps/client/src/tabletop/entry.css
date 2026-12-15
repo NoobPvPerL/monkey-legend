@@ -41,23 +41,26 @@
 .entry-welcome footer strong{color:#3f5745}
 .entry-welcome .error{background:#ffebd5;border-color:#cf8f77;color:#8d2e19}
 .entry-welcome .error button{color:inherit;background:none;min-width:38px;min-height:38px}
-.entry-paper button:where(:not(.entry-link,.primary,.error button)),.entry-room :is(.room-lobby,.topbar,.online-notices) button:where(:not(.primary)),.entry-room .room-lobby select{
- background:#164638;color:var(--paper);border:1px solid #68967c;box-shadow:0 2px #09291f;border-radius:7px;min-height:40px;font-size:14px;padding:8px 12px;max-width:100%
-}
+.entry-paper button,.entry-room .room-lobby button{font-size:14px;min-height:44px;padding:8px 13px;max-width:100%}
 .entry-paper button.primary,.entry-room :is(.room-lobby,.draft-confirm) button.primary{
- padding:.65em 1.35em;min-height:46px;border:1.6px solid #9b6218;border-radius:9px;
- background:linear-gradient(#ffdf8b,#ffca54);color:var(--ink);font-weight:800;letter-spacing:.04em;
- box-shadow:inset 0 2px #ffecb4,0 3px #b47422,0 5px #70420f,0 8px 6px #49300a20
+ padding:.65em 1.35em;min-height:46px;letter-spacing:.04em
 }
 .entry-paper button.primary{font-size:clamp(17px,1.4vw,23px);min-height:clamp(52px,4.35vw,72px)}
-.entry-paper button.primary:hover:not(:disabled),.entry-room :is(.room-lobby,.draft-confirm) button.primary:hover:not(:disabled){background:linear-gradient(#ffeaac,#ffd16a)}
-.entry-paper button:active:not(:disabled),.entry-room button.primary:active:not(:disabled){transform:translateY(2px)}
-.entry-paper button:focus-visible{outline:3px solid #255948;outline-offset:5px}
-.entry-paper button.entry-link{padding:6px 2px;background:transparent;border:0;color:#245343;text-decoration:underline;text-underline-offset:4px;min-height:40px;font-size:14px}
 .entry-gateway .entry-paper{padding-block:clamp(26px,3vw,45px)}
 .entry-gateway h1{font-size:clamp(35px,4vw,68px);margin-bottom:1%}
 .entry-identity{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}
 .entry-identity button{flex:none}
+.entry-player-count{margin:0 0 12px;padding:0;border:0;min-width:0}
+.entry-player-count legend{font-size:14px;font-weight:800;margin-bottom:6px}
+.entry-player-count>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.entry-player-count label{min-height:39px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #a79872;background:#fff8e3;color:#224a3c;border-radius:7px;font-size:14px;font-weight:700;cursor:pointer}
+.entry-player-count label:has(:checked){border-color:#2b6550;background:#e1edda;box-shadow:inset 0 0 0 1px #2b6550}
+.entry-player-count label:has(:disabled){opacity:.72;cursor:default}
+.entry-player-count input[type=radio]{width:16px;height:16px;margin:0;padding:0;flex:none;box-shadow:none;accent-color:#255948}
+.entry-player-count input[type=radio]:focus-visible{outline:2px solid #255948;outline-offset:2px;box-shadow:none}
+.entry-player-count p{margin:6px 0 0;font-size:12px;line-height:1.4;color:#625e4e}
+.online-app[data-player-count="2"]{--room-columns:2}
+.online-app[data-player-count="3"]{--room-columns:3}
 .entry-gateway .primary{width:100%;font-size:clamp(16px,1.2vw,20px)}
 .entry-gateway .online-label{margin:25px 0 12px}
 .entry-gateway footer{margin-top:12px}
@@ -65,18 +68,12 @@
 .entry-join-form input{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.32em;font-weight:700}
 .entry-join-form input::placeholder{font:400 15px sans-serif;letter-spacing:.02em}
 .entry-resume .restore-room{margin:0}
-.entry-paper .entry-resume .restore-room:not(:disabled){
- background:#f5e6bf;color:#214f41;border-color:#c2a476;box-shadow:0 2px #b8975e;font-weight:700
-}
 .entry-join{display:flex;flex-wrap:wrap;gap:10px}
 .entry-join button{flex:auto}
 .entry-resume:not(:empty){display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin:18px 0 8px}
 .entry-resume p{margin:0}
-.entry-paper button:disabled,.entry-room :is(.room-lobby,.draft-confirm) button:disabled{opacity:1;color:#554e40;background:#e1d8bd;border:1px solid #a4987c;box-shadow:none}
-.entry-paper button.entry-link:disabled{color:#6a6658;background:none;text-decoration:none;border:none}
 .entry-room.online-app{max-width:none;height:auto;overflow:visible;padding-bottom:clamp(16px,3vw,50px)}
 .entry-room.online-app .topbar{flex-wrap:wrap;background:#0d362f;height:auto;min-height:56px;padding:6px max(2.5%,(100% - 1370px)/2);gap:14px}
-.entry-room.online-app .topbar button:not(.primary){font-size:15px;min-height:42px;background:transparent;border:0;box-shadow:none;padding:5px}
 .entry-room .topbar .wordmark{font:700 29px var(--kai);color:var(--mint)}
 .entry-room .topbar .local-badge{color:var(--paper);font-size:14px;background:none;border:0;padding:0}
 .entry-room .topbar .connection-status{font-size:12px;width:auto;height:auto;background:none;color:var(--mint)}
@@ -91,7 +88,7 @@
 .entry-room .room-code{font:700 1em Georgia,serif;letter-spacing:.12em;color:var(--mint);font-variant-numeric:tabular-nums}
 .entry-ready{margin-left:auto;font:700 clamp(15px,1.5vw,21px) sans-serif;color:var(--mint)}
 .entry-room.online-app .room-lobby>p,.entry-room .room-lobby small{font-size:14px}
-.entry-room.online-app .lobby-members{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.entry-room.online-app .lobby-members{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:14px}
 .entry-room .lobby-members .player,.entry-room .draft-progress li,.entry-room .draft-candidate{
  position:relative;background:linear-gradient(120deg,#fffdf1,var(--paper) 55%,#f8e9c7);
  color:var(--ink);border:2px solid #dec795;border-radius:10px;box-shadow:0 4px #092b23
@@ -114,10 +111,9 @@
 .entry-room .lobby-members .player.ready p{color:#1e5940;font-weight:700}
 .entry-room .lobby-actions{border-top:1px dashed #8dab95;padding-top:20px;gap:12px}
 .entry-room .lobby-actions label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%;margin-right:auto}
-.entry-room .room-lobby select:disabled{opacity:1;background:#123d34;color:#ded5ba}
 .entry-room .entry-watch .lobby-actions{justify-content:space-between;margin-bottom:0}
 .entry-room .draft-heading strong{font:700 clamp(22px,2.3vw,32px) var(--kai);overflow-wrap:anywhere}
-.entry-room .draft-progress{gap:14px}
+.entry-room .draft-progress{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:14px}
 .entry-room .draft-progress .current{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),0 4px #092b23}
 .entry-room .draft-progress div>*{display:block}
 .entry-room .draft-progress div span{font-size:14px;color:#625a48}
@@ -186,7 +182,6 @@
 }
 @media(max-width:660px){
  .entry-room.online-app .topbar{padding:6px 9px;gap:6px}
- .entry-room.online-app .topbar button:not(.primary){padding:6px 8px;font-size:12px}
  .entry-room.online-app .topbar .wordmark{font-size:17px}
  .entry-room.online-app :is(.room-lobby,.draft-board){width:calc(100% - 28px);padding:14px;margin-top:19px}
  .entry-room.online-app .lobby-members,.entry-room .lobby-actions{gap:9px}
@@ -236,7 +231,7 @@
  .entry-gateway .online-label{margin-top:15px}
  .entry-welcome input,.entry-welcome button.primary{height:42px;min-height:42px}
  .entry-welcome footer{margin-top:18px;padding-top:8px;line-height:1.5}
- .entry-room.online-app .lobby-members{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .entry-room.online-app .lobby-members{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr))}
  .entry-room .entry-pawn{width:30px}
  .entry-room .draft-confirm{padding:5px 0 10px;flex-wrap:nowrap}
  .entry-room .draft-confirm p,.entry-room .draft-confirm button{width:auto;flex:0 1 auto}
@@ -247,13 +242,11 @@
  .entry-room.online-app .lobby-actions{padding-top:12px;margin-bottom:11px}
  .entry-room.online-app .topbar{gap:8px;padding:3px 10px;min-height:43px}
  .entry-room.online-app .topbar .wordmark{font-size:22px}
- .entry-room.online-app .topbar button:not(.primary){min-height:37px;font-size:13px}
- .entry-room .draft-progress{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .entry-room .draft-progress{grid-template-columns:repeat(var(--room-columns,4),minmax(0,1fr));gap:8px}
  .entry-room .draft-progress li{padding:7px 5px;gap:4px}
 }
 @media(max-width:365px){
  .entry-room.online-app .topbar{gap:3px;padding-inline:6px}
- .entry-room.online-app .topbar button:not(.primary){padding-inline:4px}
  .entry-room.online-app .topbar .local-badge{font-size:12px}
  .entry-room .draft-confirm{gap:6px}
 }

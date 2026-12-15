@@ -20,22 +20,12 @@ body .online-dialog.c-dialog > header {
 body .online-dialog.c-dialog > header h2 {
   overflow-wrap: anywhere; font: bold clamp(20px, 3vw, 26px)/1.3 STKaiti,KaiTi,serif;
 }
-body .c-dialog.online-dialog button:not(.cell,.primary) {
-  color: #fff6de; background: #174a40; border: 1px solid #427662;
-}
-body .c-dialog.online-dialog button.primary {
-  color: #302d25; background: #ffcf66; border-color: #bb7f2d; font-weight: 700;
-}
 body .c-dialog.online-dialog:not(.map-dialog) button,
 body .c-dialog.online-dialog > header button {
   padding: 7px 13px; min-height: 40px; max-width: 100%; font-size: 14px; line-height: 1.4;
   border-radius: 8px; box-shadow: 0 2px #47300e55; overflow-wrap: anywhere;
 }
-body .c-dialog.online-dialog > header button:not(.primary,.cell) {
-  flex: none; background: #10372f; border-color: #92ae94;
-}
-body .c-dialog.online-dialog button:hover:not(:disabled,.cell) { filter: brightness(1.12) }
-body .c-dialog.online-dialog button:active:not(:disabled,.cell) { box-shadow: none }
+body .c-dialog.online-dialog > header button { flex: none }
 body .online-dialog.c-dialog :is(button,input,a,[tabindex]):focus-visible,
 .c-match-effects.match-effects button:focus-visible {
   outline: 3px solid #e08511; outline-offset: -3px;

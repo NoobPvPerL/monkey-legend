@@ -1,8 +1,11 @@
+import {LocalArt} from './local-art';
+import {useContext} from 'react';
 import {p4PlayerText} from './p4-readable';
 import {useState} from 'react';
 import {cardForVersion,definitionId,hasP4G1Rules,hasP4G2Rules,hasP4G3Rules,hasP4G4Rules,enabledGodIdsForVersion,isP4PlayableGod,runtimeForVersion} from '../../../packages/game-data/src/index';
 import type {Intent,OnlineGame,RoomSnapshot} from '../../../packages/online/src/protocol';
 import Dialog from './Dialog';
+import {roomPlayerCount} from './room-size';
 import {G2Rules} from './P4GodsG2';
 import {G4Rules} from './P4GodsG4';
 import {G3Rules} from './P4GodsG3';
@@ -10,14 +13,17 @@ import {CURRENT_RULE_VERSION} from '../../../packages/online/src/version';
 import {imagineBlockReason} from './p4-god-guards';
 
 export function GodLobby({room,disabled,configure}:{room:RoomSnapshot;disabled:boolean;configure:(enabled:boolean)=>void}){
+ if(room.status!=='lobby'&&room.status!=='finished')return null;
+ if(roomPlayerCount(room)<4)return null;
  // An old server omits this capability. Never treat omission as permission to configure.
- if(typeof room.godsEnabled!=='boolean'||(room.status!=='lobby'&&room.status!=='finished'))return null;
+ if(typeof room.godsEnabled!=='boolean')return null;
  const enabled=room.godsEnabled,host=room.status==='lobby'&&room.role!=='spectator'&&room.host===room.memberId;
  const version=room.game?.version??room.draft?.catalogVersion??CURRENT_RULE_VERSION,g2=hasP4G2Rules(version),g3=hasP4G3Rules(version),g4=hasP4G4Rules(version);
+ const count=g4?'十六':g3?'十二':g2?'八':'四';
  return <section className="g1-lobby" data-enabled={enabled} aria-label="角色池">
   <span className="g1-seal" aria-hidden="true">神</span>
   <div><strong>{enabled?'神牌混选':'普通角色池'}</strong>
-   <p>{enabled?(g4?'已加入十六张神牌。选角仍是三选一。':g3?'已加入十二张神牌。选角仍是三选一。':g2?'已加入八张神牌。选角仍是三选一。':'加入 May、草帝汶、猴二、乔纳森。每人仍是三选一。'):host?(g4?'开启后，16 张神牌加入选角池。更改后需重新准备。':g3?'开启后，12 张神牌加入选角池。更改后需重新准备。':g2?'开启后，8 张神牌加入选角池。更改后需重新准备。':'开启后，4 张神牌会加入选角池。更改后需重新准备。'):'本局不含神牌。'}</p>
+   {(enabled||host)&&<p>{enabled&&!g2&&!g3&&!g4?'已加入 May、草帝汶、猴二、乔纳森':(enabled?'已加入':'开启后加入')+count+'张神牌'}</p>}
   </div>
   {host?<button role="switch" aria-checked={enabled} aria-label="神牌混选" disabled={disabled}
     onClick={()=>configure(!enabled)}><i aria-hidden="true"/>{enabled?'已开启':'已关闭'}</button>
@@ -26,6 +32,7 @@ export function GodLobby({room,disabled,configure}:{room:RoomSnapshot;disabled:b
 }
 
 export function GodRules({game}:{game:OnlineGame}){
+ const localArt=useContext(LocalArt);
  if(!hasP4G1Rules(game.version))return null;
  const chars=runtimeForVersion(game.version).characters;
  return <section className="g1-rules"><h3>神牌混选</h3>
@@ -36,7 +43,7 @@ export function GodRules({game}:{game:OnlineGame}){
   <G3Rules game={game}/>
   <G4Rules game={game}/>
   {enabledGodIdsForVersion(game.version).map(id=>isP4PlayableGod(game.version,id)?<details key={id}><summary>{chars[id].name} · 神牌详情</summary>
-   {p4PlayerText(id,chars[id].text).split('\n').map(line=><p key={line}>{line}</p>)}<img loading="lazy" src={'/references/'+id+'.png'} alt={chars[id].name+'原始牌面'}/>
+   {p4PlayerText(id,chars[id].text).split('\n').map(line=><p key={line}>{line}</p>)}<img loading="lazy" src={localArt?localArt[id]:'/references/'+id+'.png'} alt={chars[id].name+'原始牌面'}/>
   </details>:null)}
  </section>;
 }

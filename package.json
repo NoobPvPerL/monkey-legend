@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "prebuild": "node tools/prepare-assets.mjs",
     "build": "npm run typecheck && vite build && node tools/build-server.mjs",
+    "build:friends": "npm run build && node tools/build-server.mjs --friends",
     "start": "node server-dist/index.mjs",
     "test:p2": "vitest run tests/p2",
     "db:generate": "node tools/generate-db-data.mjs",
@@ -25,9 +26,11 @@
     "verify:cloud-database": "node tools/verify-cloud-database.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 5184 --strictPort",
     "verify:classic-map": "node tools/verify-classic-map.mjs",
-    "verify:data": "node tools/verify-data.mjs"
+    "verify:data": "node tools/verify-data.mjs",
+    "start:friends": "node server-dist/friends.mjs"
   },
   "dependencies": {
+    "@electric-sql/pglite": "0.5.10",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "socket.io": "4.8.4",
@@ -42,7 +45,6 @@
     "typescript": "7.0.2",
     "vite": "8.3.4",
     "vitest": "5.0.5",
-    "@electric-sql/pglite": "0.5.10",
     "esbuild": "0.28.2"
   }
 }
