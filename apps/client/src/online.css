@@ -235,12 +235,10 @@
 .danmaku-layer{position:fixed;inset:25% 0 auto;height:115px;z-index:18;pointer-events:none;overflow:hidden;font-size:15px}
 .chat-bullet{position:absolute;left:0;max-width:min(80vw,600px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;background:#111e24e8;border:1px solid #6e987a;border-radius:20px;padding:4px 12px;color:#e4f1d9;animation:danmaku-travel 6s linear forwards;box-shadow:0 2px 8px #0005}
 @keyframes danmaku-travel{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
-.match-effects{position:fixed;z-index:19;top:125px;right:20px;pointer-events:none}
-.dice-effect{width:150px;text-align:center;padding:12px;background:#20382ef5;border:1px solid var(--mint);border-radius:10px;box-shadow:0 10px 40px #0006}
-.dice-face{display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin:auto;background:#f0edda;color:#24362a;border-radius:10px;font-size:34px;animation:dice-roll .7s ease-out}
-.dice-effect>span{display:block;font-size:11px;margin:6px 0}
-.dice-effect button,.deal-effect button{pointer-events:auto;font-size:10px;padding:4px 7px}
-@keyframes dice-roll{0%{transform:rotate(-25deg) scale(.7)}40%{transform:rotate(20deg)}75%{transform:rotate(-8deg)}100%{transform:rotate(0) scale(1)}}
+.match-effects{position:fixed;z-index:19;inset:0;pointer-events:none}
+.match-effects:has(.dice-effect){z-index:21}
+.online-app:has(.expanded-mobile-actions) .match-effects:has(.dice-effect){z-index:46}
+.deal-effect button{pointer-events:auto;font-size:10px;padding:4px 7px}
 .deal-effect{position:fixed;left:50%;top:28%;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));padding:14px;background:#20382ef5;border:1px solid var(--mint);border-radius:12px;text-align:center;box-shadow:0 10px 60px #0008}
 .deal-effect>strong{font-size:14px;color:var(--mint)}
 .deal-effect>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
@@ -255,8 +253,6 @@
  .spectator-tabs{gap:2px;padding:4px 4px 0}
  .spectator-tabs button{font-size:9px;min-width:60px;padding:5px 3px}
  .spectator-hands>header>span{font-size:9px}
- .match-effects{top:220px;right:10px}
- .dice-effect{width:115px;padding:8px}
  .deal-card{padding:9px 3px}
  .deal-card b{font-size:11px}
  .deal-effect>div{gap:4px}

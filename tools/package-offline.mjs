@@ -13,6 +13,7 @@ const output=await build({
  stdin:{contents:`
   import {createRoot} from 'react-dom/client';
   import LocalTable from './LocalTable';
+  import {AudioRoot} from './AudioControls';
   import './style.css';
   import './online.css';
   import './tabletop/entry.css';
@@ -22,7 +23,7 @@ const output=await build({
   const packed=document.getElementById('local-art');
   const art=JSON.parse(packed.textContent);
   packed.remove();
-  createRoot(document.getElementById('root')).render(<LocalTable art={art}/>);
+  createRoot(document.getElementById('root')).render(<AudioRoot><LocalTable art={art}/></AudioRoot>);
  `,resolveDir:resolve('apps/client/src'),loader:'tsx'},
  loader:{'.jpg':'dataurl','.png':'dataurl','.svg':'dataurl','.webp':'dataurl'},
  define:{'process.env.NODE_ENV':'"production"'},

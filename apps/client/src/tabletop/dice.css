@@ -1,0 +1,104 @@
+/* A shallow wooden tray, with the same felt and ivory as the tabletop.
+   Only the skip key accepts input. The board and its clock stay live. */
+.dice-effect {
+ --die:clamp(82px,min(31vw,29dvh),130px);
+ --tray:calc(var(--die) * 2.35 + 28px);
+ position:absolute; z-index:1; top:50%; left:50%; transform:translate(-50%,-50%);
+ width:min(calc(100vw - 20px),calc(var(--tray) + 16px));
+ height:min(calc(100dvh - 24px),var(--tray));
+ border:2px solid #86522d; border-radius:24px; padding:7px;
+ background:repeating-linear-gradient(94deg,transparent 0 3px,#8d4c1d15 4px 5px,transparent 6px 10px),
+            linear-gradient(135deg,#e4af69,#ffda98 28%,#d59452 60%,#f6c87a);
+ box-shadow:inset 0 2px #ffeba9,0 4px #b2723c,0 7px #724220,0 18px 28px #041f1aca,0 0 0 1px #32261666;
+ color:#fff6de; text-align:center; user-select:none;
+}
+.dice-felt {
+ height:100%; position:relative; border-radius:16px; border:2px solid #744d2c;
+ background:radial-gradient(ellipse at 44% 37%,#39745b,#1a5042 56%,#0d372e);
+ isolation:isolate;box-shadow:inset 0 3px 9px #051e18cc,0 1px #ffdb9f;
+}
+.dice-felt::after {
+ content:"";position:absolute;inset:0;border-radius:inherit;background:url("./entry-felt.png");
+ mix-blend-mode:overlay;opacity:.18;z-index:-1;
+}
+.dice-felt::before { content:"";position:absolute;inset:7px;border:1px dashed #c7d39e78;border-radius:10px }
+.dice-reason,.dice-result {
+ position:absolute;left:50%;transform:translate(-50%,-50%);line-height:1.1;
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ text-shadow:0 2px 1px #122a22;font-weight:800;
+}
+.dice-reason {
+ top:13%;width:85%;font-size:clamp(15px,4.5vmin,20px);letter-spacing:.05em;
+ text-wrap:balance;overflow-wrap:anywhere;
+}
+.dice-reason::before,.dice-reason::after {
+ content:"";width:1.7em;min-width:6px;flex-shrink:2;height:1px;background:#f4cf80bb;
+}
+.dice-result { top:85%;font-size:clamp(17px,5vmin,22px);color:#ffdb80;white-space:nowrap;gap:4px }
+.dice-result b { font:bold clamp(32px,8vmin,46px)/1 Georgia,serif;color:#ffdb80 }
+.dice-effect .dice-felt button.ml-utility {
+ position:absolute;right:5%;bottom:6%;padding:0;display:grid;place-items:center;
+ width:38px;height:38px;border-radius:50%;pointer-events:auto;
+}
+.dice-stage {
+ position:absolute;width:var(--die);height:var(--die);left:50%;top:50%;
+ transform:translate(-50%,-50%);perspective:calc(var(--die) * 6);font-size:var(--die);
+}
+.dice-stage::before {
+ content:"";position:absolute;inset:5% 0 -11%;background:#061b15bd;
+ border-radius:24%;filter:blur(.055em);animation:dice-shadow .84s both;
+}
+.dice-cube,.dice-side {
+ position:absolute;inset:0;transform-style:preserve-3d;
+}
+.dice-cube { animation:dice-throw .84s both }
+.dice-side:nth-child(2) { transform:rotateY(90deg) }
+.dice-side:nth-child(3) { transform:rotateX(90deg) }
+.dice-side:nth-child(4) { transform:rotateY(180deg) }
+.dice-side:nth-child(5) { transform:rotateY(-90deg) }
+.dice-side:nth-child(6) { transform:rotateX(-90deg) }
+.dice-side::before,.dice-face { position:absolute;backface-visibility:hidden }
+/* Six inset planes fill the seams between rounded faces during the tumble. */
+.dice-side::before { content:"";inset:5%;background:#d6b17b;transform:translateZ(.45em) }
+.dice-face {
+ inset:0;transform:translateZ(.5em);border-radius:18%;
+ display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;padding:10%;
+ background:linear-gradient(140deg,#fffcf1,#fff4d4 57%,#f2dcae);
+ box-shadow:inset 0 .026em .012em #fffef3,inset .015em 0 .015em #fff9e8,
+            inset 0 -.046em .014em #d3ae70,inset -.025em 0 .03em #ebcf96;
+}
+.dice-side:nth-child(even) .dice-face { background:linear-gradient(140deg,#f6e7c1,#e4c188) }
+.dice-face i {
+ width:.175em;height:.175em;border-radius:50%;background:linear-gradient(145deg,#122e28,#255344);
+ box-shadow:inset .01em .025em .022em #061714b8,0 .012em .008em #ffffed;
+}
+.dice-face[data-value="1"] i,.dice-face[data-value="4"] i {
+ background:linear-gradient(135deg,#a43123,#d9573a);box-shadow:inset .01em .022em .02em #711c1d,0 .012em .008em #ffffed;
+}
+.dice-face[data-value="1"] i { width:.32em;height:.32em }
+/* First throw, contact, smaller rebound, then rock to the front face.
+   Compensate for perspective so the settled face is exactly --die wide. */
+@keyframes dice-throw {
+ 0%   { transform:translate3d(-19%,-8%,-.5em) rotateZ(-38deg) rotateX(-410deg) rotateY(456deg) scale3d(.55,.55,.55); animation-timing-function:ease-out }
+ 27%  { transform:translate3d(-4%,-7%,-.5em) rotateZ(-17deg) rotateX(-212deg) rotateY(248deg) scale3d(.89,.89,.89); animation-timing-function:ease-in }
+ 54%  { transform:translate3d(8%,4%,-.5em) rotateZ(9deg) rotateX(-83deg) rotateY(104deg) scale3d(.89,.89,.89); animation-timing-function:ease-out }
+ 69%  { transform:translate3d(3%,-3%,-.5em) rotateZ(-6deg) rotateX(-22deg) rotateY(26deg) scale3d(.94,.94,.94); animation-timing-function:ease-in }
+ 83%  { transform:translate3d(-1%,1%,-.5em) rotateZ(2deg) rotateX(5deg) rotateY(-7deg) scale3d(.98,.98,.98); animation-timing-function:ease-out }
+ 100% { transform:translate3d(0,0,-.5em) rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale3d(1,1,1) }
+}
+@keyframes dice-shadow {
+ 0%,27% { opacity:.35;transform:scale(.65) }
+ 54% { opacity:1;transform:scale(.94) }
+ 69% { opacity:.55;transform:scale(.82) }
+ 100% { opacity:1;transform:scale(1) }
+}
+.dice-cube { transform:translateZ(-.5em) }
+.dice-effect[data-phase="landed"] .dice-cube,
+.dice-effect[data-phase="landed"] .dice-stage::before {animation:none}
+@media (prefers-reduced-motion:reduce) {
+ .dice-stage::before,.dice-cube {animation:none}
+}
+@media (max-height:340px) {
+ .dice-effect { --die:clamp(66px,27dvh,90px) }
+ .dice-result { top:83% }
+}
