@@ -1,3 +1,4 @@
+import {AudioToggle,useTableSound} from './AudioControls';
 import {useEffect,useRef,useState} from 'react';
 import workerSource from 'virtual:hotseat';
 import {PLAYER_COUNTS,type Intent,type PlayerCount} from '../../../packages/online/src/protocol';
@@ -79,6 +80,7 @@ export default function LocalTable({onExit,art:embedded}:DeskProps){
  const worker=useRef<Worker|null>(null),waiting=useRef(false),received=useRef(0);
  const room=screen.type==='show'?screen.snapshot:null,gate=screen.type==='gate'?screen:null;
  const setup=!room&&!gate;
+ useTableSound(room,Boolean(room),Boolean(gate));
  const navigation=useNavigationGuard(Boolean(gate||room&&!room.game?.result));
  const revealedGame=useRef<string|null>(null);
  const [deal,setDeal]=useState<string|null>(null);
@@ -142,9 +144,10 @@ export default function LocalTable({onExit,art:embedded}:DeskProps){
    <span className="local-badge">同屏试玩</span>
    {room&&<span className="online-identity">{room.members[room.seat]?.name} · S{room.seat+1}</span>}
    <span className="top-spacer"/>
+   <AudioToggle/>
    {room?.status==='playing'&&<button className="ml-utility" disabled={busy} onClick={()=>setPanel('pass')}>换手</button>}
    {!setup&&<button className="ml-utility" disabled={busy} onClick={()=>room?.game?.result?reset():setPanel('reset')}>重开</button>}
-   {onExit&&<button className="ml-utility" onClick={()=>setup||room?.game?.result?onExit():setPanel('exit')}>返回入口</button>}
+   {onExit&&<button className="ml-utility" data-sfx="back" onClick={()=>setup||room?.game?.result?onExit():setPanel('exit')}>返回入口</button>}
   </header>
   {setup&&<section className="room-lobby local-setup" aria-label="同屏开局">
    <h2>同屏开局</h2>
@@ -162,7 +165,7 @@ export default function LocalTable({onExit,art:embedded}:DeskProps){
    </div>
    {screen.type==='failed'?<p role="alert">{screen.message}</p>:art&&progress?<p role="status">{progress}</p>:null}
   </section>}
-  {error&&<div className="error" role="alert">{playerError(error)}<button type="button" aria-label="关闭提示" onClick={()=>setError('')}>×</button></div>}
+  {error&&<div className="error" role="alert">{playerError(error)}<button type="button" data-sfx="back" aria-label="关闭提示" onClick={()=>setError('')}>×</button></div>}
   {gate&&<PassScreen key={gate.ticket} gate={gate} busy={busy} onReveal={()=>send({type:'reveal',ticket:gate.ticket})}/>}
   {room?.status==='drafting'&&room.draft&&<DraftBoard draft={room.draft} seat={room.seat} members={room.members} serverTime={room.serverTime} busy={busy} send={submit}/>}
   {room?.game&&art&&<LocalArt.Provider value={art}>

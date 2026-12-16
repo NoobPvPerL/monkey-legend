@@ -1,0 +1,4 @@
+.ml-sound-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.24em;white-space:nowrap;}
+.ml-sound-toggle[aria-pressed="false"] svg{opacity:.6;}
+.entry-paper .ml-sound-toggle{color:var(--entry-ink,#234136);border-color:#b6c1a5;}
+@media(max-width:560px){.topbar .ml-sound-toggle span{display:none;}}

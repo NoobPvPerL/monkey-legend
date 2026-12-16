@@ -119,7 +119,7 @@ body .c-dialog.settlement-dialog .settlement-ranking li > b { flex: none; color:
 .c-dialog.settlement-dialog .settlement-stats tbody tr:nth-child(even) { background: #f4e6bf80 }
 .c-dialog.settlement-dialog .c-survivor { color: #17664b; font-weight: 700 }
 .c-dialog.settlement-dialog .settlement-actions { margin-top: 1em }
-.c-match-effects.match-effects :is(.deal-effect,.dice-effect) {
+.c-match-effects.match-effects .deal-effect {
   color: #fff6de; background: #10372ff7; border: 2px solid #dfb676;
   border-radius: 12px; box-shadow: 0 4px #88542d,0 12px 28px #061e1a88; overflow-wrap: anywhere;
 }
@@ -128,8 +128,6 @@ body .c-dialog.settlement-dialog .settlement-ranking li > b { flex: none; color:
   box-shadow: 0 3px #835229;
 }
 .c-match-effects.match-effects .deal-effect > strong { color: #ffcf66; font-size: 16px }
-.c-match-effects.match-effects .dice-face { color: #174a40; background: #fff6de; box-shadow: 0 3px #d5aa6c }
-.c-match-effects.match-effects .dice-effect span { font-size: 13px; margin: 10px 0 }
 .c-match-effects.match-effects button { font-size: 13px; padding: 6px 12px; background: #ffcf66; color: #302d25 }
 
 @media (max-height: 520px) {
@@ -139,7 +137,6 @@ body .c-dialog.settlement-dialog .settlement-ranking li > b { flex: none; color:
   .c-dialog.chat-dialog .chat-history { margin: 5px 0 }
   .c-dialog.chat-dialog .chat-form { margin-top: 4px }
   body .online-dialog.c-dialog .chat-history { height: clamp(74px,100dvh - 235px,220px) }
-  .c-match-effects.match-effects { top: 12px }
   .c-match-effects.match-effects .deal-effect { top: 7% }
 }
 @media (prefers-reduced-motion: reduce) {

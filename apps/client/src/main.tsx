@@ -1,3 +1,4 @@
+import {AudioRoot,AudioToggle,useTableSound} from './AudioControls';
 import {playerError} from './player-error-copy';
 import {GodLobby} from './P4Gods';
 import {useNavigationGuard} from './use-navigation-guard';
@@ -46,6 +47,7 @@ function LobbySeats({room}:{room:RoomSnapshot}){
 
 function App(){
  const [name,setName]=useState(''),[confirmed,setConfirmed]=useState(false),[code,setCode]=useState(''),[local,setLocal]=useState(false),[attachment,setAttachment]=useState<Attachment|null>(null),[room,setRoom]=useState<RoomSnapshot|null>(null),[error,setError]=useState(''),[connected,setConnected]=useState(false),[busy,setBusy]=useState(false),[uncertain,setUncertain]=useState(false),[revoked,setRevoked]=useState(false),[records,setRecords]=useState<Saved[]>(saved);
+ useTableSound(local?null:room,!local&&connected&&!revoked);
  const [createPlayerCount,setCreatePlayerCount]=useState<PlayerCount>(4);
  const [supportsSmallFfa,setSupportsSmallFfa]=useState(false);
  useEffect(()=>{
@@ -155,10 +157,11 @@ function App(){
      <div className="entry-resume">
       {records.filter(c=>c.name.toLowerCase()===name.toLowerCase()).map(c=><button className="restore-room" disabled={Boolean(attachment)} key={c.roomId} onClick={()=>resume(c)}>恢复{c.kind==='spectator'?'观战':'房间'} {c.code}</button>)}
       {(()=>{try{const p=JSON.parse(sessionStorage.getItem(intakeKey)??'null') as Attachment|null;return p&&p.name.toLowerCase()===name.toLowerCase()&&!attachment?<button onClick={()=>setAttachment(p)}>重试上次进房</button>:null;}catch{return null;}})()}
-      {attachment&&<>{!error&&<p role="status">正在进房…</p>}{/已满|对局进行中/.test(error)&&<button onClick={()=>{leaveScreen();enter('watch');}}>改为观战 · 可看全部手牌</button>}<button onClick={()=>{setError('');setAttachment({...attachment});}}>重新进房</button><button onClick={leaveScreen}>返回入口</button></>}
+      {attachment&&<>{!error&&<p role="status">正在进房…</p>}{/已满|对局进行中/.test(error)&&<button onClick={()=>{leaveScreen();enter('watch');}}>改为观战 · 可看全部手牌</button>}<button onClick={()=>{setError('');setAttachment({...attachment});}}>重新进房</button><button data-sfx="back" onClick={leaveScreen}>返回入口</button></>}
      </div>
     </>}
     <footer className="ml-entry-tools">
+     <AudioToggle/>
      <button className="entry-link ml-secondary" disabled={Boolean(attachment)} onClick={()=>setLocal(true)}>离线试玩</button>
      <details className="ml-about">
       <summary>关于游戏</summary>
@@ -176,7 +179,7 @@ function App(){
  const startReason=pre&&host&&!disabled?lobbyStartReason(room):null;
  const readiness=<span role="status" className="entry-ready">{readyCount} / {playerCount} 已准备</span>;
  const lobbyVisible=pre&&(!room.game||(!watching&&showLobby));
- return <div data-player-count={playerCount} className={`table-app online-app${lobbyVisible||room.status==='drafting'?' entry-room':''}`}>{navigation.confirming&&<Dialog title="离开当前对局？" onClose={navigation.cancel}><p>离开后仍会计时。用这个浏览器和原玩家名可续局。</p><button className="primary" onClick={navigation.cancel}>留在对局</button><button onClick={navigation.leave}>离开此页面</button></Dialog>}<header className="topbar"><div className="wordmark">应猴传说</div><span className="local-badge">房间 {room.code}</span><span className="online-identity" title={name}>{name} · {room.role==='spectator'?'观众':`S${room.seat+1}`}</span><span className="top-spacer"/><RoomChat transport={socket.current} room={room} connected={connected&&!revoked}/><button className="spectator-count ml-utility" aria-haspopup="dialog" onClick={()=>setShowSpectators(true)}>观众 {room.spectators?.length??0}</button><span className={`connection-status ml-status ${connected&&!revoked?'connected':''}`} role="status">{revoked?'连接失效':connected?'已连接':'重连中'}</span><button className="ml-utility" onClick={leaveScreen}>返回入口</button></header>
+ return <div data-player-count={playerCount} className={`table-app online-app${lobbyVisible||room.status==='drafting'?' entry-room':''}`}>{navigation.confirming&&<Dialog title="离开当前对局？" onClose={navigation.cancel}><p>离开后仍会计时。用这个浏览器和原玩家名可续局。</p><button className="primary" onClick={navigation.cancel}>留在对局</button><button onClick={navigation.leave}>离开此页面</button></Dialog>}<header className="topbar"><div className="wordmark">应猴传说</div><span className="local-badge">房间 {room.code}</span><span className="online-identity" title={name}>{name} · {room.role==='spectator'?'观众':`S${room.seat+1}`}</span><span className="top-spacer"/><AudioToggle/><RoomChat transport={socket.current} room={room} connected={connected&&!revoked}/><button className="spectator-count ml-utility" aria-haspopup="dialog" onClick={()=>setShowSpectators(true)}>观众 {room.spectators?.length??0}</button><span className={`connection-status ml-status ${connected&&!revoked?'connected':''}`} role="status">{revoked?'连接失效':connected?'已连接':'重连中'}</span><button className="ml-utility" data-sfx="back" onClick={leaveScreen}>返回入口</button></header>
   <div className="online-notices">{errorPanel}{uncertain&&<button disabled={!connected||sending.current||revoked} onClick={flush}>重试原操作</button>}</div>
   {room.game&&<MatchEffects room={room} dealMatchId={dealMatchId} enabled={animations}/>}
   {room.status==='drafting'&&room.draft&&<DraftBoard draft={room.draft} seat={watching?null:room.seat} members={room.members} serverTime={room.serverTime} busy={disabled} send={draft}/>}
@@ -193,7 +196,7 @@ function App(){
      <option value="ffa">各自为战</option><option value="team">双人同盟 · 随机2对2</option>
     </select></label>:<span className="ml-lobby-mode">各自为战</span>}
     {startReason&&<small id="start-reason" role="status" className="ml-start-reason">{startReason}</small>}
-    <button className="primary" disabled={disabled} onClick={()=>lobby('ready',{ready:!room.members[room.seat]?.ready})}>{room.members[room.seat]?.ready?'取消准备':'准备'}</button>
+    <button className="primary" data-sfx={room.members[room.seat]?.ready?'back':'ready'} disabled={disabled} onClick={()=>lobby('ready',{ready:!room.members[room.seat]?.ready})}>{room.members[room.seat]?.ready?'取消准备':'准备'}</button>
     {host&&<button className="primary" aria-describedby={startReason?'start-reason':undefined} disabled={disabled||!lobbyCanStart(room)} onClick={()=>lobby('start')}>开始对局</button>}
     {room.game&&<button className="ml-secondary" onClick={()=>setShowLobby(false)}>查看上局结算</button>}
     <button className="ml-leave" disabled={disabled} onClick={()=>lobby('leave')}>离开房间</button>
@@ -201,4 +204,4 @@ function App(){
   </section>}
  </div>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+createRoot(document.getElementById('root')!).render(<AudioRoot><App/></AudioRoot>);

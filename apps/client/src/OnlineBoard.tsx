@@ -18,7 +18,6 @@ import {PreviewContext,type Preview} from './tabletop/preview';
 import {ObserverForecast} from './ObserverForecast';
 import useHandScroll from './use-hand-scroll';
 import {cRoleStatus} from './c-role-status';
-import {createGameAudio} from './game-audio';
 import CardEffectSummary from './CardEffectSummary';
 import ActionPanel from './ActionPanel';
 import BattleMap from './BattleMap';
@@ -142,7 +141,7 @@ export default function OnlineBoard({snapshot:s,send,busy,onRematch,animations,o
  const localArt=useContext(LocalArt);
  const [now,setNow]=useState(s.serverTime),[reference,setReference]=useState<string|null>(null),[assets,setAssets]=useState<Record<string,string>>(localArt??{});
  const [overlay,setOverlay]=useState<Overlay>(null),[notice,setNotice]=useState<{id:number;text:string;urgent:boolean;effects:ReturnType<typeof nextFeedback>['effects']}|null>(null),[resultClosed,setResultClosed]=useState<string|null>(null);
- const audio=useRef<ReturnType<typeof createGameAudio>|null>(null),cursor=useRef<Parameters<typeof nextFeedback>[0]>(null),noticeSerial=useRef(0);
+ const cursor=useRef<Parameters<typeof nextFeedback>[0]>(null),noticeSerial=useRef(0);
  const context=formContext(s),priorContext=useRef(context);
  useEffect(()=>{
   const changed=priorContext.current!==context;priorContext.current=context;
@@ -157,14 +156,9 @@ export default function OnlineBoard({snapshot:s,send,busy,onRematch,animations,o
  useEffect(()=>{const start=performance.now();setNow(s.serverTime);const t=setInterval(()=>setNow(s.serverTime+performance.now()-start),150);return()=>clearInterval(t);},[s.serverTime]);
  useEffect(()=>{if(localArt)return;const controller=new AbortController();void fetch('/references/index.json',{signal:controller.signal}).then(r=>r.json()).then(setAssets).catch(()=>{});return()=>controller.abort();},[localArt]);
  useEffect(()=>{
-  const controller=createGameAudio(document,()=>new AudioContext(),Boolean(navigator.userActivation?.hasBeenActive));audio.current=controller;
-  return()=>{controller.dispose();if(audio.current===controller)audio.current=null;};
- },[]);
- useEffect(()=>{
   const feedback=nextFeedback(cursor.current,s.matchId,game,s.seat);cursor.current=feedback.cursor;
   if(feedback.message){
    setNotice({id:++noticeSerial.current,text:feedback.message,urgent:feedback.urgent,effects:feedback.effects});
-   audio.current?.play(feedback.hit,feedback.urgent);
   }
  },[s.matchId,game.revision,s.seat]);
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(null),notice.effects.length?12000:4500);return()=>clearTimeout(timer);},[notice]);
